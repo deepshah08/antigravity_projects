@@ -1,6 +1,6 @@
 # Sort by Set Bit Count - GeeksforGeeks
 
-Given an array of integers, sort the array (in descending order) according to count of set bits in binary representation of array elements.Note: For integers having same number of set bits in their binary representation, sort according to their position in the original array i.e., a stable sort.Examples:Input: arr[] = [5, 2, 3, 9, 4, 6, 7, 15, 32]Output: 15 7 5 3 9 6 2 4 32Explanation: The integers in their binary representation are:    15 - 1111    7  - 0111       5  - 0101    3  - 0011    9  - 1001    6  - 0110    2  - 0010    4  - 0100    32 - 100000Hence the non-increasing sorted order is: {15}, {7}, {5, 3, 9, 6}, {2, 4, 32}.Input: arr[] = [1, 2, 3, 4, 5, 6]Output: 3 5 6 1 2 4Explanation: The integers in their binary representation are:    3  - 0011    5  - 0101    6  - 0110    1  - 0001    2  - 0010    4  - 0100hence the non-increasing sorted order is {3, 5, 6}, {1, 2, 4}.Try It YourselfTable of Content[Naive Approach] - Using Inbuilt Sort Function - O(n * log n) Time and O(1) Space[Expected Approach] - Using Counting Sort - O(n) Time and O(n) Space[Naive Approach] - Using Inbuilt Sort Function - O(n * log n) Time and O(1) SpaceThe idea is to use the inbuilt sort function and custom comparator to sort the array according to set-bit count. Dry run for arr[] = [5, 4, 7, 15] : Compute set bits for each element.5 (binary : 101) = 2 bits,  4 (binary : 100) = 1 bit,  7 (binary : 111) = 3 bits and 15 (binary : 1111) = 4 bitsGroup elements based on set bits (preserving original order).4 bits = [15],   3 bits = [7],   2 bits = [5],   1 bit  = [4]Arrange groups in descending order of set bits.[15] + [7] + [5] + [4]Final output: 15 7 5 4
+Given an array of integers, sort the array (in descending order) according to count of set bits in binary representation of array elements.Note: For integers having same number of set bits in their binary representation, sort according to their position in the original array i.e., a stable sort.Examples:Input: arr[] = [5, 2, 3, 9, 4, 6, 7, 15, 32]Output: 15 7 5 3 9 6 2 4 32Explanation: The integers in their binary representation are:    15 - 1111    7  - 0111       5  - 0101    3  - 0011    9  - 1001    6  - 0110    2  - 0010    4  - 0100    32 - 100000Hence the non-increasing sorted order is: {15}, {7}, {5, 3, 9, 6}, {2, 4, 32}.Input: arr[] = [1, 2, 3, 4, 5, 6]Output: 3 5 6 1 2 4Explanation: The integers in their binary representation are:    3  - 0011    5  - 0101    6  - 0110    1  - 0001    2  - 0010    4  - 0100hence the non-increasing sorted order is {3, 5, 6}, {1, 2, 4}.Try It YourselfTable of Content[Naive Approach] Using Inbuilt Sort Function - O(n * log n) Time and O(1) Space[Expected Approach] Using Counting Sort - O(n) Time and O(n) Space[Naive Approach] Using Inbuilt Sort Function - O(n * log n) Time and O(1) SpaceThe idea is to use the inbuilt sort function and custom comparator to sort the array according to set-bit count. Dry run for arr[] = [5, 4, 7, 15] : Compute set bits for each element.5 (binary : 101) = 2 bits,  4 (binary : 100) = 1 bit,  7 (binary : 111) = 3 bits and 15 (binary : 1111) = 4 bitsGroup elements based on set bits (preserving original order).4 bits = [15],   3 bits = [7],   2 bits = [5],   1 bit  = [4]Arrange groups in descending order of set bits.[15] + [7] + [5] + [4]Final output: 15 7 5 4
             C++
 
     #include <bits/stdc++.h>
@@ -101,7 +101,6 @@ class GFG {
         return new ArrayList<>(Arrays.asList(arrInteger));
     }
 
-    // Main function
     public static void main(String[] args)
     {
 
@@ -120,34 +119,33 @@ class GFG {
             Python
 
     # Function to count set bits in an integer
-# Since, we are dealing with integers only
-# so maximum bits in int can be 32
-# therefore time complexity of this function is O(1) i.e. constant.
+# Since we are dealing with integers only,
+# the maximum number of bits in an integer is 32.
+# Therefore, the time complexity is O(1).
 def countBits(n):
     cnt = 0
+
     while n > 0:
         cnt += (n & 1)
         n = n >> 1
+
     return cnt
 
 
-# Function to sort an array according to bit count
+# Function to sort an array according to set bit count
 def sortBySetBitCount(arr):
-
-    # custom comparator of sort
-    # Python uses key instead of comparator
+    
+    # Stable sort preserves the order of elements
+    # having the same set bit count.
     arr.sort(key=lambda x: countBits(x), reverse=True)
-
     return arr
 
 
-# Driver code
-arr = [5, 2, 3, 9, 4, 6, 7, 15, 32]
-res = sortBySetBitCount(arr)
+if __name__ == "__main__":
+    arr = [5, 2, 3, 9, 4, 6, 7, 15, 32]
+    res = sortBySetBitCount(arr)
 
-# Print result
-for x in res:
-    print(x, end=" ")
+    print(*res)
 
 
             C#
@@ -252,7 +250,7 @@ let res = sortBySetBitCount(arr);
 // Print result
 console.log(res.join(" "));
 
-Output15 7 5 3 9 6 2 4 32 [Expected Approach] - Using Counting Sort - O(n) Time and O(n) SpaceThe idea is to use counting sort to arrange the elements in descending order of count of set-bits. For any integer, assuming the minimum and maximum set-bits can be 1 and 31 respectively, create an array count[][] of size 32, where each element count[i] stores the elements of given array with count of their set bits equal to i. After inserting all the elements, traverse count[][] in reverse order, and store the elements at each index in the given array.Dry run for arr[] = [5, 4, 7, 15] : Compute set bits and place into buckets:5 (binary : 101) = 2 bits,  count[2]  = [5]4 (binary : 100) = 1 bit,   count[1]  = [4]7 (binary : 111) = 3 bits,   count[3]  = [7]15 (binary : 1111) = 4 bits,   count[4]  = [15]Buckets after filling:count[4] = [15],   count[3] = [7],   count[2] = [5],   count[1] = [4],   others   = []Build result (from highest bit count to lowest):For i=31 = []For i=30 = []...For i=4  = [15]For i=3  = [15, 7]For i=2  = [15, 7, 5]For i=1  = [15, 7, 5, 4]For i=0 = no changeFinal output is : 15 7 5 4
+Output15 7 5 3 9 6 2 4 32 [Expected Approach] Using Counting Sort - O(n) Time and O(n) SpaceThe idea is to use counting sort to arrange the elements in descending order of count of set-bits. For any integer, assuming the minimum and maximum set-bits can be 1 and 31 respectively, create an array count[][] of size 32, where each element count[i] stores the elements of given array with count of their set bits equal to i. After inserting all the elements, traverse count[][] in reverse order, and store the elements at each index in the given array.Dry run for arr[] = [5, 4, 7, 15] : Compute set bits and place into buckets:5 (binary : 101) = 2 bits,  count[2]  = [5]4 (binary : 100) = 1 bit,   count[1]  = [4]7 (binary : 111) = 3 bits,   count[3]  = [7]15 (binary : 1111) = 4 bits,   count[4]  = [15]Buckets after filling:count[4] = [15],   count[3] = [7],   count[2] = [5],   count[1] = [4],   others   = []Build result (from highest bit count to lowest):For i=31 = []For i=30 = []...For i=4  = [15]For i=3  = [15, 7]For i=2  = [15, 7, 5]For i=1  = [15, 7, 5, 4]For i=0 = no changeFinal output is : 15 7 5 4
             C++
 
     #include <bits/stdc++.h>

@@ -1,6 +1,6 @@
 # Closest to n and Divisible by m - GeeksforGeeks
 
-Given two integers n and m (m != 0). Find the number closest to n and divisible by m. If there is more than one such number, then output the one having maximum absolute value.Examples: Input: n = 13, m = 4Output: 12Explanation: 12 is the closest to 13, divisible by 4.Input: n = -15, m = 6Output: -18Explanation: Both -12 and -18 are closest to -15, but -18 has the maximum absolute value.Try It YourselfTable of Content[Naive Approach] Iterative Checking - O(m) Time and O(1) Space[Expected Approach] By finding Quotient - O(1) Time and O(1) Space[Naive Approach] Iterative Checking - O(m) Time and O(1) SpaceThe basic idea is to start checking from n - m to n + m one by one and take the closest number.
+Given two integers n and m (m != 0). Find the number closest to n and divisible by m. If there is more than one such number, then output the one having maximum absolute value.Examples: Input: n = 13, m = 4Output: 12Explanation: 12 is the closest to 13, divisible by 4.Input: n = -15, m = 6Output: -18Explanation: Both -12 and -18 are closest to -15, but -18 has the maximum absolute value.Try It YourselfTable of Content[Naive Approach] Iterative Checking - O(m) Time and O(1) Space[Expected Approach] Finding Quotient - O(1) Time and O(1) Space[Naive Approach] Iterative Checking - O(m) Time and O(1) SpaceThe basic idea is to start checking from n - m to n + m one by one and take the closest number.
             C++
 
     #include <iostream>
@@ -35,40 +35,6 @@ int main() {
 } 
 
 
-            C
-
-    #include <stdio.h>
-#include <stdlib.h>
-#include <limits.h>
-
-int closestNumber(int n, int m) {
-    // find the quotient
-    int closest = 0;
-    int minDifference = INT_MAX;
-
-    // Check numbers around n
-    for (int i = n - abs(m); i <= n + abs(m); ++i) {
-        if (i % m == 0) {
-            int difference = abs(n - i);
-
-            if (difference < minDifference || 
-               (difference == minDifference && abs(i) > abs(closest))) {
-                closest = i;
-                minDifference = difference;
-            }
-        }
-    }
-    return closest;
-}
-
-int main() {
-    int n = 13, m = 4;
-    printf("%d\n", closestNumber(n, m));
-    
-    return 0;
-}
-
-
             Java
 
     class Main {
@@ -101,58 +67,68 @@ int main() {
 
             Python
 
-    def closest_number(n, m):
-    # find the quotient
+    def closestNumber(n, m):
     closest = 0
-    min_difference = float('inf')
+    minDifference = float('inf')
 
     # Check numbers around n
     for i in range(n - abs(m), n + abs(m) + 1):
         if i % m == 0:
             difference = abs(n - i)
 
-            if difference < min_difference or \
-            			(difference == min_difference and abs(i) > abs(closest)):
+            if (difference < minDifference or
+                    (difference == minDifference and
+                     abs(i) > abs(closest))):
                 closest = i
-                min_difference = difference
+                minDifference = difference
+
     return closest
 
-  
+
 if __name__ == "__main__":
-  n = 13
-  m = 4
-  print(closest_number(n, m))
+    n = 13
+    m = 4
+
+    print(closestNumber(n, m))
 
 
             C#
 
     using System;
 
-class GfG {
-    static int ClosestNumber(int n, int m) {
-      
-        // find the quotient
+class GFG
+{
+    static int closestNumber(int n, int m)
+    {
         int closest = 0;
         int minDifference = int.MaxValue;
 
         // Check numbers around n
-        for (int i = n - Math.Abs(m); i <= n + Math.Abs(m); ++i) {
-            if (i % m == 0) {
+        for (int i = n - Math.Abs(m); i <= n + Math.Abs(m); i++)
+        {
+            if (i % m == 0)
+            {
                 int difference = Math.Abs(n - i);
 
-                if (difference < minDifference || 
-                   (difference == minDifference && Math.Abs(i) > Math.Abs(closest))) {
+                if (difference < minDifference ||
+                    (difference == minDifference &&
+                     Math.Abs(i) > Math.Abs(closest)))
+                {
                     closest = i;
                     minDifference = difference;
                 }
             }
         }
+
         return closest;
     }
 
-    static void Main() {
+    // Driver code
+    static void Main()
+    {
         int n = 13, m = 4;
-        Console.WriteLine(ClosestNumber(n, m));
+
+        Console.WriteLine(closestNumber(n, m));
     }
 }
 
@@ -185,7 +161,7 @@ let n = 13, m = 4;
 console.log(closestNumber(n, m));
 
 Output12
-[Expected Approach] By finding Quotient - O(1) Time and O(1) SpaceWe first compute the quotient q = n / m, then calculate two candidates:n1 = m * q This is the closest multiple of m that is less than or equal to n.n2 = m * (q + 1) or m * (q - 1) We choose q + 1 or q - 1 based on the signs of n and m:If n and m have the same sign, use n2 = m * (q + 1) This moves in the direction toward n, getting the next closest multiple above n.If n and m have opposite signs, use n2 = m * (q - 1) This accounts for the fact that increasing q would move away from n due to the sign flip, so we instead go backward to get the next closest multiple.Then we return the one (n1 or n2) that has the smaller absolute difference from n.If both have the same distance from n, return the one with the greater absolute value, as required.
+[Expected Approach] Finding Quotient - O(1) Time and O(1) SpaceThe result be one of the two multiples of m that are close to n. We two multiples m that closest smaller and closest greater calculate their distance from n, and choose the one with the smaller distance. If both are equally close, we choose the one with the greater absolute value.How do we find the two multiples? Find the quotient q = n / m. Calculate the first multiple n1 = m * q. Find the second multiple n2 :   If n and m have the same sign, use m * (q + 1).  Otherwise, use m * (q - 1).
             C++
 
     #include <iostream>

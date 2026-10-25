@@ -1,6 +1,6 @@
 # Meeting Rooms - Check if a person can attend all meetings - GeeksforGeeks
 
-Given a 2D array arr[][] where arr[i][0] represents the starting time and arr[i][1] represents the ending time of the ith meeting, determine whether it is possible for a person to attend all meetings without any overlaps, considering that a person can attend only one meeting at any given time.Note: A person can also attend a meeting if it's starting time is same as the previous meeting's ending time. Examples:Input: arr[][] = [[2, 4], [1, 2], [7, 8], [5, 6], [6, 8]]Output: falseExplanation: Since the third and fifth meeting overlap, a person cannot attend all the meetings.Input: arr[][] = [[1, 4], [10, 15], [7, 10]]Output: trueExplanation: Since all the meetings are held at different times, it is possible to attend all the meetings. Try It YourselfTable of Content[Naive Approach] By checking all pairs of meetings - O(n^2) Time and O(1) Space[Expected Approach] Using Sorting - O(n*log(n)) Time and O(1) Space[Naive Approach] By checking all pairs of meetings - O(n^2) Time and O(1) SpaceA person won't be able to attend all the meetings if any two meetings overlap with each other. So, we can use nested loops to iterate over all pairs of meetings and check if any pair of meetings overlap with each other. If no meetings overlap, then it is possible to attend all the meetings, else it is impossible to attend all the meetings.
+Given a 2D array arr[][] where arr[i][0] represents the starting time and arr[i][1] represents the ending time of the ith meeting, determine whether it is possible for a person to attend all meetings without any overlaps, considering that a person can attend only one meeting at any given time.Note: A person can also attend a meeting if it's starting time is same as the previous meeting's ending time. Examples:Input: arr[][] = [[2, 4], [1, 2], [7, 8], [5, 6], [6, 8]]Output: falseExplanation: Since the third and fifth meeting overlap, a person cannot attend all the meetings.Input: arr[][] = [[1, 4], [10, 15], [7, 10]]Output: trueExplanation: Since all the meetings are held at different times, it is possible to attend all the meetings. Try It YourselfTable of Content[Naive Approach] Check All Pairs - O(n^2) Time and O(1) Space[Expected Approach] Sorting - O(n*log(n)) Time and O(1) Space[Naive Approach] Check All Pairs - O(n^2) Time and O(1) SpaceA person won't be able to attend all the meetings if any two meetings overlap with each other. We use nested loops to iterate over all pairs of meetings and check if any pair of meetings overlap with each other. If no meetings overlap, then it is possible to attend all the meetings, else it is impossible to attend all the meetings.
             C++
 
     #include <iostream>
@@ -100,23 +100,23 @@ if __name__ == "__main__":
     using System;
 
 class GfG {
-    
+
     // Function to check if two meetings overlap
-    static bool IsOverlap(int[] meet1, int[] meet2) {
+    static bool isOverlap(int[] meet1, int[] meet2) {
         return (meet1[0] >= meet2[0] && meet1[0] < meet2[1]) ||
                (meet2[0] >= meet1[0] && meet2[0] < meet1[1]);
     }
 
     // Function to check if a person can attend all the meetings
-    static bool CanAttend(int[,] arr) {
-        int n = arr.GetLength(0);
+    static bool canAttend(int[][] arr) {
+        int n = arr.Length;
         for (int i = 0; i < n - 1; i++) {
             for (int j = i + 1; j < n; j++) {
-                int[] meet1 = { arr[i, 0], arr[i, 1] };
-                int[] meet2 = { arr[j, 0], arr[j, 1] };
+                int[] meet1 = arr[i];
+                int[] meet2 = arr[j];
 
                 // If any two meetings overlap, return false
-                if (IsOverlap(meet1, meet2))
+                if (isOverlap(meet1, meet2))
                     return false;
             }
         }
@@ -124,15 +124,15 @@ class GfG {
     }
 
     static void Main() {
-        int[,] arr = {
-            {2, 4},
-            {1, 2},
-            {7, 8},
-            {5, 6},
-            {6, 8}
+        int[][] arr = {
+            new int[] {2, 4},
+            new int[] {1, 2},
+            new int[] {7, 8},
+            new int[] {5, 6},
+            new int[] {6, 8}
         };
 
-        Console.WriteLine(CanAttend(arr) ? "true" : "false");
+        Console.WriteLine(canAttend(arr) ? "true" : "false");
     }
 }
 
@@ -165,7 +165,7 @@ function canAttend(arr) {
 const arr = [[2, 4], [1, 2], [7, 8], [5, 6], [6, 8]];
 console.log(canAttend(arr) ? "true" : "false");
 
-Outputfalse[Expected Approach] Using Sorting - O(n*log(n)) Time and O(1) SpaceCheck whether all meetings can be attended without time conflicts by first sorting the meeting intervals based on their start times. After sorting, it compares each meeting's end time with the next meeting's start time to detect any overlaps. If an overlap is found, it returns false, indicating a scheduling conflict. Otherwise, it returns true, meaning all meetings can be attended without overlaps.
+Outputfalse[Expected Approach] Sorting - O(n*log(n)) Time and O(1) SpaceThe idea is to sort meeting intervals based on their start times. After sorting, compares each meeting's end time with the next meeting's start time to detect any overlaps. If an overlap is found, it returns false, indicating a scheduling conflict. Otherwise, it returns true. 
             C++
 
     #include <iostream>

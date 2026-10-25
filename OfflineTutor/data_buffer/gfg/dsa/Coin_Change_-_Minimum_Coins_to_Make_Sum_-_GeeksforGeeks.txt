@@ -1,6 +1,6 @@
 # Coin Change - Minimum Coins to Make Sum - GeeksforGeeks
 
-Given an array coins[], where each element represents a coin of a different denomination, and a target value sum. You have an unlimited supply of each coin type.Find the minimum number of coins needed to obtain the target sum. If it is not possible to form the sum using the given coins, return -1.Examples:  Input: coins[] = [25, 10, 5], sum = 30Output: 2Explanation : Minimum 2 coins needed, 25 and 5  Input: coins[] = [9, 6, 5, 1], sum = 19Output: 3Explanation: 19 = 9 + 9 + 1Input: coins[] = [5, 1], sum = 0Output: 0Explanation: For 0 sum, we do not need a coinInput: coins[] = [4, 6, 2], sum = 5Output: -1Explanation: Not possible to make the given sum.Try It YourselfTable of Content[Naive Approach ] Recursion – O(n ^ sum) Time and O(sum) Space[Better Approach - 1] Top-Down DP (Memoization) - O(n * sum) Time and O(n * sum) Space[Better Approach - 2] Bottom-Up DP (Tabulation) - O(n * sum) Time and O(n * sum) Space[Expected Approach] Space Optimized DP – O(n * sum) Time and O(sum) Space[Naive Approach ] Recursion – O(n ^ sum) Time and O(sum) SpaceThis problem is a variation of the problem Coin Change Problem. Here instead of finding the total number of possible solutions, we need to find the solution with the minimum number of coins.The idea is to find the minimum number of coins required to reach the target sum by trying each coin denomination in the coins[] array. Starting from the target sum, for each coin coins[i], we can either include it or exclude it. If we include it, we subtract its value from sum and recursively try to make the remaining amount with the same coin denominations. If we exclude it, we move to the next coin in the list. Mathematically the recurrence relation will look like the following:minCoins(i, sum, coins) = min(1 + minCoins(i, sum-coins[i], coins), minCoins(i+1, sum, coins))Base cases:minCoins(i, sum, coins) = 0, if sum = 0.minCoins(i, sum, coins) = INTEGER MAX, if sum < 0 or i == size of coins.
+Given an array coins[], where each element represents a coin of a different denomination, and a target value sum. You have an unlimited supply of each coin type.Find the minimum number of coins needed to obtain the target sum. If it is not possible to form the sum using the given coins, return -1.Examples:  Input: coins[] = [25, 10, 5], sum = 30Output: 2Explanation: Minimum 2 coins needed, 25 and 5.Input: coins[] = [9, 6, 5, 1], sum = 19Output: 3Explanation: 19 = 9 + 9 + 1.Input: coins[] = [5, 1], sum = 0Output: 0Explanation: For 0 sum, we do not need a coin.Input: coins[] = [4, 6, 2], sum = 5Output: -1Explanation: Not possible to make the given sum.Try It YourselfTable of Content[Naive Approach] Recursion – O(n ^ sum) Time and O(sum) Space[Better Approach - 1] Memoization - O(n * sum) Time and O(n * sum) Space[Better Approach - 2] Tabulation - O(n * sum) Time and O(n * sum) Space[Expected Approach] Space Optimized DP – O(n * sum) Time and O(sum) Space[Naive Approach] Recursion – O(n ^ sum) Time and O(sum) SpaceThis problem is a variation of the problem Coin Change Problem. Here instead of finding the total number of possible solutions, we need to find the solution with the minimum number of coins.The idea is to try each coin denomination in the coins[] array. Starting from the target sum, for each coin coins[i], we can either include it or exclude it. If we include it, we subtract its value from sum and recursively try to make the remaining amount with the same coin denominations. If we exclude it, we move to the next coin in the list. Mathematically the recurrence relation will look like the following:minCoins(i, sum, coins) = min(1 + minCoins(i, sum-coins[i], coins), minCoins(i+1, sum, coins))Base cases:minCoins(i, sum, coins) = 0, if sum = 0.minCoins(i, sum, coins) = INTEGER MAX, if sum < 0 or i == size of coins.
             C++
 
     #include <bits/stdc++.h>
@@ -8,7 +8,6 @@ using namespace std;
 
 int minCoinsRecur(int i, int sum, vector<int> &coins)
 {
-
     // base case
     if (sum == 0)
         return 0;
@@ -34,7 +33,6 @@ int minCoinsRecur(int i, int sum, vector<int> &coins)
 
 int minCoins(vector<int> &coins, int sum)
 {
-
     int res = minCoinsRecur(0, sum, coins);
     return res != INT_MAX ? res : -1;
 }
@@ -53,10 +51,8 @@ int main()
     import java.util.Arrays;
 
 class GFG {
-
     static int minCoinsRecur(int i, int sum, int[] coins)
     {
-
         // base case
         if (sum == 0)
             return 0;
@@ -122,6 +118,7 @@ def minCoins(coins, sum):
     return ans if ans != float('inf') else -1
 
 
+# Driver Code
 if __name__ == "__main__":
     coins = [9, 6, 5, 1]
     sum = 19
@@ -133,10 +130,8 @@ if __name__ == "__main__":
     using System;
 
 class GFG {
-
     static int minCoinsRecur(int i, int sum, int[] coins)
     {
-
         // base case
         if (sum == 0)
             return 0;
@@ -177,7 +172,6 @@ class GFG {
 
     function minCoinsRecur(i, sum, coins)
 {
-
     // base case
     if (sum === 0)
         return 0;
@@ -210,7 +204,7 @@ const coins = [ 9, 6, 5, 1 ];
 const sum = 19;
 console.log(minCoins(coins, sum));
 
-Output3[Better Approach - 1] Top-Down DP (Memoization) - O(n * sum) Time and O(n * sum) SpaceIf we notice carefully, we can observe that the above recursive solution holds the following two properties of Dynamic Programming:1. Optimal Substructure: Minimum number of ways to make sum at index i, i.e., minCoins(i, sum, coins), depends on the optimal solutions of the subproblems minCoins(i, sum-coins[i], coins) , and minCoins(i+1, sum, coins). By comparing these optimal substructures, we can efficiently calculate the minimum number of coins to make target sum at index i.2. Overlapping Subproblems: While applying a recursive approach in this problem, we notice that certain subproblems are computed multiple times. There are only are two parameters: i and sum that changes in the recursive solution. So we create a 2D matrix of size n*(sum+1) for memoization.We initialize this matrix as -1 to indicate nothing is computed initially.Now we modify our recursive solution to first check if the value is -1, then only make recursive calls. This way, we avoid re-computations of the same subproblems.
+Output3[Better Approach - 1] Memoization - O(n * sum) Time and O(n * sum) SpaceThe idea is to use memoization because the recursive solution solves the same subproblems repeatedly as shown in the below diagram.We store the results of each subproblem (i, sum, coins) in a memo table so that repeated calls can reuse the previously computed results when they will be called again and again.Let's understand with the help of an example for better understanding: coins[] = {2, 1, 5}, sum = 5Explanation using recursive tree (highlighted states showing overlapping sub-problems)
             C++
 
     #include <bits/stdc++.h>
@@ -218,10 +212,10 @@ using namespace std;
 
 int minCoinsRecur(int i, int sum, vector<int> &coins, vector<vector<int>> &memo)
 {
-
     // base case
     if (sum == 0)
         return 0;
+        
     if (sum < 0 || i == coins.size())
         return INT_MAX;
 
@@ -238,6 +232,7 @@ int minCoinsRecur(int i, int sum, vector<int> &coins, vector<vector<int>> &memo)
         if (take != INT_MAX)
             take++;
     }
+    
     // not take the coins
     int noTake = minCoinsRecur(i + 1, sum, coins, memo);
 
@@ -247,7 +242,9 @@ int minCoinsRecur(int i, int sum, vector<int> &coins, vector<vector<int>> &memo)
 int minCoins(vector<int> &coins, int sum)
 {
     vector<vector<int>> memo(coins.size(), vector<int>(sum + 1, -1));
+    
     int res = minCoinsRecur(0, sum, coins, memo);
+    
     return res != INT_MAX ? res : -1;
 }
 
@@ -265,14 +262,13 @@ int main()
     import java.util.Arrays;
 
 class GFG {
-
     static int minCoinsRecur(int i, int sum, int[] coins,
                              int[][] memo)
     {
-
         // base case
         if (sum == 0)
             return 0;
+            
         if (sum < 0 || i == coins.length)
             return Integer.MAX_VALUE;
 
@@ -298,9 +294,12 @@ class GFG {
     static int minCoins(int[] coins, int sum)
     {
         int[][] memo = new int[coins.length][sum + 1];
+        
         for (int[] row : memo)
             Arrays.fill(row, -1);
+            
         int ans = minCoinsRecur(0, sum, coins, memo);
+        
         return ans != Integer.MAX_VALUE ? ans : -1;
     }
 
@@ -320,6 +319,7 @@ class GFG {
     # base case
     if sum == 0:
         return 0
+    
     if sum < 0 or i == len(coins):
         return float('inf')
 
@@ -334,6 +334,7 @@ class GFG {
         take = minCoinsRecur(i, sum - coins[i], coins, memo)
         if take != float('inf'):
             take += 1
+    
     # not take the coins
     noTake = minCoinsRecur(i + 1, sum, coins, memo)
 
@@ -343,10 +344,13 @@ class GFG {
 
 def minCoins(coins, sum):
     memo = [[-1] * (sum + 1) for _ in range(len(coins))]
+    
     ans = minCoinsRecur(0, sum, coins, memo)
+    
     return ans if ans != float('inf') else -1
 
 
+# Driver Code
 if __name__ == "__main__":
     coins = [9, 6, 5, 1]
     sum = 19
@@ -358,14 +362,13 @@ if __name__ == "__main__":
     using System;
 
 class GFG {
-
     static int minCoinsRecur(int i, int sum, int[] coins,
                              int[, ] memo)
     {
-
         // base case
         if (sum == 0)
             return 0;
+        
         if (sum < 0 || i == coins.Length)
             return int.MaxValue;
 
@@ -382,6 +385,7 @@ class GFG {
             if (take != int.MaxValue)
                 take++;
         }
+        
         // not take the coins
         int noTake = minCoinsRecur(i + 1, sum, coins, memo);
 
@@ -392,10 +396,13 @@ class GFG {
     static int minCoins(int[] coins, int sum)
     {
         int[, ] memo = new int[coins.Length, sum + 1];
+        
         for (int i = 0; i < coins.Length; i++)
             for (int j = 0; j <= sum; j++)
                 memo[i, j] = -1;
+        
         int ans = minCoinsRecur(0, sum, coins, memo);
+        
         return ans != int.MaxValue ? ans : -1;
     }
 
@@ -412,10 +419,10 @@ class GFG {
 
     function minCoinsRecur(i, sum, coins, memo)
 {
-
     // base case
     if (sum === 0)
         return 0;
+    
     if (sum < 0 || i === coins.length)
         return Number.MAX_VALUE;
 
@@ -443,16 +450,19 @@ function minCoins(coins, sum)
 {
     const memo = Array.from({length : coins.length},
                             () => Array(sum + 1).fill(-1));
+                            
     const ans = minCoinsRecur(0, sum, coins, memo);
+    
     return ans !== Number.MAX_VALUE ? ans : -1;
 }
+
 
 // Driver code
 const coins = [ 9, 6, 5, 1 ];
 const sum = 19;
 console.log(minCoins(coins, sum));
 
-Output3[Better Approach - 2] Bottom-Up DP (Tabulation) - O(n * sum) Time and O(n * sum) SpaceThe idea is to fill the DP table based on previous values. For each coin, we either include it or exclude it to compute the minimum number of coins needed for each sum. The table is filled in an iterative manner from i = n-1 to i = 0 and for each sum from 1 to sum. The dynamic programming relation is as follows: if (sum-coins[i]) is greater than 0, then dp[i][sum] = min(1+dp[i][sum-coins[i]], dp[i+1][sum])else dp[i][sum] = dp[i+1][sum].
+Output3[Better Approach - 2] Tabulation - O(n * sum) Time and O(n * sum) SpaceThe idea is to fill the DP table based on previous values. For each coin, we either include it or exclude it to compute the minimum number of coins needed for each sum. The table is filled in an iterative manner from i = n-1 to i = 0 and for each sum from 1 to sum using the following relationship. if (sum-coins[i]) is greater than 0, then dp[i][sum] = min(1+dp[i][sum-coins[i]], dp[i+1][sum])else dp[i][sum] = dp[i+1][sum].
             C++
 
     #include <bits/stdc++.h>
@@ -504,7 +514,6 @@ int main()
     import java.util.Arrays;
 
 class GFG {
-
     static int minCoins(int[] coins, int sum)
     {
         int[][] dp = new int[coins.length][sum + 1];
@@ -521,6 +530,7 @@ class GFG {
                     if (take != Integer.MAX_VALUE)
                         take++;
                 }
+                
                 // not take the coin
                 if (i + 1 < coins.length)
                     noTake = dp[i + 1][j];
@@ -571,6 +581,7 @@ class GFG {
     return -1
 
 
+# Driver Code
 if __name__ == "__main__":
     coins = [9, 6, 5, 1]
     sum = 19
@@ -582,7 +593,6 @@ if __name__ == "__main__":
     using System;
 
 class GFG {
-
     static int minCoins(int[] coins, int sum)
     {
         int[, ] dp = new int[coins.Length, sum + 1];
@@ -670,7 +680,6 @@ using namespace std;
 // coins needed to make the given sum
 int minCoins(vector<int> &coins, int sum)
 {
-
     // Create a DP array to store the minimum coins
     // for each value up to sum
     vector<int> dp(sum + 1, INT_MAX);
@@ -681,18 +690,15 @@ int minCoins(vector<int> &coins, int sum)
     // Iterate over each coin in the coins array
     for (int i = coins.size() - 1; i >= 0; i--)
     {
-
         // Iterate through all sums from 1 to the given sum
         for (int j = 1; j <= sum; j++)
         {
-
             // Initialize take and noTake variables
             int take = INT_MAX, noTake = INT_MAX;
 
             // Check if we can take the current coin
             if (j - coins[i] >= 0 && coins[i] > 0)
             {
-
                 // Get the minimum coins needed for
                 // the remaining sum
                 take = dp[j - coins[i]];
@@ -742,7 +748,6 @@ class GFG {
     // of coins required to make a given sum
     static int minCoins(int[] coins, int sum)
     {
-
         // Array to store the minimum coins needed for
         // each value up to sum
         int[] dp = new int[sum + 1];
@@ -852,6 +857,7 @@ class GFG {
     return dp[sum] if dp[sum] != float('inf') else -1
 
 
+# Driver Code
 if __name__ == "__main__":
     coins = [9, 6, 5, 1]
     sum = 19
@@ -864,9 +870,10 @@ if __name__ == "__main__":
 using System.Linq;
 
 class GFG {
+    
     // Function to find the minimum number of
     // coins required to make a given sum
-    public int minCoins(int[] coins, int sum)
+    static int minCoins(int[] coins, int sum)
     {
         // Create a DP array initialized to maximum value
         int[] dp = Enumerable.Repeat(int.MaxValue, sum + 1)
@@ -876,6 +883,7 @@ class GFG {
 
         // Iterate through each coin
         for (int i = coins.Length - 1; i >= 0; i--) {
+            
             // Iterate through all sums from 1 to the target
             // sum
             for (int j = 1; j <= sum; j++) {
@@ -911,10 +919,7 @@ class GFG {
     {
         int[] coins = { 9, 6, 5, 1 };
         int sum = 19;
-
-        GFG obj = new GFG();
-
-        Console.WriteLine(obj.minCoins(coins, sum));
+        Console.WriteLine(minCoins(coins, sum));
     }
 }
 
@@ -923,7 +928,6 @@ class GFG {
 
     function minCoins(coins, sum)
 {
-
     // Initialize an array to store the
     // minimum coins needed for each amount
     let dp = new Array(sum + 1).fill(Infinity);

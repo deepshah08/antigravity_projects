@@ -1,269 +1,255 @@
 # Print Butterfly Pattern - GeeksforGeeks
 
-Given an integer N, print a butterfly star pattern with 2N − 1 rows. The number of stars increases from 1 to N in the upper half and then decreases from N − 1 to 1 in the lower half, forming a symmetric butterfly shape.  Examples:Input: 3Output: *      ***  *********  ***      *Input: 5Output: *              ***          *****      *******  *****************  *******      *****          ***              *Try It YourselfUsing Nested Loops – O(N²) Time and O(1) SpaceThe butterfly pattern can be printed using nested loops. The outer loop runs for all rows, while three inner loops are used to print the left stars, spaces, and right stars. In the upper half, the number of stars increases and spaces decrease. In the lower half, the stars decrease and spaces increase, forming the butterfly shape.Step-wise ApproachInitialize two variables spaces = 2 * N - 1 and stars = 0 to track the number of spaces and stars in each row.Run an outer loop from i = 1 to 2 * N - 1 to generate all rows of the butterfly pattern.If the current row is in the upper half (i ≤ N), decrease spaces by 2 and increase stars by 1.If the row is in the lower half (i > N), increase spaces by 2 and decrease stars by 1.Print stars number of * characters using a loop.Print spaces number of spaces using another loop.Print stars number of * characters again to form the right wing of the butterfly.Print a newline character to move to the next row. 
+Given a number n, print Butterfly pattern using '*' character. The pattern contains 2n - 1 rows, with the upper half expanding from 1 to n stars on each side and the lower half contracting from n - 1 to 1 star on each side, with spaces separating the two halves.Examples:Input: n = 4Output:*          * **      ** ***  *** ******* ***  *** **      ** *          *   Explanation: The pattern contains 7 rows, expanding from 1 to 4 stars on each side and then contracting symmetrically.Input: n = 5 Output: *              * **          ** ***      *** ****  **** ********* ****  **** ***      *** **          ** *              *Explanation: The pattern contains 9 rows, expanding from 1 to 5 stars on each side and then contracting symmetrically.Try It YourselfNested Loops with Incremental and Decremental Stars - O(n ^ 2) Time and O(1) SpaceThe idea is to print the butterfly pattern using 2n - 1 rows. Maintain the number of stars on each side and the spaces between them. In the upper half, increase the stars by one and decrease the spaces by two in each row. In the lower half, decrease the stars by one and increase the spaces by two to create a symmetric butterfly pattern.
             C++
 
-    //Driver Code Starts
-
-#include <iostream>
-//Driver Code Ends
-
+    #include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-
-    // Number of rows
-    int n = 5;
-
-    // Variables to store number of spaces and stars
+void printButterflyPattern(int n)
+{
     int spaces = 2 * n - 1;
     int stars = 0;
 
-    // The outer loop will run for (2 * n - 1) times
-    for (int i = 1; i <= 2 * n - 1; i++) {
-
-        // Upper half of the butterfly
-        if (i <= n) {
-            spaces = spaces - 2;
+    // Iterate through all 2*n - 1 rows.
+    for (int i = 1; i <= 2 * n - 1; i++)
+    {
+        // Update stars and spaces for the current row.
+        if (i <= n)
+        {
             stars++;
+            spaces -= 2;
         }
-
-        // Lower half of the butterfly
-        else {
-            spaces = spaces + 2;
+        else
+        {
             stars--;
+            spaces += 2;
         }
 
-        // Print stars
-        for (int j = 1; j <= stars; j++) {
+        // Print stars on the left side.
+        for (int j = 1; j <= stars; j++)
+        {
             cout << "*";
         }
 
-        // Print spaces
-        for (int j = 1; j <= spaces; j++) {
+        // Print spaces between the two halves.
+        for (int j = 1; j <= spaces; j++)
+        {
             cout << " ";
         }
 
-        // Print stars
-        for (int j = 1; j <= stars; j++) {
-            if (j != n) {
+        // Print stars on the right side.
+        for (int j = 1; j <= stars; j++)
+        {
+            if (j != n)
+            {
                 cout << "*";
-
-//Driver Code Starts
             }
         }
 
-        cout << "
-";
+        // Move to the next line.
+        cout << endl;
     }
+}
+
+int main()
+{
+    int n = 4;
+    printButterflyPattern(n);
 
     return 0;
 }
-//Driver Code Ends
 
 
             Java
 
-    //Driver Code Starts
-class GFG {
-    public static void main(String[] args) {
-//Driver Code Ends
-        int n = 5;
+    class GFG {
+    static void printButterflyPattern(int n)
+    {
         int spaces = 2 * n - 1;
         int stars = 0;
 
+        // Iterate through all 2*n - 1 rows.
         for (int i = 1; i <= 2 * n - 1; i++) {
+
+            // Update stars and spaces for the current row.
             if (i <= n) {
-                spaces -= 2;
                 stars++;
-            } else {
-                spaces += 2;
+                spaces -= 2;
+            }
+            else {
                 stars--;
+                spaces += 2;
             }
 
+            // Print stars on the left side.
             for (int j = 1; j <= stars; j++) {
                 System.out.print("*");
             }
 
+            // Print spaces between the two halves.
             for (int j = 1; j <= spaces; j++) {
                 System.out.print(" ");
             }
 
+            // Print stars on the right side.
             for (int j = 1; j <= stars; j++) {
-                if (i != n || j != n) {
+                if (j != n) {
                     System.out.print("*");
                 }
             }
 
+            // Move to the next line.
             System.out.println();
         }
+    }
+
+    public static void main(String[] args)
+    {
+        int n = 4;
+        printButterflyPattern(n);
     }
 }
 
 
             Python
 
-    def main():
-
-    # Number of rows
-    n = 5
-
-    # Variables to store number of spaces and stars
+    def printButterflyPattern(n):
     spaces = 2 * n - 1
     stars = 0
 
-    # The outer loop will run for (2 * n - 1) times
+    # Iterate through all 2*n - 1 rows.
     for i in range(1, 2 * n):
 
-        # Upper half of the butterfly
+        # Update stars and spaces for the current row.
         if i <= n:
-            spaces = spaces - 2
             stars += 1
-
-        # Lower half of the butterfly
+            spaces -= 2
         else:
-            spaces = spaces + 2
             stars -= 1
+            spaces += 2
 
-        # Print stars
+        # Print stars on the left side.
         for j in range(1, stars + 1):
             print("*", end="")
 
-        # Print spaces
+        # Print spaces between the two halves.
         for j in range(1, spaces + 1):
             print(" ", end="")
 
-        # Print stars
+        # Print stars on the right side.
         for j in range(1, stars + 1):
             if j != n:
                 print("*", end="")
 
+        # Move to the next line.
         print()
 
 
-#Driver Code Starts
-
+# Driver Code
 if __name__ == "__main__":
-    main()
-#Driver Code Ends
+    n = 4
+    printButterflyPattern(n)
 
 
             C#
 
-    //Driver Code Starts
-using System;
+    using System;
 
-class GFG
-{
-//Driver Code Ends
-
-    static void Main()
+class GFG {
+    static void printButterflyPattern(int n)
     {
-        // Number of rows
-        int n = 5;
-
-        // Variables to store number of spaces and stars
         int spaces = 2 * n - 1;
         int stars = 0;
 
-        // The outer loop will run for (2 * n - 1) times
-        for (int i = 1; i <= 2 * n - 1; i++)
-        {
+        // Iterate through all 2*n - 1 rows.
+        for (int i = 1; i <= 2 * n - 1; i++) {
 
-            // Upper half of the butterfly
-            if (i <= n)
-            {
-                spaces = spaces - 2;
+            // Update stars and spaces for the current row.
+            if (i <= n) {
                 stars++;
+                spaces -= 2;
             }
-
-            // Lower half of the butterfly
-            else
-            {
-                spaces = spaces + 2;
+            else {
                 stars--;
+                spaces += 2;
             }
 
-            // Print stars
-            for (int j = 1; j <= stars; j++)
-            {
+            // Print stars on the left side.
+            for (int j = 1; j <= stars; j++) {
                 Console.Write("*");
             }
 
-            // Print spaces
-            for (int j = 1; j <= spaces; j++)
-            {
+            // Print spaces between the two halves.
+            for (int j = 1; j <= spaces; j++) {
                 Console.Write(" ");
             }
 
-            // Print stars
-            for (int j = 1; j <= stars; j++)
-            {
-                if (j != n)
-                {
+            // Print stars on the right side.
+            for (int j = 1; j <= stars; j++) {
+                if (j != n) {
                     Console.Write("*");
                 }
             }
 
+            // Move to the next line.
             Console.WriteLine();
         }
     }
-}
 
+    static void Main()
+    {
+        int n = 4;
+        printButterflyPattern(n);
+    }
+}
 
 
             JavaScript
 
-    function main()
+    function printButterflyPattern(n)
 {
-    // Number of rows
-    let n = 5;
-
-    // Variables to store number of spaces and stars
     let spaces = 2 * n - 1;
     let stars = 0;
 
-    // The outer loop will run for (2 * n - 1) times
+    // Iterate through all 2*n - 1 rows.
     for (let i = 1; i <= 2 * n - 1; i++) {
 
-        // Upper half of the butterfly
+        // Update stars and spaces for the current row.
         if (i <= n) {
-            spaces = spaces - 2;
             stars++;
+            spaces -= 2;
         }
-
-        // Lower half of the butterfly
         else {
-            spaces = spaces + 2;
             stars--;
+            spaces += 2;
         }
 
-        // Print stars
-        let line = "";
+        // Print stars on the left side.
         for (let j = 1; j <= stars; j++) {
-            line += "*";
+            process.stdout.write("*");
         }
 
-        // Print spaces
+        // Print spaces between the two halves.
         for (let j = 1; j <= spaces; j++) {
-            line += " ";
+            process.stdout.write(" ");
         }
 
-        // Print stars
+        // Print stars on the right side.
         for (let j = 1; j <= stars; j++) {
-            if (j != n) {
-                line += "*";
+            if (j !== n) {
+                process.stdout.write("*");
             }
         }
 
-        console.log(line);
+        // Move to the next line.
+        console.log();
     }
 }
 
 
-//Driver Code Starts
-// driver code
-main();
-//Driver Code Ends
+// Driver Code
+const n = 4;
+printButterflyPattern(n);
 
-Output:
+ Output:

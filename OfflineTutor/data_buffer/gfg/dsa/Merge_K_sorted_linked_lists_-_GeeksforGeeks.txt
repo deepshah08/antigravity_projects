@@ -1,35 +1,39 @@
 # Merge K sorted linked lists - GeeksforGeeks
 
-Given k sorted linked lists of different sizes, we need to merge them into a single list while maintaining their sorted order.Examples: Input: Output: Explanation: Merged lists in a sorted order where every element is greater than the previous element.Input:  Output:  Try It YourselfTable of Content[Naive Approach] Repeatedly Select the Min - O(n*k) Time and O(1) Space[Expected Approach - 1] Min Heap - Better for Unequal Sized - O(n log k) Time and O(k) Space[Expected Approach - 2] Divide and Conquer - Better for Equal Size- O(n log k) Time and O(log k) Space[Naive Approach] Repeatedly Select the Min - O(n*k) Time and O(1) SpaceThe idea is to iterate through all the k head nodes and append the head node with minimum value to the resultant list. Increment the head to next node. Repeat this process until all nodes are processed.Step by step approach:Initialize a dummy head for the resultant list.Find the node with the smallest value in all the k lists.Increment the current pointer to the next node of the list where the smallest node is found.Append the node with smallest value to the resultant list.Repeat these steps till all nodes have been used.
+Given k sorted linked lists of different sizes, we need to merge them into a single list while maintaining their sorted order.Examples: Input: Output: Explanation: Merged lists in a sorted order where every element is greater than the previous element.Input:  Output:  Try It YourselfTable of Content[Naive Approach] Repeatedly Select the Min - O(n*k) Time and O(1) Space[Expected Approach - 1] Min Heap - O(n * log k) Time and O(k) Space[Expected Approach - 2] Divide and Conquer - O(n * log k) Time and O(log k) Space[Naive Approach] Repeatedly Select the Min - O(n*k) Time and O(1) SpaceThe idea is to iterate through all the k head nodes and do the following until all nodes are processed.Append the head node with minimum value to the resultant list. Increment the head to next node.Step by step approach:Initialize a dummy head for the resultant list.Find the node with the smallest value in all the k lists.Increment the current pointer to the next node of the list where the smallest node is found.Append the node with smallest value to the resultant list.Repeat these steps till all nodes have been used.
             C++
 
     #include <iostream>
 #include <vector>
 using namespace std;
 
-class Node {
-public:
+class Node
+{
+  public:
     int data;
-    Node* next;
+    Node *next;
 
-    Node(int x) {
+    Node(int x)
+    {
         data = x;
         next = nullptr;
     }
 };
 
-Node* mergeKLists(vector<Node*>& lists) {
+Node *mergeKLists(vector<Node *> &arr)
+{
     Node dummy(0);
-    Node* tail = &dummy;
+    Node *tail = &dummy;
 
-    while (true) {
+    while (true)
+    {
         int minIndex = -1;
 
         // Find the minimum current node
-        for (int i = 0; i < lists.size(); i++) {
-            if (lists[i] != nullptr &&
-                (minIndex == -1 ||
-                 lists[i]->data < lists[minIndex]->data)) {
+        for (int i = 0; i < arr.size(); i++)
+        {
+            if (arr[i] != nullptr && (minIndex == -1 || arr[i]->data < arr[minIndex]->data))
+            {
                 minIndex = i;
             }
         }
@@ -37,36 +41,59 @@ Node* mergeKLists(vector<Node*>& lists) {
         if (minIndex == -1)
             break;
 
-        tail->next = lists[minIndex];
+        tail->next = arr[minIndex];
         tail = tail->next;
 
-        lists[minIndex] = lists[minIndex]->next;
+        arr[minIndex] = arr[minIndex]->next;
     }
 
     return dummy.next;
 }
 
-int main() {
-    vector<Node*> lists(3);
+int main()
+{
+    vector<vector<int>> lists = {{1, 4, 7}, {2, 8}, {3, 9}};
+    vector<Node *> arr;
 
-    lists[0] = new Node(1);
-    lists[0]->next = new Node(4);
-    lists[0]->next->next = new Node(7);
+    // Convert each array into a linked list
+    for (const auto &row : lists)
+    {
+        Node *head = nullptr;
+        Node *temp = nullptr;
 
-    lists[1] = new Node(2);
-    lists[1]->next = new Node(8);
+        for (int x : row)
+        {
+            Node *newNode = new Node(x);
 
-    lists[2] = new Node(3);
-    lists[2]->next = new Node(9);
+            if (head == nullptr)
+            {
+                head = newNode;
+                temp = newNode;
+            }
+            else
+            {
+                temp->next = newNode;
+                temp = temp->next;
+            }
+        }
 
-    Node* result = mergeKLists(lists);
-
-    while (result) {
-        cout << result->data;
-        if (result->next)
-            cout << " -> ";
-        result = result->next;
+        arr.push_back(head);
     }
+
+    Node *res = mergeKLists(arr);
+
+    // Print the merged linked list
+    while (res != nullptr)
+    {
+        cout << res->data;
+
+        if (res->next != nullptr)
+            cout << " -> ";
+
+        res = res->next;
+    }
+
+    cout << "\n";
 
     return 0;
 }
@@ -74,19 +101,22 @@ int main() {
 
             Java
 
-    class Node {
+    import java.util.*;
+
+class Node {
     int data;
     Node next;
 
-    Node(int x) {
+    Node(int x)
+    {
         data = x;
         next = null;
     }
 }
 
-public class GFG {
-
-    static Node mergeKLists(Node[] lists) {
+class GFG {
+    static Node mergeKLists(Node[] arr)
+    {
         Node dummy = new Node(0);
         Node tail = dummy;
 
@@ -94,10 +124,11 @@ public class GFG {
             int minIndex = -1;
 
             // Find the minimum current node
-            for (int i = 0; i < lists.length; i++) {
-                if (lists[i] != null &&
-                    (minIndex == -1 ||
-                     lists[i].data < lists[minIndex].data)) {
+            for (int i = 0; i < arr.length; i++) {
+                if (arr[i] != null
+                    && (minIndex == -1
+                        || arr[i].data
+                               < arr[minIndex].data)) {
                     minIndex = i;
                 }
             }
@@ -105,36 +136,54 @@ public class GFG {
             if (minIndex == -1)
                 break;
 
-            tail.next = lists[minIndex];
+            tail.next = arr[minIndex];
             tail = tail.next;
 
-            lists[minIndex] = lists[minIndex].next;
+            arr[minIndex] = arr[minIndex].next;
         }
 
         return dummy.next;
     }
 
-    public static void main(String[] args) {
-        Node[] lists = new Node[3];
+    public static void main(String[] args)
+    {
+        int[][] lists = { { 1, 4, 7 }, { 2, 8 }, { 3, 9 } };
+        Node[] arr = new Node[lists.length];
 
-        lists[0] = new Node(1);
-        lists[0].next = new Node(4);
-        lists[0].next.next = new Node(7);
+        // Convert each array into a linked list
+        for (int i = 0; i < lists.length; i++) {
+            Node head = null;
+            Node temp = null;
 
-        lists[1] = new Node(2);
-        lists[1].next = new Node(8);
+            for (int x : lists[i]) {
+                Node newNode = new Node(x);
 
-        lists[2] = new Node(3);
-        lists[2].next = new Node(9);
+                if (head == null) {
+                    head = newNode;
+                    temp = newNode;
+                }
+                else {
+                    temp.next = newNode;
+                    temp = temp.next;
+                }
+            }
 
-        Node result = mergeKLists(lists);
-
-        while (result != null) {
-            System.out.print(result.data);
-            if (result.next != null)
-                System.out.print(" -> ");
-            result = result.next;
+            arr[i] = head;
         }
+
+        Node res = mergeKLists(arr);
+
+        // Print the merged linked list
+        while (res != null) {
+            System.out.print(res.data);
+
+            if (res.next != null)
+                System.out.print(" -> ");
+
+            res = res.next;
+        }
+
+        System.out.println();
     }
 }
 
@@ -147,7 +196,7 @@ public class GFG {
         self.next = None
 
 
-def mergeKLists(lists):
+def mergeKLists(arr):
     dummy = Node(0)
     tail = dummy
 
@@ -155,52 +204,70 @@ def mergeKLists(lists):
         min_index = -1
 
         # Find the minimum current node
-        for i in range(len(lists)):
-            if lists[i] is not None and (
+        for i in range(len(arr)):
+            if arr[i] is not None and (
                 min_index == -1 or
-                lists[i].data < lists[min_index].data
+                arr[i].data < arr[min_index].data
             ):
                 min_index = i
 
         if min_index == -1:
             break
 
-        tail.next = lists[min_index]
+        tail.next = arr[min_index]
         tail = tail.next
 
-        lists[min_index] = lists[min_index].next
+        arr[min_index] = arr[min_index].next
 
     return dummy.next
 
 
+# Driver Code
 if __name__ == "__main__":
-    lists = [None] * 3
+    lists = [
+        [1, 4, 7],
+        [2, 8],
+        [3, 9]
+    ]
 
-    lists[0] = Node(1)
-    lists[0].next = Node(4)
-    lists[0].next.next = Node(7)
+    arr = []
 
-    lists[1] = Node(2)
-    lists[1].next = Node(8)
+    # Convert each array into a linked list
+    for row in lists:
+        head = None
+        temp = None
 
-    lists[2] = Node(3)
-    lists[2].next = Node(9)
+        for x in row:
+            new_node = Node(x)
 
-    result = mergeKLists(lists)
+            if head is None:
+                head = new_node
+                temp = new_node
+            else:
+                temp.next = new_node
+                temp = temp.next
 
-    while result:
-        print(result.data, end="")
-        if result.next:
+        arr.append(head)
+
+    res = mergeKLists(arr)
+
+    # Print the merged linked list
+    while res is not None:
+        print(res.data, end="")
+
+        if res.next is not None:
             print(" -> ", end="")
-        result = result.next
+
+        res = res.next
+
+    print()
 
 
             C#
 
     using System;
 
-public class Node
-{
+class Node {
     public int data;
     public Node next;
 
@@ -211,24 +278,21 @@ public class Node
     }
 }
 
-public class GFG
-{
-    static Node mergeKLists(Node[] lists)
+class GFG {
+    static Node mergeKLists(Node[] arr)
     {
         Node dummy = new Node(0);
         Node tail = dummy;
 
-        while (true)
-        {
+        while (true) {
             int minIndex = -1;
 
             // Find the minimum current node
-            for (int i = 0; i < lists.Length; i++)
-            {
-                if (lists[i] != null &&
-                    (minIndex == -1 ||
-                     lists[i].data < lists[minIndex].data))
-                {
+            for (int i = 0; i < arr.Length; i++) {
+                if (arr[i] != null
+                    && (minIndex == -1
+                        || arr[i].data
+                               < arr[minIndex].data)) {
                     minIndex = i;
                 }
             }
@@ -236,10 +300,10 @@ public class GFG
             if (minIndex == -1)
                 break;
 
-            tail.next = lists[minIndex];
+            tail.next = arr[minIndex];
             tail = tail.next;
 
-            lists[minIndex] = lists[minIndex].next;
+            arr[minIndex] = arr[minIndex].next;
         }
 
         return dummy.next;
@@ -247,27 +311,47 @@ public class GFG
 
     public static void Main()
     {
-        Node[] lists = new Node[3];
+        int[][] lists
+            = { new int[] { 1, 4, 7 }, new int[] { 2, 8 },
+                new int[] { 3, 9 } };
 
-        lists[0] = new Node(1);
-        lists[0].next = new Node(4);
-        lists[0].next.next = new Node(7);
+        Node[] arr = new Node[lists.Length];
 
-        lists[1] = new Node(2);
-        lists[1].next = new Node(8);
+        // Convert each array into a linked list
+        for (int i = 0; i < lists.Length; i++) {
+            Node head = null;
+            Node temp = null;
 
-        lists[2] = new Node(3);
-        lists[2].next = new Node(9);
+            foreach(int x in lists[i])
+            {
+                Node newNode = new Node(x);
 
-        Node result = mergeKLists(lists);
+                if (head == null) {
+                    head = newNode;
+                    temp = newNode;
+                }
+                else {
+                    temp.next = newNode;
+                    temp = temp.next;
+                }
+            }
 
-        while (result != null)
-        {
-            Console.Write(result.data);
-            if (result.next != null)
-                Console.Write(" -> ");
-            result = result.next;
+            arr[i] = head;
         }
+
+        Node res = mergeKLists(arr);
+
+        // Print the merged linked list
+        while (res != null) {
+            Console.Write(res.data);
+
+            if (res.next != null)
+                Console.Write(" -> ");
+
+            res = res.next;
+        }
+
+        Console.WriteLine();
     }
 }
 
@@ -275,13 +359,15 @@ public class GFG
             JavaScript
 
     class Node {
-    constructor(x) {
+    constructor(x)
+    {
         this.data = x;
         this.next = null;
     }
 }
 
-function mergeKLists(lists) {
+function mergeKLists(arr)
+{
     let dummy = new Node(0);
     let tail = dummy;
 
@@ -289,10 +375,10 @@ function mergeKLists(lists) {
         let minIndex = -1;
 
         // Find the minimum current node
-        for (let i = 0; i < lists.length; i++) {
-            if (lists[i] !== null &&
-                (minIndex === -1 ||
-                 lists[i].data < lists[minIndex].data)) {
+        for (let i = 0; i < arr.length; i++) {
+            if (arr[i] !== null
+                && (minIndex === -1
+                    || arr[i].data < arr[minIndex].data)) {
                 minIndex = i;
             }
         }
@@ -300,132 +386,158 @@ function mergeKLists(lists) {
         if (minIndex === -1)
             break;
 
-        tail.next = lists[minIndex];
+        tail.next = arr[minIndex];
         tail = tail.next;
 
-        lists[minIndex] = lists[minIndex].next;
+        arr[minIndex] = arr[minIndex].next;
     }
 
     return dummy.next;
 }
 
 // Driver code
-let lists = new Array(3);
+let lists = [ [ 1, 4, 7 ], [ 2, 8 ], [ 3, 9 ] ];
+let arr = [];
 
-lists[0] = new Node(1);
-lists[0].next = new Node(4);
-lists[0].next.next = new Node(7);
+// Convert each array into a linked list
+for (let row of lists) {
+    let head = null;
+    let temp = null;
 
-lists[1] = new Node(2);
-lists[1].next = new Node(8);
+    for (let x of row) {
+        let newNode = new Node(x);
 
-lists[2] = new Node(3);
-lists[2].next = new Node(9);
+        if (head === null) {
+            head = newNode;
+            temp = newNode;
+        }
+        else {
+            temp.next = newNode;
+            temp = temp.next;
+        }
+    }
 
-let result = mergeKLists(lists);
+    arr.push(head);
+}
+
+let res = mergeKLists(arr);
 
 let output = "";
 
-while (result) {
-    output += result.data;
-    if (result.next)
+while (res !== null) {
+    output += res.data;
+
+    if (res.next !== null)
         output += " -> ";
-    result = result.next;
+
+    res = res.next;
 }
 
 console.log(output);
 
-Output1 -> 2 -> 3 -> 4 -> 7 -> 8 -> 9[Expected Approach - 1] Min Heap - Better for Unequal Sized - O(n log k) Time and O(k) SpaceThis solution is mainly an optimization over the previous approach. Instead of linearly traversing the array to find the minimum, we use min heap data structure and reduce the time complexity of this operation to O(log k). This one works better for unequal size lists.
+Output1 -> 2 -> 3 -> 4 -> 7 -> 8 -> 9
+[Expected Approach - 1] Min Heap - O(n * log k) Time and O(k) SpaceThis solution is mainly an optimization over the previous approach. Instead of linearly traversing the array to find the minimum, we use min heap data structure and reduce the time complexity of this operation to O(log k). This one works better for unequal sized lists.Step by step approach:Insert the head node of each non-empty linked list into the min-heap.Extract the node with the smallest value from the min-heap.Append the extracted node to the resultant list.If the extracted node has a next node, insert that next node into the min-heap.Repeat steps 2–4 until the min-heap becomes empty, then return dummy->next.
             C++
 
-    #include <iostream>
-#include <vector>
-#include <queue>
+    #include <bits/stdc++.h>
 using namespace std;
 
-class Node {
-public:
+class Node
+{
+  public:
     int data;
-    Node* next;
-    Node(int x) {
+    Node *next;
+
+    Node(int x)
+    {
         data = x;
         next = nullptr;
     }
 };
 
-// Custom class for min heap
-class Compare {
-public:
-    bool operator()(Node* a, Node* b) {
-        return a->data > b->data;
-    }
-};
+Node *mergeKLists(vector<Node *> &arr)
+{
+    // Define the comparator inside the function
+    auto compare = [](Node *a, Node *b) { return a->data > b->data; };
 
-// Function to merge K sorted linked lists
-Node* mergeKLists(vector<Node*>& arr) {
-    
-    priority_queue<Node*, vector<Node*>, Compare> pq;
-    
-    // Insert the head nodes of k lists 
-    for (Node* head: arr) {
-        if (head != nullptr) pq.push(head);
+    priority_queue<Node *, vector<Node *>, decltype(compare)> pq(compare);
+
+    // Insert the head nodes of k lists
+    for (Node *head : arr)
+    {
+        if (head != nullptr)
+            pq.push(head);
     }
-    
-    // Initialize a dummy head 
-    Node* dummy = new Node(-1);
-    Node* tail = dummy;
-    
-    while (!pq.empty()) {
-        
-        // Pop the min node 
-        Node* top = pq.top();
+
+    // Initialize a dummy head
+    Node dummy(-1);
+    Node *tail = &dummy;
+
+    while (!pq.empty())
+    {
+
+        // Pop the minimum node
+        Node *top = pq.top();
         pq.pop();
-        
-        // Append the node into list 
+
+        // Append the node to the merged list
         tail->next = top;
         tail = top;
-        
-        // If top node has next node,
-        // add it to the heap.
-        if (top->next!=nullptr) {
+
+        // Insert the next node from the same list
+        if (top->next != nullptr)
             pq.push(top->next);
+    }
+
+    // Terminate the merged list
+    tail->next = nullptr;
+
+    return dummy.next;
+}
+
+int main()
+{
+    vector<vector<int>> lists = {{1, 4, 7}, {2, 8}, {3, 9}};
+    vector<Node *> arr;
+
+    // Convert arrays into linked lists
+    for (const auto &row : lists)
+    {
+        Node *head = nullptr;
+        Node *temp = nullptr;
+
+        for (int x : row)
+        {
+            Node *newNode = new Node(x);
+
+            if (head == nullptr)
+            {
+                head = newNode;
+                temp = newNode;
+            }
+            else
+            {
+                temp->next = newNode;
+                temp = temp->next;
+            }
         }
+
+        arr.push_back(head);
     }
-    
-    return dummy->next;
-}
 
-void printList(Node* node) {
-    while (node != nullptr) {
-        cout << node->data;
-        if(node->next) cout << "->";
-        node = node->next;
+    // Merge the k sorted linked lists
+    Node *res = mergeKLists(arr);
+
+    // Print the merged list
+    while (res != nullptr)
+    {
+        cout << res->data;
+        if (res->next != nullptr)
+            cout << " -> ";
+        res = res->next;
     }
-}
 
-int main() {
-    int k = 3; 
-  
-    vector<Node*> arr(k);
-
-    arr[0] = new Node(1);
-    arr[0]->next = new Node(3);
-    arr[0]->next->next = new Node(5);
-    arr[0]->next->next->next = new Node(7);
-
-    arr[1] = new Node(2);
-    arr[1]->next = new Node(4);
-    arr[1]->next->next = new Node(6);
-    arr[1]->next->next->next = new Node(8);
-
-    arr[2] = new Node(0);
-    arr[2]->next = new Node(9);
-    arr[2]->next->next = new Node(10);
-    arr[2]->next->next->next = new Node(11);
-    
-    Node* head = mergeKLists(arr);
-
-    printList(head);
+    cout << '\n';
 
     return 0;
 }
@@ -433,85 +545,94 @@ int main() {
 
             Java
 
-    import java.util.PriorityQueue;
+    import java.util.*;
 
 class Node {
     int data;
     Node next;
 
-    Node(int x) {
+    Node(int x)
+    {
         data = x;
         next = null;
     }
 }
 
-class GfG {
+class GFG {
+    static Node mergeKLists(Node[] arr)
+    {
+        // Define the comparator inside the function
+        PriorityQueue<Node> pq = new PriorityQueue<>(
+            (a, b) -> Integer.compare(a.data, b.data));
 
-    // Function to merge K sorted linked lists
-    static Node mergeKLists(Node[] arr) {
-        PriorityQueue<Node> pq = new PriorityQueue<>((a, b) -> a.data - b.data);
-
-        // Insert the head nodes of k lists 
+        // Insert the head nodes of k lists
         for (Node head : arr) {
-            if (head!= null) pq.add(head);
+            if (head != null)
+                pq.add(head);
         }
 
-        // Initialize a dummy head 
+        // Initialize a dummy head
         Node dummy = new Node(-1);
         Node tail = dummy;
 
         while (!pq.isEmpty()) {
 
-            // Pop the min node 
+            // Pop the minimum node
             Node top = pq.poll();
 
-            // Append the node into list 
+            // Append the node to the merged list
             tail.next = top;
             tail = top;
 
-            // If top node has next node,
-            // add it to the heap.
-            if (top.next!= null) {
+            // Insert the next node from the same list
+            if (top.next != null)
                 pq.add(top.next);
-            }
         }
+
+        // Terminate the merged list
+        tail.next = null;
 
         return dummy.next;
     }
 
-    static void printList(Node node) {
-        while (node!= null) {
-            System.out.print(node.data);
-            if(node.next!= null){
-                System.out.print("->");
+    public static void main(String[] args)
+    {
+        int[][] lists = { { 1, 4, 7 }, { 2, 8 }, { 3, 9 } };
+        Node[] arr = new Node[lists.length];
+
+        // Convert arrays into linked lists
+        for (int i = 0; i < lists.length; i++) {
+            Node head = null;
+            Node temp = null;
+
+            for (int x : lists[i]) {
+                Node newNode = new Node(x);
+
+                if (head == null) {
+                    head = newNode;
+                    temp = newNode;
+                }
+                else {
+                    temp.next = newNode;
+                    temp = temp.next;
+                }
             }
-            node = node.next;
+
+            arr[i] = head;
         }
-    }
 
-    public static void main(String[] args) {
-        int k = 3;
+        // Merge the k sorted linked lists
+        Node res = mergeKLists(arr);
 
-        Node[] arr = new Node[k];
+        // Print the merged list
+        while (res != null) {
+            System.out.print(res.data);
+            if (res.next != null)
+                System.out.print(" -> ");
+            res = res.next;
+        }
 
-        arr[0] = new Node(1);
-        arr[0].next = new Node(3);
-        arr[0].next.next = new Node(5);
-        arr[0].next.next.next = new Node(7);
-
-        arr[1] = new Node(2);
-        arr[1].next = new Node(4);
-        arr[1].next.next = new Node(6);
-        arr[1].next.next.next = new Node(8);
-
-        arr[2] = new Node(0);
-        arr[2].next = new Node(9);
-        arr[2].next.next = new Node(10);
-        arr[2].next.next.next = new Node(11);
-
-        Node head = mergeKLists(arr);
-
-        printList(head);
+        System.out.println();
     }
 }
 
@@ -525,219 +646,170 @@ class Node:
         self.data = x
         self.next = None
 
-# Function to merge K sorted linked lists
+
 def mergeKLists(arr):
     pq = []
-    
-    # Insert the head nodes of k lists 
-    for i in range(0, len(arr)):
+
+    # Insert the head nodes of all lists
+    for i in range(len(arr)):
         head = arr[i]
         if head is not None:
             heapq.heappush(pq, (head.data, i, head))
-    
-    # Initialize a dummy head
+
+    # Dummy node for the merged list
     dummy = Node(-1)
     tail = dummy
 
     while pq:
-        
-        # Pop the min node
         _, index, top = heapq.heappop(pq)
-        
-        # Append the node into list
+
+        # Add node to merged list
         tail.next = top
         tail = top
-        
-        # If top node has next node,
-        # add it to the heap.
+
+        # Add next node of the current list
         if top.next is not None:
             heapq.heappush(pq, (top.next.data, index, top.next))
 
+    # Terminate the merged list
+    tail.next = None
+
     return dummy.next
 
-def printList(node):
-    while node is not None:
-        print(node.data, end="")
-        if node.next is not None:
-            print("->", end="")
-        node = node.next
+
+def main():
+    lists = [[1, 4, 7], [2, 8], [3, 9]]
+    arr = []
+
+    # Convert arrays into linked lists
+    for row in lists:
+        head = None
+        temp = None
+
+        for x in row:
+            newNode = Node(x)
+
+            if head is None:
+                head = newNode
+                temp = newNode
+            else:
+                temp.next = newNode
+                temp = temp.next
+
+        arr.append(head)
+
+    # Merge the k sorted linked lists
+    res = mergeKLists(arr)
+
+    # Print the merged list
+    while res is not None:
+        print(res.data, end="")
+        if res.next is not None:
+            print(" -> ", end="")
+        res = res.next
+
     print()
 
+# Driver Code
 if __name__ == "__main__":
-    k = 3
-
-    arr = [None] * k
-
-    arr[0] = Node(1)
-    arr[0].next = Node(3)
-    arr[0].next.next = Node(5)
-    arr[0].next.next.next = Node(7)
-
-    arr[1] = Node(2)
-    arr[1].next = Node(4)
-    arr[1].next.next = Node(6)
-    arr[1].next.next.next = Node(8)
-
-    arr[2] = Node(0)
-    arr[2].next = Node(9)
-    arr[2].next.next = Node(10)
-    arr[2].next.next.next = Node(11)
-
-    head = mergeKLists(arr)
-
-    printList(head)
+    main()
 
 
             C#
 
     using System;
+using System.Collections.Generic;
 
 class Node {
     public int data;
     public Node next;
 
-    public Node(int x) {
+    public Node(int x)
+    {
         data = x;
         next = null;
     }
 }
 
-// Custom comparator class for min heap
-class NodeComparer : IComparer<Node> {
-    public int Compare(Node a, Node b) {
-        if (a.data > b.data)
-            return 1;
-        else if (a.data < b.data)
-            return -1;
-        return 0;
-    }
-}
+class GFG {
+    static Node mergeKLists(Node[] arr)
+    {
+        // Define the comparator inside the function
+        PriorityQueue<Node, int> pq
+            = new PriorityQueue<Node, int>();
 
-class GfG {
-
-    // Function to merge K sorted linked lists
-    static Node mergeKLists(Node[] arr) {
-        PriorityQueue<Node> pq = new PriorityQueue<Node>(new NodeComparer());
-
-        // Insert the head nodes of k lists 
-        for (int i = 0; i < arr.Length; i++) {
-            Node head = arr[i];
-            if (head!= null) pq.Enqueue(head);
+        // Insert the head nodes of k lists
+        foreach(Node head in arr)
+        {
+            if (head != null)
+                pq.Enqueue(head, head.data);
         }
 
+        // Initialize a dummy head
         Node dummy = new Node(-1);
         Node tail = dummy;
 
         while (pq.Count > 0) {
-
-            // Pop the min node 
+            // Pop the minimum node
             Node top = pq.Dequeue();
 
-            // Append the node into list 
+            // Append the node to the merged list
             tail.next = top;
             tail = top;
 
-            // If top node has next node,
-            // add it to the heap.
-            if (top.next!= null) {
-                pq.Enqueue(top.next);
-            }
+            // Insert the next node from the same list
+            if (top.next != null)
+                pq.Enqueue(top.next, top.next.data);
         }
+
+        // Terminate the merged list
+        tail.next = null;
 
         return dummy.next;
     }
 
-    static void printList(Node node) {
-        while (node!= null) {
-            Console.Write(node.data);
-            if(node.next!= null){
-                Console.Write("->");
+    static void Main()
+    {
+        int[][] lists
+            = { new int[] { 1, 4, 7 }, new int[] { 2, 8 },
+                new int[] { 3, 9 } };
+
+        Node[] arr = new Node[lists.Length];
+
+        // Convert arrays into linked lists
+        for (int i = 0; i < lists.Length; i++) {
+            Node head = null;
+            Node temp = null;
+
+            foreach(int x in lists[i])
+            {
+                Node newNode = new Node(x);
+
+                if (head == null) {
+                    head = newNode;
+                    temp = newNode;
+                }
+                else {
+                    temp.next = newNode;
+                    temp = temp.next;
+                }
             }
-            node = node.next;
+
+            arr[i] = head;
         }
-    }
 
-    static void Main(string[] args) {
+        // Merge the k sorted linked lists
+        Node res = mergeKLists(arr);
 
-        Node[] arr = new Node[3];
-
-        arr[0] = new Node(1);
-        arr[0].next = new Node(3);
-        arr[0].next.next = new Node(5);
-        arr[0].next.next.next = new Node(7);
-
-        arr[1] = new Node(2);
-        arr[1].next = new Node(4);
-        arr[1].next.next = new Node(6);
-        arr[1].next.next.next = new Node(8);
-
-        arr[2] = new Node(0);
-        arr[2].next = new Node(9);
-        arr[2].next.next = new Node(10);
-        arr[2].next.next.next = new Node(11);
-
-        Node head = mergeKLists(arr);
-
-        printList(head);
-    }
-}
-
-// Custom Priority queue 
-class PriorityQueue<T> {
-    private List<T> heap;
-    private IComparer<T> comparer;
-
-    public PriorityQueue(IComparer<T> comparer = null) {
-        this.heap = new List<T>();
-        this.comparer = comparer?? Comparer<T>.Default;
-    }
-
-    public int Count => heap.Count;
-
-    // Enqueue operation
-    public void Enqueue(T item) {
-        heap.Add(item);
-        int i = heap.Count - 1;
-        while (i > 0) {
-            int parent = (i - 1) / 2;
-            if (comparer.Compare(heap[parent], heap[i]) <= 0)
-                break;
-            Swap(parent, i);
-            i = parent;
+        // Print the merged list
+        while (res != null) {
+            Console.Write(res.data);
+            if (res.next != null)
+                Console.Write(" -> ");
+            res = res.next;
         }
-    }
 
-    // Dequeue operation
-    public T Dequeue() {
-        if (heap.Count == 0)
-            throw new InvalidOperationException("Priority queue is empty.");
-        T result = heap[0];
-        int last = heap.Count - 1;
-        heap[0] = heap[last];
-        heap.RemoveAt(last);
-        last--;
-        int i = 0;
-        while (true) {
-            int left = 2 * i + 1;
-            if (left > last)
-                break;
-            int right = left + 1;
-            int minChild = left;
-            if (right <= last && comparer.Compare(heap[right], heap[left]) < 0)
-                minChild = right;
-            if (comparer.Compare(heap[i], heap[minChild]) <= 0)
-                break;
-            Swap(i, minChild);
-            i = minChild;
-        }
-        return result;
-    }
-
-    // Swap two elements in the heap
-    private void Swap(int i, int j) {
-        T temp = heap[i];
-        heap[i] = heap[j];
-        heap[j] = temp;
+        Console.WriteLine();
     }
 }
 
@@ -745,178 +817,203 @@ class PriorityQueue<T> {
             JavaScript
 
     class Node {
-    constructor(x) {
+    constructor(x)
+    {
         this.data = x;
         this.next = null;
     }
 }
 
-// Comparator function to compare Node data
-function nodeComparator(k1, k2) {
-  if (k1.data > k2.data) return -1;
-  if (k1.data < k2.data) return 1;
-  return 0;
-}
-
 class PriorityQueue {
-  constructor(compare) {
-    this.heap = [];
-    this.compare = compare;
-  }
-
-  enqueue(value) {
-    this.heap.push(value);
-    this.bubbleUp();
-  }
-
-  bubbleUp() {
-    let index = this.heap.length - 1;
-    while (index > 0) {
-      let element = this.heap[index],
-        parentIndex = Math.floor((index - 1) / 2),
-        parent = this.heap[parentIndex];
-      if (this.compare(element, parent) < 0) break;
-      this.heap[index] = parent;
-      this.heap[parentIndex] = element;
-      index = parentIndex;
-    }
-  }
-
-  dequeue() {
-    let max = this.heap[0];
-    let end = this.heap.pop();
-    if (this.heap.length > 0) {
-      this.heap[0] = end;
-      this.sinkDown(0);
-    }
-    return max;
-  }
-
-  sinkDown(index) {
-    let left = 2 * index + 1,
-      right = 2 * index + 2,
-      largest = index;
-
-    if (
-      left < this.heap.length &&
-      this.compare(this.heap[left], this.heap[largest]) > 0
-    ) {
-      largest = left;
+    constructor(compare)
+    {
+        this.heap = [];
+        this.compare = compare;
     }
 
-    if (
-      right < this.heap.length &&
-      this.compare(this.heap[right], this.heap[largest]) > 0
-    ) {
-      largest = right;
+    enqueue(value)
+    {
+        this.heap.push(value);
+        this.bubbleUp();
     }
 
-    if (largest !== index) {
-      [this.heap[largest], this.heap[index]] = [
-        this.heap[index],
-        this.heap[largest],
-      ];
-      this.sinkDown(largest);
-    }
-  }
+    bubbleUp()
+    {
+        let index = this.heap.length - 1;
 
-  isEmpty() {
-    return this.heap.length === 0;
-  }
+        while (index > 0) {
+            let parentIndex = Math.floor((index - 1) / 2);
+            let element = this.heap[index];
+            let parent = this.heap[parentIndex];
+
+            if (this.compare(element, parent) >= 0)
+                break;
+
+            this.heap[index] = parent;
+            this.heap[parentIndex] = element;
+            index = parentIndex;
+        }
+    }
+
+    dequeue()
+    {
+        let top = this.heap[0];
+        let end = this.heap.pop();
+
+        if (this.heap.length > 0) {
+            this.heap[0] = end;
+            this.sinkDown(0);
+        }
+
+        return top;
+    }
+
+    sinkDown(index)
+    {
+        let left = 2 * index + 1;
+        let right = 2 * index + 2;
+        let smallest = index;
+
+        if (left < this.heap.length
+            && this.compare(this.heap[left],
+                            this.heap[smallest])
+                   < 0) {
+            smallest = left;
+        }
+
+        if (right < this.heap.length
+            && this.compare(this.heap[right],
+                            this.heap[smallest])
+                   < 0) {
+            smallest = right;
+        }
+
+        if (smallest !== index) {
+            [this.heap[index], this.heap[smallest]] =
+                [ this.heap[smallest], this.heap[index] ];
+
+            this.sinkDown(smallest);
+        }
+    }
+
+    isEmpty() { return this.heap.length === 0; }
 }
 
-// Function to merge K sorted linked lists
-function mergeKLists(arr) {
-    const pq = new PriorityQueue(nodeComparator);
+function mergeKLists(arr)
+{
+    // Define the comparator inside the function
+    const compare = (a, b) => a.data - b.data;
+    const pq = new PriorityQueue(compare);
 
-    // Insert the head nodes of k lists 
+    // Insert the head nodes of k lists
     for (let head of arr) {
-        if (head !== null) pq.enqueue(head);
+        if (head !== null)
+            pq.enqueue(head);
     }
 
+    // Initialize a dummy head
     let dummy = new Node(-1);
     let tail = dummy;
 
     while (!pq.isEmpty()) {
 
-        // Pop the min node 
+        // Pop the minimum node
         let top = pq.dequeue();
 
-        // Append the node into list 
+        // Append the node to the merged list
         tail.next = top;
         tail = top;
 
-        // If top node has next node,
-        // add it to the heap.
-        if (top.next !== null) {
+        // Insert the next node from the same list
+        if (top.next !== null)
             pq.enqueue(top.next);
-        }
     }
+
+    // Terminate the merged list
+    tail.next = null;
 
     return dummy.next;
 }
 
-function printList(node) {
-    while (node !== null) {
-        process.stdout.write(node.data.toString());
-        if (node.next !== null) {
-            process.stdout.write("->");
+
+// Driver Code
+function main()
+{
+    const lists = [ [ 1, 4, 7 ], [ 2, 8 ], [ 3, 9 ] ];
+    const arr = [];
+
+    // Convert arrays into linked lists
+    for (const row of lists) {
+        let head = null;
+        let temp = null;
+
+        for (const x of row) {
+            const newNode = new Node(x);
+
+            if (head === null) {
+                head = newNode;
+                temp = newNode;
+            }
+            else {
+                temp.next = newNode;
+                temp = temp.next;
+            }
         }
-        node = node.next;
+
+        arr.push(head);
     }
-    console.log(); 
+
+    // Merge the k sorted linked lists
+    let res = mergeKLists(arr);
+
+    // Print the merged list
+    let output = [];
+
+    while (res !== null) {
+        output.push(res.data);
+        res = res.next;
+    }
+
+    console.log(output.join(" -> "));
 }
 
-let k = 3;
+main();
 
-let arr = [];
-
-arr[0] = new Node(1);
-arr[0].next = new Node(3);
-arr[0].next.next = new Node(5);
-arr[0].next.next.next = new Node(7);
-
-arr[1] = new Node(2);
-arr[1].next = new Node(4);
-arr[1].next.next = new Node(6);
-arr[1].next.next.next = new Node(8);
-
-arr[2] = new Node(0);
-arr[2].next = new Node(9);
-arr[2].next.next = new Node(10);
-arr[2].next.next.next = new Node(11);
-
-let head = mergeKLists(arr);
-
-printList(head);
-
-[Expected Approach - 2] Divide and Conquer - Better for Equal Size- O(n log k) Time and O(log k) SpaceThe idea is to use divide and conquer Recursively split the k lists into two halves until we have pairs of lists to mergeThen merge these pairs using a two-way merge procedure (similar to merge sort's merge step), and continue this process back up through the recursion tree until all lists are merged into a single sorted list. Step by step approach:Split k lists into two parts: lists[0...mid] and lists[mid+1...end].Recursively merge the left half of lists to get first sorted list.Recursively merge the right half of lists to get second sorted list.Merge the above two sorted lists using two-pointer approach.Return the final merged sorted list.
+Output1 -> 2 -> 3 -> 4 -> 7 -> 8 -> 9
+[Expected Approach - 2] Divide and Conquer - O(n * log k) Time and O(log k) SpaceThe idea is to use divide and conquer algorithm.Recursively split the k lists into two halves until we have pairs of lists to merge.Then merge these pairs using a two-way merge procedure (similar to merge sort's merge step), and continue this process back up through the recursion tree until all lists are merged into a single sorted list. This one works better for equal sized lists.Step by step approach:Split k lists into two parts: lists[0...mid] and lists[mid+1...end].Recursively merge the left half of lists to get first sorted list.Recursively merge the right half of lists to get second sorted list.Merge the above two sorted lists using two-pointer approach.Return the final merged sorted list.
             C++
 
-    #include <iostream>
-#include <vector>
+    #include <bits/stdc++.h>
 using namespace std;
 
-class Node {
-public:
+class Node
+{
+  public:
     int data;
-    Node* next;
+    Node *next;
 
-    Node(int x) {
+    Node(int x)
+    {
         data = x;
         next = nullptr;
     }
 };
 
-Node* mergeTwoLists(Node* a, Node* b) {
-    Node dummy(0);
-    Node* tail = &dummy;
+Node *mergeTwoLists(Node *a, Node *b)
+{
+    Node dummy(-1);
+    Node *tail = &dummy;
 
-    while (a && b) {
-        if (a->data <= b->data) {
+    // Merge both lists by selecting the smaller node
+    while (a != nullptr && b != nullptr)
+    {
+        if (a->data <= b->data)
+        {
             tail->next = a;
             a = a->next;
-        } else {
+        }
+        else
+        {
             tail->next = b;
             b = b->next;
         }
@@ -924,7 +1021,8 @@ Node* mergeTwoLists(Node* a, Node* b) {
         tail = tail->next;
     }
 
-    if (a)
+    // Attach the remaining nodes
+    if (a != nullptr)
         tail->next = a;
     else
         tail->next = b;
@@ -932,49 +1030,79 @@ Node* mergeTwoLists(Node* a, Node* b) {
     return dummy.next;
 }
 
-Node* mergeRange(vector<Node*>& lists, int left, int right) {
+Node *mergeRange(vector<Node *> &arr, int left, int right)
+{
+    // If the range is empty
     if (left > right)
         return nullptr;
 
+    // If only one list remains
     if (left == right)
-        return lists[left];
+        return arr[left];
 
+    // Divide the range into two halves
     int mid = left + (right - left) / 2;
 
-    Node* first = mergeRange(lists, left, mid);
-    Node* second = mergeRange(lists, mid + 1, right);
+    Node *first = mergeRange(arr, left, mid);
+    Node *second = mergeRange(arr, mid + 1, right);
 
+    // Merge the results of both halves
     return mergeTwoLists(first, second);
 }
 
-Node* mergeKLists(vector<Node*>& lists) {
-    if (lists.empty())
+Node *mergeKLists(vector<Node *> &arr)
+{
+    // Handle an empty array of lists
+    if (arr.empty())
         return nullptr;
 
-    return mergeRange(lists, 0, lists.size() - 1);
+    // Merge all lists using divide and conquer
+    return mergeRange(arr, 0, arr.size() - 1);
 }
 
-int main() {
-    vector<Node*> lists(3);
+int main()
+{
+    vector<vector<int>> lists = {{1, 4, 7}, {2, 8}, {3, 9}};
+    vector<Node *> arr;
 
-    lists[0] = new Node(1);
-    lists[0]->next = new Node(4);
-    lists[0]->next->next = new Node(7);
+    // Convert arrays into linked lists
+    for (const auto &row : lists)
+    {
+        Node *head = nullptr;
+        Node *temp = nullptr;
 
-    lists[1] = new Node(2);
-    lists[1]->next = new Node(8);
+        for (int x : row)
+        {
+            Node *newNode = new Node(x);
 
-    lists[2] = new Node(3);
-    lists[2]->next = new Node(9);
+            if (head == nullptr)
+            {
+                head = newNode;
+                temp = newNode;
+            }
+            else
+            {
+                temp->next = newNode;
+                temp = temp->next;
+            }
+        }
 
-    Node* result = mergeKLists(lists);
-
-    while (result) {
-        cout << result->data;
-        if (result->next)
-            cout << " -> ";
-        result = result->next;
+        arr.push_back(head);
     }
+
+    // Merge the k sorted linked lists
+    Node *res = mergeKLists(arr);
+
+    // Print the merged list
+    while (res != nullptr)
+    {
+        cout << res->data;
+        if (res->next != nullptr)
+            cout << " -> ";
+        res = res->next;
+    }
+
+    cout << '\n';
 
     return 0;
 }
@@ -986,23 +1114,26 @@ int main() {
     int data;
     Node next;
 
-    Node(int x) {
+    Node(int x)
+    {
         data = x;
         next = null;
     }
 }
 
-public class GFG {
-
-    static Node mergeTwoLists(Node a, Node b) {
-        Node dummy = new Node(0);
+class GFG {
+    static Node mergeTwoLists(Node a, Node b)
+    {
+        Node dummy = new Node(-1);
         Node tail = dummy;
 
+        // Merge both lists by selecting the smaller node
         while (a != null && b != null) {
             if (a.data <= b.data) {
                 tail.next = a;
                 a = a.next;
-            } else {
+            }
+            else {
                 tail.next = b;
                 b = b.next;
             }
@@ -1010,6 +1141,7 @@ public class GFG {
             tail = tail.next;
         }
 
+        // Attach the remaining nodes
         if (a != null)
             tail.next = a;
         else
@@ -1018,49 +1150,75 @@ public class GFG {
         return dummy.next;
     }
 
-    static Node mergeRange(Node[] lists, int left, int right) {
+    static Node mergeRange(Node[] arr, int left, int right)
+    {
+        // If the range is empty
         if (left > right)
             return null;
 
+        // If only one list remains
         if (left == right)
-            return lists[left];
+            return arr[left];
 
+        // Divide the range into two halves
         int mid = left + (right - left) / 2;
 
-        Node first = mergeRange(lists, left, mid);
-        Node second = mergeRange(lists, mid + 1, right);
+        Node first = mergeRange(arr, left, mid);
+        Node second = mergeRange(arr, mid + 1, right);
 
+        // Merge the results of both halves
         return mergeTwoLists(first, second);
     }
 
-    static Node mergeKLists(Node[] lists) {
-        if (lists.length == 0)
+    static Node mergeKLists(Node[] arr)
+    {
+        // Handle an empty array of lists
+        if (arr.length == 0)
             return null;
 
-        return mergeRange(lists, 0, lists.length - 1);
+        // Merge all lists using divide and conquer
+        return mergeRange(arr, 0, arr.length - 1);
     }
 
-    public static void main(String[] args) {
-        Node[] lists = new Node[3];
+    public static void main(String[] args)
+    {
+        int[][] lists = { { 1, 4, 7 }, { 2, 8 }, { 3, 9 } };
 
-        lists[0] = new Node(1);
-        lists[0].next = new Node(4);
-        lists[0].next.next = new Node(7);
+        Node[] arr = new Node[lists.length];
 
-        lists[1] = new Node(2);
-        lists[1].next = new Node(8);
+        // Convert arrays into linked lists
+        for (int i = 0; i < lists.length; i++) {
+            Node head = null;
+            Node temp = null;
 
-        lists[2] = new Node(3);
-        lists[2].next = new Node(9);
+            for (int x : lists[i]) {
+                Node newNode = new Node(x);
 
-        Node result = mergeKLists(lists);
+                if (head == null) {
+                    head = newNode;
+                    temp = newNode;
+                }
+                else {
+                    temp.next = newNode;
+                    temp = temp.next;
+                }
+            }
 
-        while (result != null) {
-            System.out.print(result.data);
-            if (result.next != null)
-                System.out.print(" -> ");
-            result = result.next;
+            arr[i] = head;
         }
+
+        // Merge the k sorted linked lists
+        Node res = mergeKLists(arr);
+
+        // Print the merged list
+        while (res != null) {
+            System.out.print(res.data);
+            if (res.next != null)
+                System.out.print(" -> ");
+            res = res.next;
+        }
+
+        System.out.println();
     }
 }
 
@@ -1074,10 +1232,11 @@ public class GFG {
 
 
 def mergeTwoLists(a, b):
-    dummy = Node(0)
+    dummy = Node(-1)
     tail = dummy
 
-    while a and b:
+    # Merge both lists by selecting the smaller node
+    while a is not None and b is not None:
         if a.data <= b.data:
             tail.next = a
             a = a.next
@@ -1087,7 +1246,8 @@ def mergeTwoLists(a, b):
 
         tail = tail.next
 
-    if a:
+    # Attach the remaining nodes
+    if a is not None:
         tail.next = a
     else:
         tail.next = b
@@ -1095,56 +1255,77 @@ def mergeTwoLists(a, b):
     return dummy.next
 
 
-def mergeRange(lists, left, right):
+def mergeRange(arr, left, right):
+    # If the range is empty
     if left > right:
         return None
 
+    # If only one list remains
     if left == right:
-        return lists[left]
+        return arr[left]
 
+    # Divide the range into two halves
     mid = left + (right - left) // 2
 
-    first = mergeRange(lists, left, mid)
-    second = mergeRange(lists, mid + 1, right)
+    first = mergeRange(arr, left, mid)
+    second = mergeRange(arr, mid + 1, right)
 
+    # Merge the results of both halves
     return mergeTwoLists(first, second)
 
 
-def mergeKLists(lists):
-    if not lists:
+def mergeKLists(arr):
+    # Handle an empty array of lists
+    if len(arr) == 0:
         return None
 
-    return mergeRange(lists, 0, len(lists) - 1)
+    # Merge all lists using divide and conquer
+    return mergeRange(arr, 0, len(arr) - 1)
 
 
-if __name__ == "__main__":
-    lists = [None] * 3
+def main():
+    lists = [[1, 4, 7], [2, 8], [3, 9]]
+    arr = []
 
-    lists[0] = Node(1)
-    lists[0].next = Node(4)
-    lists[0].next.next = Node(7)
+    # Convert arrays into linked lists
+    for row in lists:
+        head = None
+        temp = None
 
-    lists[1] = Node(2)
-    lists[1].next = Node(8)
+        for x in row:
+            newNode = Node(x)
 
-    lists[2] = Node(3)
-    lists[2].next = Node(9)
+            if head is None:
+                head = newNode
+                temp = newNode
+            else:
+                temp.next = newNode
+                temp = temp.next
 
-    result = mergeKLists(lists)
+        arr.append(head)
 
-    while result:
-        print(result.data, end="")
-        if result.next:
+    # Merge the k sorted linked lists
+    res = mergeKLists(arr)
+
+    # Print the merged list
+    while res is not None:
+        print(res.data, end="")
+        if res.next is not None:
             print(" -> ", end="")
-        result = result.next
+        res = res.next
+
+    print()
+
+# Driver Code
+if __name__ == "__main__":
+    main()
 
 
             C#
 
     using System;
 
-public class Node
-{
+class Node {
     public int data;
     public Node next;
 
@@ -1155,22 +1336,19 @@ public class Node
     }
 }
 
-public class GFG
-{
+class GFG {
     static Node mergeTwoLists(Node a, Node b)
     {
-        Node dummy = new Node(0);
+        Node dummy = new Node(-1);
         Node tail = dummy;
 
-        while (a != null && b != null)
-        {
-            if (a.data <= b.data)
-            {
+        // Merge both lists by selecting the smaller node
+        while (a != null && b != null) {
+            if (a.data <= b.data) {
                 tail.next = a;
                 a = a.next;
             }
-            else
-            {
+            else {
                 tail.next = b;
                 b = b.next;
             }
@@ -1178,6 +1356,7 @@ public class GFG
             tail = tail.next;
         }
 
+        // Attach the remaining nodes
         if (a != null)
             tail.next = a;
         else
@@ -1186,53 +1365,78 @@ public class GFG
         return dummy.next;
     }
 
-    static Node mergeRange(Node[] lists, int left, int right)
+    static Node mergeRange(Node[] arr, int left, int right)
     {
+        // If the range is empty
         if (left > right)
             return null;
 
+        // If only one list remains
         if (left == right)
-            return lists[left];
+            return arr[left];
 
+        // Divide the range into two halves
         int mid = left + (right - left) / 2;
 
-        Node first = mergeRange(lists, left, mid);
-        Node second = mergeRange(lists, mid + 1, right);
+        Node first = mergeRange(arr, left, mid);
+        Node second = mergeRange(arr, mid + 1, right);
 
+        // Merge the results of both halves
         return mergeTwoLists(first, second);
     }
 
-    static Node mergeKLists(Node[] lists)
+    static Node mergeKLists(Node[] arr)
     {
-        if (lists.Length == 0)
+        // Handle an empty array of lists
+        if (arr.Length == 0)
             return null;
 
-        return mergeRange(lists, 0, lists.Length - 1);
+        // Merge all lists using divide and conquer
+        return mergeRange(arr, 0, arr.Length - 1);
     }
 
-    public static void Main()
+    static void Main()
     {
-        Node[] lists = new Node[3];
+        int[][] lists
+            = { new int[] { 1, 4, 7 }, new int[] { 2, 8 },
+                new int[] { 3, 9 } };
 
-        lists[0] = new Node(1);
-        lists[0].next = new Node(4);
-        lists[0].next.next = new Node(7);
+        Node[] arr = new Node[lists.Length];
 
-        lists[1] = new Node(2);
-        lists[1].next = new Node(8);
+        // Convert arrays into linked lists
+        for (int i = 0; i < lists.Length; i++) {
+            Node head = null;
+            Node temp = null;
 
-        lists[2] = new Node(3);
-        lists[2].next = new Node(9);
+            foreach(int x in lists[i])
+            {
+                Node newNode = new Node(x);
 
-        Node result = mergeKLists(lists);
+                if (head == null) {
+                    head = newNode;
+                    temp = newNode;
+                }
+                else {
+                    temp.next = newNode;
+                    temp = temp.next;
+                }
+            }
 
-        while (result != null)
-        {
-            Console.Write(result.data);
-            if (result.next != null)
-                Console.Write(" -> ");
-            result = result.next;
+            arr[i] = head;
         }
+
+        // Merge the k sorted linked lists
+        Node res = mergeKLists(arr);
+
+        // Print the merged list
+        while (res != null) {
+            Console.Write(res.data);
+            if (res.next != null)
+                Console.Write(" -> ");
+            res = res.next;
+        }
+
+        Console.WriteLine();
     }
 }
 
@@ -1240,21 +1444,25 @@ public class GFG
             JavaScript
 
     class Node {
-    constructor(x) {
+    constructor(x)
+    {
         this.data = x;
         this.next = null;
     }
 }
 
-function mergeTwoLists(a, b) {
-    let dummy = new Node(0);
+function mergeTwoLists(a, b)
+{
+    let dummy = new Node(-1);
     let tail = dummy;
 
-    while (a && b) {
+    // Merge both lists by selecting the smaller node
+    while (a !== null && b !== null) {
         if (a.data <= b.data) {
             tail.next = a;
             a = a.next;
-        } else {
+        }
+        else {
             tail.next = b;
             b = b.next;
         }
@@ -1262,7 +1470,8 @@ function mergeTwoLists(a, b) {
         tail = tail.next;
     }
 
-    if (a)
+    // Attach the remaining nodes
+    if (a !== null)
         tail.next = a;
     else
         tail.next = b;
@@ -1270,52 +1479,77 @@ function mergeTwoLists(a, b) {
     return dummy.next;
 }
 
-function mergeRange(lists, left, right) {
+function mergeRange(arr, left, right)
+{
+    // If the range is empty
     if (left > right)
         return null;
 
+    // If only one list remains
     if (left === right)
-        return lists[left];
+        return arr[left];
 
+    // Divide the range into two halves
     let mid = left + Math.floor((right - left) / 2);
 
-    let first = mergeRange(lists, left, mid);
-    let second = mergeRange(lists, mid + 1, right);
+    let first = mergeRange(arr, left, mid);
+    let second = mergeRange(arr, mid + 1, right);
 
+    // Merge the results of both halves
     return mergeTwoLists(first, second);
 }
 
-function mergeKLists(lists) {
-    if (lists.length === 0)
+function mergeKLists(arr)
+{
+    // Handle an empty array of lists
+    if (arr.length === 0)
         return null;
 
-    return mergeRange(lists, 0, lists.length - 1);
+    // Merge all lists using divide and conquer
+    return mergeRange(arr, 0, arr.length - 1);
 }
 
-// Driver code
-let lists = new Array(3);
+// Driver Code
+function main()
+{
+    const lists = [ [ 1, 4, 7 ], [ 2, 8 ], [ 3, 9 ] ];
+    const arr = [];
 
-lists[0] = new Node(1);
-lists[0].next = new Node(4);
-lists[0].next.next = new Node(7);
+    // Convert arrays into linked lists
+    for (const row of lists) {
+        let head = null;
+        let temp = null;
 
-lists[1] = new Node(2);
-lists[1].next = new Node(8);
+        for (const x of row) {
+            const newNode = new Node(x);
 
-lists[2] = new Node(3);
-lists[2].next = new Node(9);
+            if (head === null) {
+                head = newNode;
+                temp = newNode;
+            }
+            else {
+                temp.next = newNode;
+                temp = temp.next;
+            }
+        }
 
-let result = mergeKLists(lists);
+        arr.push(head);
+    }
 
-let output = "";
+    // Merge the k sorted linked lists
+    let res = mergeKLists(arr);
 
-while (result) {
-    output += result.data;
-    if (result.next)
-        output += " -> ";
-    result = result.next;
+    // Print the merged list
+    let output = [];
+
+    while (res !== null) {
+        output.push(res.data);
+        res = res.next;
+    }
+
+    console.log(output.join(" -> "));
 }
 
-console.log(output);
+main();
 
 Output1 -> 2 -> 3 -> 4 -> 7 -> 8 -> 9

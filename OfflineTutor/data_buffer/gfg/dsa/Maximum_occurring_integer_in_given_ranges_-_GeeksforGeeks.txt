@@ -1,6 +1,6 @@
 # Maximum occurring integer in given ranges - GeeksforGeeks
 
-Given two arrays l[] and r[] of size n where l[i] and r[i] denotes a range of numbers, the task is to find the maximum occurring integer in all the ranges. If more than one such integer exists, print the smallest one. Examples: Input: l[] = [1, 2, 4, 3], r[] = [6, 4, 8, 5]Output: 4Explanation: The ranges are [1, 6], [2, 4], [4, 8], and [3, 5]. The maximum occurring integer is 4.Input: l[] = [1, 5, 9, 13, 21], r[] = [15, 8, 12, 20, 30]Output: 5Explanation: Numbers having maximum occurrence i.e., 2 are 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15. The smallest number among all are 5.Try It YourselfTable of Content[Naive Approach] Using Hash Map[Efficient Approach] Using Difference Array[Naive Approach] Using Hash MapThe idea is to count the frequency of each integer within all the given ranges. For each range [l[i], r[i]], we increment the count of every integer in that range. After processing all ranges, we find the integer with the highest frequency. If multiple integers have the same maximum frequency, we choose the smallest one.
+Given two arrays l[] and r[] of size n where l[i] and r[i] denotes a range of numbers, the task is to find the maximum occurring integer in all the ranges. If more than one such integer exists, print the smallest one. Examples: Input: l[] = [1, 2, 4, 3], r[] = [6, 4, 8, 5]Output: 4Explanation: The ranges are [1, 6], [2, 4], [4, 8], and [3, 5]. The maximum occurring integer is 4.Input: l[] = [1, 5, 9, 13, 21], r[] = [15, 8, 12, 20, 30]Output: 5Explanation: Numbers having maximum occurrence i.e., 2 are 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15. The smallest number among all are 5.Try It YourselfTable of Content[Naive Approach] Hash Map - O(n*m) Time and O(m) Space[Efficient Approach] Difference Array - O(n+m) Time and O(m) Space[Naive Approach] Hash Map - O(n*m) Time and O(m) SpaceThe idea is to count the frequency of each integer within all the given ranges. For each range [l[i], r[i]], we increment the count of every integer in that range. After processing all ranges, we find the integer with the highest frequency. If multiple integers have the same maximum frequency, we choose the smallest one.
             C++
 
     #include <iostream>
@@ -49,39 +49,37 @@ int main() {
 
     import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
 
 class GfG {
-    static int maxOccured(int[] l, int[] r) {
-        int n = l.length;
+    static int maxOccured(List<Integer> l, List<Integer> r) {
+        int n = l.size();
         Map<Integer, Integer> freq = new HashMap<>();
-        
-        // Count frequency of each integer in all ranges
+
         for (int i = 0; i < n; i++) {
-            for (int j = l[i]; j <= r[i]; j++) {
+            for (int j = l.get(i); j <= r.get(i); j++) {
                 freq.put(j, freq.getOrDefault(j, 0) + 1);
             }
         }
-        
-        // Find maximum frequency and smallest number
+
         int maxFreq = 0;
         int result = -1;
-        
+
         for (Map.Entry<Integer, Integer> pair : freq.entrySet()) {
-            // Update result if current frequency is higher or
-            // if frequency is same but value is smaller
-            if (pair.getValue() > maxFreq || 
+            if (pair.getValue() > maxFreq ||
                 (pair.getValue() == maxFreq && pair.getKey() < result)) {
                 maxFreq = pair.getValue();
                 result = pair.getKey();
             }
         }
-        
+
         return result;
     }
 
     public static void main(String[] args) {
-        int[] l = {1, 2, 4, 3};
-        int[] r = {6, 4, 8, 5};
+        List<Integer> l = List.of(1, 2, 4, 3);
+        List<Integer> r = List.of(6, 4, 8, 5);
+
         System.out.println(maxOccured(l, r));
     }
 }
@@ -123,43 +121,45 @@ if __name__ == "__main__":
     using System;
 using System.Collections.Generic;
 
-class GfG {
-    static int maxOccured(int[] l, int[] r) {
-        int n = l.Length;
+class GfG
+{
+    static int maxOccured(List<int> l, List<int> r)
+    {
+        int n = l.Count;
         Dictionary<int, int> freq = new Dictionary<int, int>();
-        
-        // Count frequency of each integer in all ranges
-        for (int i = 0; i < n; i++) {
-            for (int j = l[i]; j <= r[i]; j++) {
-                if (freq.ContainsKey(j)) {
+
+        for (int i = 0; i < n; i++)
+        {
+            for (int j = l[i]; j <= r[i]; j++)
+            {
+                if (freq.ContainsKey(j))
                     freq[j]++;
-                } else {
+                else
                     freq[j] = 1;
-                }
             }
         }
-        
-        // Find maximum frequency and smallest number
+
         int maxFreq = 0;
         int result = -1;
-        
-        foreach (KeyValuePair<int, int> pair in freq) {
-            
-            // Update result if current frequency is higher or
-            // if frequency is same but value is smaller
-            if (pair.Value > maxFreq || 
-                (pair.Value == maxFreq && pair.Key < result)) {
+
+        foreach (var pair in freq)
+        {
+            if (pair.Value > maxFreq ||
+                (pair.Value == maxFreq && pair.Key < result))
+            {
                 maxFreq = pair.Value;
                 result = pair.Key;
             }
         }
-        
+
         return result;
     }
 
-    static void Main() {
-        int[] l = {1, 2, 4, 3};
-        int[] r = {6, 4, 8, 5};
+    static void Main()
+    {
+        List<int> l = new List<int> { 1, 2, 4, 3 };
+        List<int> r = new List<int> { 6, 4, 8, 5 };
+
         Console.WriteLine(maxOccured(l, r));
     }
 }
@@ -200,7 +200,7 @@ let l = [1, 2, 4, 3];
 let r = [6, 4, 8, 5];
 console.log(maxOccured(l, r));
 
-Output4Time Complexity: O(n * m). Here n is the number of ranges and m is the maximum number of elements in any of the ranges.Auxiliary Space: O(m), due to hash map.[Efficient Approach] Using Difference ArrayThe idea is to use a difference array technique to efficiently handle range updates. Instead of individually incrementing each number in a range, we mark the start and end of ranges. For each range [l[i], r[i]], we increment the value at index l[i] and decrement the value at index r[i]+1. By calculating the prefix sum, we can determine the frequency of each number across all ranges.Step by step approach:Find the maximum value (maxi) in all ranges.Create a difference array of size maxi+2.For each range, increment diff[l[i]] and decrement diff[r[i]+1].Calculate prefix sum while tracking maximum frequency.Return the index with maximum frequency.
+Output4Time Complexity: O(n * m). Here n is the number of ranges and m is the maximum number of elements in any of the ranges.Auxiliary Space: O(m), due to hash map.[Efficient Approach] Difference Array - O(n+m) Time and O(m) SpaceThe idea is to use a difference array technique to efficiently handle range updates. Instead of individually incrementing each number in a range, we mark the start and end of ranges. For each range [l[i], r[i]], Increment the value at index l[i] Decrement the value at index r[i]+1. Calculate prefix sum of the built array and keep track of the maximum frequency.Step by step approach:Find the maximum value (maxi) in all ranges.Create a difference array of size maxi+2.For each range, increment diff[l[i]] and decrement diff[r[i]+1].Calculate prefix sum while tracking maximum frequency.Return the index with maximum frequency.
             C++
 
     #include <iostream>
@@ -256,48 +256,45 @@ int main() {
 
             Java
 
-    class GfG {
-    static int maxOccured(int[] l, int[] r) {
-        int n = l.length;
-        
+    import java.util.List;
+
+class GfG {
+    static int maxOccured(List<Integer> l, List<Integer> r) {
+        int n = l.size();
+
         // Find maximum value in ranges
         int maxi = Integer.MIN_VALUE;
-        for (int i=0; i<n; i++) maxi = Math.max(maxi, r[i]);
-        
+        for (int i = 0; i < n; i++)
+            maxi = Math.max(maxi, r.get(i));
+
         int[] diff = new int[maxi + 2];
-        
+
         // Mark the starting and ending of ranges
         for (int i = 0; i < n; i++) {
-            
-            // Increment at start of range
-            diff[l[i]]++;   
-            
-            // Decrement at end+1 of range
-            diff[r[i] + 1]--;   
+            diff[l.get(i)]++;
+            diff[r.get(i) + 1]--;
         }
-        
-        // Calculate the prefix sum and find maximum frequency
+
+        // Calculate prefix sum and find maximum frequency
         int maxFreq = diff[0];
         int result = 0;
-        
+
         for (int i = 1; i <= maxi; i++) {
-            
-            // Calculate prefix sum
             diff[i] += diff[i - 1];
-            
-            // Update result if current frequency is higher
+
             if (diff[i] > maxFreq) {
                 maxFreq = diff[i];
                 result = i;
             }
         }
-        
+
         return result;
     }
 
     public static void main(String[] args) {
-        int[] l = {1, 2, 4, 3};
-        int[] r = {6, 4, 8, 5};
+        List<Integer> l = List.of(1, 2, 4, 3);
+        List<Integer> r = List.of(6, 4, 8, 5);
+
         System.out.println(maxOccured(l, r));
     }
 }
@@ -347,49 +344,52 @@ if __name__ == "__main__":
             C#
 
     using System;
+using System.Collections.Generic;
 
-class GfG {
-    static int maxOccured(int[] l, int[] r) {
-        int n = l.Length;
-        
+class GfG
+{
+    static int maxOccured(List<int> l, List<int> r)
+    {
+        int n = l.Count;
+
         // Find maximum value in ranges
         int maxi = int.MinValue;
-        for (int i=0; i<n; i++) maxi = Math.Max(maxi, r[i]);
-        
+        for (int i = 0; i < n; i++)
+            maxi = Math.Max(maxi, r[i]);
+
         int[] diff = new int[maxi + 2];
-        
+
         // Mark the starting and ending of ranges
-        for (int i = 0; i < n; i++) {
-            
-            // Increment at start of range
-            diff[l[i]]++;   
-            
-            // Decrement at end+1 of range
-            diff[r[i] + 1]--;   
+        for (int i = 0; i < n; i++)
+        {
+            diff[l[i]]++;
+            diff[r[i] + 1]--;
         }
-        
-        // Calculate the prefix sum and find maximum frequency
-        int maxFreq = diff[0];
+
+        // Calculate prefix sum and find maximum frequency
+        int maxFreq = 0;
         int result = 0;
-        
-        for (int i = 1; i <= maxi; i++) {
-            
-            // Calculate prefix sum
-            diff[i] += diff[i - 1];
-            
-            // Update result if current frequency is higher
-            if (diff[i] > maxFreq) {
+
+        for (int i = 0; i <= maxi; i++)
+        {
+            if (i > 0)
+                diff[i] += diff[i - 1];
+
+            if (diff[i] > maxFreq)
+            {
                 maxFreq = diff[i];
                 result = i;
             }
         }
-        
+
         return result;
     }
 
-    static void Main() {
-        int[] l = {1, 2, 4, 3};
-        int[] r = {6, 4, 8, 5};
+    static void Main()
+    {
+        List<int> l = new List<int> { 1, 2, 4, 3 };
+        List<int> r = new List<int> { 6, 4, 8, 5 };
+
         Console.WriteLine(maxOccured(l, r));
     }
 }
@@ -439,4 +439,4 @@ let l = [1, 2, 4, 3];
 let r = [6, 4, 8, 5];
 console.log(maxOccured(l, r));
 
-Output4Time Complexity: O(n + m), where n is the number of ranges and m is the maximum value of any range. Auxiliary space: O(m)
+Output4

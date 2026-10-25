@@ -1,6 +1,6 @@
 # Edit Distance - GeeksforGeeks
 
-Given two strings s1 and s2 and below operations that can be performed on s1. The task is to find the minimum number of edits (operations) to convert 's1' into 's2'.  Insert: Insert any character before or after any index of s1Remove: Remove a character of s1Replace: Replace a character at any index of s1 with some other character.Note: All of the above operations are of equal cost. Examples: Input: s1 = "geek", s2 = "gesek"Output: 1Explanation: We can convert s1 into s2 by inserting an 's' between two consecutive 'e' in s1.Input: s1 = "gfg", s2 = "gfg"Output: 0Explanation: Both strings are same.Input: s1 = "GEEXSFRGEEKKS" and s2 = "GEEKSFORGEEKS" Output: 3Explanation: Operation 1: Replace 'X' to 'K'                        Operation 2: Insert 'O' between 'F' and 'R'                        Operation 3: Remove second last character i.e. 'K'Refer the below image for better understanding. Try It YourselfTable of Content[Naive Approach] Recursion - O(3^(m+n)) Time and O(m*n) Space[Better Approach 1] Memoization - O(m*n) time and O(m*n) space[Better Approach 2] Tabulation - O(m*n) Time and O(m*n) Space [Expected Approach 1] Space Optimized - O(m*n) Time and O(n) Space[Expected Approach 2] Further Space Optimized – O(m*n) Time and O(n) Space[Naive Approach] Recursion - O(3^(m+n)) Time and O(m*n) SpaceThe idea is to process all characters one by one starting from either from left or right sides of both strings. Here we process from the right end of the strings, there are two possibilities for every pair of characters being traversed,If last characters of both string match, then recursively calculate the answer for rest of part of the strings. When last characters do not match, we perform all three operations to match, i.e. insert, replace, and remove. And then recursively calculate the result for the remaining part of the string. Upon completion of these operations, we select the minimum and add 1 to it.Recurrence RelationCase 1: When the last character of both the strings are same. editDistance(s1, s2, m, n) = editDistance(s1, s2, m-1, n-1)Case 2: When the last characters are differenteditDistance(s1, s2, m, n) = 1 + Minimum{ editDistance(s1, s2 ,m,n-1), editDistance(s1, s2 ,m-1, n), editDistance(s1, s2 , m-1, n-1)}Base Case Case 1: When s1 becomes empty i.e. m = 0, return n, as it require n insertions to convert an empty string to s2 of size nCase 2: When s2 becomes empty i.e. n = 0, return m, as it require m removals to convert s1 of size m to an empty string. Below is the recursive tree for this problem considering the case when the last characters never match. 
+Given two strings s1 and s2 and below operations that can be performed on s1. The task is to find the minimum number of edits (operations) to convert 's1' into 's2'.  Insert: Insert any character before or after any index of s1.Remove: Remove a character of s1.Replace: Replace a character at any index of s1 with some other character.Note: All of the above operations are of equal cost. Examples: Input: s1 = "geek", s2 = "gesek"Output: 1Explanation: We can convert s1 into s2 by inserting an 's' between two consecutive 'e' in s1.Input: s1 = "gfg", s2 = "gfg"Output: 0Explanation: Both strings are same.Input: s1 = "GEEXSFRGEEKKS" and s2 = "GEEKSFORGEEKS" Output: 3Explanation: Operation 1: Replace 'X' to 'K'                        Operation 2: Insert 'O' between 'F' and 'R'                        Operation 3: Remove second last character i.e. 'K'Refer the below image for better understanding. Try It YourselfTable of Content[Naive Approach] Recursion - O(3 ^ (m + n)) Time and O(m * n) Space[Better Approach - 1] Memoization - O(m * n) Time and O(m * n) Space[Better Approach - 2] Tabulation - O(m * n) Time and O(m * n) Space[Expected Approach] Space Optimized Approach – O(m * n) Time and O(n) Space[Naive Approach] Recursion - O(3 ^ (m + n)) Time and O(m * n) SpaceThe idea is to process all characters one by one starting from either from left or right sides of both strings. Here we process from the right end of the strings, there are two possibilities for every pair of characters being traversed,If last characters of both string match, then recursively calculate the answer for rest of part of the strings. When last characters do not match, we perform all three operations to match, i.e. insert, replace, and remove. And then recursively calculate the result for the remaining part of the string. Upon completion of these operations, we select the minimum and add 1 to it.Recurrence RelationCase 1: When the last character of both the strings are same. editDistance(s1, s2, m, n) = editDistance(s1, s2, m-1, n-1)Case 2: When the last characters are differenteditDistance(s1, s2, m, n) = 1 + Minimum{ editDistance(s1, s2 ,m,n-1), editDistance(s1, s2 ,m-1, n), editDistance(s1, s2 , m-1, n-1)}Base Case Case 1: When s1 becomes empty i.e. m = 0, return n, as it require n insertions to convert an empty string to s2 of size nCase 2: When s2 becomes empty i.e. n = 0, return m, as it require m removals to convert s1 of size m to an empty string. Below is the recursive tree for this problem considering the case when the last characters never match. 
             C++
 
     // A Naive recursive C++ program to find minimum number
@@ -289,7 +289,7 @@ const s2 = "bcfe";
 
 console.log(editDistance(s1, s2));
 
-Output3[Better Approach 1] Memoization - O(m*n) time and O(m*n) spaceIn the above recursive approach, there are several overlapping subproblems:editDist(m-1, n-1) is called Three times editDist(m-1, n-2) is called Two times editDist(m-2, n-1) is called Two times. And so on...So, we can use Memoization to store the result of each subproblems to avoid recalculating the result again and again.Below is the illustration of overlapping subproblems during the recursion. 
+Output3[Better Approach - 1] Memoization - O(m * n) Time and O(m * n) SpaceIn the above recursive approach, there are several overlapping subproblems:editDist(m-1, n-1) is called Three times editDist(m-1, n-2) is called Two times editDist(m-2, n-1) is called Two times. And so on...So, we can use Memoization to store the result of each subproblems to avoid recalculating the result again and again.Below is the illustration of overlapping subproblems during the recursion. 
             C++
 
     // C++ program to find minimum number
@@ -565,7 +565,7 @@ const s1 = "abcd";
 const s2 = "bcfe";
 console.log(editDistance(s1, s2));
 
-Output3[Better Approach 2] Tabulation - O(m*n) Time and O(m*n) Space Use a tableto store solutions of subproblems to avoiding recalculate the same subproblems multiple times. By doing this, if same subproblems repeated during, we retrieve the solutions from the table itself.Below are the steps to convert the recursive approach to Bottom up approach:1. Dimensions of Table: The state of smaller sub-problems depends on the input parameters m and n because at least one of them will decrease after each recursive call. So we need to construct a 2D table dp[][] to store the solution of the sub-problems.2. Size of Table:  The range of parameters goes from 0 to m and 0 to n. So we choose dimensions as (m + 1)*(n + 1)3. Filling the table: It consist of two stages, table initialisation and building the solution from the smaller subproblems:Initialization: Before building the solution, we need to initialise the table with the known values i.e. base case. Here m = 0 and n = 0 is the situation of the base case, so we initialise first-column dp[i][0] with i and first-row dp[0][j] with j.Building from smaller subproblems: We can easily define the iterative structure by using the recursive structure of the above recursive solution.if (s1[i - 1] == s2[j - 1]) dp[i][j] = dp[i - 1][j - 1];if (s1[i - 1] != s2[j - 1]) dp[i][j] = 1 + min(dp[i][j - 1], dp[i - 1][j], dp[i - 1][j - 1]); 4. Returning final solution: After filling the table iteratively, our final solution gets stored at the bottom right corner of the 2-D table i.e. we return dp[m][n] as an output.
+Output3[Better Approach - 2] Tabulation - O(m * n) Time and O(m * n) SpaceUse a table to store solutions of subproblems to avoiding recalculate the same subproblems multiple times. By doing this, if same subproblems repeated during, we retrieve the solutions from the table itself.Below are the steps to convert the recursive approach to Bottom up approach:1. Dimensions of Table: The state of smaller sub-problems depends on the input parameters m and n because at least one of them will decrease after each recursive call. So we need to construct a 2D table dp[][] to store the solution of the sub-problems.2. Size of Table:  The range of parameters goes from 0 to m and 0 to n. So we choose dimensions as (m + 1)*(n + 1).3. Filling the table: It consist of two stages, table initialisation and building the solution from the smaller subproblems:Initialization: Before building the solution, we need to initialise the table with the known values i.e. base case. Here m = 0 and n = 0 is the situation of the base case, so we initialise first-column dp[i][0] with i and first-row dp[0][j] with j.Building from smaller subproblems: We can easily define the iterative structure by using the recursive structure of the above recursive solution.if (s1[i - 1] == s2[j - 1]) dp[i][j] = dp[i - 1][j - 1];if (s1[i - 1] != s2[j - 1]) dp[i][j] = 1 + min(dp[i][j - 1], dp[i - 1][j], dp[i - 1][j - 1]); 4. Returning final solution: After filling the table iteratively, our final solution gets stored at the bottom right corner of the 2-D table i.e. we return dp[m][n] as an output.
             C++
 
     // C++ program to find minimum number
@@ -790,225 +790,7 @@ let s2 = "bcfe";
 
 console.log(editDistance(s1, s2));
 
-Output3[Expected Approach 1] Space Optimized - O(m*n) Time and O(n) SpaceTo fill a row in DP array we require only one row i.e. the upper row. For example, if we are filling the row where i=10 in DP array then we require only values of 9th row. So we create two one dimensional arrays, prev[] and curr[]. The array prev[] stores values of row i-1 and the array curr[] stores values of the current row i. 
-            C++
-
-    // C++ program to find minimum number
-// of operations to convert s1 to s2
-#include <bits/stdc++.h>
-using namespace std;
-
-int editDistance(string &s1, string &s2) {
-  
-    int m = s1.size();
-    int n = s2.size();
- 
-    // prev stores results for (i-1) th row 
-    // and curr for i-th row
-    vector<int> prev(n + 1, 0), curr(n + 1, 0);
-
-    // For 0-th row
-    for (int j = 0; j <= n; j++)
-        prev[j] = j;
-
-    // Rest of the rows 
-    for (int i = 1; i <= m; i++)
-    {
-        curr[0] = i;  // j = 0
-        for (int j = 1; j <= n; j++)
-        {
-            if (s1[i - 1] == s2[j - 1])
-                curr[j] = prev[j - 1];
-            else            
-                curr[j] = 1 + min({curr[j - 1], prev[j], prev[j - 1]});
-        }
-        prev = curr;
-    }
-    return prev[n];
-}
-
-int main() {
-    string s1 = "abcd";
-    string s2 = "bcfe";
-
-    cout << editDistance(s1, s2);
-
-    return 0;
-}
-
-
-            Java
-
-    // Java program to find minimum number
-// of operations to convert s1 to s2
-import java.util.*;
-
-class GfG {
-
-    // Function to find the minimum number 
-    // of operations to convert s1 to s2
-    static int editDistance(String s1, String s2) {
-        int m = s1.length();
-        int n = s2.length();
-
-        // prev stores results for (i-1) th row
-        // and curr for i-th row
-        int[] prev = new int[n + 1];
-        int[] curr = new int[n + 1];
-
-        // For 0-th row
-        for (int j = 0; j <= n; j++) 
-            prev[j] = j;
-
-        // Rest of the rows
-        for (int i = 1; i <= m; i++) {
-            curr[0] = i;  // j = 0
-            for (int j = 1; j <= n; j++) {
-                if (s1.charAt(i - 1) == s2.charAt(j - 1))
-                    curr[j] = prev[j - 1];
-                else
-                    curr[j] = 1 + Math.min(Math.min(curr[j - 1], prev[j]), prev[j - 1]);
-            }
-            prev = curr.clone();
-        }
-        return prev[n];
-    }
-
-    public static void main(String[] args) {
-        String s1 = "abcd";
-        String s2 = "bcfe";
-
-        System.out.println(editDistance(s1, s2));
-    }
-}
-
-
-            Python
-
-    # Python program to find minimum number
-# of operations to convert s1 to s2
-
-# Function to find the minimum number 
-# of operations to convert s1 to s2
-def editDistance(s1, s2):
-    m = len(s1)
-    n = len(s2)
-
-    # prev stores results for (i-1) th row
-    # and curr for i-th row
-    prev = [0] * (n + 1)
-    curr = [0] * (n + 1)
-
-    # For 0-th row
-    for j in range(n + 1):
-        prev[j] = j
-
-    # Rest of the rows
-    for i in range(1, m + 1):
-        curr[0] = i  # j = 0
-        for j in range(1, n + 1):
-            if s1[i - 1] == s2[j - 1]:
-                curr[j] = prev[j - 1]
-            else:
-                curr[j] = 1 + min(curr[j - 1], prev[j], prev[j - 1])
-        prev = curr[:]
-    
-    return prev[n]
-
-if __name__ == "__main__":
-    s1 = "abcd"
-    s2 = "bcfe"
-
-    print(editDistance(s1, s2))
-
-
-            C#
-
-    // C# program to find minimum number
-// of operations to convert s1 to s2
-using System;
-
-class GfG {
-
-    // Function to find the minimum number 
-    // of operations to convert s1 to s2
-    static int editDistance(string s1, string s2) {
-        int m = s1.Length;
-        int n = s2.Length;
-
-        // prev stores results for (i-1) th row
-        // and curr for i-th row
-        int[] prev = new int[n + 1];
-        int[] curr = new int[n + 1];
-
-        // For 0-th row
-        for (int j = 0; j <= n; j++) 
-            prev[j] = j;
-
-        // Rest of the rows
-        for (int i = 1; i <= m; i++) {
-            curr[0] = i;  // j = 0
-            for (int j = 1; j <= n; j++) {
-                if (s1[i - 1] == s2[j - 1])
-                    curr[j] = prev[j - 1];
-                else
-                    curr[j] = 1 + Math.Min(Math.Min(curr[j - 1], prev[j]), prev[j - 1]);
-            }
-            Array.Copy(curr, prev, n + 1);
-        }
-        return prev[n];
-    }
-
-    static void Main(string[] args) {
-        string s1 = "abcd";
-        string s2 = "bcfe";
-
-        Console.WriteLine(editDistance(s1, s2));
-    }
-}
-
-
-            JavaScript
-
-    // JavaScript program to find minimum number
-// of operations to convert s1 to s2
-
-// Function to find the minimum number 
-// of operations to convert s1 to s2
-function editDistance(s1, s2) {
-    let m = s1.length;
-    let n = s2.length;
-
-    // prev stores results for (i-1) th row
-    // and curr for i-th row
-    let prev = Array(n + 1).fill(0);
-    let curr = Array(n + 1).fill(0);
-
-    // For 0-th row
-    for (let j = 0; j <= n; j++) 
-        prev[j] = j;
-
-    // Rest of the rows
-    for (let i = 1; i <= m; i++) {
-        curr[0] = i;  // j = 0
-        for (let j = 1; j <= n; j++) {
-            if (s1[i - 1] === s2[j - 1])
-                curr[j] = prev[j - 1];
-            else
-                curr[j] = 1 + Math.min(curr[j - 1], prev[j], prev[j - 1]);
-        }
-        prev = [...curr];
-    }
-    return prev[n];
-}
-
-// Driver Code
-let s1 = "abcd";
-let s2 = "bcfe";
-
-console.log(editDistance(s1, s2));
-
-Output3[Expected Approach 2] Further Space Optimized – O(m*n) Time and O(n) SpaceIn the previous approach The curr[] array is updated using 3 values only :Value 1: curr[j] = prev[j-1] when s1[i-1] is equal to s2[j-1]Value 2: curr[j] = prev[j] when s1[i-1] is not equal to s2[j-1] Value 3: curr[j] = curr[j-1] when s1[i-1] is not equal to s2[j-1]By keeping the track of these three values we can achiever our task using only a single 1-D array
+Output3[Expected Approach] Space Optimized Approach – O(m * n) Time and O(n) SpaceTo fill a row in DP array we require only one row i.e. the upper row. For example, if we are filling the row where i=10 in DP array then we require only values of 9th row. The idea is to first optimize the space by using two 1-D arrays, prev[] and curr[], instead of a 2-D DP array, since each row depends only on the previous row and the current row. In the above two array approach, curr[j] is calculated using three values: prev[j-1] (diagonal), prev[j] (above), and curr[j-1] (left). We further optimize space by storing the diagonal value in a variable prev and using the single array curr[] to store both the previous and current row values.Thus, by saving each cell's old value before overwriting it, we can compute the DP table using just one 1-D array.
             C++
 
     // C++ program to find minimum number
@@ -1223,4 +1005,4 @@ let s2 = "bcfe";
 
 console.log(editDistance(s1, s2));
 
-Output3Real-World Applications of Edit DistanceSpell Checking and Auto-CorrectionDNA Sequence AlignmentPlagiarism DetectionNatural Language ProcessingVersion Control SystemsString MatchingEdit Distance and Longest Common SubsequenceIf we do not consider the replace operation, then edit distance problem is same as the Longest Common Subsequence (LCS) problem. With only insert and delete operations allowed, the edit distance between two strings is ( m + n - 2* LCS)
+Output3Real-World Applications of Edit Distance -Spell Checking and Auto-CorrectionDNA Sequence AlignmentPlagiarism DetectionNatural Language ProcessingVersion Control SystemsString MatchingEdit Distance and Longest Common Subsequence -If we do not consider the replace operation, then edit distance problem is same as the Longest Common Subsequence (LCS) problem. With only insert and delete operations allowed, the edit distance between two strings is ( m + n - 2* LCS)

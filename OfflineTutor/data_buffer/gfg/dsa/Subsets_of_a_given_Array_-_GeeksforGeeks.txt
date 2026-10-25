@@ -1,6 +1,6 @@
 # Subsets of a given Array - GeeksforGeeks
 
-Given an integer array arr[], find all the subsets of the array. A subset is any selection from an array, where the order does not matter, and no element appears more than once. A subset can include any number of elements, from none (the empty subset) to all.Input: arr[] = [1, 2, 3]Output: [[], [1], [1, 2], [1, 2, 3], [1, 3], [2], [2, 3], [3]]Explanation: The subsets of [1, 2, 3] are: [[], [1], [1, 2], [1, 2, 3], [1, 3], [2], [2, 3], [3]]Input: arr[] = [2, 4]Output: [[], [2], [2, 4], [4]]Explanation: The subsets of [2, 4] are: [[], [2], [2, 4], [4]]Try It YourselfTable of ContentUsing RecursionUsing Bit ManipulationNumber of Subsets of an array of size n = 2nProof: For each element of the array we have 2 choices:Choice 1: Include it into the subset.Choice 2: Exclude it from the subset. Since, each element has 2 choice to contribute into the subset and we have total n elements, therefore total subsets = 2nUsing RecursionThe idea is to explore possible choices one by one recursively. For each element, there two options, either include it into subset or exclude it. State Space Tree for printing all subsets using Backtracking:Suppose an array of size 3 having elements [1, 2, 3], the state space tree can be constructed as below: 
+Given an array arr[] of distinct positive integers, find all possible subsets of the array, including the empty subset and the subset containing all elements.Note: The subsets can be returned in any order.Input: arr[] = [1, 2, 3]Output: [[], [1], [1, 2], [1, 2, 3], [1, 3], [2], [2, 3], [3]]Explanation: The array [1, 2, 3] has 8 subsets: [], [1], [2], [3], [1, 2], [1, 3], [2, 3] and [1, 2, 3].Input: arr[] = [2, 4]Output: [[], [2], [2, 4], [4]]Explanation:  The array [2, 4] has 4 subsets: [], [2], [4] and [2, 4].Try It YourselfTable of ContentUsing Recursion - O(n * 2^n) Time and O(n)  SpaceBit Manipulation - O(n * 2^n) Time and O(n)  SpaceUsing Recursion - O(n * 2^n) Time and O(n)  SpaceThe idea is to explore possible choices one by one recursively. For each element, there two options, either include it into subset or exclude it. For an array of size (n), each element has two choices. Therefore, the total number of possible subsets is (2^n).Consider the array [1, 2, 3]. The recursion explores both choices for each element until all elements have been processed, generating all 8 subsets. 
             C++
 
     #include <iostream>
@@ -42,15 +42,20 @@ int main() {
     vector<int> arr = { 1, 2, 3 };
     vector<vector<int> > res = subsets(arr);
     
+    cout << "[";
     for (int i = 0; i < res.size(); i++) {
         cout << "[";
         for (int j = 0; j < res[i].size(); j++) {
             cout << res[i][j];
-            if (j != res[i].size() - 1) cout << ", ";
+            if (j != res[i].size() - 1)
+                cout << ", ";
         }
-        cout << "]" << endl;
-    }
+        cout << "]";
 
+        if (i != res.size() - 1)
+            cout << ", ";
+    }
+    cout << "]" << endl;
     return 0;
 }
 
@@ -63,9 +68,11 @@ import java.util.Comparator;
 
 class GfG {
 
-    static void subsetRecur(int i, int[] arr,
-                            ArrayList<ArrayList<Integer>> res,
-                            ArrayList<Integer> subset) {
+    static void
+    subsetRecur(int i, int[] arr,
+                ArrayList<ArrayList<Integer> > res,
+                ArrayList<Integer> subset)
+    {
         if (i == arr.length) {
             res.add(new ArrayList<>(subset));
             return;
@@ -80,29 +87,38 @@ class GfG {
         subsetRecur(i + 1, arr, res, subset);
     }
 
-    static ArrayList<ArrayList<Integer>> subsets(int[] arr) {
+    static ArrayList<ArrayList<Integer> > subsets(int[] arr)
+    {
 
-        ArrayList<ArrayList<Integer>> res = new ArrayList<>();
+        ArrayList<ArrayList<Integer> > res
+            = new ArrayList<>();
         ArrayList<Integer> subset = new ArrayList<>();
-        
+
         // finding recursively
         subsetRecur(0, arr, res, subset);
 
         return res;
     }
 
-    public static void main(String[] args) {
-        int[] arr = {1, 2, 3};
-        ArrayList<ArrayList<Integer>> res = subsets(arr);
+    public static void main(String[] args)
+    {
+        int[] arr = { 1, 2, 3 };
+        ArrayList<ArrayList<Integer> > res = subsets(arr);
 
-       for (ArrayList<Integer> subset : res) {
+        System.out.print("[");
+        for (int i = 0; i < res.size(); i++) {
             System.out.print("[");
-            for (int i = 0; i < subset.size(); i++) {
-                System.out.print(subset.get(i));
-                if (i != subset.size() - 1) System.out.print(", ");
+            for (int j = 0; j < res.get(i).size(); j++) {
+                System.out.print(res.get(i).get(j));
+                if (j != res.get(i).size() - 1)
+                    System.out.print(", ");
             }
-            System.out.println("]");
+            System.out.print("]");
+
+            if (i != res.size() - 1)
+                System.out.print(", ");
         }
+        System.out.println("]");
     }
 }
 
@@ -110,39 +126,49 @@ class GfG {
             Python
 
     def subsetRecur(i, arr, res, subset):
-    
+
     # add subset at end of array
     if i == len(arr):
         res.append(list(subset))
         return
-    
-    # include the current value and 
+
+    # include the current value and
     # recursively find all subsets
     subset.append(arr[i])
     subsetRecur(i + 1, arr, res, subset)
-    
-    # exclude the current value and 
+
+    # exclude the current value and
     # recursively find all subsets
     subset.pop()
     subsetRecur(i + 1, arr, res, subset)
 
+
 def subsets(arr):
     subset = []
     res = []
-    
+
     # finding recursively
     subsetRecur(0, arr, res, subset)
 
     return res
 
+
 if __name__ == "__main__":
     arr = [1, 2, 3]
     res = subsets(arr)
-    
-    for subset in res:
-        print("[", end="")
-        print(", ".join(str(num) for num in subset), end="")
-        print("]")
+
+    print("[", end="")
+for i in range(len(res)):
+    print("[", end="")
+    for j in range(len(res[i])):
+        print(res[i][j], end="")
+        if j != len(res[i]) - 1:
+            print(", ", end="")
+    print("]", end="")
+
+    if i != len(res) - 1:
+        print(", ", end="")
+print("]")
 
 
             C#
@@ -151,9 +177,10 @@ if __name__ == "__main__":
 using System.Collections.Generic;
 
 class GfG {
-    static void subsetRecur(int i, int[] arr, 
-                            List<List<int>> res, 
-                            List<int> subset) {
+    static void subsetRecur(int i, int[] arr,
+                            List<List<int> > res,
+                            List<int> subset)
+    {
 
         if (i == arr.Length) {
             res.Add(new List<int>(subset));
@@ -169,26 +196,37 @@ class GfG {
         subsetRecur(i + 1, arr, res, subset);
     }
 
-    static List<List<int>> subsets(int[] arr) {
-        
+    static List<List<int> > subsets(int[] arr)
+    {
+
         List<int> subset = new List<int>();
-        List<List<int>> res = new List<List<int>>();
-            
+        List<List<int> > res = new List<List<int> >();
+
         // finding recursively
         subsetRecur(0, arr, res, subset);
-        
+
         return res;
     }
 
-    static void Main(string[] args) {
+    static void Main(string[] args)
+    {
         int[] arr = { 1, 2, 3 };
-        List<List<int>> res = subsets(arr);
+        List<List<int> > res = subsets(arr);
 
-       foreach (var subset in res) {
+        Console.Write("[");
+        for (int i = 0; i < res.Count; i++) {
             Console.Write("[");
-            Console.Write(string.Join(", ", subset));
-            Console.WriteLine("]");
+            for (int j = 0; j < res[i].Count; j++) {
+                Console.Write(res[i][j]);
+                if (j != res[i].Count - 1)
+                    Console.Write(", ");
+            }
+            Console.Write("]");
+
+            if (i != res.Count - 1)
+                Console.Write(", ");
         }
+        Console.WriteLine("]");
     }
 }
 
@@ -228,19 +266,23 @@ function subsets(arr) {
 const arr = [1, 2, 3];
 const res = subsets(arr);
 
-for (const subset of res) {
-    console.log("[" + subset.join(", ") + "]");
-}
+process.stdout.write("[");
+for (let i = 0; i < res.length; i++) {
+    process.stdout.write("[");
+    for (let j = 0; j < res[i].length; j++) {
+        process.stdout.write(String(res[i][j]));
+        if (j !== res[i].length - 1)
+            process.stdout.write(", ");
+    }
+    process.stdout.write("]");
 
-Output[1, 2, 3]
-[1, 2]
-[1, 3]
-[1]
-[2, 3]
-[2]
-[3]
-[]
-Time Complexity: O(n * 2n), generating all subsets requires 2n recursive calls, and copying each subset of size up to n takes O(n) time.Auxiliary Space: O(n), recursion stack and temporary subset use at most n space at a time.Using Bit ManipulationThis approach is simpler compared to backtracking, as it just requires basic knowledge of bits.Each element in an array has only two choices: it can either be included or excluded from a subset. We can represent these choices using bits: 0 means excluded, and 1 means included. The i-th bit corresponds to the i-th element of the array.For an array of size n, there are 2n possible subsets, and each subset can be uniquely represented by the bit representation of numbers from 0 to 2n - 1.Example: Consider an array [A, B]:0 → 00 → A excluded, B excluded → []1 → 01 → A excluded, B included → [B]2 → 10 → A included, B excluded → [A]3 → 11 → A included, B included → [A, B]Illustration:Suppose given an array of size 3 = [1, 2, 3]. Generate all the subsets using bit manipulation as shown in the image below:
+    if (i !== res.length - 1)
+        process.stdout.write(", ");
+}
+console.log("]");
+
+Output[[1, 2, 3], [1, 2], [1, 3], [1], [2, 3], [2], [3], []]
+Time Complexity: O(n * 2n), generating all subsets requires 2n recursive calls, and copying each subset of size up to n takes O(n) time.Auxiliary Space: O(n), recursion stack and temporary subset use at most n space at a time.Bit Manipulation - O(n * 2^n) Time and O(n)  SpaceThe idea is to use binary numbers to generate all possible subsets. Each element has two choices: include it in the subset (1) or exclude it (0).For an array of size n, there are 2^n possible subsets because each element has two choices.Run a loop from 0 to (1 << n) - 1, where 1 << n equals 2^n. Each number represents a unique subset.For each number, check every bit using i & (1 << j). If the result is non-zero, include arr[j] in the current subset. Otherwise, exclude it.After checking all elements, add the current subset to the result.Every bitmask represents a unique combination of included and excluded elements. Therefore, checking all 2^n bitmasks generates every possible subset exactly once, including the empty subset.Consider arr[]= [1, 2, 3]. Generate all the subsets using bit manipulation as shown in the image below:
             C++
 
     #include <iostream>
@@ -275,14 +317,21 @@ vector<vector<int>> subsets(vector<int> &arr) {
 int main() {
     vector<int> arr = { 1, 2, 3 };
     vector<vector<int> > res = subsets(arr);
+    cout << "[";
     for (int i = 0; i < res.size(); i++) {
         cout << "[";
         for (int j = 0; j < res[i].size(); j++) {
             cout << res[i][j];
-            if (j != res[i].size() - 1) cout << ", ";
+            if (j != res[i].size() - 1)
+                cout << ", ";
         }
-        cout << "]" << endl;
+        cout << "]";
+
+        if (i != res.size() - 1)
+            cout << ", ";
     }
+    cout << "]" << endl;
+
 
     return 0;
 }
@@ -295,17 +344,20 @@ import java.util.List;
 
 class GFG {
 
-    public static List<List<Integer>> subsets(int[] arr) {
+    public static ArrayList<ArrayList<Integer> >
+    subsets(int[] arr)
+    {
         int n = arr.length;
-        List<List<Integer>> res = new ArrayList<>();
+        ArrayList<ArrayList<Integer> > res
+            = new ArrayList<>();
 
         // Loop through all possible subsets
         for (int i = 0; i < (1 << n); i++) {
-            List<Integer> subset = new ArrayList<>();
+            ArrayList<Integer> subset = new ArrayList<>();
 
             // Loop through all elements of the input array
             for (int j = 0; j < n; j++) {
-               
+
                 // Check if the jth bit is set
                 if ((i & (1 << j)) != 0) {
                     subset.add(arr[j]);
@@ -319,20 +371,24 @@ class GFG {
         return res;
     }
 
-    public static void main(String[] args) {
-        int[] arr = {1, 2, 3};
-        List<List<Integer>> res = subsets(arr);
-
-        for (int i = 0; i < res.size(); i++) {      
-            List<Integer> subset = res.get(i);     
-            System.out.print("[");                  
-            for (int j = 0; j < subset.size(); j++) { 
-                System.out.print(subset.get(j));  
-                if (j != subset.size() - 1) 
-                    System.out.print(", ");      
+    public static void main(String[] args)
+    {
+        int[] arr = { 1, 2, 3 };
+        ArrayList<ArrayList<Integer> > res = subsets(arr);
+        System.out.print("[");
+        for (int i = 0; i < res.size(); i++) {
+            System.out.print("[");
+            for (int j = 0; j < res.get(i).size(); j++) {
+                System.out.print(res.get(i).get(j));
+                if (j != res.get(i).size() - 1)
+                    System.out.print(", ");
             }
-            System.out.println("]");              
+            System.out.print("]");
+
+            if (i != res.size() - 1)
+                System.out.print(", ");
         }
+        System.out.println("]");
     }
 }
 
@@ -349,7 +405,7 @@ class GFG {
 
         # Loop through all elements
         for j in range(n):
-        
+
             # Check if jth bit is set
             if i & (1 << j):
                 subset.append(arr[j])
@@ -359,14 +415,23 @@ class GFG {
 
     return res
 
+
 if __name__ == '__main__':
     arr = [1, 2, 3]
     res = subsets(arr)
-    
-    for subset in res:
-        print("[", end="")
-        print(", ".join(map(str, subset)), end="")
-        print("]")
+
+    print("[", end="")
+for i in range(len(res)):
+    print("[", end="")
+    for j in range(len(res[i])):
+        print(res[i][j], end="")
+        if j != len(res[i]) - 1:
+            print(", ", end="")
+    print("]", end="")
+
+    if i != len(res) - 1:
+        print(", ", end="")
+print("]")
 
 
             C#
@@ -376,9 +441,10 @@ using System.Collections.Generic;
 
 class GFG {
 
-    public static List<List<int>> Subsets(int[] arr) {
+    public static List<List<int> > subsets(int[] arr)
+    {
         int n = arr.Length;
-        var res = new List<List<int>>();
+        var res = new List<List<int> >();
 
         // Loop through all possible subsets
         for (int i = 0; i < (1 << n); i++) {
@@ -386,7 +452,7 @@ class GFG {
 
             // Loop through all elements
             for (int j = 0; j < n; j++) {
-                
+
                 // Check if jth bit is set
                 if ((i & (1 << j)) != 0) {
                     subset.Add(arr[j]);
@@ -400,15 +466,25 @@ class GFG {
         return res;
     }
 
-    static void Main() {
-        int[] arr = {1, 2, 3};
-        var res = Subsets(arr);
+    static void Main()
+    {
+        int[] arr = { 1, 2, 3 };
+        var res = subsets(arr);
 
-        foreach (var subset in res) {
+        Console.Write("[");
+        for (int i = 0; i < res.Count; i++) {
             Console.Write("[");
-            Console.Write(string.Join(", ", subset));
-            Console.WriteLine("]");
+            for (int j = 0; j < res[i].Count; j++) {
+                Console.Write(res[i][j]);
+                if (j != res[i].Count - 1)
+                    Console.Write(", ");
+            }
+            Console.Write("]");
+
+            if (i != res.Count - 1)
+                Console.Write(", ");
         }
+        Console.WriteLine("]");
     }
 }
 
@@ -443,16 +519,20 @@ class GFG {
 const arr = [1, 2, 3];
 const res = subsets(arr);
 
-res.forEach(subset => {
-    console.log("[" + subset.join(", ") + "]");
-});
+process.stdout.write("[");
+for (let i = 0; i < res.length; i++) {
+    process.stdout.write("[");
+    for (let j = 0; j < res[i].length; j++) {
+        process.stdout.write(String(res[i][j]));
+        if (j !== res[i].length - 1)
+            process.stdout.write(", ");
+    }
+    process.stdout.write("]");
 
-Output[]
-[1]
-[2]
-[1, 2]
-[3]
-[1, 3]
-[2, 3]
-[1, 2, 3]
+    if (i !== res.length - 1)
+        process.stdout.write(", ");
+}
+console.log("]");
+
+Output[[], [1], [2], [1, 2], [3], [1, 3], [2, 3], [1, 2, 3]]
 Time Complexity: O(n * 2n), generating all subsets requires 2n recursive calls, and copying each subset of size up to n takes O(n) time.Auxiliary Space: O(n), temporary subset at most n space at a time.

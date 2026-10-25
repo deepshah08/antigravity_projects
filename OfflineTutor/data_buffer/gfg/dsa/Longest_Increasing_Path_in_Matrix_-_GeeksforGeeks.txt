@@ -1,6 +1,6 @@
 # Longest Increasing Path in Matrix - GeeksforGeeks
 
-Given a matrix with n rows and m columns, find the length of the longest path such that:The path can start and end at any cell.A cell cannot be visited more than once.The values in path are strictly increasing. From each cell, you can move left, right, up, or down.Diagonal moves and moves outside the matrix are not allowed.Examples: Input: n = 3, m = 3, matrix[][] = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]Output: 5Explanation: One such path is 1 -> 2 -> 3 -> 6 -> 9, where each number is strictly greater than the previous. Input: n = 3, m = 3, matrix[][] = [[3, 4, 5], [6, 2, 6], [2, 2, 1]]Output: 4Explanation: One of the longest increasing paths is 3 -> 4 -> 5 -> 6. Input: n = 2, m = 2, matrix[][] = [[1, 1], [1, 1]]Output: 1Explanation: There can at most one vertex as all vertices are same.Try It YourselfTable of Content[Naive Approach] Using Recursion - O(4^(m * n)) Time and O(m * n) Space[Expected Approach - 1] Using Memoization(DP) - O(m * n) Time and O(m * n) Space[Expected Approach - 2] Using Kahn's algorithm - O(m * n) Time and O(m * n) Space[Naive Approach] Using Recursion - O(4^(m * n)) Time and O(m * n) SpaceThe idea is to start a path from every cell and recursively explore all four directions. We move only to a neighboring cell whose value is greater than the current cell, and keep track of the maximum path length found.Traverse every cell and consider it as the starting point.Recursively check all four possible directions from the current cell.Move to a neighboring cell only if it is within bounds and has a greater value.Compute the longest increasing path starting from each valid neighboring cell.Add the current cell to the path and update the maximum length.Return the maximum path length obtained from all cells.
+Given a 2d matrix mat[][], find the length of the longest path such that:The path can start and end at any cell.A cell cannot be visited more than once.The values in path are strictly increasing. From each cell,  you can move left, right, up, or down.Diagonal moves and moves outside the matrix are not allowed.Examples: Input: mat[][] = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]Output: 5Explanation: One such path is 1 -> 2 -> 3 -> 6 -> 9, where each number is strictly greater than the previous. Input: mat[][] = [[3, 4, 5], [6, 2, 6], [2, 2, 1]]Output: 4Explanation: One of the longest increasing paths is 3 -> 4 -> 5 -> 6. Input: mat[][] = [[1, 1], [1, 1]]Output: 1Explanation: There can be at most one cell in an increasing path because all cells have the same value.Try It YourselfTable of Content[Naive Approach] Recursion - O(4 ^ (m * n)) Time and O(m * n) Space[Expected Approach] Memoization(DP) - O(m * n) Time and O(m * n) Space[Alternate Approach] Kahn's algorithm - O(m * n) Time and O(m * n) Space[Naive Approach] Recursion - O(4 ^ (m * n)) Time and O(m * n) SpaceThe idea is to start a path from every cell and recursively explore all four directions. Move only to a neighboring cell with a greater value and find the maximum path length.Working of Approach:Traverse every cell and consider it as the starting point.Recursively explore all four directions from the current cell.Move only to a valid neighboring cell with a greater value.Add the current cell to the longest path found from its neighbors.Return the maximum path length obtained from all starting cells.
             C++
 
     #include <bits/stdc++.h>
@@ -8,17 +8,17 @@ using namespace std;
 
 // Function to check whether the cell is valid and
 // its value is greater than the previous cell.
-bool validCell(int i, int j, vector<vector<int>> &matrix, int n, int m, int prev)
+bool validCell(int i, int j, vector<vector<int>> &mat, int n, int m, int prev)
 {
-    return (i >= 0 && i < n && j >= 0 && j < m && matrix[i][j] > prev);
+    return (i >= 0 && i < n && j >= 0 && j < m && mat[i][j] > prev);
 }
 
 // Recursive function to find the longest increasing path
 // starting from the cell (i, j).
-int pathRecur(int i, int j, vector<vector<int>> &matrix, int n, int m)
+int pathRecur(int i, int j, vector<vector<int>> &mat, int n, int m)
 {
     // Include the current cell in the path.
-    int ans = 1;
+    int res = 1;
 
     // Directions for moving down, up, right and left.
     vector<vector<int>> dir = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
@@ -31,21 +31,24 @@ int pathRecur(int i, int j, vector<vector<int>> &matrix, int n, int m)
 
         // Move only if the next cell is valid and
         // has a greater value than the current cell.
-        if (validCell(x, y, matrix, n, m, matrix[i][j]))
+        if (validCell(x, y, mat, n, m, mat[i][j]))
         {
             // Find the longest path from the next cell.
-            ans = max(ans, 1 + pathRecur(x, y, matrix, n, m));
+            res = max(res, 1 + pathRecur(x, y, mat, n, m));
         }
     }
 
-    return ans;
+    return res;
 }
 
-// Function to find the length of the longest
-// strictly increasing path in the matrix.
-int longIncPath(vector<vector<int>> &matrix, int n, int m)
+int longIncPath(vector<vector<int>> &mat)
 {
-    int ans = 0;
+    int n = mat.size();
+    if (n == 0 || mat[0].empty())
+        return 0;
+
+    int m = mat[0].size();
+    int res = 0;
 
     // Start a path from every cell.
     for (int i = 0; i < n; i++)
@@ -54,21 +57,18 @@ int longIncPath(vector<vector<int>> &matrix, int n, int m)
         {
             // Find the longest increasing path starting
             // from the current cell.
-            ans = max(ans, pathRecur(i, j, matrix, n, m));
+            res = max(res, pathRecur(i, j, mat, n, m));
         }
     }
 
-    return ans;
+    return res;
 }
 
 int main()
 {
-    vector<vector<int>> matrix = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    vector<vector<int>> mat = {{3, 4, 5}, {6, 2, 6}, {2, 2, 1}};
 
-    int n = matrix.size();
-    int m = matrix[0].size();
-
-    cout << longIncPath(matrix, n, m) << endl;
+    cout << longIncPath(mat) << endl;
 
     return 0;
 }
@@ -76,27 +76,27 @@ int main()
 
             Java
 
-    import java.util.*;
+    import java.util.ArrayList;
+import java.util.List;
 
-class GFG {
-
+public class GFG {
     // Function to check whether the cell is valid and
     // its value is greater than the previous cell.
-    static boolean validCell(int i, int j, int[][] matrix,
-                             int n, int m, int prev)
+    public static boolean validCell(int i, int j,
+                                    int[][] mat, int n,
+                                    int m, int prev)
     {
         return (i >= 0 && i < n && j >= 0 && j < m
-                && matrix[i][j] > prev);
+                && mat[i][j] > prev);
     }
 
     // Recursive function to find the longest increasing
     // path starting from the cell (i, j).
-    static int pathRecur(int i, int j, int[][] matrix,
-                         int n, int m)
+    public static int pathRecur(int i, int j, int[][] mat,
+                                int n, int m)
     {
-
         // Include the current cell in the path.
-        int ans = 1;
+        int res = 1;
 
         // Directions for moving down, up, right and left.
         int[][] dir
@@ -109,456 +109,61 @@ class GFG {
 
             // Move only if the next cell is valid and
             // has a greater value than the current cell.
-            if (validCell(x, y, matrix, n, m,
-                          matrix[i][j])) {
-
+            if (validCell(x, y, mat, n, m, mat[i][j])) {
                 // Find the longest path from the next cell.
-                ans = Math.max(
-                    ans, 1 + pathRecur(x, y, matrix, n, m));
+                res = Math.max(
+                    res, 1 + pathRecur(x, y, mat, n, m));
             }
         }
 
-        return ans;
+        return res;
     }
 
-    // Function to find the length of the longest
-    // strictly increasing path in the matrix.
-    static int longIncPath(int[][] matrix, int n, int m)
+    public static int longIncPath(int[][] mat)
     {
-        int ans = 0;
+        int n = mat.length;
+        if (n == 0 || mat[0].length == 0)
+            return 0;
+
+        int m = mat[0].length;
+        int res = 0;
 
         // Start a path from every cell.
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < m; j++) {
-
+                
                 // Find the longest increasing path starting
                 // from the current cell.
-                ans = Math.max(
-                    ans, pathRecur(i, j, matrix, n, m));
+                res = Math.max(res,
+                               pathRecur(i, j, mat, n, m));
             }
         }
 
-        return ans;
+        return res;
     }
 
     public static void main(String[] args)
     {
-        int[][] matrix
-            = { { 1, 2, 3 }, { 4, 5, 6 }, { 7, 8, 9 } };
+        int[][] mat
+            = { { 3, 4, 5 }, { 6, 2, 6 }, { 2, 2, 1 } };
 
-        int n = matrix.length;
-        int m = matrix[0].length;
-
-        System.out.println(longIncPath(matrix, n, m));
+        System.out.println(longIncPath(mat));
     }
 }
 
 
             Python
 
+    def validCell(i, j, mat, n, m, prev):
     # Function to check whether the cell is valid and
-# its value is greater than the previous cell.
-def validCell(i, j, matrix, n, m, prev):
-    return (i >= 0 and i < n and j >= 0 and j < m
-            and matrix[i][j] > prev)
+    # its value is greater than the previous cell.
+    return (i >= 0 and i < n and j >= 0 and j < m and mat[i][j] > prev)
 
 
-# Recursive function to find the longest increasing path
-# starting from the cell (i, j).
-def pathRecur(i, j, matrix, n, m):
-
-    # Include the current cell in the path.
-    ans = 1
-
-    # Directions for moving down, up, right and left.
-    dir = [[1, 0], [-1, 0], [0, 1], [0, -1]]
-
-    # Try moving in all four directions.
-    for d in dir:
-        x = i + d[0]
-        y = j + d[1]
-
-        # Move only if the next cell is valid and
-        # has a greater value than the current cell.
-        if validCell(x, y, matrix, n, m, matrix[i][j]):
-
-            # Find the longest path from the next cell.
-            ans = max(ans, 1 + pathRecur(x, y, matrix, n, m))
-
-    return ans
-
-
-# Function to find the length of the longest
-# strictly increasing path in the matrix.
-def longIncPath(matrix, n, m):
-    ans = 0
-
-    # Start a path from every cell.
-    for i in range(n):
-        for j in range(m):
-
-            # Find the longest increasing path starting
-            # from the current cell.
-            ans = max(ans, pathRecur(i, j, matrix, n, m))
-
-    return ans
-
-
-# Driver code
-if __name__ == "__main__":
-    matrix = [
-        [1, 2, 3],
-        [4, 5, 6],
-        [7, 8, 9]
-    ]
-
-    n = len(matrix)
-    m = len(matrix[0])
-
-    print(longIncPath(matrix, n, m))
-
-
-            C#
-
-    using System;
-
-class GFG {
-    
-    // Function to check whether the cell is valid and
-    // its value is greater than the previous cell.
-    static bool validCell(int i, int j, int[][] matrix,
-                          int n, int m, int prev)
-    {
-        return (i >= 0 && i < n && j >= 0 && j < m
-                && matrix[i][j] > prev);
-    }
-
-    // Recursive function to find the longest increasing
-    // path starting from the cell (i, j).
-    static int pathRecur(int i, int j, int[][] matrix,
-                         int n, int m)
-    {
-        // Include the current cell in the path.
-        int ans = 1;
-
-        // Directions for moving down, up, right and left.
-        int[][] dir
-            = { new int[] { 1, 0 }, new int[] { -1, 0 },
-                new int[] { 0, 1 }, new int[] { 0, -1 } };
-
-        // Try moving in all four directions.
-        for (int k = 0; k < 4; k++) {
-            int x = i + dir[k][0];
-            int y = j + dir[k][1];
-
-            // Move only if the next cell is valid and
-            // has a greater value than the current cell.
-            if (validCell(x, y, matrix, n, m,
-                          matrix[i][j])) {
-                // Find the longest path from the next cell.
-                ans = Math.Max(
-                    ans, 1 + pathRecur(x, y, matrix, n, m));
-            }
-        }
-
-        return ans;
-    }
-
-    // Function to find the length of the longest
-    // strictly increasing path in the matrix.
-    static int longIncPath(int[][] matrix, int n, int m)
-    {
-        int ans = 0;
-
-        // Start a path from every cell.
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < m; j++) {
-                // Find the longest increasing path starting
-                // from the current cell.
-                ans = Math.Max(
-                    ans, pathRecur(i, j, matrix, n, m));
-            }
-        }
-
-        return ans;
-    }
-
-    static void Main()
-    {
-        int[][] matrix = { new int[] { 1, 2, 3 },
-                           new int[] { 4, 5, 6 },
-                           new int[] { 7, 8, 9 } };
-
-        int n = matrix.Length;
-        int m = matrix[0].Length;
-
-        Console.WriteLine(longIncPath(matrix, n, m));
-    }
-}
-
-
-            JavaScript
-
-    // Function to check whether the cell is valid and
-// its value is greater than the previous cell.
-function validCell(i, j, matrix, n, m, prev)
-{
-    return (i >= 0 && i < n && j >= 0 && j < m
-            && matrix[i][j] > prev);
-}
-
-// Recursive function to find the longest increasing path
-// starting from the cell (i, j).
-function pathRecur(i, j, matrix, n, m)
-{
-    // Include the current cell in the path.
-    let ans = 1;
-
-    // Directions for moving down, up, right and left.
-    const dir =
-        [ [ 1, 0 ], [ -1, 0 ], [ 0, 1 ], [ 0, -1 ] ];
-
-    // Try moving in all four directions.
-    for (const d of dir) {
-        const x = i + d[0];
-        const y = j + d[1];
-
-        // Move only if the next cell is valid and
-        // has a greater value than the current cell.
-        if (validCell(x, y, matrix, n, m, matrix[i][j])) {
-
-            // Find the longest path from the next cell.
-            ans = Math.max(
-                ans, 1 + pathRecur(x, y, matrix, n, m));
-        }
-    }
-
-    return ans;
-}
-
-// Function to find the length of the longest
-// strictly increasing path in the matrix.
-function longIncPath(matrix, n, m)
-{
-    let ans = 0;
-
-    // Start a path from every cell.
-    for (let i = 0; i < n; i++) {
-        for (let j = 0; j < m; j++) {
-
-            // Find the longest increasing path starting
-            // from the current cell.
-            ans = Math.max(ans,
-                           pathRecur(i, j, matrix, n, m));
-        }
-    }
-
-    return ans;
-}
-
-// Driver code
-const matrix = [ [ 1, 2, 3 ], [ 4, 5, 6 ], [ 7, 8, 9 ] ];
-
-const n = matrix.length;
-const m = matrix[0].length;
-
-console.log(longIncPath(matrix, n, m));
-
-Output5
-[Expected Approach - 1] Using Memoization(DP) - O(m * n) Time and O(m * n) SpaceThe idea is to use the same recursive approach, but avoid solving the longest increasing path from the same cell multiple times. In the recursive solution, different paths can reach the same cell, causing repeated calculations. To fix this, we store the answer for every cell in a memo table and reuse it whenever that cell is visited again. Thus, each cell is solved only once.Create a memo table of size n × m and initialize it with -1.Start the recursive search from every cell of the matrix.For a cell, first check the memo table; if its answer is already stored, return it.Otherwise, check all four neighboring cells and move only to a valid cell with a greater value.Recursively find the longest path from each valid neighbor and take the maximum path length.Store the calculated answer in memo[i][j] and return the maximum path length.
-            C++
-
-    #include <bits/stdc++.h>
-using namespace std;
-
-// Function to check whether the cell is valid and
-// its value is greater than the previous cell.
-bool validCell(int i, int j, vector<vector<int>> &matrix, int n, int m, int prev)
-{
-    return (i >= 0 && i < n && j >= 0 && j < m && matrix[i][j] > prev);
-}
-
-// Recursive function to find the longest increasing path
-// starting from the cell (i, j).
-int pathRecur(int i, int j, vector<vector<int>> &matrix, int n, int m, vector<vector<int>> &memo)
-{
-    // If answer already exists in memo table.
-    if (memo[i][j] != -1)
-        return memo[i][j];
-
-    // Include the current cell in the path.
-    int ans = 1;
-
-    // Directions for moving down, up, right and left.
-    vector<vector<int>> dir = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-
-    // Try moving in all four directions.
-    for (auto d : dir)
-    {
-        int x = i + d[0];
-        int y = j + d[1];
-
-        // Move only if the next cell is valid and
-        // has a greater value than the current cell.
-        if (validCell(x, y, matrix, n, m, matrix[i][j]))
-        {
-            // Find the longest path from the next cell.
-            ans = max(ans, 1 + pathRecur(x, y, matrix, n, m, memo));
-        }
-    }
-
-    // Store the answer in memo table and return it.
-    return memo[i][j] = ans;
-}
-
-// Function to find the length of the longest
-// strictly increasing path in the matrix.
-int longIncPath(vector<vector<int>> &matrix, int n, int m)
-{
-    int ans = 0;
-
-    // Initialize memo table with -1.
-    vector<vector<int>> memo(n, vector<int>(m, -1));
-
-    // Start a path from every cell.
-    for (int i = 0; i < n; i++)
-    {
-        for (int j = 0; j < m; j++)
-        {
-            // Find the longest increasing path starting
-            // from the current cell.
-            ans = max(ans, pathRecur(i, j, matrix, n, m, memo));
-        }
-    }
-
-    return ans;
-}
-
-int main()
-{
-    vector<vector<int>> matrix = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
-
-    int n = matrix.size();
-    int m = matrix[0].size();
-
-    cout << longIncPath(matrix, n, m) << endl;
-
-    return 0;
-}
-
-
-            Java
-
-    import java.util.*;
-
-class GFG {
-
-    // Function to check whether the cell is valid and
-    // its value is greater than the previous cell.
-    static boolean validCell(int i, int j, int[][] matrix,
-                             int n, int m, int prev)
-    {
-        return (i >= 0 && i < n && j >= 0 && j < m
-                && matrix[i][j] > prev);
-    }
-
-    // Recursive function to find the longest increasing
-    // path starting from the cell (i, j).
-    static int pathRecur(int i, int j, int[][] matrix,
-                         int n, int m, int[][] memo)
-    {
-
-        // If answer already exists in memo table.
-        if (memo[i][j] != -1)
-            return memo[i][j];
-
-        // Include the current cell in the path.
-        int ans = 1;
-
-        // Directions for moving down, up, right and left.
-        int[][] dir
-            = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
-
-        // Try moving in all four directions.
-        for (int[] d : dir) {
-            int x = i + d[0];
-            int y = j + d[1];
-
-            // Move only if the next cell is valid and
-            // has a greater value than the current cell.
-            if (validCell(x, y, matrix, n, m,
-                          matrix[i][j])) {
-
-                // Find the longest path from the next cell.
-                ans = Math.max(ans,
-                               1
-                                   + pathRecur(x, y, matrix,
-                                               n, m, memo));
-            }
-        }
-
-        // Store the answer in memo table and return it.
-        return memo[i][j] = ans;
-    }
-
-    // Function to find the length of the longest
-    // strictly increasing path in the matrix.
-    static int longIncPath(int[][] matrix, int n, int m)
-    {
-        int ans = 0;
-
-        // Initialize memo table with -1.
-        int[][] memo = new int[n][m];
-
-        for (int i = 0; i < n; i++)
-            Arrays.fill(memo[i], -1);
-
-        // Start a path from every cell.
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < m; j++) {
-
-                // Find the longest increasing path starting
-                // from the current cell.
-                ans = Math.max(ans, pathRecur(i, j, matrix,
-                                              n, m, memo));
-            }
-        }
-
-        return ans;
-    }
-
-    public static void main(String[] args)
-    {
-        int[][] matrix
-            = { { 1, 2, 3 }, { 4, 5, 6 }, { 7, 8, 9 } };
-
-        int n = matrix.length;
-        int m = matrix[0].length;
-
-        System.out.println(longIncPath(matrix, n, m));
-    }
-}
-
-
-            Python
-
-    # Function to check whether the cell is valid and
-# its value is greater than the previous cell.
-def validCell(i, j, matrix, n, m, prev):
-    return (i >= 0 and i < n and j >= 0 and j < m
-            and matrix[i][j] > prev)
-
-
-# Recursive function to find the longest increasing path
-# starting from the cell (i, j).
-def pathRecur(i, j, matrix, n, m, memo):
-
-    # If answer already exists in memo table.
-    if memo[i][j] != -1:
-        return memo[i][j]
-
-    # Include the current cell in the path.
-    ans = 1
+def pathRecur(i, j, mat, n, m):
+    # Recursive function to find the longest increasing path
+    # starting from the cell (i, j).
+    res = 1
 
     # Directions for moving down, up, right and left.
     dir = [(1, 0), (-1, 0), (0, 1), (0, -1)]
@@ -570,45 +175,407 @@ def pathRecur(i, j, matrix, n, m, memo):
 
         # Move only if the next cell is valid and
         # has a greater value than the current cell.
-        if validCell(x, y, matrix, n, m, matrix[i][j]):
-
+        if validCell(x, y, mat, n, m, mat[i][j]):
             # Find the longest path from the next cell.
-            ans = max(ans, 1 + pathRecur(x, y, matrix, n, m, memo))
+            res = max(res, 1 + pathRecur(x, y, mat, n, m))
 
-    # Store the answer in memo table and return it.
-    memo[i][j] = ans
-    return memo[i][j]
+    return res
 
 
-# Function to find the length of the longest
-# strictly increasing path in the matrix.
-def longIncPath(matrix, n, m):
-    ans = 0
+def longIncPath(mat):
+    n = len(mat)
+    if n == 0 or len(mat[0]) == 0:
+        return 0
 
-    # Initialize memo table with -1.
-    memo = [[-1] * m for _ in range(n)]
+    m = len(mat[0])
+    res = 0
 
     # Start a path from every cell.
     for i in range(n):
         for j in range(m):
-
             # Find the longest increasing path starting
             # from the current cell.
-            ans = max(ans, pathRecur(i, j, matrix, n, m, memo))
+            res = max(res, pathRecur(i, j, mat, n, m))
 
-    return ans
+    return res
 
 
-# Driver Code
+if __name__ == '__main__':
+    mat = [[3, 4, 5], [6, 2, 6], [2, 2, 1]]
+
+    print(longIncPath(mat))
+
+
+            C#
+
+    using System;
+
+class GFG
+{
+    // Check whether the cell is valid and its value is greater
+    // than the previous cell.
+    public static bool ValidCell(int i, int j, int[][] mat,
+                                 int n, int m, int prev)
+    {
+        return i >= 0 && i < n && j >= 0 && j < m
+               && mat[i][j] > prev;
+    }
+
+    // Find the longest increasing path starting from (i, j).
+    public static int PathRecur(int i, int j, int[][] mat,
+                                int n, int m)
+    {
+        int res = 1;
+
+        // Down, up, right and left.
+        int[,] dir = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
+
+        for (int k = 0; k < 4; k++)
+        {
+            int x = i + dir[k, 0];
+            int y = j + dir[k, 1];
+
+            if (ValidCell(x, y, mat, n, m, mat[i][j]))
+            {
+                res = Math.Max(res, 1 + PathRecur(x, y, mat, n, m));
+            }
+        }
+
+        return res;
+    }
+
+    public static int longIncPath(int[][] mat)
+    {
+        int n = mat.Length;
+        int m = mat[0].Length;
+
+        if (n == 0 || m == 0)
+            return 0;
+
+        int res = 0;
+
+        // Start a path from every cell.
+        for (int i = 0; i < n; i++)
+        {
+            for (int j = 0; j < m; j++)
+            {
+                res = Math.Max(res, PathRecur(i, j, mat, n, m));
+            }
+        }
+
+        return res;
+    }
+
+    static void Main()
+    {
+        int[][] mat = new int[][]
+        {
+            new int[] { 3, 4, 5 },
+            new int[] { 6, 2, 6 },
+            new int[] { 2, 2, 1 }
+        };
+
+        Console.WriteLine(longIncPath(mat));
+    }
+}
+
+
+            JavaScript
+
+    function validCell(i, j, mat, n, m, prev)
+{
+    // Function to check whether the cell is valid and
+    // its value is greater than the previous cell.
+    return (i >= 0 && i < n && j >= 0 && j < m
+            && mat[i][j] > prev);
+}
+
+function pathRecur(i, j, mat, n, m)
+{
+    // Recursive function to find the longest increasing
+    // path starting from the cell (i, j).
+    let res = 1;
+
+    // Directions for moving down, up, right and left.
+    let dir = [ [ 1, 0 ], [ -1, 0 ], [ 0, 1 ], [ 0, -1 ] ];
+
+    // Try moving in all four directions.
+    for (let d of dir) {
+        let x = i + d[0];
+        let y = j + d[1];
+
+        // Move only if the next cell is valid and
+        // has a greater value than the current cell.
+        if (validCell(x, y, mat, n, m, mat[i][j])) {
+            // Find the longest path from the next cell.
+            res = Math.max(res,
+                           1 + pathRecur(x, y, mat, n, m));
+        }
+    }
+
+    return res;
+}
+
+function longIncPath(mat)
+{
+    let n = mat.length;
+    if (n == 0 || mat[0].length == 0)
+        return 0;
+
+    let m = mat[0].length;
+    let res = 0;
+
+    // Start a path from every cell.
+    for (let i = 0; i < n; i++) {
+        for (let j = 0; j < m; j++) {
+            // Find the longest increasing path starting
+            // from the current cell.
+            res = Math.max(res, pathRecur(i, j, mat, n, m));
+        }
+    }
+
+    return res;
+}
+
+// Driver Code
+let mat = [ [ 3, 4, 5 ], [ 6, 2, 6 ], [ 2, 2, 1 ] ];
+console.log(longIncPath(mat));
+
+Output4
+[Expected Approach] Memoization(DP) - O(m * n) Time and O(m * n) SpaceThe idea is to use the same recursive approach, but avoid solving the longest increasing path from the same cell multiple times. In the recursive solution, different paths can reach the same cell, causing repeated calculations. To fix this, we store the answer for every cell in a memo table and reuse it whenever that cell is visited again. Thus, each cell is solved only once.Working of Approach:Create a memo table of size n * m and initialize all entries with -1.Start the recursive search from every cell and check whether its answer is already stored in memo.If not, initialize the path length to 1 to include the current cell.Explore all four directions and recursively find the longest path through valid neighbors with greater values.Store the maximum path length in memo[i][j] and update the overall result with the maximum path found from every cell.
+            C++
+
+    #include <bits/stdc++.h>
+using namespace std;
+
+// Function to check whether the cell is valid and
+// its value is greater than the previous cell.
+bool validCell(int i, int j, vector<vector<int>> &mat, int n, int m, int prev)
+{
+    return (i >= 0 && i < n && j >= 0 && j < m && mat[i][j] > prev);
+}
+
+// Recursive function to find the longest increasing path
+// starting from the cell (i, j).
+int pathRecur(int i, int j, vector<vector<int>> &mat, int n, int m, vector<vector<int>> &memo)
+{
+
+    // If answer already exists in memo table.
+    if (memo[i][j] != -1)
+        return memo[i][j];
+
+    // Include the current cell in the path.
+    int res = 1;
+
+    // Directions for moving down, up, right and left.
+    vector<vector<int>> dir = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+
+    // Try moving in all four directions.
+    for (auto d : dir)
+    {
+        int x = i + d[0];
+        int y = j + d[1];
+
+        // Move only if the next cell is valid and
+        // has a greater value than the current cell.
+        if (validCell(x, y, mat, n, m, mat[i][j]))
+        {
+
+            // Find the longest path from the next cell.
+            res = max(res, 1 + pathRecur(x, y, mat, n, m, memo));
+        }
+    }
+
+    // Store the answer in memo table and return it.
+    return memo[i][j] = res;
+}
+
+// Function to find the longest increasing path.
+int longIncPath(vector<vector<int>> &mat)
+{
+    int n = mat.size();
+
+    if (n == 0 || mat[0].empty())
+        return 0;
+
+    int m = mat[0].size();
+    int res = 0;
+
+    // Initialize memo table with -1.
+    vector<vector<int>> memo(n, vector<int>(m, -1));
+
+    // Start a path from every cell.
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < m; j++)
+        {
+
+            // Find the longest increasing path starting
+            // from the current cell.
+            res = max(res, pathRecur(i, j, mat, n, m, memo));
+        }
+    }
+
+    return res;
+}
+
+int main()
+{
+    vector<vector<int>> mat = {{3, 4, 5}, {6, 2, 6}, {2, 2, 1}};
+
+    cout << longIncPath(mat) << endl;
+
+    return 0;
+}
+
+
+            Java
+
+    import java.util.Arrays;
+
+public class GFG {
+    // Function to check whether the cell is valid and
+    // its value is greater than the previous cell.
+    public static boolean validCell(int i, int j,
+                                    int[][] mat, int n,
+                                    int m, int prev)
+    {
+        return (i >= 0 && i < n && j >= 0 && j < m
+                && mat[i][j] > prev);
+    }
+
+    // Recursive function to find the longest increasing
+    // path starting from the cell (i, j).
+    public static int pathRecur(int i, int j, int[][] mat,
+                                int n, int m, int[][] memo)
+    {
+
+        // If answer already exists in memo table.
+        if (memo[i][j] != -1)
+            return memo[i][j];
+
+        // Include the current cell in the path.
+        int res = 1;
+
+        // Directions for moving down, up, right and left.
+        int[][] dir
+            = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
+
+        // Try moving in all four directions.
+        for (int[] d : dir) {
+            int x = i + d[0];
+            int y = j + d[1];
+
+            // Move only if the next cell is valid and
+            // has a greater value than the current cell.
+            if (validCell(x, y, mat, n, m, mat[i][j])) {
+
+                // Find the longest path from the next cell.
+                res = Math.max(
+                    res,
+                    1 + pathRecur(x, y, mat, n, m, memo));
+            }
+        }
+
+        // Store the answer in memo table and return it.
+        return memo[i][j] = res;
+    }
+
+    // Function to find the longest increasing path.
+    public static int longIncPath(int[][] mat)
+    {
+        int n = mat.length;
+
+        if (n == 0 || mat[0].length == 0)
+            return 0;
+
+        int m = mat[0].length;
+        int res = 0;
+
+        // Initialize memo table with -1.
+        int[][] memo = new int[n][m];
+        for (int[] row : memo) {
+            Arrays.fill(row, -1);
+        }
+
+        // Start a path from every cell.
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+
+                // Find the longest increasing path starting
+                // from the current cell.
+                res = Math.max(
+                    res, pathRecur(i, j, mat, n, m, memo));
+            }
+        }
+
+        return res;
+    }
+
+    public static void main(String[] args)
+    {
+        int[][] mat
+            = { { 3, 4, 5 }, { 6, 2, 6 }, { 2, 2, 1 } };
+        System.out.println(longIncPath(mat));
+    }
+}
+
+
+            Python
+
+    def validCell(i, j, mat, n, m, prev):
+    # Check whether the cell is valid and has a greater value.
+    return i >= 0 and i < n and j >= 0 and j < m and mat[i][j] > prev
+
+
+def pathRecur(i, j, mat, n, m, memo):
+    # If the answer already exists in the memo table.
+    if memo[i][j] != -1:
+        return memo[i][j]
+
+    # Include the current cell in the path.
+    res = 1
+
+    # Directions for moving down, up, right and left.
+    directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+
+    # Try moving in all four directions.
+    for d in directions:
+        x = i + d[0]
+        y = j + d[1]
+
+        # Move only to a valid cell with a greater value.
+        if validCell(x, y, mat, n, m, mat[i][j]):
+            res = max(res, 1 + pathRecur(x, y, mat, n, m, memo))
+
+    # Store and return the answer.
+    memo[i][j] = res
+    return res
+
+
+def longIncPath(mat):
+    n = len(mat)
+
+    if n == 0 or len(mat[0]) == 0:
+        return 0
+
+    m = len(mat[0])
+    res = 0
+
+    # Initialize the memo table with -1.
+    memo = [[-1 for _ in range(m)] for _ in range(n)]
+
+    # Start a path from every cell.
+    for i in range(n):
+        for j in range(m):
+            res = max(res, pathRecur(i, j, mat, n, m, memo))
+
+    return res
+
+
 if __name__ == "__main__":
-    matrix = [[1, 2, 3],
-              [4, 5, 6],
-              [7, 8, 9]]
-
-    n = len(matrix)
-    m = len(matrix[0])
-
-    print(longIncPath(matrix, n, m))
+    mat = [[3, 4, 5], [6, 2, 6], [2, 2, 1]]
+    print(longIncPath(mat))
 
 
             C#
@@ -616,27 +583,28 @@ if __name__ == "__main__":
     using System;
 
 class GFG {
-    
+
     // Function to check whether the cell is valid and
     // its value is greater than the previous cell.
-    static bool validCell(int i, int j, int[][] matrix,
-                          int n, int m, int prev)
+    public bool validCell(int i, int j, int[][] mat, int n,
+                          int m, int prev)
     {
-        return (i >= 0 && i < n && j >= 0 && j < m
-                && matrix[i][j] > prev);
+        return i >= 0 && i < n && j >= 0 && j < m
+            && mat[i][j] > prev;
     }
 
     // Recursive function to find the longest increasing
     // path starting from the cell (i, j).
-    static int pathRecur(int i, int j, int[][] matrix,
-                         int n, int m, int[][] memo)
+    public int pathRecur(int i, int j, int[][] mat, int n,
+                         int m, int[][] memo)
     {
+
         // If answer already exists in memo table.
         if (memo[i][j] != -1)
             return memo[i][j];
 
         // Include the current cell in the path.
-        int ans = 1;
+        int res = 1;
 
         // Directions for moving down, up, right and left.
         int[][] dir
@@ -651,117 +619,118 @@ class GFG {
 
             // Move only if the next cell is valid and
             // has a greater value than the current cell.
-            if (validCell(x, y, matrix, n, m,
-                          matrix[i][j])) {
+            if (validCell(x, y, mat, n, m, mat[i][j])) {
+
                 // Find the longest path from the next cell.
-                ans = Math.Max(ans,
-                               1
-                                   + pathRecur(x, y, matrix,
-                                               n, m, memo));
+                res = Math.Max(
+                    res,
+                    1 + pathRecur(x, y, mat, n, m, memo));
             }
         }
 
         // Store the answer in memo table and return it.
-        memo[i][j] = ans;
-        return memo[i][j];
+        return memo[i][j] = res;
     }
 
-    // Function to find the length of the longest
-    // strictly increasing path in the matrix.
-    static int longIncPath(int[][] matrix, int n, int m)
+    // Function to find the longest increasing path.
+    public int longIncPath(int[][] mat)
     {
-        int ans = 0;
+        int n = mat.Length;
+
+        if (n == 0 || mat[0].Length == 0)
+            return 0;
+
+        int m = mat[0].Length;
+        int res = 0;
 
         // Initialize memo table with -1.
         int[][] memo = new int[n][];
-
         for (int i = 0; i < n; i++) {
             memo[i] = new int[m];
-
-            for (int j = 0; j < m; j++)
-                memo[i][j] = -1;
+            Array.Fill(memo[i], -1);
         }
 
         // Start a path from every cell.
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < m; j++) {
+
                 // Find the longest increasing path starting
                 // from the current cell.
-                ans = Math.Max(ans, pathRecur(i, j, matrix,
-                                              n, m, memo));
+                res = Math.Max(
+                    res, pathRecur(i, j, mat, n, m, memo));
             }
         }
 
-        return ans;
+        return res;
     }
 
-    public static void Main()
+    static void Main()
     {
-        int[][] matrix = { new int[] { 1, 2, 3 },
-                           new int[] { 4, 5, 6 },
-                           new int[] { 7, 8, 9 } };
+        int[][] mat = { new int[] { 3, 4, 5 },
+                        new int[] { 6, 2, 6 },
+                        new int[] { 2, 2, 1 } };
 
-        int n = matrix.Length;
-        int m = matrix[0].Length;
-
-        Console.WriteLine(longIncPath(matrix, n, m));
+        GFG ob = new GFG();
+        Console.WriteLine(ob.longIncPath(mat));
     }
 }
 
 
             JavaScript
 
-    // Function to check whether the cell is valid and
-// its value is greater than the previous cell.
-function validCell(i, j, matrix, n, m, prev)
+    function validCell(i, j, mat, n, m, prev)
 {
+    // Function to check whether the cell is valid and
+    // its value is greater than the previous cell.
     return (i >= 0 && i < n && j >= 0 && j < m
-            && matrix[i][j] > prev);
+            && mat[i][j] > prev);
 }
 
-// Recursive function to find the longest increasing path
-// starting from the cell (i, j).
-function pathRecur(i, j, matrix, n, m, memo)
+function pathRecur(i, j, mat, n, m, memo)
 {
+
     // If answer already exists in memo table.
-    if (memo[i][j] !== -1)
+    if (memo[i][j] != -1)
         return memo[i][j];
 
     // Include the current cell in the path.
-    let ans = 1;
+    let res = 1;
 
     // Directions for moving down, up, right and left.
-    let dir = [ [ 1, 0 ], [ -1, 0 ], [ 0, 1 ], [ 0, -1 ] ];
+    const dir =
+        [ [ 1, 0 ], [ -1, 0 ], [ 0, 1 ], [ 0, -1 ] ];
 
     // Try moving in all four directions.
-    for (let d of dir) {
-        let x = i + d[0];
-        let y = j + d[1];
+    for (const d of dir) {
+        const x = i + d[0];
+        const y = j + d[1];
 
         // Move only if the next cell is valid and
         // has a greater value than the current cell.
-        if (validCell(x, y, matrix, n, m, matrix[i][j])) {
+        if (validCell(x, y, mat, n, m, mat[i][j])) {
 
             // Find the longest path from the next cell.
-            ans = Math.max(
-                ans,
-                1 + pathRecur(x, y, matrix, n, m, memo));
+            res = Math.max(
+                res, 1 + pathRecur(x, y, mat, n, m, memo));
         }
     }
 
     // Store the answer in memo table and return it.
-    memo[i][j] = ans;
-    return memo[i][j];
+    return memo[i][j] = res;
 }
 
-// Function to find the length of the longest
-// strictly increasing path in the matrix.
-function longIncPath(matrix, n, m)
+function longIncPath(mat)
 {
-    let ans = 0;
+    const n = mat.length;
+
+    if (n == 0 || mat[0].length == 0)
+        return 0;
+
+    const m = mat[0].length;
+    let res = 0;
 
     // Initialize memo table with -1.
-    let memo
+    const memo
         = Array.from({length : n}, () => Array(m).fill(-1));
 
     // Start a path from every cell.
@@ -770,32 +739,34 @@ function longIncPath(matrix, n, m)
 
             // Find the longest increasing path starting
             // from the current cell.
-            ans = Math.max(
-                ans, pathRecur(i, j, matrix, n, m, memo));
+            res = Math.max(
+                res, pathRecur(i, j, mat, n, m, memo));
         }
     }
 
-    return ans;
+    return res;
 }
 
 // Driver Code
-let matrix = [ [ 1, 2, 3 ], [ 4, 5, 6 ], [ 7, 8, 9 ] ];
+const mat = [ [ 3, 4, 5 ], [ 6, 2, 6 ], [ 2, 2, 1 ] ];
+console.log(longIncPath(mat));
 
-let n = matrix.length;
-let m = matrix[0].length;
-
-console.log(longIncPath(matrix, n, m));
-
-Output5
-[Expected Approach - 2] Using Kahn's algorithm - O(m * n) Time and O(m * n) SpaceEach cell in the matrix is treated as a node, and there is a directed edge from a cell to its neighboring cell if the neighbor has a greater value. Since every edge goes from a smaller value to a greater value, the graph is a DAG. Thus, the problem can be viewed as finding the longest path in a DAG using topological sorting. We use Kahn's algorithm, where cells with no smaller neighbors are processed first, and each BFS level represents one step in the increasing path.Treat every matrix cell as a node and consider an edge from a smaller cell to a greater neighboring cell.Calculate the in-degree of each cell by counting its smaller neighboring cells.Add all cells with in-degree 0 to the queue as starting points.Process the queue level by level using BFS.For every cell, visit its greater neighbors and decrease their in-degree.Add a neighbor to the queue when its in-degree becomes 0 and count the BFS levels.Return the total number of BFS levels as the length of the longest increasing path.
+Output4
+[Alternate Approach] Kahn's algorithm - O(m * n) Time and O(m * n) SpaceEach cell in the matrix is treated as a node, and there is a directed edge from a cell to its neighboring cell if the neighbor has a greater value. Since every edge goes from a smaller value to a greater value, the graph is a DAG. Thus, the problem can be viewed as finding the longest path in a DAG using topological sorting. We use Kahn's algorithm, where cells with no smaller neighbors are processed first, and each BFS level represents one step in the increasing path.Working of Approach:Treat every matrix cell as a node and consider an edge from a smaller cell to a greater neighboring cell.Calculate the degree of each cell by counting its smaller neighboring cells.Add all cells with degree 0 to the queue as starting points.Process the queue level by level using BFS.For every cell, visit its greater neighbors and decrease their degree.Add a neighbor to the queue when its degree becomes 0 and count the BFS levels.Return the total number of BFS levels as the length of the longest increasing path.
             C++
 
     #include <bits/stdc++.h>
 using namespace std;
 
-// Function to find the longest increasing path in a matrix
-int longIncPath(vector<vector<int>> &matrix, int n, int m)
+int longIncPath(vector<vector<int>> &mat)
 {
+    int n = mat.size();
+
+    if (n == 0 || mat[0].empty())
+        return 0;
+
+    int m = mat[0].size();
+
     // Directions for moving right, down, left and up.
     vector<pair<int, int>> dir = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
 
@@ -813,9 +784,8 @@ int longIncPath(vector<vector<int>> &matrix, int n, int m)
                 int x = i + d.first;
                 int y = j + d.second;
 
-                // Count the neighboring cells having
-                // a smaller value than the current cell.
-                if (x >= 0 && x < n && y >= 0 && y < m && matrix[x][y] < matrix[i][j])
+                // Count neighboring cells with smaller values.
+                if (x >= 0 && x < n && y >= 0 && y < m && mat[x][y] < mat[i][j])
                 {
                     degree[i][j]++;
                 }
@@ -824,7 +794,6 @@ int longIncPath(vector<vector<int>> &matrix, int n, int m)
     }
 
     // Add cells with no smaller neighbor to the queue.
-    // These cells can be starting points of increasing paths.
     queue<pair<int, int>> q;
 
     for (int i = 0; i < n; i++)
@@ -843,7 +812,7 @@ int longIncPath(vector<vector<int>> &matrix, int n, int m)
     // Process the matrix level by level using BFS.
     while (!q.empty())
     {
-        // Each BFS level represents one cell in the path.
+        // Each BFS level represents one step in the path.
         pathLength++;
 
         int levelSize = q.size();
@@ -860,16 +829,14 @@ int longIncPath(vector<vector<int>> &matrix, int n, int m)
                 int x = i + d.first;
                 int y = j + d.second;
 
-                // Move only to a valid neighboring cell
-                // having a greater value.
-                if (x >= 0 && x < n && y >= 0 && y < m && matrix[x][y] > matrix[i][j])
+                // Move only to a valid neighbor with a greater value.
+                if (x >= 0 && x < n && y >= 0 && y < m && mat[x][y] > mat[i][j])
                 {
-                    // Remove the current cell as a smaller
-                    // neighbor of the next cell.
+
+                    // Remove the current cell as a smaller neighbor.
                     degree[x][y]--;
 
-                    // If all smaller neighbors are processed,
-                    // the cell is ready to be added to the queue.
+                    // Add the cell when all smaller neighbors are processed.
                     if (degree[x][y] == 0)
                     {
                         q.push({x, y});
@@ -879,17 +846,15 @@ int longIncPath(vector<vector<int>> &matrix, int n, int m)
         }
     }
 
-    // Number of BFS levels is the longest path length.
+    // Return the number of BFS levels.
     return pathLength;
 }
 
 int main()
 {
-    vector<vector<int>> matrix = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
-    int n = matrix.size();
-    int m = matrix[0].size();
+    vector<vector<int>> mat = {{3, 4, 5}, {6, 2, 6}, {2, 2, 1}};
 
-    cout << longIncPath(matrix, n, m) << endl;
+    cout << longIncPath(mat) << endl;
 
     return 0;
 }
@@ -899,43 +864,29 @@ int main()
 
     import java.util.*;
 
-class GFG {
-
-    // Function to find the longest increasing path in a
-    // matrix
-    static int longIncPath(int[][] matrix, int n, int m)
+public class GFG {
+    static int longIncPath(int[][] mat)
     {
-        // Directions for moving right, down, left and up.
+        int n = mat.length;
+        if (n == 0 || mat[0].length == 0)
+            return 0;
+        int m = mat[0].length;
         int[][] dir
             = { { 0, 1 }, { 1, 0 }, { 0, -1 }, { -1, 0 } };
-
-        // degree[i][j] stores the number of smaller
-        // neighboring cells for cell (i, j).
         int[][] degree = new int[n][m];
-
-        // Calculate the degree of every cell.
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < m; j++) {
                 for (int[] d : dir) {
                     int x = i + d[0];
                     int y = j + d[1];
-
-                    // Count the neighboring cells having
-                    // a smaller value than the current
-                    // cell.
                     if (x >= 0 && x < n && y >= 0 && y < m
-                        && matrix[x][y] < matrix[i][j]) {
+                        && mat[x][y] < mat[i][j]) {
                         degree[i][j]++;
                     }
                 }
             }
         }
-
-        // Add cells with no smaller neighbor to the queue.
-        // These cells can be starting points of increasing
-        // paths.
         Queue<int[]> q = new LinkedList<>();
-
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < m; j++) {
                 if (degree[i][j] == 0) {
@@ -943,39 +894,20 @@ class GFG {
                 }
             }
         }
-
         int pathLength = 0;
-
-        // Process the matrix level by level using BFS.
         while (!q.isEmpty()) {
-            // Each BFS level represents one cell in the
-            // path.
             pathLength++;
-
             int levelSize = q.size();
-
             for (int k = 0; k < levelSize; k++) {
                 int[] cell = q.poll();
                 int i = cell[0];
                 int j = cell[1];
-
-                // Try moving to all four neighboring cells.
                 for (int[] d : dir) {
                     int x = i + d[0];
                     int y = j + d[1];
-
-                    // Move only to a valid neighboring cell
-                    // having a greater value.
                     if (x >= 0 && x < n && y >= 0 && y < m
-                        && matrix[x][y] > matrix[i][j]) {
-                        // Remove the current cell as a
-                        // smaller neighbor of the next
-                        // cell.
+                        && mat[x][y] > mat[i][j]) {
                         degree[x][y]--;
-
-                        // If all smaller neighbors are
-                        // processed, the cell is ready to
-                        // be added to the queue.
                         if (degree[x][y] == 0) {
                             q.add(new int[] { x, y });
                         }
@@ -983,20 +915,13 @@ class GFG {
                 }
             }
         }
-
-        // Number of BFS levels is the longest path length.
         return pathLength;
     }
-
     public static void main(String[] args)
     {
-        int[][] matrix
-            = { { 1, 2, 3 }, { 4, 5, 6 }, { 7, 8, 9 } };
-
-        int n = matrix.length;
-        int m = matrix[0].length;
-
-        System.out.println(longIncPath(matrix, n, m));
+        int[][] mat
+            = { { 3, 4, 5 }, { 6, 2, 6 }, { 2, 2, 1 } };
+        System.out.println(longIncPath(mat));
     }
 }
 
@@ -1005,86 +930,43 @@ class GFG {
 
     from collections import deque
 
-# Function to find the longest increasing path in a matrix
-def longIncPath(matrix, n, m):
-
-    # Directions for moving right, down, left and up.
+def longIncPath(mat):
+    n = len(mat)
+    if n == 0 or len(mat[0]) == 0:
+        return 0
+    m = len(mat[0])
     dir = [(0, 1), (1, 0), (0, -1), (-1, 0)]
-
-    # degree[i][j] stores the number of smaller
-    # neighboring cells for cell (i, j).
     degree = [[0] * m for _ in range(n)]
-
-    # Calculate the degree of every cell.
     for i in range(n):
         for j in range(m):
             for d in dir:
                 x = i + d[0]
                 y = j + d[1]
-
-                # Count the neighboring cells having
-                # a smaller value than the current cell.
-                if (0 <= x < n and 0 <= y < m
-                        and matrix[x][y] < matrix[i][j]):
+                if 0 <= x < n and 0 <= y < m and mat[x][y] < mat[i][j]:
                     degree[i][j] += 1
-
-    # Add cells with no smaller neighbor to the queue.
-    # These cells can be starting points of increasing paths.
     q = deque()
-
     for i in range(n):
         for j in range(m):
             if degree[i][j] == 0:
                 q.append((i, j))
-
     pathLength = 0
-
-    # Process the matrix level by level using BFS.
     while q:
-
-        # Each BFS level represents one cell in the path.
         pathLength += 1
-
         levelSize = len(q)
-
         for _ in range(levelSize):
             i, j = q.popleft()
-
-            # Try moving to all four neighboring cells.
             for d in dir:
                 x = i + d[0]
                 y = j + d[1]
-
-                # Move only to a valid neighboring cell
-                # having a greater value.
-                if (0 <= x < n and 0 <= y < m
-                        and matrix[x][y] > matrix[i][j]):
-
-                    # Remove the current cell as a smaller
-                    # neighbor of the next cell.
+                if 0 <= x < n and 0 <= y < m and mat[x][y] > mat[i][j]:
                     degree[x][y] -= 1
-
-                    # If all smaller neighbors are processed,
-                    # the cell is ready to be added to the queue.
                     if degree[x][y] == 0:
                         q.append((x, y))
-
-    # Number of BFS levels is the longest path length.
     return pathLength
 
-
-# Driver Code
-if __name__ == "__main__":
-    matrix = [
-        [1, 2, 3],
-        [4, 5, 6],
-        [7, 8, 9]
-    ]
-
-    n = len(matrix)
-    m = len(matrix[0])
-
-    print(longIncPath(matrix, n, m))
+if __name__ == '__main__':
+    mat = [[3, 4, 5], [6, 2, 6], [2, 2, 1]]
+    print(longIncPath(mat))
 
 
             C#
@@ -1093,11 +975,18 @@ if __name__ == "__main__":
 using System.Collections.Generic;
 
 class GFG {
-    
+
     // Function to find the longest increasing path in a
-    // matrix
-    static int longIncPath(int[][] matrix, int n, int m)
+    // matrix.
+    public int longIncPath(int[][] mat)
     {
+        int n = mat.Length;
+
+        if (n == 0 || mat[0].Length == 0)
+            return 0;
+
+        int m = mat[0].Length;
+
         // Directions for moving right, down, left and up.
         int[][] dir
             = { new int[] { 0, 1 }, new int[] { 1, 0 },
@@ -1106,7 +995,6 @@ class GFG {
         // degree[i][j] stores the number of smaller
         // neighboring cells for cell (i, j).
         int[][] degree = new int[n][];
-
         for (int i = 0; i < n; i++)
             degree[i] = new int[m];
 
@@ -1118,11 +1006,10 @@ class GFG {
                     int x = i + d[0];
                     int y = j + d[1];
 
-                    // Count the neighboring cells having
-                    // a smaller value than the current
-                    // cell.
+                    // Count neighboring cells with smaller
+                    // values.
                     if (x >= 0 && x < n && y >= 0 && y < m
-                        && matrix[x][y] < matrix[i][j]) {
+                        && mat[x][y] < mat[i][j]) {
                         degree[i][j]++;
                     }
                 }
@@ -1130,8 +1017,6 @@ class GFG {
         }
 
         // Add cells with no smaller neighbor to the queue.
-        // These cells can be starting points of increasing
-        // paths.
         Queue<int[]> q = new Queue<int[]>();
 
         for (int i = 0; i < n; i++) {
@@ -1146,7 +1031,7 @@ class GFG {
 
         // Process the matrix level by level using BFS.
         while (q.Count > 0) {
-            // Each BFS level represents one cell in the
+            // Each BFS level represents one step in the
             // path.
             pathLength++;
 
@@ -1163,18 +1048,17 @@ class GFG {
                     int x = i + d[0];
                     int y = j + d[1];
 
-                    // Move only to a valid neighboring cell
-                    // having a greater value.
+                    // Move only to a valid neighbor with a
+                    // greater value.
                     if (x >= 0 && x < n && y >= 0 && y < m
-                        && matrix[x][y] > matrix[i][j]) {
+                        && mat[x][y] > mat[i][j]) {
+
                         // Remove the current cell as a
-                        // smaller neighbor of the next
-                        // cell.
+                        // smaller neighbor.
                         degree[x][y]--;
 
-                        // If all smaller neighbors are
-                        // processed, the cell is ready to
-                        // be added to the queue.
+                        // Add the cell when all smaller
+                        // neighbors are processed.
                         if (degree[x][y] == 0) {
                             q.Enqueue(new int[] { x, y });
                         }
@@ -1183,59 +1067,46 @@ class GFG {
             }
         }
 
-        // Number of BFS levels is the longest path length.
+        // Return the number of BFS levels.
         return pathLength;
     }
 
-    public static void Main()
+    static void Main()
     {
-        int[][] matrix = { new int[] { 1, 2, 3 },
-                           new int[] { 4, 5, 6 },
-                           new int[] { 7, 8, 9 } };
+        int[][] mat = { new int[] { 3, 4, 5 },
+                        new int[] { 6, 2, 6 },
+                        new int[] { 2, 2, 1 } };
 
-        int n = matrix.Length;
-        int m = matrix[0].Length;
-
-        Console.WriteLine(longIncPath(matrix, n, m));
+        GFG ob = new GFG();
+        Console.WriteLine(ob.longIncPath(mat));
     }
 }
 
 
             JavaScript
 
-    // Function to find the longest increasing path in a matrix
-function longIncPath(matrix, n, m)
+    function longIncPath(mat)
 {
-    // Directions for moving right, down, left and up.
+    let n = mat.length;
+    if (n === 0 || mat[0].length === 0)
+        return 0;
+    let m = mat[0].length;
     let dir = [ [ 0, 1 ], [ 1, 0 ], [ 0, -1 ], [ -1, 0 ] ];
-
-    // degree[i][j] stores the number of smaller
-    // neighboring cells for cell (i, j).
     let degree
         = Array.from({length : n}, () => Array(m).fill(0));
-
-    // Calculate the degree of every cell.
     for (let i = 0; i < n; i++) {
         for (let j = 0; j < m; j++) {
             for (let d of dir) {
                 let x = i + d[0];
                 let y = j + d[1];
-
-                // Count the neighboring cells having
-                // a smaller value than the current cell.
                 if (x >= 0 && x < n && y >= 0 && y < m
-                    && matrix[x][y] < matrix[i][j]) {
+                    && mat[x][y] < mat[i][j]) {
                     degree[i][j]++;
                 }
             }
         }
     }
-
-    // Add cells with no smaller neighbor to the queue.
-    // These cells can be starting points of increasing
-    // paths.
     let q = [];
-
     for (let i = 0; i < n; i++) {
         for (let j = 0; j < m; j++) {
             if (degree[i][j] === 0) {
@@ -1243,38 +1114,18 @@ function longIncPath(matrix, n, m)
             }
         }
     }
-
-    let front = 0;
     let pathLength = 0;
-
-    // Process the matrix level by level using BFS.
-    while (front < q.length) {
-
-        // Each BFS level represents one cell in the path.
+    while (q.length > 0) {
         pathLength++;
-
-        let levelSize = q.length - front;
-
+        let levelSize = q.length;
         for (let k = 0; k < levelSize; k++) {
-            let [i, j] = q[front++];
-
-            // Try moving to all four neighboring cells.
+            let [i, j] = q.shift();
             for (let d of dir) {
                 let x = i + d[0];
                 let y = j + d[1];
-
-                // Move only to a valid neighboring cell
-                // having a greater value.
                 if (x >= 0 && x < n && y >= 0 && y < m
-                    && matrix[x][y] > matrix[i][j]) {
-
-                    // Remove the current cell as a smaller
-                    // neighbor of the next cell.
+                    && mat[x][y] > mat[i][j]) {
                     degree[x][y]--;
-
-                    // If all smaller neighbors are
-                    // processed, the cell is ready to be
-                    // added to the queue.
                     if (degree[x][y] === 0) {
                         q.push([ x, y ]);
                     }
@@ -1282,17 +1133,11 @@ function longIncPath(matrix, n, m)
             }
         }
     }
-
-    // Number of BFS levels is the longest path length.
     return pathLength;
 }
 
 // Driver Code
-let matrix = [ [ 1, 2, 3 ], [ 4, 5, 6 ], [ 7, 8, 9 ] ];
+let mat = [ [ 3, 4, 5 ], [ 6, 2, 6 ], [ 2, 2, 1 ] ];
+console.log(longIncPath(mat));
 
-let n = matrix.length;
-let m = matrix[0].length;
-
-console.log(longIncPath(matrix, n, m));
-
-Output5
+Output4
