@@ -1,6 +1,6 @@
 # Stock Buy and Sell – Max 2 Transactions Allowed - GeeksforGeeks
 
-Given an array prices[], where prices[i] represents the price of a stock on the i-th day, find the maximum profit that can be earned by performing at most two transactions.Each transaction consists of one buy and one sell operation, and a new transaction can begin only after the previous one is completed (i.e., you cannot hold more than one stock at a time).Examples: Input: prices[] = [10, 22, 5, 75, 65, 80]Output: 87Explanation: Buy at 10, sell at 22, profit = 22 - 10 = 12Buy at 5 and sell at 80, total profit = 12 + (80 - 5) = 87Input:  prices[] = [100, 30, 15, 10, 8, 25, 80]Output: 72Explanation: Only one transaction needed here. Buy at price 8 and sell at 80.Input:  prices[] = [90, 80, 70, 60, 50]Output: 0Explanation: Not possible to earn.Try It YourselfTable of Content[Naive Approach] Using Brute Force - O(n^2) Time and O(1) Space[Better Approach 1] Using Postfix Profit Array -  O(n) Time and O(n) Space[Better Approach 2] Using Top Down Dp - O(n) Time and O(n) Space[Expected Approach 1] Bottom Up Dp with Space Optimization  - O(n) Time and O(1) Space[Expected Approach 2] Further Space Optimization - O(n) Time and O(1) Space[Naive Approach] Using Brute Force - O(n2) Time and O(1) SpaceWe can use the concept of maximum profit from one transaction to solve this for two transactions. For each day i, we assume the first transaction ends on or before i, and the second transaction starts after i.The profit from the first transaction can be computed by tracking the minimum price so far and finding the maximum difference.The profit from the second transaction can then be calculated by applying the same logic on the remaining days (from i + 1 onward).By combining these two profits for every possible split point i, we get the maximum achievable profit from at most two transactions.
+Given an array prices[], where prices[i] represents the price of a stock on the i-th day, find the maximum profit that can be earned by performing at most two transactions.Each transaction consists of one buy and one sell operation, and a new transaction can begin only after the previous one is completed (i.e., you cannot hold more than one stock at a time).Examples: Input: prices[] = [10, 22, 5, 75, 65, 80]Output: 87Explanation: Buy at 10, sell at 22, profit = 22 - 10 = 12Buy at 5 and sell at 80, total profit = 12 + (80 - 5) = 87Input:  prices[] = [100, 30, 15, 10, 8, 25, 80]Output: 72Explanation: Only one transaction needed here. Buy at price 8 and sell at 80.Input:  prices[] = [90, 80, 70, 60, 50]Output: 0Explanation: Not possible to earn.Try It YourselfTable of Content[Naive Approach] Brute Force - O(n^2) Time and O(1) Space[Better Approach 1] Postfix Profit Array -  O(n) Time and O(n) Space[Better Approach 2] Top Down Dp - O(n) Time and O(n) Space[Expected Approach 1] Bottom Up Dp with Space Optimization - O(n) Time and O(1) Space[Expected Approach 2] Further Space Optimization - O(n) Time and O(1) Space[Naive Approach] Brute Force - O(n^2) Time and O(1) SpaceWe can use the concept of maximum profit from one transaction to solve this for two transactions. For each day i, we assume the first transaction ends on or before i, and the second transaction starts after i.The profit from the first transaction can be computed by tracking the minimum price so far and finding the maximum difference.The profit from the second transaction can then be calculated by applying the same logic on the remaining days (from i + 1 onward).By combining these two profits for every possible split point i, we get the maximum achievable profit from at most two transactions.
             C++
 
     //Driver Code Starts
@@ -64,6 +64,10 @@ class GFG {
     // Function to find maximum profit 
     // with one transaction starting from index idx
     static int maxProfOne(int[] prices, int idx) {
+        if (idx >= prices.length - 1) {
+            return 0;
+        }
+
         int minSoFar = prices[idx], res = 0;
 
         for (int i = idx + 1; i < prices.length; i++) {
@@ -77,30 +81,34 @@ class GFG {
     // with at most two transactions
     static int maxProfit(int[] prices) {
         int n = prices.length;
+
+        if (n < 2) {
+            return 0;
+        }
+
         int minSoFar = prices[0], res = 0;
 
         for (int i = 1; i < n; i++) {
             if (prices[i] > minSoFar) {
-                
+
                 // Profit from first transaction + best profit
                 // from remaining days
-                int curr = prices[i] - minSoFar + maxProfOne(prices, i+1);
+
+//Driver Code Starts
+                int curr = prices[i] - minSoFar + maxProfOne(prices, i + 1);
                 res = Math.max(res, curr);
-            } else {
-                minSoFar = Math.min(minSoFar, prices[i]);
             }
+
+            minSoFar = Math.min(minSoFar, prices[i]);
         }
         return res;
     }
 
-
-//Driver Code Starts
     public static void main(String[] args) {
         int[] prices = {10, 22, 5, 75, 65, 80};
         System.out.println(maxProfit(prices));
     }
 }
-
 //Driver Code Ends
 
 
@@ -109,6 +117,9 @@ class GFG {
     # Function to find maximum profit 
 # with one transaction starting from index idx
 def maxProfOne(prices, idx):
+    if idx >= len(prices) - 1:
+        return 0
+
     minSoFar = prices[idx]
     res = 0
 
@@ -122,6 +133,10 @@ def maxProfOne(prices, idx):
 # with at most two transactions
 def maxProfit(prices):
     n = len(prices)
+
+    if n < 2:
+        return 0
+
     minSoFar = prices[0]
     res = 0
 
@@ -129,20 +144,20 @@ def maxProfit(prices):
         if prices[i] > minSoFar:
 
             # Profit from first transaction + best profit 
+
             # from remaining days
-            curr = prices[i] - minSoFar + maxProfOne(prices, i+1)
+#Driver Code Starts
+            curr = prices[i] - minSoFar + maxProfOne(prices, i + 1)
             res = max(res, curr)
-        else:
-            minSoFar = min(minSoFar, prices[i])
+
+        minSoFar = min(minSoFar, prices[i])
+
     return res
 
 
-
-#Driver Code Starts
 if __name__ == "__main__":
     prices = [10, 22, 5, 75, 65, 80]
     print(maxProfit(prices))
-
 #Driver Code Ends
 
 
@@ -158,6 +173,9 @@ class GFG {
     // Function to find maximum profit 
     // with one transaction starting from index idx
     static int maxProfOne(int[] prices, int idx) {
+        if (idx >= prices.Length - 1)
+            return 0;
+
         int minSoFar = prices[idx], res = 0;
 
         for (int i = idx + 1; i < prices.Length; i++) {
@@ -171,25 +189,28 @@ class GFG {
     // with at most two transactions
     static int maxProfit(int[] prices) {
         int n = prices.Length;
+
+        if (n < 2)
+            return 0;
+
         int minSoFar = prices[0], res = 0;
 
         for (int i = 1; i < n; i++) {
             if (prices[i] > minSoFar) {
 
-                // Profit from first transaction + best profit 
+                // Profit from first transaction + best profit
                 // from remaining days
-                int curr = prices[i] - minSoFar + maxProfOne(prices, i+1);
+                int curr = prices[i] - minSoFar + maxProfOne(prices, i + 1);
                 res = Math.Max(res, curr);
-            } 
-            else {
-                minSoFar = Math.Min(minSoFar, prices[i]);
             }
+
+//Driver Code Starts
+
+            minSoFar = Math.Min(minSoFar, prices[i]);
         }
         return res;
     }
 
-
-//Driver Code Starts
     static void Main() {
         int[] prices = {10, 22, 5, 75, 65, 80};
         Console.WriteLine(maxProfit(prices));
@@ -242,16 +263,13 @@ console.log(maxProfit(prices));
 
 //Driver Code Ends
 
-Output87[Better Approach 1] Using Postfix Profit Array -  O(n) Time and O(n) SpaceWe can optimize above approach by using a postfix array to store future profits.First, we calculate profit2[i], which represents the maximum profit achievable from one transaction starting at day i. This is done by traversing from right to left, keeping track of the maximum price so far and updating -profit2[i] = max(profit2[i + 1], maxPrice - prices[i])Then, we traverse from left to right to calculate the maximum total profit by combining:The best profit from the first transaction up to day i, andThe precomputed profit2[i] (profit from the second transaction after i).This avoids recalculating profits repeatedly using the idea of prefix (first transaction) and postfix (second transaction) profits.
+Output87[Better Approach 1] Postfix Profit Array -  O(n) Time and O(n) SpaceWe can optimize above approach by using a postfix array to store future profits.First, we calculate profit2[i], which represents the maximum profit achievable from one transaction starting at day i. This is done by traversing from right to left, keeping track of the maximum price so far and updating -profit2[i] = max(profit2[i + 1], maxPrice - prices[i])Then, we traverse from left to right to calculate the maximum total profit by combining:The best profit from the first transaction up to day i, andThe precomputed profit2[i] (profit from the second transaction after i).This avoids recalculating profits repeatedly using the idea of prefix (first transaction) and postfix (second transaction) profits.
             C++
 
-    //Driver Code Starts
-#include <iostream>
+    #include <iostream>
 #include <vector>
 #include <algorithm>
 using namespace std;
-//Driver Code Ends
-
 
 int maxProfit(vector<int>& prices) {
     int n = prices.size();
@@ -280,23 +298,16 @@ int maxProfit(vector<int>& prices) {
     return res;
 }
 
-
-//Driver Code Starts
 int main() {
     vector<int> prices = {10, 22, 5, 75, 65, 80};
     cout << maxProfit(prices);
     return 0;
 }
 
-//Driver Code Ends
-
 
             Java
 
-    //Driver Code Starts
-class GFG {
-//Driver Code Ends
-
+    class GFG {
     
     static int maxProfit(int[] prices) {
         int n = prices.length;
@@ -325,15 +336,11 @@ class GFG {
         return res;
     }
 
-
-//Driver Code Starts
     public static void main(String[] args) {
         int[] prices = {10, 22, 5, 75, 65, 80};
         System.out.println(maxProfit(prices));
     }
 }
-
-//Driver Code Ends
 
 
             Python
@@ -365,24 +372,17 @@ class GFG {
     return res
 
 
-
-#Driver Code Starts
 if __name__ == '__main__':
     prices = [10, 22, 5, 75, 65, 80]
     print(maxProfit(prices))
 
-#Driver Code Ends
-
 
             C#
 
-    //Driver Code Starts
-using System;
+    using System;
 using System.Collections.Generic;
 
 class GFG {
-//Driver Code Ends
-
     
     static int maxProfit(int[] prices) {
         int n = prices.Length;
@@ -411,15 +411,11 @@ class GFG {
         return res;
     }
 
-
-//Driver Code Starts
     static void Main() {
         int[] prices = {10, 22, 5, 75, 65, 80};
         Console.WriteLine(maxProfit(prices));
     }
 }
-
-//Driver Code Ends
 
 
             JavaScript
@@ -452,15 +448,11 @@ class GFG {
     return res;
 }
 
-
 // Driver Code
-//Driver Code Starts
 const prices = [10, 22, 5, 75, 65, 80];
 console.log(maxProfit(prices));
 
-//Driver Code Ends
-
-Output87Idea: Exploring all possibilitiesAt any given day, we can be in one of two states - ready to buy or ready to sell. So,The idea is to explore all possible buy and sell decisions while ensuring that at most two transactions are allowed.Suppose, maxProfitRec(i, k, buy) returns the maximum profit from day i onward, with k transactions left and the option to either buy (buy = 1) or sell (buy = 0).From each state, we have two choices:Skip the current day and move to the next one.Perform the possible action (buy or sell).If we are allowed to buy (buy = 1):profit = max(-prices[i] + maxProfitRec(i+1, k, 0), maxProfitRec(i+1, k, 1))If we must sell (buy = 0):profit = max(prices[i] + maxProfitRec(i+1, k-1, 1), maxProfitRec(i+1, k, 0))The recursion stops when all days are processed or no transactions are left.[Better Approach 2] Using Top Down Dp - O(n) Time and O(n) SpaceTo avoid repeated calculations while exploring all possibilities, we can use memoization, where the result of each state (i, k, buy) is stored and reused whenever the same state is encountered again, thus eliminating overlapping subproblems and improving efficiency.Create a 3D DP table where dp[i][k][buy] stores the maximum profit achievable starting from day i, with k transactions remaining, and the current state being either ready to buy (buy = 1) or ready to sell (buy = 0).
+Output87Idea: Exploring all possibilitiesAt any given day, we can be in one of two states - ready to buy or ready to sell. So,The idea is to explore all possible buy and sell decisions while ensuring that at most two transactions are allowed.Suppose, maxProfitRec(i, k, buy) returns the maximum profit from day i onward, with k transactions left and the option to either buy (buy = 1) or sell (buy = 0).From each state, we have two choices:Skip the current day and move to the next one.Perform the possible action (buy or sell).If we are allowed to buy (buy = 1):profit = max(-prices[i] + maxProfitRec(i+1, k, 0), maxProfitRec(i+1, k, 1))If we must sell (buy = 0):profit = max(prices[i] + maxProfitRec(i+1, k-1, 1), maxProfitRec(i+1, k, 0))The recursion stops when all days are processed or no transactions are left.[Better Approach 2] Top Down Dp - O(n) Time and O(n) SpaceTo avoid repeated calculations while exploring all possibilities, we can use memoization, where the result of each state (i, k, buy) is stored and reused whenever the same state is encountered again, thus eliminating overlapping subproblems and improving efficiency.Create a 3D DP table where dp[i][k][buy] stores the maximum profit achievable starting from day i, with k transactions remaining, and the current state being either ready to buy (buy = 1) or ready to sell (buy = 0).
             C++
 
     //Driver Code Starts
@@ -734,7 +726,7 @@ console.log(maxProfit(prices));
 
 //Driver Code Ends
 
-Output87[Expected Approach 1] Bottom Up Dp with Space Optimization - O(n) Time and O(1) SpaceFrom the memoized state transitions, we can observe that,dp[i][k][1] = max( -price[i] + dp[i-1][k][0],  dp[i-1][k][1] )dp[i][k][0] = max(  price[i] + dp[i-1][k-1][1], dp[i-1][k][0] )Since the current day’s result depends only on the next day’s states, we do not need to store the full 3D DP table.We maintain two 2D arrays — curr and next, where dp[k][b] represents:k → number of transactions remaining (1 or 2)b → buy/sell state (1 = can buy, 0 = must sell)We iterate backward from the last day to the first and fill these states:If  we can buy (b = 1) → choose the better of:Buying today: -prices[i] + next[k][0]Skipping today: next[k][1]If  we must sell (b = 0) → choose the better of:Selling today: prices[i] + next[k - 1][1]Skipping today: next[k][0]After computing for day i, we copy curr to next to move one step backward. Finally, curr[2][1] gives the maximum profit starting from day 0 with 2 transactions allowed.
+Output87[Expected Approach 1] Bottom Up Dp with Space Optimization - O(n) Time and O(1) SpaceFrom the memoized state transitions, we can observe that,dp[i][k][1] = max( -price[i] + dp[i-1][k][0],  dp[i-1][k][1] )dp[i][k][0] = max(  price[i] + dp[i-1][k-1][1], dp[i-1][k][0] )Since the current day’s result depends only on the next day’s states, we do not need to store the full 3D DP table.We maintain two 2D arrays - curr and next, where dp[k][b] represents:k -> number of transactions remaining (1 or 2)b -> buy/sell state (1 = can buy, 0 = must sell)We iterate backward from the last day to the first and fill these states:If  we can buy (b = 1) -> choose the better of:Buying today: -prices[i] + next[k][0]Skipping today: next[k][1]If  we must sell (b = 0) -> choose the better of:Selling today: prices[i] + next[k - 1][1]Skipping today: next[k][0]After computing for day i, we copy curr to next to move one step backward. Finally, curr[2][1] gives the maximum profit starting from day 0 with 2 transactions allowed.
             C++
 
     //Driver Code Starts
@@ -948,7 +940,7 @@ let prices = [10, 22, 5, 75, 65, 80];
 console.log(maxProfit(prices));
 //Driver Code Ends
 
-Output87[Expected Approach 2] Further Space Optimization - O(n) Time and O(1) SpaceThis approach optimizes the previous DP solution by observing that at any given point, the maximum profit depends only on a few previous states, not the entire DP table.So instead of maintaining a 2D array, we track four essential states using variables:firstBuy → the maximum profit after the first buy (we spend money, so it’s negative)firstSell → the maximum profit after selling the first stocksecondBuy → the maximum profit after buying the second stock (using profit from the first sell)secondSell → the maximum profit after the second sellWe iterate through each day’s price and update these states in sequence:firstBuy = max(firstBuy, -price)choose between keeping the previous buy or buying today’s stockfirstSell = max(firstSell, firstBuy + price)choose between keeping the previous sell or selling today’s stocksecondBuy = max(secondBuy, firstSell - price)choose between keeping the previous second buy or buying today after the first sellsecondSell = max(secondSell, secondBuy + price)choose between keeping the previous second sell or selling todayEach step builds upon the previous one — simulating two complete transactions in constant space. Finally, secondSell holds the maximum achievable profit after at most two transactions.
+Output87[Expected Approach 2] Further Space Optimization - O(n) Time and O(1) SpaceThis approach optimizes the previous DP solution by observing that at any given point, the maximum profit depends only on a few previous states, not the entire DP table.So instead of maintaining a 2D array, we track four essential states using variables:firstBuy -> the maximum profit after the first buy (we spend money, so it’s negative)firstSell -> the maximum profit after selling the first stocksecondBuy -> the maximum profit after buying the second stock (using profit from the first sell)secondSell -> the maximum profit after the second sellWe iterate through each day’s price and update these states in sequence:firstBuy = max(firstBuy, -price)choose between keeping the previous buy or buying today’s stockfirstSell = max(firstSell, firstBuy + price)choose between keeping the previous sell or selling today’s stocksecondBuy = max(secondBuy, firstSell - price)choose between keeping the previous second buy or buying today after the first sellsecondSell = max(secondSell, secondBuy + price)choose between keeping the previous second sell or selling todayEach step builds upon the previous one - simulating two complete transactions in constant space. Finally, secondSell holds the maximum achievable profit after at most two transactions.
             C++
 
     //Driver Code Starts

@@ -1,80 +1,25 @@
 # Sorted Array to Balanced  BST - GeeksforGeeks
 
-Given a sorted array arr[]. Convert it into a Balanced Binary Search Tree (BST). Return the root of the BST.A Balanced Binary Search Tree (BST) is a type of binary tree in which the difference between the heights of the left and right subtrees of every node is at most one.Examples: Input: arr[] = [10, 20, 30]Output: [[20], [10, 30]]Explanation: The above sorted array converted to below Balanced Binary Search Tree.Input:  arr[] = [1, 5, 9, 14, 23, 27]Output: [[9], [1, 23], [N, 5, 14, 27]]Explanation: The above sorted array converted to below Balanced Binary Search Tree. Try It YourselfTable of Content[Expected Approach - 1] Using Recursion - O(n) Time and O(n) Space[Expected Approach - 2] Using queue - O(n) Time and O(n) Space[Expected Approach - 1] Using Recursion - O(n) Time and O(n) SpaceThe idea is to use recursion to build the tree from a sorted array. We first find the middle element of the array and make it the root of the tree.Then we recursively repeat the same process for the left subarray (to form the left subtree) and the right subarray (to form the right subtree). Why the Middle Element?Choosing the middle element ensures that:Half of the elements lie on the left side (smaller values)Half of the elements lie on the right side (larger values)This keeps the number of nodes in both subtrees as equal as possible, ensuring the tree remains height-balanced.
+Given a sorted array arr[]. Convert it into a Balanced Binary Search Tree (BST). Return the root of the BST.A Balanced Binary Search Tree (BST) is a type of binary tree in which the difference between the heights of the left and right subtrees of every node is at most one.Examples: Input: arr[] = [10, 20, 30]Output: [[20], [10, 30]]Explanation: The above sorted array converted to below Balanced Binary Search Tree.Input:  arr[] = [1, 5, 9, 14, 23, 27]Output: [[9], [1, 23], [N, 5, 14, 27]]Explanation: The above sorted array converted to below Balanced Binary Search Tree. Try It YourselfTable of ContentRecursion - O(n) Time and O(n) SpaceQueue - O(n) Time and O(n) SpaceRecursion - O(n) Time and O(n) SpaceThe idea is to use recursion to build the tree from a sorted array. find the middle element of the array and make it the root of the tree. Recursively repeat the same process for the left subarray (to form the left subtree) and the right subarray (to form the right subtree). Why the Middle Element?Choosing the middle element ensures that:Half of the elements lie on the left side (smaller values)Half of the elements lie on the right side (larger values)This keeps the number of nodes in both subtrees as equal as possible, ensuring the tree remains height-balanced.
             C++
 
-    //Driver Code Starts
-#include <iostream>
+    #include <iostream>
 #include <vector>
-#include <queue>
-#include <algorithm>
-
 using namespace std;
 
-// Node structure
 class Node {
 public:
     int data;
     Node* left;
     Node* right;
+
     Node(int data) {
         this->data = data;
         left = right = nullptr;
     }
 };
 
-
-// Function to get Height
-int getHeight(Node* root, int h) {
-    if (root == nullptr) return h - 1;
-    return max(getHeight(root->left, h + 1), getHeight(root->right, h + 1));
-}
-
-// Print level order
-void levelOrder(Node* root) {
-    queue<pair<Node*, int>> q;
-    q.push({root, 0});
-
-    int lastLevel = 0;
-
-    // function to get the height of tree
-    int height = getHeight(root, 0);
-
-    // printing the level order of tree
-    while (!q.empty()) {
-        auto top = q.front(); q.pop();
-        Node* node = top.first;
-        int lvl = top.second;
-
-        if (lvl > lastLevel) {
-            cout << "
-";
-            lastLevel = lvl;
-        }
-
-        // all levels are printed
-        if (lvl > height) break;
-
-        
-        if (node->data != -1) cout << node->data << " ";
-        
-        // printing null node
-        else cout << "N ";
-
-        // null node has no children
-        if (node->data == -1) continue;
-
-        if (node->left == nullptr) q.push({new Node(-1), lvl + 1});
-        else q.push({node->left, lvl + 1});
-
-        if (node->right == nullptr) q.push({new Node(-1), lvl + 1});
-        else q.push({node->right, lvl + 1});
-    }
-}
-
 // Recursive Function to Create BST
-//Driver Code Ends
-
 Node* sortedArrayToBSTRecur(vector<int>& arr, int start, int end) {
     if (start > end) return nullptr;
 
@@ -88,36 +33,36 @@ Node* sortedArrayToBSTRecur(vector<int>& arr, int start, int end) {
     return root;
 }
 
-// Function which return BST
+// Function which returns BST
 Node* sortedArrayToBST(vector<int>& arr) {
     return sortedArrayToBSTRecur(arr, 0, arr.size() - 1);
 }
 
-
-//Driver Code Starts
-
 int main() {
+
     vector<int> arr = {1, 5, 9, 14, 23, 27};
     Node* root = sortedArrayToBST(arr);
-    levelOrder(root);
+
+    cout << "Root: " << root->data << endl;
+    cout << "Left of root: " << root->left->data << endl;
+    cout << "Right of root: " << root->right->data << endl;
+    cout << "Right of " << root->left->data << ": " << root->left->right->data << endl;
+    cout << "Left of " << root->right->data << ": " << root->right->left->data << endl;
+    cout << "Right of " << root->right->data << ": " << root->right->right->data << endl;
+
     return 0;
 }
-//Driver Code Ends
 
 
             Java
 
-    //Driver Code Starts
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Queue;
-import java.util.LinkedList;
+    import java.util.*;
 
-// Node strcuture
 class Node {
     int data;
-    Node left, right;
-    
+    Node left;
+    Node right;
+
     Node(int data) {
         this.data = data;
         this.left = null;
@@ -126,148 +71,49 @@ class Node {
 }
 
 class GFG {
-    
-     // function to get height
-    static int getHeight( Node root, int h ) {
-        if( root == null ) return h-1;
-        
-        return Math.max(getHeight(root.left, h+1), getHeight(root.right, h+1));
-    }
-    
-    // Print level order
-    static void levelOrder(Node root) {
-        Queue<List<Object>> queue = new LinkedList<>();
-        queue.offer(List.of(root, 0));
-        
-        int lastLevel = 0;
-        
-        // function to get the height of tree
-        int height = getHeight(root, 0);
-        
-        // printing the level order of tree
-        while( !queue.isEmpty()) {
-            List<Object> top = queue.poll();
-            
-            Node node = (Node) top.get(0);
-            int lvl = (int) top.get(1);
-            
-            if( lvl > lastLevel ) {
-                System.out.println();
-                lastLevel = lvl;
-            }
-            
-            // all levels are printed
-            if( lvl > height ) break;
-            
-            // printing null node
-            System.out.print((node.data == -1 ? "N" : node.data) + " ");
-            
-            // null node has no children
-            if( node.data == -1 ) continue;
-            
-            if( node.left == null ) queue.offer(List.of(new Node(-1), lvl+1));
-            else queue.offer(List.of(node.left, lvl+1));
-            
-            if( node.right == null ) queue.offer(List.of(new Node(-1), lvl+1));
-            else queue.offer(List.of(node.right, lvl+1));
-        }
-    }
-//Driver Code Ends
 
-    
     // Recursive Function to Create BST
-    static Node sortedArrayToBSTRecur(int[] arr, int start, int end) {
-        if (start > end) return null;
-    
-        
+    public static Node sortedArrayToBSTRecur(int[] arr, int start, int end) {
+        if (start > end) {
+            return null;
+        }
+
         int mid = start + (end - start) / 2;
-    
         Node root = new Node(arr[mid]);
-    
+
         // Divide from middle element
         root.left = sortedArrayToBSTRecur(arr, start, mid - 1);
         root.right = sortedArrayToBSTRecur(arr, mid + 1, end);
-    
+
         return root;
     }
-    
-    // Function which return BST
-    static Node sortedArrayToBST(int[] arr) {
+
+    // Function which returns BST
+    public static Node sortedArrayToBST(int[] arr) {
         return sortedArrayToBSTRecur(arr, 0, arr.length - 1);
     }
-    
-
-//Driver Code Starts
 
     public static void main(String[] args) {
         int[] arr = {1, 5, 9, 14, 23, 27};
         Node root = sortedArrayToBST(arr);
-        
-        levelOrder(root);
+
+        System.out.println("Root: " + root.data);
+        System.out.println("Left of root: " + root.left.data);
+        System.out.println("Right of root: " + root.right.data);
+        System.out.println("Right of " + root.left.data + ": " + root.left.right.data);
+        System.out.println("Left of " + root.right.data + ": " + root.right.left.data);
+        System.out.println("Right of " + root.right.data + ": " + root.right.right.data);
     }
 }
-
-//Driver Code Ends
 
 
             Python
 
-    #Driver Code Starts
-from collections import deque
-
-# Node structure
-class Node:
+    class Node:
     def __init__(self, data):
         self.data = data
         self.left = None
         self.right = None
-
-# function to get height
-def getHeight(root, h):
-    if root is None:
-        return h - 1
-    return max(getHeight(root.left, h + 1), getHeight(root.right, h + 1))
-
-
-# Print level order
-def levelOrder(root):
-    queue = deque([[root, 0]])
-    lastLevel = 0
-
-    # function to get the height of tree
-    height = getHeight(root, 0)
-
-    # printing the level order of tree
-    while queue:
-        node, lvl = queue.popleft()
-
-        if lvl > lastLevel:
-            print()
-            lastLevel = lvl
-
-        # all levels are printed
-        if lvl > height:
-            break
-
-        # printing null node
-        print("N" if node.data == -1 else node.data, end=" ")
-
-        # null node has no children
-        if node.data == -1:
-            continue
-
-        if node.left is None:
-            queue.append([Node(-1), lvl + 1])
-        else:
-            queue.append([node.left, lvl + 1])
-
-        if node.right is None:
-            queue.append([Node(-1), lvl + 1])
-        else:
-            queue.append([node.right, lvl + 1])
-
-#Driver Code Ends
-
 
 # Recursive Function to Create BST
 def sortedArrayToBSTRecur(arr, start, end):
@@ -283,89 +129,52 @@ def sortedArrayToBSTRecur(arr, start, end):
 
     return root
 
-# Function which return BST
+# Function which returns BST
 def sortedArrayToBST(arr):
     return sortedArrayToBSTRecur(arr, 0, len(arr) - 1)
 
 
-
-
-#Driver Code Starts
 if __name__ == "__main__":
     arr = [1, 5, 9, 14, 23, 27]
     root = sortedArrayToBST(arr)
-    levelOrder(root)
-#Driver Code Ends
+
+    print("Root:", root.data)
+    print("Left of root:", root.left.data)
+    print("Right of root:", root.right.data)
+    print("Right of", root.left.data, ":", root.left.right.data)
+    print("Left of", root.right.data, ":", root.right.left.data)
+    print("Right of", root.right.data, ":", root.right.right.data)
 
 
             C#
 
-    //Driver Code Starts
-using System;
-using System.Collections.Generic;
+    using System;
 
-// Node structure
-class Node {
+class Node 
+{
     public int data;
-    public Node left, right;
+    public Node left;
+    public Node right;
 
-    public Node(int data) {
+    public Node(int data) 
+    {
         this.data = data;
         this.left = null;
         this.right = null;
     }
 }
 
-class GFG {
-        static int GetHeight(Node root, int h) {
-        if (root == null) return h - 1;
-        return Math.Max(GetHeight(root.left, h + 1), GetHeight(root.right, h + 1));
-    }
-
-    static void levelOrder(Node root) {
-        Queue<(Node, int)> queue = new Queue<(Node, int)>();
-        queue.Enqueue((root, 0));
-
-        int lastLevel = 0;
-
-        // function to get the height of tree
-        int height = GetHeight(root, 0);
-
-        // printing the level order of tree
-        while (queue.Count > 0) {
-            var (node, lvl) = queue.Dequeue();
-
-            if (lvl > lastLevel) {
-                Console.WriteLine();
-                lastLevel = lvl;
-            }
-
-            // all levels are printed
-            if (lvl > height) break;
-
-            // printing null node
-            Console.Write((node.data == -1 ? "N" : node.data.ToString()) + " ");
-
-            // null node has no children
-            if (node.data == -1) continue;
-
-            if (node.left == null) queue.Enqueue((new Node(-1), lvl + 1));
-            else queue.Enqueue((node.left, lvl + 1));
-
-            if (node.right == null) queue.Enqueue((new Node(-1), lvl + 1));
-            else queue.Enqueue((node.right, lvl + 1));
-        }
-    }
-
-//Driver Code Ends
-
-
+class GFG 
+{
     // Recursive Function to Create BST
-    static Node sortedArrayToBSTRecur(int[] arr, int start, int end) {
-        if (start > end) return null;
+    public static Node sortedArrayToBSTRecur(int[] arr, int start, int end) 
+    {
+        if (start > end) 
+        {
+            return null;
+        }
 
         int mid = start + (end - start) / 2;
-
         Node root = new Node(arr[mid]);
 
         // Divide from middle element
@@ -375,27 +184,30 @@ class GFG {
         return root;
     }
 
-    // Recursive Function to Create BST
-    static Node sortedArrayToBST(int[] arr) {
+    // Function which returns BST
+    public static Node sortedArrayToBST(int[] arr) 
+    {
         return sortedArrayToBSTRecur(arr, 0, arr.Length - 1);
     }
-    
 
-//Driver Code Starts
-    static void Main() {
+    public static void Main(string[] args) 
+    {
         int[] arr = { 1, 5, 9, 14, 23, 27 };
         Node root = sortedArrayToBST(arr);
-        levelOrder(root);
+
+        Console.WriteLine("Root: " + root.data);
+        Console.WriteLine("Left of root: " + root.left.data);
+        Console.WriteLine("Right of root: " + root.right.data);
+        Console.WriteLine("Right of " + root.left.data + ": " + root.left.right.data);
+        Console.WriteLine("Left of " + root.right.data + ": " + root.right.left.data);
+        Console.WriteLine("Right of " + root.right.data + ": " + root.right.right.data);
     }
 }
-//Driver Code Ends
 
 
             JavaScript
 
-    //Driver Code Starts
-// Node structure
-class Node {
+    class Node {
     constructor(data) {
         this.data = data;
         this.left = null;
@@ -403,83 +215,11 @@ class Node {
     }
 }
 
-// Custom Queue Implementation
-class Queue {
-    constructor() {
-        this.items = {};
-        this.headIndex = 0;
-        this.tailIndex = 0;
-    }
-
-    enqueue(item) {
-        this.items[this.tailIndex] = item;
-        this.tailIndex++;
-    }
-
-    dequeue() {
-        if (this.isEmpty()) return null;
-        let item = this.items[this.headIndex];
-        delete this.items[this.headIndex];
-        this.headIndex++;
-        return item;
-    }
-
-    isEmpty() {
-        return this.tailIndex === this.headIndex;
-    }
-
-    size() {
-        return this.tailIndex - this.headIndex;
-    }
-}
-
-function getHeight(root, h) {
-    if (root === null) return h - 1;
-    return Math.max(getHeight(root.left, h + 1), getHeight(root.right, h + 1));
-}
-
-function levelOrder(root) {
-    let q = new Queue();
-    q.enqueue([root, 0]);
-
-    let lastLevel = 0;
-
-    // function to get the height of tree
-    let height = getHeight(root, 0);
-
-    // printing the level order of tree
-    while (!q.isEmpty()) {
-        let [node, lvl] = q.dequeue();
-
-        if (lvl > lastLevel) {
-            console.log("");
-            lastLevel = lvl;
-        }
-
-        // all levels are printed
-        if (lvl > height) break;
-
-        // printing null node
-        process.stdout.write((node.data === -1 ? "N" : node.data) + " ");
-
-        // null node has no children
-        if (node.data === -1) continue;
-
-        if (node.left === null) q.enqueue([new Node(-1), lvl + 1]);
-        else q.enqueue([node.left, lvl + 1]);
-
-        if (node.right === null) q.enqueue([new Node(-1), lvl + 1]);
-        else q.enqueue([node.right, lvl + 1]);
-    }
-}
-//Driver Code Ends
-
-
 // Recursive Function to Create BST
 function sortedArrayToBSTRecur(arr, start, end) {
     if (start > end) return null;
 
-    let mid = start + Math.floor((end - start) / 2);
+    let mid = Math.floor(start + (end - start) / 2);
     let root = new Node(arr[mid]);
 
     // Divide from middle element
@@ -489,99 +229,46 @@ function sortedArrayToBSTRecur(arr, start, end) {
     return root;
 }
 
-// Function which return BST
+// Function which returns BST
 function sortedArrayToBST(arr) {
     return sortedArrayToBSTRecur(arr, 0, arr.length - 1);
 }
 
-// Driver code
+// Driver Code
+let arr = [1, 5, 9, 14, 23, 27];
+let root = sortedArrayToBST(arr);
 
-//Driver Code Starts
-const arr = [1, 5, 9, 14, 23, 27];
-const root = sortedArrayToBST(arr);
-levelOrder(root);
-//Driver Code Ends
+console.log("Root: " + root.data);
+console.log("Left of root: " + root.left.data);
+console.log("Right of root: " + root.right.data);
+console.log("Right of " + root.left.data + ": " + root.left.right.data);
+console.log("Left of " + root.right.data + ": " + root.right.left.data);
+console.log("Right of " + root.right.data + ": " + root.right.right.data);
 
-Output9 
-1 23 
-N 5 14 27 
-[Expected Approach - 2] Using queue - O(n) Time and O(n) SpaceThe idea is to traverse the tree in level order manner, starting from root node. Check for each node, if left subtree exists, then create the left node and push it into queue. Similarly, if right subtree exists, then create the right node and push it into queue.Step-by-step approach:Initialize a queue with the root node (middle of array) and its range [0, n-1].While the queue isn’t empty:      Pop the front node with its [start, end] range.      Find mid = (start + end) / 2.      If start < mid, create the left child using the middle of [start, mid-1], link it, and push it with its range.      If end > mid, create the right child using the middle of [mid+1, end], link it, and push it with its range.Return the root.
+OutputRoot: 9
+Left of root: 1
+Right of root: 23
+Right of 1: 5
+Left of 23: 14
+Right of 23: 27
+Queue - O(n) Time and O(n) SpaceCreate a Queue where every element has three items, Tree Node, starting and ending indexes.Initialize the queue with the root node (middle of array) and its range [0, n-1].While the queue isn’t empty:Pop the front node with its [start, end] range.Find mid = (start + end) / 2.If start < mid, create the left child using the middle of [start, mid-1], link it, and push it with its range. If end > mid, create the right child using the middle of [mid+1, end], link it, and push it with its range.Return the root.
             C++
 
-    //Driver Code Starts
-#include <iostream>
-#include <queue>
+    #include <iostream>
 #include <vector>
-#include <algorithm>
+#include <queue>
+
 using namespace std;
 
-// Node structure
 class Node {
 public:
     int data;
     Node* left;
     Node* right;
+
     Node(int data) {
         this->data = data;
         left = right = nullptr;
-    }
-};
-
-int getHeight(Node* root, int h) {
-    if (root == nullptr) return h - 1;
-    return max(getHeight(root->left, h + 1), getHeight(root->right, h + 1));
-}
-
-
-void levelOrder(Node* root) {
-    queue<pair<Node*, int>> q;
-    q.push({root, 0});
-
-    int lastLevel = 0;
-
-    // function to get the height of tree
-    int height = getHeight(root, 0);
-
-    // printing the level order of tree
-    while (!q.empty()) {
-        auto [node, lvl] = q.front();
-        q.pop();
-
-        if (lvl > lastLevel) {
-            cout << "
-";
-            lastLevel = lvl;
-        }
-
-        // all levels are printed
-        if (lvl > height) break;
-
-        // printing null node
-        if (node->data != -1) cout << node->data << " ";
-        else cout << "N ";
-
-        // null node has no children
-        if (node->data == -1) continue;
-
-        if (node->left == nullptr) q.push({new Node(-1), lvl + 1});
-        else q.push({node->left, lvl + 1});
-
-        if (node->right == nullptr) q.push({new Node(-1), lvl + 1});
-        else q.push({node->right, lvl + 1});
-    }
-}
-//Driver Code Ends
-
-
-// helper class to store {node, start, end}
-class Data {
-public:
-    Node* node;
-    int start, end;
-    Data(Node* node, int start, int end) {
-        this->node = node;
-        this->start = start;
-        this->end = end;
     }
 };
 
@@ -592,58 +279,61 @@ Node* sortedArrayToBST(vector<int>& arr) {
     int mid = (n - 1) / 2;
     Node* root = new Node(arr[mid]);
 
-    queue<Data> q;
-    q.push(Data(root, 0, n - 1));
+    // queue stores: {node_pointer, {start_index, end_index}}
+    queue<pair<Node*, pair<int, int>>> q;
+    q.push({root, {0, n - 1}});
 
     while (!q.empty()) {
-        Data d = q.front(); q.pop();
-        Node* curr = d.node;
-        int st = d.start, en = d.end;
-        mid = (st + en) / 2;
+        auto curr = q.front();
+        q.pop();
 
-        // if left subtree exists
-        if (st < mid) {
-            int leftVal = (st + mid - 1) / 2;
-            Node* left = new Node(arr[leftVal]);
-            curr->left = left;
-            q.push(Data(left, st, mid - 1));
+        Node* currNode = curr.first;
+        int start = curr.second.first;
+        int end = curr.second.second;
+        int currentMid = start + (end - start) / 2;
+
+        // Process left child
+        if (start <= currentMid - 1) {
+            int leftMid = start + (currentMid - 1 - start) / 2;
+            currNode->left = new Node(arr[leftMid]);
+            q.push({currNode->left, {start, currentMid - 1}});
         }
 
-        // if right subtree exists
-        if (en > mid) {
-            int rightVal = (mid + 1 + en) / 2;
-            Node* right = new Node(arr[rightVal]);
-            curr->right = right;
-            q.push(Data(right, mid + 1, en));
+        // Process right child
+        if (currentMid + 1 <= end) {
+            int rightMid = (currentMid + 1) + (end - (currentMid + 1)) / 2;
+            currNode->right = new Node(arr[rightMid]);
+            q.push({currNode->right, {currentMid + 1, end}});
         }
     }
 
     return root;
 }
 
-
-//Driver Code Starts
 int main() {
     vector<int> arr = {1, 5, 9, 14, 23, 27};
     Node* root = sortedArrayToBST(arr);
-    levelOrder(root);
+
+    cout << "Root: " << root->data << endl;
+    cout << "Left of root: " << root->left->data << endl;
+    cout << "Right of root: " << root->right->data << endl;
+    cout << "Right of " << root->left->data << ": " << root->left->right->data << endl;
+    cout << "Left of " << root->right->data << ": " << root->right->left->data << endl;
+    cout << "Right of " << root->right->data << ": " << root->right->right->data << endl;
+
     return 0;
 }
-//Driver Code Ends
 
 
             Java
 
-    //Driver Code Starts
-import java.util.ArrayList;
-import java.util.List;
+    import java.util.LinkedList;
 import java.util.Queue;
-import java.util.LinkedList;
 
-// Node structure
 class Node {
     int data;
-    Node left, right;
+    Node left;
+    Node right;
 
     Node(int data) {
         this.data = data;
@@ -652,189 +342,86 @@ class Node {
     }
 }
 
-
-class Print{
-        
-        public int getHeight( Node root, int h ) {
-            if( root == null ) return h-1;
-            
-            return Math.max(getHeight(root.left, h+1), getHeight(root.right, h+1));
-        }
-
-        public void levelOrder(Node root) {
-        Queue<List<Object>> queue = new LinkedList<>();
-        queue.offer(List.of(root, 0));
-        
-        int lastLevel = 0;
-        
-        // function to get the height of tree
-        int height = getHeight(root, 0);
-        
-        // printing the level order of tree
-        while( !queue.isEmpty()) {
-            List<Object> top = queue.poll();
-            
-            Node node = (Node) top.get(0);
-            int lvl = (int) top.get(1);
-            
-            if( lvl > lastLevel ) {
-                System.out.println();
-                lastLevel = lvl;
-            }
-            
-            // all levels are printed
-            if( lvl > height ) break;
-            
-            // printing null node
-            System.out.print((node.data == -1 ? "N" : node.data) + " ");
-            
-            // null node has no children
-            if( node.data == -1 ) continue;
-            
-            if( node.left == null ) queue.offer(List.of(new Node(-1), lvl+1));
-            else queue.offer(List.of(node.left, lvl+1));
-            
-            if( node.right == null ) queue.offer(List.of(new Node(-1), lvl+1));
-            else queue.offer(List.of(node.right, lvl+1));
-        }
-    }
-
-}
-//Driver Code Ends
-
-
-// helper class to store {node, start, end}
-class Data {
-    Node node;
-    int start, end;
-
-    Data(Node node, int start, int end) {
-        this.node = node;
-        this.start = start;
-        this.end = end;
-    }
-}
-
 class GFG {
+
+    // Helper static class inside Solution
+    static class Element {
+        Node node;
+        int start;
+        int end;
+
+        Element(Node node, int start, int end) {
+            this.node = node;
+            this.start = start;
+            this.end = end;
+        }
+    }
 
     static Node sortedArrayToBST(int[] arr) {
         int n = arr.length;
+        if (n == 0) return null;
 
-        if (n == 0)
-            return null;
-
-        // create the root node.
         int mid = (n - 1) / 2;
         Node root = new Node(arr[mid]);
 
-        Queue<Data> q = new LinkedList<>();
-        q.add(new Data(root, 0, n - 1));
+        Queue<Element> q = new LinkedList<>();
+        q.add(new Element(root, 0, n - 1));
 
         while (!q.isEmpty()) {
-            Data d = q.poll();
+            Element curr = q.poll();
 
-            Node curr = d.node;
-            int st = d.start, en = d.end;
-            mid = (st + en)/2;
+            Node currNode = curr.node;
+            int start = curr.start;
+            int end = curr.end;
+            int currentMid = start + (end - start) / 2;
 
-            // if left subtree exists
-            if (st < mid) {
-                int leftVal = (st + mid - 1) / 2;
-                Node left = new Node(arr[leftVal]);
-                curr.left = left;
-                q.add(new Data(left, st, mid - 1));
+            // Process left child
+            if (start <= currentMid - 1) {
+                int leftMid = start + (currentMid - 1 - start) / 2;
+                currNode.left = new Node(arr[leftMid]);
+                q.add(new Element(currNode.left, start, currentMid - 1));
             }
 
-            // if right subtree exists
-            if (en > mid) {
-                int rightVal = (mid + 1 + en)/2;
-                Node right = new Node(arr[rightVal]);
-                curr.right = right;
-                q.add(new Data(right, mid + 1, en));
+            // Process right child
+            if (currentMid + 1 <= end) {
+                int rightMid = (currentMid + 1) + (end - (currentMid + 1)) / 2;
+                currNode.right = new Node(arr[rightMid]);
+                q.add(new Element(currNode.right, currentMid + 1, end));
             }
         }
 
         return root;
     }
-    
-
-//Driver Code Starts
 
     public static void main(String[] args) {
-        int[] arr = { 1, 5, 9, 14, 23, 27 };
+        int[] arr = {1, 5, 9, 14, 23, 27};
+
         Node root = sortedArrayToBST(arr);
-        Print print = new Print();
-        print.levelOrder(root);
+
+        System.out.println("Root: " + root.data);
+        System.out.println("Left of root: " + root.left.data);
+        System.out.println("Right of root: " + root.right.data);
+        System.out.println("Right of " + root.left.data + ": " + root.left.right.data);
+        System.out.println("Left of " + root.right.data + ": " + root.right.left.data);
+        System.out.println("Right of " + root.right.data + ": " + root.right.right.data);
     }
 }
-//Driver Code Ends
 
 
             Python
 
-    #Driver Code Starts
-from collections import deque
+    from collections import deque
 
-# Node structure
+
 class Node:
-    def __init__(self, data):
+
+    def __init__(self, data: int):
         self.data = data
         self.left = None
         self.right = None
 
-def getHeight(root, h):
-    if root is None:
-        return h - 1
-    return max(getHeight(root.left, h + 1), getHeight(root.right, h + 1))
 
-
-def levelOrder(root):
-    queue = deque([[root, 0]])
-    lastLevel = 0
-
-    # function to get the height of tree
-    height = getHeight(root, 0)
-
-    # printing the level order of tree
-    while queue:
-        node, lvl = queue.popleft()
-
-        if lvl > lastLevel:
-            print()
-            lastLevel = lvl
-
-        # all levels are printed
-        if lvl > height:
-            break
-
-        # printing null node
-        print("N" if node.data == -1 else node.data, end=" ")
-
-        # null node has no children
-        if node.data == -1:
-            continue
-
-        if node.left is None:
-            queue.append([Node(-1), lvl + 1])
-        else:
-            queue.append([node.left, lvl + 1])
-
-        if node.right is None:
-            queue.append([Node(-1), lvl + 1])
-        else:
-            queue.append([node.right, lvl + 1])
-
-#Driver Code Ends
-
-
-# helper class to store {node, start, end}
-class Data:
-    def __init__(self, node, start, end):
-        self.node = node
-        self.start = start
-        self.end = end
-
-def sortedArrayToBST(arr):
+def sortedArrayToBST(arr: list[int]) -> "Node":
     n = len(arr)
     if n == 0:
         return None
@@ -842,170 +429,118 @@ def sortedArrayToBST(arr):
     mid = (n - 1) // 2
     root = Node(arr[mid])
 
-    q = deque([Data(root, 0, n - 1)])
+    # Queue stores: (node, start_idx, end_idx)
+    q = deque([(root, 0, n - 1)])
 
     while q:
-        d = q.popleft()
-        curr = d.node
-        st, en = d.start, d.end
-        mid = (st + en) // 2
+        curr_node, start, end = q.popleft()
+        current_mid = start + (end - start) // 2
 
-        # if left subtree exists
-        if st < mid:
-            leftVal = (st + mid - 1) // 2
-            left = Node(arr[leftVal])
-            curr.left = left
-            q.append(Data(left, st, mid - 1))
+        # Process left child
+        if start <= current_mid - 1:
+            left_mid = start + (current_mid - 1 - start) // 2
+            curr_node.left = Node(arr[left_mid])
+            q.append((curr_node.left, start, current_mid - 1))
 
-        # if right subtree exists
-        if en > mid:
-            rightVal = (mid + 1 + en) // 2
-            right = Node(arr[rightVal])
-            curr.right = right
-            q.append(Data(right, mid + 1, en))
+        # Process right child
+        if current_mid + 1 <= end:
+            right_mid = (current_mid + 1) + (end - (current_mid + 1)) // 2
+            curr_node.right = Node(arr[right_mid])
+            q.append((curr_node.right, current_mid + 1, end))
 
     return root
 
 
-#Driver Code Starts
 if __name__ == "__main__":
     arr = [1, 5, 9, 14, 23, 27]
-    root = sortedArrayToBST(arr)
-    levelOrder(root)
 
-#Driver Code Ends
+    root = sortedArrayToBST(arr)
+
+    print(f"Root: {root.data}")
+    print(f"Left of root: {root.left.data}")
+    print(f"Right of root: {root.right.data}")
+    print(f"Right of {root.left.data}: {root.left.right.data}")
+    print(f"Left of {root.right.data}: {root.right.left.data}")
+    print(f"Right of {root.right.data}: {root.right.right.data}")
 
 
             C#
 
-    //Driver Code Starts
-using System;
+    using System;
 using System.Collections.Generic;
 
-// Node structure
-class Node {
+class Node 
+{
     public int data;
-    public Node left, right;
+    public Node left;
+    public Node right;
 
-    public Node(int data) {
+    public Node(int data) 
+    {
         this.data = data;
-        this.left = this.right = null;
+        this.left = null;
+        this.right = null;
     }
 }
 
-class Print {
-      public int GetHeight(Node root, int h) {
-        if (root == null) return h - 1;
-        return Math.Max(GetHeight(root.left, h + 1), GetHeight(root.right, h + 1));
-    }
-
-    public void levelOrder(Node root) {
-        Queue<(Node, int)> queue = new Queue<(Node, int)>();
-        queue.Enqueue((root, 0));
-
-        int lastLevel = 0;
-
-        // function to get the height of tree
-        int height = GetHeight(root, 0);
-
-        // printing the level order of tree
-        while (queue.Count > 0) {
-            var (node, lvl) = queue.Dequeue();
-
-            if (lvl > lastLevel) {
-                Console.WriteLine();
-                lastLevel = lvl;
-            }
-
-            // all levels are printed
-            if (lvl > height) break;
-
-            // printing null node
-            Console.Write((node.data == -1 ? "N" : node.data.ToString()) + " ");
-
-            // null node has no children
-            if (node.data == -1) continue;
-
-            if (node.left == null) queue.Enqueue((new Node(-1), lvl + 1));
-            else queue.Enqueue((node.left, lvl + 1));
-
-            if (node.right == null) queue.Enqueue((new Node(-1), lvl + 1));
-            else queue.Enqueue((node.right, lvl + 1));
-        }
-    }
-
-}
-//Driver Code Ends
-
-
-// helper class to store {node, start, end}
-class Data {
-    public Node node;
-    public int start, end;
-
-    public Data(Node node, int start, int end) {
-        this.node = node;
-        this.start = start;
-        this.end = end;
-    }
-}
-
-class GFG {
-    
-    static Node sortedArrayToBST(int[] arr) {
+class GFG 
+{
+     static Node sortedArrayToBST(int[] arr) 
+    {
         int n = arr.Length;
         if (n == 0) return null;
 
         int mid = (n - 1) / 2;
         Node root = new Node(arr[mid]);
 
-        Queue<Data> q = new Queue<Data>();
-        q.Enqueue(new Data(root, 0, n - 1));
+        // Queue stores a tuple: (Node, start_index, end_index)
+        Queue<(Node node, int start, int end)> q = new Queue<(Node, int, int)>();
+        q.Enqueue((root, 0, n - 1));
 
-        while (q.Count > 0) {
-            Data d = q.Dequeue();
-            Node curr = d.node;
-            int st = d.start, en = d.end;
-            mid = (st + en) / 2;
+        while (q.Count > 0) 
+        {
+            var (currNode, start, end) = q.Dequeue();
+            int currentMid = start + (end - start) / 2;
 
-            // if left subtree exists
-            if (st < mid) {
-                int leftVal = (st + mid - 1) / 2;
-                Node left = new Node(arr[leftVal]);
-                curr.left = left;
-                q.Enqueue(new Data(left, st, mid - 1));
+            // Process left child
+            if (start <= currentMid - 1) 
+            {
+                int leftMid = start + (currentMid - 1 - start) / 2;
+                currNode.left = new Node(arr[leftMid]);
+                q.Enqueue((currNode.left, start, currentMid - 1));
             }
 
-            // if right subtree exists
-            if (en > mid) {
-                int rightVal = (mid + 1 + en) / 2;
-                Node right = new Node(arr[rightVal]);
-                curr.right = right;
-                q.Enqueue(new Data(right, mid + 1, en));
+            // Process right child
+            if (currentMid + 1 <= end) 
+            {
+                int rightMid = (currentMid + 1) + (end - (currentMid + 1)) / 2;
+                currNode.right = new Node(arr[rightMid]);
+                q.Enqueue((currNode.right, currentMid + 1, end));
             }
         }
 
         return root;
     }
 
-
-//Driver Code Starts
-    static void Main() {
+    public static void Main(string[] args) 
+    {
         int[] arr = { 1, 5, 9, 14, 23, 27 };
+
         Node root = sortedArrayToBST(arr);
-        Print print = new Print();
-        print.levelOrder(root);
+
+        Console.WriteLine("Root: " + root.data);
+        Console.WriteLine("Left of root: " + root.left.data);
+        Console.WriteLine("Right of root: " + root.right.data);
+        Console.WriteLine("Right of " + root.left.data + ": " + root.left.right.data);
+        Console.WriteLine("Left of " + root.right.data + ": " + root.right.left.data);
+        Console.WriteLine("Right of " + root.right.data + ": " + root.right.right.data);
     }
 }
-
-//Driver Code Ends
 
 
             JavaScript
 
-    //Driver Code Starts
-// Node structure
-class Node {
+    class Node {
     constructor(data) {
         this.data = data;
         this.left = null;
@@ -1013,132 +548,54 @@ class Node {
     }
 }
 
-// Custom Queue Implementation
-class Queue {
-    constructor() {
-        this.items = {};
-        this.headIndex = 0;
-        this.tailIndex = 0;
-    }
-
-    enqueue(item) {
-        this.items[this.tailIndex] = item;
-        this.tailIndex++;
-    }
-
-    dequeue() {
-        if (this.isEmpty()) return null;
-        let item = this.items[this.headIndex];
-        delete this.items[this.headIndex];
-        this.headIndex++;
-        return item;
-    }
-
-    isEmpty() {
-        return this.tailIndex === this.headIndex;
-    }
-
-    size() {
-        return this.tailIndex - this.headIndex;
-    }
-}
-
-function getHeight(root, h) {
-    if (root === null) return h - 1;
-    return Math.max(getHeight(root.left, h + 1), getHeight(root.right, h + 1));
-}
-
-function levelOrder(root) {
-    let q = new Queue();
-    q.enqueue([root, 0]);
-
-    let lastLevel = 0;
-
-    // function to get the height of tree
-    let height = getHeight(root, 0);
-
-    // printing the level order of tree
-    while (!q.isEmpty()) {
-        let [node, lvl] = q.dequeue();
-
-        if (lvl > lastLevel) {
-            console.log("");
-            lastLevel = lvl;
-        }
-
-        // all levels are printed
-        if (lvl > height) break;
-
-        // printing null node
-        process.stdout.write((node.data === -1 ? "N" : node.data) + " ");
-
-        // null node has no children
-        if (node.data === -1) continue;
-
-        if (node.left === null) q.enqueue([new Node(-1), lvl + 1]);
-        else q.enqueue([node.left, lvl + 1]);
-
-        if (node.right === null) q.enqueue([new Node(-1), lvl + 1]);
-        else q.enqueue([node.right, lvl + 1]);
-    }
-}
-//Driver Code Ends
-
-
-// helper object to store {node, start, end}
-class Data {
-    constructor(node, start, end) {
-        this.node = node;
-        this.start = start;
-        this.end = end;
-    }
-}
-
 function sortedArrayToBST(arr) {
-    let n = arr.length;
+    const n = arr.length;
     if (n === 0) return null;
 
-    let mid = Math.floor((n - 1) / 2);
-    let root = new Node(arr[mid]);
+    const mid = Math.floor((n - 1) / 2);
+    const root = new Node(arr[mid]);
 
-    let q = new Queue();
-    q.enqueue(new Data(root, 0, n - 1));
+    // Queue stores objects containing: { node, start, end }
+    const queue = [{ node: root, start: 0, end: n - 1 }];
+    let head = 0; // Pointer-based queue for O(1) dequeue
 
-    while (!q.isEmpty()) {
-        let d = q.dequeue();
-        let curr = d.node;
-        let st = d.start, en = d.end;
-        mid = Math.floor((st + en) / 2);
+    while (head < queue.length) {
+        const { node: currNode, start, end } = queue[head++];
+        const currentMid = start + Math.floor((end - start) / 2);
 
-        // if left subtree exists
-        if (st < mid) {
-            let leftVal = Math.floor((st + mid - 1) / 2);
-            let left = new Node(arr[leftVal]);
-            curr.left = left;
-            q.enqueue(new Data(left, st, mid - 1));
+        // Process left child
+        if (start <= currentMid - 1) {
+            const leftMid = start + Math.floor((currentMid - 1 - start) / 2);
+            currNode.left = new Node(arr[leftMid]);
+            queue.push({ node: currNode.left, start: start, end: currentMid - 1 });
         }
 
-        // if right subtree exists
-        if (en > mid) {
-            let rightVal = Math.floor((mid + 1 + en) / 2);
-            let right = new Node(arr[rightVal]);
-            curr.right = right;
-            q.enqueue(new Data(right, mid + 1, en));
+        // Process right child
+        if (currentMid + 1 <= end) {
+            const rightMid = (currentMid + 1) + Math.floor((end - (currentMid + 1)) / 2);
+            currNode.right = new Node(arr[rightMid]);
+            queue.push({ node: currNode.right, start: currentMid + 1, end: end });
         }
     }
 
     return root;
 }
 
-
-//Driver Code Starts
-// Driver code
+// Driver Code
 const arr = [1, 5, 9, 14, 23, 27];
+
 const root = sortedArrayToBST(arr);
-levelOrder(root);
 
-//Driver Code Ends
+console.log("Root: " + root.data);
+console.log("Left of root: " + root.left.data);
+console.log("Right of root: " + root.right.data);
+console.log("Right of " + root.left.data + ": " + root.left.right.data);
+console.log("Left of " + root.right.data + ": " + root.right.left.data);
+console.log("Right of " + root.right.data + ": " + root.right.right.data);
 
-Output9 
-1 23 
-N 5 14 27
+OutputRoot: 9
+Left of root: 1
+Right of root: 23
+Right of 1: 5
+Left of 23: 14
+Right of 23: 27

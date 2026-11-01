@@ -1,42 +1,46 @@
 # Java Interface - GeeksforGeeks
 
-An interface in Java defines a contract that specifies the behavior implementing classes are expected to provide. It is primarily used to achieve abstraction and allows a class to implement multiple interfaces, supporting multiple inheritance of type in Java.A concrete class implementing an interface must provide implementations for all required abstract methods, while an abstract class may leave them unimplemented.Variables declared in an interface are implicitly public, static, and final.Interfaces can contain abstract, default, and static methods. They can also contain private methods starting from Java 9.
+An interface in Java is a reference type that defines a contract specifying methods that implementing classes must provide. It is used to achieve abstraction and supports multiple inheritance of type.Abstraction: Interfaces define required behavior without specifying how implementing classes must perform it.Multiple Inheritance: A Java class can implement multiple interfaces, allowing it to follow multiple contracts.Real-Life ExampleImagine a payment system that supports UPI and credit card payments. Every payment method must provide a way to make a payment, but the internal implementation can be different. 
             Java
 
-    import java.io.*;
-
-// Interface Declared
-interface testInterface {
-  
-    // public, static and final
-    final int a = 10;
-
-    // public and abstract
-    void display();
+    interface Payment{
+    
+    void pay(int amount);
 }
 
-// Class implementing interface
-class TestClass implements testInterface {
-  
-    // Implementing the capabilities of Interface
-    public void display(){ 
-      System.out.println("Geek"); 
+// UPI payment implementation
+class UPIPayment implements Payment{
+    
+    public void pay(int amount){
+        
+        System.out.println("Paid " + amount + " using UPI");
     }
 }
 
-class Geeks{
+// Card payment implementation
+class CardPayment implements Payment{
+    
+    public void pay(int amount){
+        System.out.println("Paid " + amount + " using Card");
+    }
+}
+
+public class Geeks{
     
     public static void main(String[] args){
         
-        TestClass t = new TestClass();
-        t.display();
-        System.out.println(t.a);
+
+        Payment p1 = new UPIPayment();
+        p1.pay(500);
+
+        Payment p2 = new CardPayment();
+        p2.pay(1000);
     }
 }
 
-OutputGeek
-10
-Explanation: TestInterface declares the constant a and the abstract method display(). TestClass implements the interface and provides the implementation of display(). In main(), a TestClass object is created and its display() method is called. The value of a is accessed through the object.Notes: The interface variable a is automatically public static final, and display() is automatically public abstract.Relationship Between Class and InterfaceA class can extend another class and similarly, an interface can extend another interface. However, only a class can implement an interface and the reverse (an interface implementing a class) is not allowed. An interface can extend multiple interfaces. An interface cannot implement a class. A class cannot extend an interface.Use case of ClassUse a class when you need to represent a real-world entity with attributes (fields) and behaviors (methods).Use a class when you need  to create objects that hold state and perform actionsClasses are used for defining templates for objects with specific functionality and properties.Use case of InterfaceUse an interface when you need to define a contract for behavior that multiple classes can implement.Interface is ideal for achieving abstraction and multiple inheritance.Implementing an InterfaceA class uses the implements keyword to implement an interface.Consider vehicles such as bicycles and bikes. Both can change gears, increase speed, and apply brakes, but each class can provide its own implementation.
+OutputPaid 500 using UPI
+Paid 1000 using Card
+How does this work?The Payment interface declares the pay() method.UPIPayment and CardPayment provide separate implementations.Payment p1 = new UPIPayment() creates a UPI payment object referenced through the interface.Java calls the correct implementation at runtime. This is called runtime polymorphism.Notes: The interface variable a is automatically public static final, and display() is automatically public abstract.Relationship Between Class and InterfaceA class can extend another class and similarly, an interface can extend another interface. However, only a class can implement an interface and the reverse (an interface implementing a class) is not allowed. An interface can extend multiple interfaces. An interface cannot implement a class. A class cannot extend an interface.Use case of ClassUse a class when you need to represent a real-world entity with attributes (fields) and behaviors (methods).Use a class when you need  to create objects that hold state and perform actionsClasses are used for defining templates for objects with specific functionality and properties.Use case of InterfaceUse an interface when you need to define a contract for behavior that multiple classes can implement.Interface is ideal for achieving abstraction and multiple inheritance.Implementing an InterfaceA class uses the implements keyword to implement an interface. Consider vehicles such as bicycles and bikes. Both can change gears, increase speed, and apply brakes, but each class can provide its own implementation.
             Java
 
     import java.io.*;

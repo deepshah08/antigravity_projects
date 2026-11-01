@@ -1,6 +1,6 @@
 # Next Permutation - GeeksforGeeks
 
-Given an array of integers arr[] representing a permutation (i.e., all elements are unique and arranged in some order), find the next lexicographically greater permutation by rearranging the elements of the array.If such a permutation does not exist (i.e., the array is the last possible permutation), rearrange the elements to form the lowest possible order (i.e., sorted in ascending order).Examples:Input: arr[] = [2, 4, 1, 7, 5, 0]Output: [2, 4, 5, 0, 1, 7]Explanation: The next lexicographically greater arrangement of the elements in the array arr[] is [2, 4, 5, 0, 1, 7].Input: arr[] = [3, 2, 1]Output: [1, 2, 3]Explanation: This is the last permutation, so we return the lowest possible permutation (ascending order).Input: arr[] = [1, 3, 5, 4, 2]Output: [1, 4, 2, 3, 5]Explanation: The next lexicographically greater arrangement of the elements in the array arr[] is [1, 4, 2, 3, 5].Try It YourselfTable of Content[Naive Approach] Generate All Permutations - O(n! * n) Time and O(n! * n) Space[Expected Approach] Generating Only Next - O(n) Time and O(1) Space[Alternate Approach in C++] Using Inbuilt Function - O(n) Time and O(1) Space [Naive Approach] Generate All Permutations - O(n! * n) Time and O(n! * n) SpaceThe idea is that we would first generate all possible permutations of a given array and sort them. Once sorted, we locate the current permutation within this list. The next permutation is simply the next arrangement in the sorted order. If the current arrangement is the last in the list then display the first permutation (smallest permutation).
+Given an array of integers arr[] representing a permutation (i.e., all elements are unique and arranged in some order), find the next lexicographically greater permutation by rearranging the elements of the array.If such a permutation does not exist (i.e., the array is the last possible permutation), rearrange the elements to form the lowest possible order (i.e., sorted in ascending order).Examples:Input: arr[] = [2, 4, 1, 7, 5, 0]Output: [2, 4, 5, 0, 1, 7]Explanation: The next lexicographically greater arrangement of the elements in the array arr[] is [2, 4, 5, 0, 1, 7].Input: arr[] = [3, 2, 1]Output: [1, 2, 3]Explanation: This is the last permutation, so we return the lowest possible permutation (ascending order).Input: arr[] = [1, 3, 5, 4, 2]Output: [1, 4, 2, 3, 5]Explanation: The next lexicographically greater arrangement of the elements in the array arr[] is [1, 4, 2, 3, 5].Try It YourselfTable of Content[Naive Approach] Generate All - O(n! * n) Time and O(n! * n) Space[Expected Approach] Generating Only Next  - O(n) Time and O(1) Space[Alternate Approach in C++] Inbuilt Function - O(n) Time and O(1) Space [Naive Approach] Generate All - O(n! * n) Time and O(n! * n) SpaceFirst generate all possible permutations of a given array and sort them.  Once sorted, locate the current permutation. The next permutation is simply the next arrangement in the sorted order.  If the current arrangement is the last in the list then display the first permutation (smallest permutation).
             C++
 
     #include <iostream>
@@ -251,112 +251,118 @@ if __name__ == "__main__":
             C#
 
     using System;
-using System.Collections.Generic;
 
 class GFG {
 
     // Function to generate all possible permutations
-    static void generatePermutations(List<List<int>> res,
-                                     int[] arr, int idx) {
+    static void generatePermutations(int[] arr, int idx,
+                                     int[] original,
+                                     int[] best)
+    {
+        // Base case: a complete permutation is generated
+        if (idx == arr.Length) {
 
-        // Base case: if idx reaches the end of array
-        if (idx == arr.Length - 1) {
-            res.Add(new List<int>(arr));
+            // Check if current permutation is greater
+            // than the original permutation
+            bool greater = false;
+
+            for (int i = 0; i < arr.Length; i++) {
+
+                if (arr[i] > original[i]) {
+                    greater = true;
+                    break;
+                }
+
+                if (arr[i] < original[i]) {
+                    return;
+                }
+            }
+
+            // Ignore the original or smaller permutations
+            if (!greater)
+                return;
+
+            // If this is the first greater permutation
+            if (best[0] == -1) {
+                Array.Copy(arr, best, arr.Length);
+                return;
+            }
+
+            // Check if current permutation is smaller
+            // than the best permutation found so far
+            for (int i = 0; i < arr.Length; i++) {
+
+                if (arr[i] < best[i]) {
+                    Array.Copy(arr, best, arr.Length);
+                    break;
+                }
+
+                if (arr[i] > best[i]) {
+                    break;
+                }
+            }
+
             return;
         }
 
         // Generate all permutations by swapping
         for (int i = idx; i < arr.Length; i++) {
+
             swap(arr, idx, i);
 
             // Recur for the next index
-            generatePermutations(res, arr, idx + 1);
+            generatePermutations(arr, idx + 1, original,
+                                 best);
 
             // Backtrack to restore original array
             swap(arr, idx, i);
         }
     }
 
-    static void swap(int[] arr, int i, int j) {
+    static void swap(int[] arr, int i, int j)
+    {
         int t = arr[i];
         arr[i] = arr[j];
         arr[j] = t;
     }
 
     // Function to find the next permutation
-    static void nextPermutation(int[] arr) {
+    static void nextPermutation(int[] arr)
+    {
+        // Store the original permutation
+        int[] original = (int[])arr.Clone();
 
-        List<List<int>> res = new List<List<int>>();
+        // Store the smallest permutation greater
+        // than the original permutation
+        int[] best = new int[arr.Length];
 
-        // Generate all permutations
-        generatePermutations(res, arr, 0);
+        // -1 indicates that no greater permutation
+        // has been found yet
+        for (int i = 0; i < best.Length; i++) {
+            best[i] = -1;
+        }
 
-        // Sort all permutations lexicographically
-        res.Sort((a, b) => {
-            for (int i = 0; i < a.Count; i++) {
-                if (a[i] != b[i]) return a[i] - b[i];
-            }
-            return 0;
-        });
+        // Generate permutations one by one
+        generatePermutations(arr, 0, original, best);
 
-        // Find the current permutation index
-        for (int i = 0; i < res.Count; i++) {
-
-            // If current permutation matches input
-            bool match = true;
-            for (int j = 0; j < arr.Length; j++) {
-                if (arr[j] != res[i][j]) {
-                    match = false;
-                    break;
-                }
-            }
-
-            if (match) {
-
-                while (i < res.Count - 1) {
-                    bool isNextIdentical = true;
-                    for (int k = 0; k < arr.Length; k++) {
-                        if (res[i][k] != res[i + 1][k]) {
-                            isNextIdentical = false;
-                            break;
-                        }
-                    }
-                    
-                    if (isNextIdentical) {
-                        i++;  
-                    } else {
-                        break; 
-                    }
-                }
-
-                // If it's not the last unique permutation
-                if (i < res.Count - 1) {
-                    for (int j = 0; j < arr.Length; j++) {
-                        arr[j] = res[i + 1][j];
-                    }
-                }
-
-                // If it's the last permutation (wrap around to the lowest)
-                else {
-                    for (int j = 0; j < arr.Length; j++) {
-                        arr[j] = res[0][j];
-                    }
-                }
-
-                break;
-            }
+        // If no greater permutation exists,
+        // wrap around to the smallest permutation
+        if (best[0] == -1) {
+            Array.Sort(arr);
+        }
+        else {
+            // Copy the next permutation into arr
+            Array.Copy(best, arr, arr.Length);
         }
     }
 
-    static void Main() {
-
-        int[] arr = {2, 4, 1, 7, 5, 0};
+    static void Main()
+    {
+        int[] arr = { 2, 4, 1, 7, 5, 0 };
 
         nextPermutation(arr);
 
-        foreach (int x in arr) {
-            Console.Write(x + " ");
-        }
+        foreach(int x in arr) { Console.Write(x + " "); }
     }
 }
 
@@ -439,7 +445,7 @@ nextPermutation(arr);
 console.log(arr.join(" "));
 
 Output2 4 5 0 1 7 
-[Expected Approach] Generating Only Next - O(n) Time and O(1) SpaceLet's try some examples to see if we can recognize some patterns. [1, 2, 3, 4, 5]: next is [1, 2, 3, 5, 4]  Observation: 4 moves and 5 comes in place of it[1, 2, 3, 5, 4]: next is [1, 2, 4, 3, 5] Observation: 3 moves, 4 comes in place of it. 3 comes before 5 (mainly 3 and 5 are in sorted order)[1, 2, 3, 6, 5, 4]: next is [1, 2, 4, 3, 5, 6] Observation: 3 moves, 4 comes in place of it. [3, 5 and 6 are placed in sorted order][3, 2, 1]: next is [1, 2, 3]Observation: All elements are reverse sorted. Result is whole array sorted.Observations of Next permutation: To get the next permutation we change the number in a position which is as right as possible.The first number to be moved is the rightmost number smaller than its next. The number to come in-place is the rightmost greater number on right side of the pivot.Each permutation (except the very first) has an increasing suffix. Now if we change the pattern from the pivot point (where the increasing suffix breaks) to its next possible lexicographic representation we will get the next greater permutation.To understand how to change the pattern from pivot, see the below image:Step-By-Step Approach:Iterate over the given array from end and find the first index (pivot) which doesn't follow property of non-increasing suffix, (i.e,  arr[i] < arr[i + 1]).If pivot index does not exist, then the given sequence in the array is the largest as possible. So, reverse the complete array. For example, for [3, 2, 1], the output would be [1, 2, 3]Otherwise, Iterate the array from the end and find for the successor (rightmost greater element) of pivot in suffix.Swap the pivot and successorMinimize the suffix part by reversing the array from pivot + 1 till n.
+[Expected Approach] Generating Only Next  - O(n) Time and O(1) SpaceLet's try some examples to see if we can recognize some patterns. [1, 2, 3, 4, 5]: next is [1, 2, 3, 5, 4]  Observation: 4 moves and 5 comes in place of it[1, 2, 3, 5, 4]: next is [1, 2, 4, 3, 5] Observation: 3 moves, 4 comes in place of it. 3 comes before 5 (mainly 3 and 5 are in sorted order)[1, 2, 3, 6, 5, 4]: next is [1, 2, 4, 3, 5, 6] Observation: 3 moves, 4 comes in place of it. [3, 5 and 6 are placed in sorted order][3, 2, 1]: next is [1, 2, 3]Observation: All elements are reverse sorted. Result is whole array sorted.Observations of Next permutation: To get the next permutation we change the number in a position which is as right as possible.The first number to be moved is the rightmost number smaller than its next. The number to come in-place is the rightmost greater number on right side of the pivot.Each permutation (except the very first) has an increasing suffix. Now if we change the pattern from the pivot point (where the increasing suffix breaks) to its next possible lexicographic representation we will get the next greater permutation.To understand how to change the pattern from pivot, see the below image:Step-By-Step Approach:Iterate over the given array from end and find the first index (pivot) which doesn't follow property of non-increasing suffix, (i.e,  arr[i] < arr[i + 1]).If pivot index does not exist, then the given sequence in the array is the largest as possible. So, reverse the complete array. For example, for [3, 2, 1], the output would be [1, 2, 3]Otherwise, Iterate the array from the end and find for the successor (rightmost greater element) of pivot in suffix.Swap the pivot and successorMinimize the suffix part by reversing the array from pivot + 1 till n.
             C++
 
     #include <iostream> 
@@ -696,7 +702,7 @@ nextPermutation(arr);
 console.log(arr.join(" "));
 
 Output2 4 5 0 1 7 
-[Alternate Approach in C++] Using Inbuilt Function - O(n) Time and O(1) Space The idea is to use C++'s built-in function next_permutation(), which directly transforms the given array into its next lexicographically greater permutation. If the current arrangement is already the largest possible, this function rearranges the array into the smallest (sorted) permutation. 
+[Alternate Approach in C++] Inbuilt Function - O(n) Time and O(1) Space The idea is to use C++'s built-in function next_permutation(), which directly transforms the given array into its next lexicographically greater permutation. If the current arrangement is already the largest possible, this function rearranges the array into the smallest (sorted) permutation. 
             C++
 
     #include <iostream>

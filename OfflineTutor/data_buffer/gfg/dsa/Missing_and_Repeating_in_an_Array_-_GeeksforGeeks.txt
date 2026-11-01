@@ -1,6 +1,6 @@
 # Missing and Repeating in an Array - GeeksforGeeks
 
-Given an unsorted array arr[] of size n, containing elements from the range 1 to n, it is known that one number in this range is missing, and another number occurs twice in the array, find both the duplicate number and the missing number.Examples: Input: arr[] = [3, 1, 3]Output: [3, 2]Explanation: 3 is occurs twice and 2 is missing.Input: arr[] = [4, 3, 6, 2, 1, 1]Output: [1, 5] Explanation: 1 is occurs twice and 5 is missing.Try It YourselfTable of ContentUsing Visited Array - O(n) Time and O(n) SpaceArray Marking - O(n) Time and O(1) SpaceMaking Two Equations - O(n) Time and O(1) SpaceUsing XOR - O(n) Time and O(1) SpaceUsing Visited Array - O(n) Time and O(n) SpaceThe idea is to use a frequency array to keep track of how many times each number appears in the original array. Since we know the numbers should range from 1 to n with each appearing exactly once, any number appearing twice is our repeating number, and any number with zero frequency is our missing number.
+Given an unsorted array arr[] of size n, containing elements from the range 1 to n, it is known that one number in this range is missing, and another number occurs twice in the array, find both the duplicate number and the missing number.Examples: Input: arr[] = [3, 1, 3]Output: [3, 2]Explanation: 3 is occurs twice and 2 is missing.Input: arr[] = [4, 3, 6, 2, 1, 1]Output: [1, 5] Explanation: 1 is occurs twice and 5 is missing.Try It YourselfTable of ContentFrequency Array - O(n) Time and O(n) SpaceArray Marking - O(n) Time and O(1) SpaceMaking Two Equations - O(n) Time and O(1) SpaceXOR - O(n) Time and O(1) SpaceFrequency Array - O(n) Time and O(n) SpaceUse a frequency array of size n+1 to keep track of how many times each number appears.Since each number exactly once,, any number appearing twice is the repeating number.Any number with zero frequency is the missing number.
             C++
 
     #include <iostream>
@@ -10,6 +10,7 @@ using namespace std;
 vector<int> findTwoElement(vector<int>& arr) {
     
     int n = arr.size();  
+    
     // frequency array to count occurrences
     vector<int> freq(n + 1, 0); 
     int repeating = -1, missing = -1;
@@ -171,7 +172,7 @@ let ans = findTwoElement(arr);
 console.log(ans[0], ans[1]);
 
 Output3 2
-Array Marking - O(n) Time and O(1) SpaceThe main idea is to use the input array itself for tracking: it negates the value at the index corresponding to each element to mark it as visited. If it encounters a value that has already been negated, it identifies that number as the repeating one. In a second pass, it finds the index that remains positive, which corresponds to the missing number. 
+Array Marking - O(n) Time and O(1) SpaceUse the input array itself to track whether each number has been visited by negating the value at its corresponding index.If a value is already negated when encountered again, that number is the repeating number.In a second pass, the index whose value remains positive corresponds to the missing number.
             C++
 
     #include <iostream>
@@ -395,7 +396,7 @@ let ans = findTwoElement(arr);
 console.log(ans[0], ans[1]);
 
 Output3 2
-Making Two Equations - O(n) Time and O(1) SpaceThe idea is to use mathematical equations based on the sum and sum of squares of numbers from 1 to n. The difference between expected and actual sums will give us one equation, and the difference between expected and actual sum of squares will give us another equation. Solving these equations yields our missing and repeating numbers.Illustration: Note: This method can cause arithmetic overflow as we calculate the sum of squares (or product) and sum of all array elements.
+Making Two Equations - O(n) Time and O(1) SpaceUse mathematical equations based on the sum and sum of squares of numbers from 1 to n.The difference between the expected and actual sums gives one equation, while the difference between the expected and actual sum of squares gives another.Solving these two equations gives the missing and repeating numbers.Illustration: Note: This method can cause arithmetic overflow as we calculate the sum of squares (or product) and sum of all array elements.
             C++
 
     #include <iostream>
@@ -579,7 +580,7 @@ let ans = findTwoElement(arr);
 console.log(ans[0], ans[1]);
 
 Output3 2
-An Alternate way to make two equations:Let x be the missing and y be the repeating element.Get the sum of all numbers using formula S = n(n+1)/2 - x + yGet product of all numbers using formula P = 1*2*3*...*n * y / xThe above two steps give us two equations, we can solve the equations and get the values of x and y.Using XOR - O(n) Time and O(1) SpaceThe idea is to use XOR operations to isolate the missing and repeating numbers. By XORing all array elements with numbers 1 to n, we get the XOR of our missing and repeating numbers. Then, using a set bit in this XOR result, we can divide all numbers into two groups, which helps us separate the missing and repeating numbers.Refer to Find the two numbers with odd occurrences in an unsorted array to understand how groups will be created.Step by step approach:XOR all array elements and numbers from 1 to n to get XOR of missing and repeating numbers.Find the rightmost set bit in this XOR result using xorVal & ~(xorVal-1).Use this set bit to divide array elements and numbers 1 to n into two groups.XOR elements of first group to get x and second group to get y.Count occurrences of x in original array to determine which is missing and which is repeating.If x appears in array, x is repeating and y is missing; otherwise vice versa.Return both the repeating and missing numbers.
+An Alternate way to make two equations:Let x be the missing and y be the repeating element.Get the sum of all numbers using formula S = n(n+1)/2 - x + yGet product of all numbers using formula P = 1*2*3*...*n * y / xThe above two steps give us two equations, we can solve the equations and get the values of x and y.XOR - O(n) Time and O(1) SpaceThe idea is to use XOR operations to isolate the missing and repeating numbers.XOR all array elements with numbers from 1 to n.The non-repeating elements cancel out, leaving X ⊕ Y, where X and Y are the missing and repeating numbers.Use any set bit in X ⊕ Y to divide the numbers into two groups. A set bit means X and Y have different bits at that position.XOR the elements in each group to find the missing and repeating numbers.Illustration :Given array: [3, 1, 3]Step 1: Find X ⊕ Y• XOR all array elements with numbers from 1 to n, where n = 3.                                                                                                                   • 3 ^ 1 ^ 3 ^ 1 ^ 2 ^ 3 = 1Step 2: Find the rightmost set bit• 1 = 001, so the rightmost set bit is the last bit.                                                                                                                                                   • Group 1 (bit set): [3, 1, 3, 1, 3]• Group 2 (bit not set): [2]Step 3: XOR both groups• Group 1: 3 ^ 1 ^ 3 ^ 1 ^ 3 = 3• Group 2: 2 = 2 • Therefore, the two numbers obtained are 3 and 2.Step 4: Identify the duplicate and missing number• 3 occurs twice in the array, so it is the duplicate.• 2 does not occur in the array, so it is the missing number.Final Answer: [3, 2]
             C++
 
     #include <iostream>

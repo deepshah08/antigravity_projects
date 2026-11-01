@@ -1,6 +1,6 @@
 # Sentence Palindrome - GeeksforGeeks
 
-Given a sentence s, determine whether it is a palindrome sentence or not. A palindrome sentence is a sequence of characters that reads the same forward and backward after:Converting all uppercase letters to lowercase.Removing all non-alphanumeric characters (i.e., ignore spaces, punctuation, and symbols).Examples: Input: s = "Too hot to hoot."Output: trueExplanation: If we remove all non-alphanumeric characters and convert all uppercase letters to lowercase, string s will become "toohottohoot" which is a palindrome.Input: s = "Abc 012..##  10cbA"Output: trueExplanation: If we remove all non-alphanumeric characters and convert all uppercase letters to lowercase, string s will become "abc01210cba" which is a palindrome.Input: s = "ABC $. def01ASDF.."Output: falseExplanation: If we remove all non-alphanumeric characters and convert all uppercase letters to lowercase, string s will become "abcdef01asdf" which is not a palindrome.Try It YourselfTable of Content[Naive Approach] Comparing original and reversed strings - O(n) Time and O(n) Space[Expected Approach] Using Two Pointers - O(n) Time and O(1) Space[Naive Approach] Normalization and Reverse Check - O(n) Time and O(n) SpaceThe idea is to preprocess the given sentence by filtering out all non-alphanumeric characters and converting all uppercase letters to lowercase. This ensures that the comparison is not affected by spaces, punctuation, or letter casing. Once the string is normalized, we simply compare it with its reverse. If both are identical, the sentence is a palindrome; otherwise, it is not.
+Given a sentence s, determine whether it is a palindrome sentence or not. A palindrome sentence is a sequence of characters that reads the same forward and backward after:Converting all uppercase letters to lowercase.Removing all non-alphanumeric characters (i.e., ignore spaces, punctuation, and symbols).Examples: Input: s = "Too hot to hoot."Output: trueExplanation: If we remove all non-alphanumeric characters and convert all uppercase letters to lowercase, string s will become "toohottohoot" which is a palindrome.Input: s = "Abc 012..##  10cbA"Output: trueExplanation: If we remove all non-alphanumeric characters and convert all uppercase letters to lowercase, string s will become "abc01210cba" which is a palindrome.Input: s = "ABC $. def01ASDF.."Output: falseExplanation: If we remove all non-alphanumeric characters and convert all uppercase letters to lowercase, string s will become "abcdef01asdf" which is not a palindrome.Try It YourselfTable of Content[Naive Approach] Normalization and Reverse Check - O(n) Time and O(n) Space[Expected Approach] Two Pointers - O(n) Time and O(1) Space[Naive Approach] Normalization and Reverse Check - O(n) Time and O(n) SpaceTraverse and filter out all non-alphanumeric characters and converting all uppercase letters to lowercase. This ensures that the comparison is not affected by spaces, punctuation, or letter casing. Once the string is normalized, compare it with its reverse. If both are identical, the sentence is a palindrome; otherwise, it is not.
             C++
 
     #include <algorithm>
@@ -94,32 +94,35 @@ if __name__ == "__main__":
 
     using System;
 using System.Text;
-using System.Linq;
 
 class GfG {
     static bool isPalinSent(string s) {
         StringBuilder s1 = new StringBuilder();
-        
-        // Filter out non-alphanumeric characters and 
-        // convert to lowercase
+
+        // Filter out non-alphanumeric characters
+        // and convert to lowercase
         foreach (char ch in s) {
-            if (Char.IsLetterOrDigit(ch)) 
+            if (Char.IsLetterOrDigit(ch))
                 s1.Append(Char.ToLower(ch));
         }
-        
+
         string s2 = s1.ToString();
-      
-  		// find reverse of this new string
-    	char[] revArray = 
-    	        s2.ToCharArray().Reverse().ToArray();
-    	string rev = new string(revArray);
-  	
-  		// compare string and its reverse
-    	return s2 == rev;
+
+        // Find reverse of the string
+        char[] revArray = s2.ToCharArray();
+
+        Array.Reverse(revArray);
+
+        string rev = new string(revArray);
+
+        // Compare string and its reverse
+        return s2 == rev;
     }
 
+    // Driver code
     static void Main() {
         string s = "Too hot to hoot.";
+
         Console.WriteLine(isPalinSent(s) ? "true" : "false");
     }
 }
@@ -152,7 +155,7 @@ let s = "Too hot to hoot.";
 console.log(isPalinSent(s) ? "true" : "false");
 
 Outputtrue
-[Expected Approach] Using Two Pointers - O(n) Time and O(1) SpaceThe idea is to use the two-pointer approach to check if a sentence is a palindrome. We place one pointer at the start and the other at the end of the string, moving them toward each other while comparing characters.We skip any non-alphanumeric characters and convert uppercase letters to lowercase to ensure a case-insensitive comparison. If the characters at both pointers don't match, we return false. If the pointers cross without a mismatch, the sentence is a palindrome.
+[Expected Approach] Two Pointers - O(n) Time and O(1) SpaceThe idea is to use the two-pointer approach to check if a sentence is a palindrome. We place one pointer at the start and the other at the end of the string, moving them toward each other while comparing characters.We skip any non-alphanumeric characters and convert uppercase letters to lowercase to ensure a case-insensitive comparison. If the characters at both pointers don't match, we return false. If the pointers cross without a mismatch, the sentence is a palindrome.
             C++
 
     #include <iostream>

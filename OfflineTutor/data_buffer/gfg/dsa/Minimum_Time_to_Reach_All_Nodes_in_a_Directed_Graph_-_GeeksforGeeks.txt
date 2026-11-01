@@ -1,0 +1,450 @@
+# Minimum Time to Reach All Nodes in a Directed Graph - GeeksforGeeks
+
+Given a network of nodes numbered from 0 to V - 1, represented by an adjacency list adj[][][], where adj[u] contains pairs [v, w] representing a directed connection from node u to node v that takes w units of time.A signal is sent from a source node src at time 0. Find the minimum time required for the signal to reach all nodes. If any node is unreachable from the source, return -1.Note: There are no multiple edges between the same pair of nodes.Examples:Input: adj[][][] = [[[2, 1], [1, 4]], [], [[1, 2]]], src = 0Output: 3Explanation: In 3 units of time the signal can cover all the nodes by following this path: 0 -> 2 -> 1.Input: adj[][][] = [[], [[0, 5]]], src = 0Output: -1Explanation: There is no connection from 0 to 1. Try It YourselfDijkstra - O((V + E) log V) Time and O(V + E) SpaceThe signal may reach a vertex through different paths, but it reaches that vertex earliest through the path that takes the least amount of time.We use Dijkstra's Algorithm to find the minimum time required to reach every vertex from the source. Once the minimum time for each vertex is calculated, the maximum of these times is computedIf the maximum is infinity, we return -1. Else return its value.Create a distance array dis[] of size V and initialize all its elements to infinity.Set dis[src] = 0, as the signal starts from the source vertex at time 0.Create a visited array vis[] initialized with 0 and a min-heap. Insert {0, src} into the min-heap.While the min-heap is not empty, extract the vertex u with the minimum arrival time. If it is already visited, skip it; otherwise, mark it as visited.Traverse all adjacent vertices v of u and calculate the time required to reach v through u as dis[u] + w. If dis[u] + w < dis[v], update dis[v] = dis[u] + w and insert {dis[v], v} into the min-heap.After processing all vertices, traverse the distance array. If any vertex still has an infinite distance, return -1 because it cannot be reached from the source.Otherwise, return the maximum distance in dis[], as it represents the time when the last vertex receives the signal.
+            C++
+
+    #include <bits/stdc++.h>
+using namespace std;
+
+// Function to find the minimum time required to reach all nodes
+int findDelayTime(vector<vector<vector<int>>> &adj, int src) {
+    int n = adj.size();
+
+    // Min-heap to process the node with the smallest distance
+    priority_queue<vector<int>, vector<vector<int>>, greater<vector<int>>> pq;
+
+    // Initialize distances as infinity and visited array as 0
+    vector<int> dis(n, 1e9), vis(n, 0);
+
+    // Start from the source node with distance 0
+    pq.push({0, src});
+    dis[src] = 0;
+
+    while (!pq.empty()) {
+        
+        // Get the node with the smallest distance
+        vector<int> v = pq.top();
+        int u = v[1], w = v[0];
+        pq.pop();
+
+        // Skip if the node has already been visited
+        if (vis[u])
+            continue;
+
+        vis[u] = 1;
+
+        // Traverse all adjacent nodes
+        for (auto it : adj[u]) {
+
+            // Update the distance if a shorter path is found
+            if (dis[it[0]] > dis[u] + it[1]) {
+                dis[it[0]] = dis[u] + it[1];
+
+                // Push the updated distance and node into the min-heap
+                pq.push({dis[it[0]], it[0]});
+            }
+        }
+    }
+
+    // Find the maximum distance among all nodes
+    int ans = 0;
+    for (auto it : dis) {
+
+        // Return -1 if any node is unreachable
+        if (it == 1e9)
+            return -1;
+
+        ans = max(ans, it);
+    }
+
+    return ans;
+}
+
+int main() {
+    int n = 3;
+
+    vector<vector<vector<int>>> adj = {
+        {{2, 1}, {1, 4}},
+        {},
+        {{1, 2}}
+    };
+
+    int src = 0;
+
+    cout << findDelayTime(adj, src);
+
+    return 0;
+}
+
+
+            Java
+
+    import java.util.ArrayList;
+import java.util.PriorityQueue;
+
+class GFG {
+
+    // Function to find the minimum time required to reach all nodes
+    static int findDelayTime(ArrayList<ArrayList<ArrayList<Integer>>> adj, int src) {
+        int n = adj.size();
+
+        // Min-heap to process the node with the smallest distance
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[0] - b[0]);
+
+        // Initialize distances as infinity and visited array as 0
+        int[] dis = new int[n];
+        int[] vis = new int[n];
+        Arrays.fill(dis, (int) 1e9);
+
+        // Start from the source node with distance 0
+        pq.add(new int[]{0, src});
+        dis[src] = 0;
+
+        while (!pq.isEmpty()) {
+            
+            // Get the node with the smallest distance
+            int[] v = pq.poll();
+            int u = v[1], w = v[0];
+
+            // Skip if the node has already been visited
+            if (vis[u] == 1)
+                continue;
+
+            vis[u] = 1;
+
+            // Traverse all adjacent nodes
+            for (ArrayList<Integer> it : adj.get(u)) {
+
+                // Update the distance if a shorter path is found
+                if (dis[it.get(0)] > dis[u] + it.get(1)) {
+                    dis[it.get(0)] = dis[u] + it.get(1);
+
+                    // Push the updated distance and node into the min-heap
+                    pq.add(new int[]{dis[it.get(0)], it.get(0)});
+                }
+            }
+        }
+
+        // Find the maximum distance among all nodes
+        int ans = 0;
+        for (int it : dis) {
+
+            // Return -1 if any node is unreachable
+            if (it == (int) 1e9)
+                return -1;
+
+            ans = Math.max(ans, it);
+        }
+
+        return ans;
+    }
+
+    public static void main(String[] args) {
+        int n = 3;
+
+        ArrayList<ArrayList<ArrayList<Integer>>> adj = new ArrayList<>();
+
+        adj.add(new ArrayList<>(Arrays.asList(
+            new ArrayList<>(Arrays.asList(2, 1)),
+            new ArrayList<>(Arrays.asList(1, 4))
+        )));
+        adj.add(new ArrayList<>());
+        adj.add(new ArrayList<>(Arrays.asList(
+            new ArrayList<>(Arrays.asList(1, 2))
+        )));
+
+        int src = 0;
+
+        System.out.println(findDelayTime(adj, src));
+    }
+}
+
+
+            Python
+
+    import heapq
+
+# Function to find the minimum time required to reach all nodes
+def findDelayTime(adj: list[list[list[int]]], src: int) -> int:
+    n = len(adj)
+
+    # Min-heap to process the node with the smallest distance
+    pq = []
+
+    # Initialize distances as infinity and visited array as 0
+    dis = [10**9] * n
+    vis = [0] * n
+
+    # Start from the source node with distance 0
+    heapq.heappush(pq, (0, src))
+    dis[src] = 0
+
+    while pq:
+        
+        # Get the node with the smallest distance
+        v = heapq.heappop(pq)
+        u, w = v[1], v[0]
+
+        # Skip if the node has already been visited
+        if vis[u]:
+            continue
+
+        vis[u] = 1
+
+        # Traverse all adjacent nodes
+        for it in adj[u]:
+
+            # Update the distance if a shorter path is found
+            if dis[it[0]] > dis[u] + it[1]:
+                dis[it[0]] = dis[u] + it[1]
+
+                # Push the updated distance and node into the min-heap
+                heapq.heappush(pq, (dis[it[0]], it[0]))
+
+    # Find the maximum distance among all nodes
+    ans = 0
+    for it in dis:
+
+        # Return -1 if any node is unreachable
+        if it == 10**9:
+            return -1
+
+        ans = max(ans, it)
+
+    return ans
+
+
+if __name__ == "__main__":
+    n = 3
+
+    adj = [
+        [[2, 1], [1, 4]],
+        [],
+        [[1, 2]]
+    ]
+
+    src = 0
+
+    print(findDelayTime(adj, src))
+
+
+            C#
+
+    using System;
+using System.Collections.Generic;
+
+class GFG {
+
+    // Function to find the minimum time required to reach all nodes
+    static int findDelayTime(List<List<List<int>>> adj, int src) {
+        int n = adj.Count;
+
+        // Min-heap to process the node with the smallest distance
+        PriorityQueue<int[], int> pq = new PriorityQueue<int[], int>();
+
+        // Initialize distances as infinity and visited array as 0
+        int[] dis = new int[n];
+        int[] vis = new int[n];
+        Array.Fill(dis, (int)1e9);
+
+        // Start from the source node with distance 0
+        pq.Enqueue(new int[] { 0, src }, 0);
+        dis[src] = 0;
+
+        while (pq.Count > 0) {
+            
+            // Get the node with the smallest distance
+            int[] v = pq.Dequeue();
+            int u = v[1], w = v[0];
+
+            // Skip if the node has already been visited
+            if (vis[u] == 1)
+                continue;
+
+            vis[u] = 1;
+
+            // Traverse all adjacent nodes
+            foreach (List<int> it in adj[u]) {
+
+                // Update the distance if a shorter path is found
+                if (dis[it[0]] > dis[u] + it[1]) {
+                    dis[it[0]] = dis[u] + it[1];
+
+                    // Push the updated distance and node into the min-heap
+                    pq.Enqueue(new int[] { dis[it[0]], it[0] }, dis[it[0]]);
+                }
+            }
+        }
+
+        // Find the maximum distance among all nodes
+        int ans = 0;
+        foreach (int it in dis) {
+
+            // Return -1 if any node is unreachable
+            if (it == (int)1e9)
+                return -1;
+
+            ans = Math.Max(ans, it);
+        }
+
+        return ans;
+    }
+
+    static void Main() {
+        int n = 3;
+
+        List<List<List<int>>> adj = new List<List<List<int>>> {
+            new List<List<int>> {
+                new List<int> { 2, 1 },
+                new List<int> { 1, 4 }
+            },
+            new List<List<int>>(),
+            new List<List<int>> {
+                new List<int> { 1, 2 }
+            }
+        };
+
+        int src = 0;
+
+        Console.WriteLine(findDelayTime(adj, src));
+    }
+}
+
+
+            JavaScript
+
+    class MinHeap {
+    constructor() {
+        this.heap = [];
+    }
+
+    push(node) {
+        this.heap.push(node);
+        this.heapifyUp();
+    }
+
+    pop() {
+        if (this.heap.length === 1)
+            return this.heap.pop();
+
+        const root = this.heap[0];
+        this.heap[0] = this.heap.pop();
+        this.heapifyDown();
+
+        return root;
+    }
+
+    isEmpty() {
+        return this.heap.length === 0;
+    }
+
+    heapifyUp() {
+        let index = this.heap.length - 1;
+
+        while (index > 0) {
+            let parentIndex = Math.floor((index - 1) / 2);
+
+            if (this.heap[parentIndex][0] <= this.heap[index][0])
+                break;
+
+            [this.heap[parentIndex], this.heap[index]] =
+                [this.heap[index], this.heap[parentIndex]];
+
+            index = parentIndex;
+        }
+    }
+
+    heapifyDown() {
+        let index = 0;
+
+        while (true) {
+            let left = 2 * index + 1;
+            let right = 2 * index + 2;
+            let smallest = index;
+
+            if (left < this.heap.length &&
+                this.heap[left][0] < this.heap[smallest][0])
+                smallest = left;
+
+            if (right < this.heap.length &&
+                this.heap[right][0] < this.heap[smallest][0])
+                smallest = right;
+
+            if (smallest === index)
+                break;
+
+            [this.heap[index], this.heap[smallest]] =
+                [this.heap[smallest], this.heap[index]];
+
+            index = smallest;
+        }
+    }
+}
+
+// Function to find the minimum time required to reach all nodes
+function findDelayTime(adj, src) {
+    let n = adj.length;
+
+    // Min-heap to process the node with the smallest distance
+    let pq = new MinHeap();
+
+    // Initialize distances as infinity and visited array as 0
+    let dis = Array(n).fill(1e9);
+    let vis = Array(n).fill(0);
+
+    // Start from the source node with distance 0
+    pq.push([0, src]);
+    dis[src] = 0;
+
+    while (!pq.isEmpty()) {
+        // Get the node with the smallest distance
+        let v = pq.pop();
+        let u = v[1], w = v[0];
+
+        // Skip if the node has already been visited
+        if (vis[u])
+            continue;
+
+        vis[u] = 1;
+
+        // Traverse all adjacent nodes
+        for (let it of adj[u]) {
+
+            // Update the distance if a shorter path is found
+            if (dis[it[0]] > dis[u] + it[1]) {
+                dis[it[0]] = dis[u] + it[1];
+
+                // Push the updated distance and node into the min-heap
+                pq.push([dis[it[0]], it[0]]);
+            }
+        }
+    }
+
+    // Find the maximum distance among all nodes
+    let ans = 0;
+    for (let it of dis) {
+
+        // Return -1 if any node is unreachable
+        if (it === 1e9)
+            return -1;
+
+        ans = Math.max(ans, it);
+    }
+
+    return ans;
+}
+
+// Driver code
+let n = 3;
+
+let adj = [
+    [[2, 1], [1, 4]],
+    [],
+    [[1, 2]]
+];
+
+let src = 0;
+
+console.log(findDelayTime(adj, src));
+
+Output3

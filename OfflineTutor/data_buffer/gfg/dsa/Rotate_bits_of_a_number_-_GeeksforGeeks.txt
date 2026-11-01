@@ -108,33 +108,37 @@ if __name__ == "__main__":
 
             C#
 
-    using System; using System.Collections.Generic;
+    using System;
+using System.Collections.Generic;
 
-class GFG {
-    static List<int> rotate(int n, int d) {
+public class Program 
+{
+    public static List<int> rotate(int n, int d) 
+    {
         // Since the number is stored in 16 bits,
         // rotating by 17 is same as rotating by 1, etc.
         d %= 16;
-        
+
         // For left rotation:
         // Move bits to the left and bring the overflowed bits
         // back to the right side.
         int left = ((n << d) | (n >> (16 - d))) & 0xFFFF;
-        
+
         // For right rotation:
         // Move bits to the right and bring the overflowed bits
         // back to the left side.
         int right = ((n >> d) | (n << (16 - d))) & 0xFFFF;
-        
+
         // Return {left rotation, right rotation}
-        return new List<int>{left, right};
+        return new List<int> { left, right };
     }
-    
-    static void Main(string[] args) {
+
+    public static void Main(string[] args) 
+    {
         int n = 28, d = 2;
-        
+
         List<int> ans = rotate(n, d);
-        
+
         Console.WriteLine(ans[0] + " " + ans[1]);
     }
 }

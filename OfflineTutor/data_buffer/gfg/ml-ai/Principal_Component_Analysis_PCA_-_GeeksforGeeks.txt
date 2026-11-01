@@ -12,7 +12,7 @@ PCA (Principal Component Analysis) is a dimensionality reduction technique and h
 
 
 
-Step 2: Calculate Covariance MatrixNext PCA calculates the covariance matrix to see how features relate to each other whether they increase or decrease together. The covariance between two features x_1 and x_2 is:cov(x1,x2) = \frac{\sum_{i=1}^{n}(x1_i-\bar{x1})(x2_i-\bar{x2})}{n-1} Where:\bar{x}_1 \,and \, \bar{x}_2​ are the mean values of features x_1 \, and\,  x_2n is the number of data pointsThe value of covariance can be positive, negative or zeros.Step 3: Find the Principal ComponentsPCA identifies new axes where the data spreads out the most:1st Principal Component (PC1): The direction of maximum variance (most spread).2nd Principal Component (PC2): The next best direction, perpendicular to PC1 and so on.These directions come from the eigenvectors of the covariance matrix and their importance is measured by eigenvalues. For a square matrix A an eigenvector X (a non-zero vector) and its corresponding eigenvalue λ satisfy:AX = \lambda X This means:When A acts on X it only stretches or shrinks X by the scalar λ.The direction of X remains unchanged hence eigenvectors define "stable directions" of A.Eigenvalues help rank these directions by importance.Step 4: Pick the Top Directions & Transform DataAfter calculating the eigenvalues and eigenvectors PCA ranks them by the amount of information they capture. We then:Select the top k components that capture most of the variance like 95%.Transform the original dataset by projecting it onto these top components.This means we reduce the number of features (dimensions) while keeping the important patterns in the data. Transform this 2D dataset into a 1D representation while preserving as much variance as possible.In the above image the original dataset has two features "Radius" and "Area" represented by the black axes. PCA identifies two new directions: PC₁ and PC₂ which are the principal components.These new axes are rotated versions of the original ones. PC₁ captures the maximum variance in the data meaning it holds the most information while PC₂ captures the remaining variance and is perpendicular to PC₁.The spread of data is much wider along PC₁ than along PC₂. This is why PC₁ is chosen for dimensionality reduction. By projecting the data points (blue crosses) onto PC₁ we effectively transform the 2D data into 1D and retain most of the important structure and patterns. Implementation of Principal Component Analysis in PythonHence PCA uses a linear transformation that is based on preserving the most variance in the data using the least number of dimensions. It involves the following steps:Step 1: Importing Required LibrariesWe import the necessary library like pandas, numpy, scikit learn, seaborn and matplotlib to visualize results.
+Step 2: Calculate Covariance MatrixNext PCA calculates the covariance matrix to see how features relate to each other whether they increase or decrease together. The covariance between two features x_1 and x_2 is:cov(x1,x2) = \frac{\sum_{i=1}^{n}(x1_i-\bar{x1})(x2_i-\bar{x2})}{n-1} Where:\bar{x}_1 \,and \, \bar{x}_2​ are the mean values of features x_1 \, and\,  x_2n is the number of data pointsThe value of covariance can be positive, negative or zeros.Step 3: Find the Principal ComponentsPCA identifies new axes where the data spreads out the most:1st Principal Component (PC1): The direction of maximum variance (most spread).2nd Principal Component (PC2): The next best direction, perpendicular to PC1 and so on.These directions come from the eigenvectors of the covariance matrix and their importance is measured by eigenvalues. For a square matrix A an eigenvector X (a non-zero vector) and its corresponding eigenvalue λ satisfy:AX = \lambda X This means:When A acts on X it only stretches or shrinks X by the scalar λ.The direction of X remains unchanged hence eigenvectors define "stable directions" of A.Eigenvalues help rank these directions by importance.Step 4: Pick the Top Directions & Transform DataAfter calculating the eigenvalues and eigenvectors PCA ranks them by the amount of information they capture. We then:Select the top k components that capture most of the variance like 95%.Transform the original dataset by projecting it onto these top components.This means we reduce the number of features (dimensions) while keeping the important patterns in the data. Transform this 2D dataset into a 1D representation while preserving as much variance as possible.In the above image the original dataset has two features "Radius" and "Area" represented by the black axes. PCA identifies two new directions: PC₁ and PC₂ which are the principal components.These new axes are rotated versions of the original ones. PC₁ captures the maximum variance in the data meaning it holds the most information while PC₂ captures the remaining variance and is perpendicular to PC₁.The spread of data is much wider along PC₁ than along PC₂. This is why PC₁ is chosen for dimensionality reduction. By projecting the data points (blue crosses) onto PC₁ we effectively transform the 2D data into 1D and retain most of the important structure and patterns. ImplementationHence PCA uses a linear transformation that is based on preserving the most variance in the data using the least number of dimensions. It involves the following steps:Step 1: Importing Required LibrariesWe import the necessary library like pandas, numpy, scikit learn, seaborn and matplotlib to visualize results.
             Python
 
     import numpy as np
@@ -50,14 +50,14 @@ Step 4: Applying PCA algorithmWe reduce the data from 3 features to 2 new featur
             Python
 
     pca = PCA(n_components=2)
-X_pca = pca.fit_transform(X_scaled)
 
-X_train, X_test, y_train, y_test = train_test_split(X_pca, y, test_size=0.3, random_state=42)
+X_train_pca = pca.fit_transform(X_train_scaled)
+X_test_pca = pca.transform(X_test_scaled)
 
 model = LogisticRegression()
-model.fit(X_train, y_train)
+model.fit(X_train_pca, y_train)
 
-y_pred = model.predict(X_test)
+y_pred = model.predict(X_test_pca)
 
 Step 5: Evaluating with Confusion Matrix The confusion matrix compares actual vs predicted labels. This makes it easy to see where predictions were correct or wrong.
             Python
@@ -74,19 +74,32 @@ plt.show()
 Output: Confusion matrixStep 6: Visualizing PCA Result
             Python
 
-    y_numeric = pd.factorize(y)[0]
+    # Prepare data for visualization
+scaler_viz = StandardScaler()
+X_scaled_viz = scaler_viz.fit_transform(X)
+
+pca_viz = PCA(n_components=2)
+X_pca_viz = pca_viz.fit_transform(X_scaled_viz)
+
+y_numeric = pd.factorize(y)[0]
 
 plt.figure(figsize=(12, 5))
 
 plt.subplot(1, 2, 1)
-plt.scatter(X_scaled[:, 0], X_scaled[:, 1], c=y_numeric, cmap='coolwarm', edgecolor='k', s=80)
+plt.scatter(
+    X_scaled_viz[:, 0], X_scaled_viz[:, 1],
+    c=y_numeric, cmap='coolwarm', edgecolor='k', s=80
+)
 plt.xlabel('Original Feature 1')
 plt.ylabel('Original Feature 2')
 plt.title('Before PCA: Using First 2 Standardized Features')
 plt.colorbar(label='Target classes')
 
 plt.subplot(1, 2, 2)
-plt.scatter(X_pca[:, 0], X_pca[:, 1], c=y_numeric, cmap='coolwarm', edgecolor='k', s=80)
+plt.scatter(
+    X_pca_viz[:, 0], X_pca_viz[:, 1],
+    c=y_numeric, cmap='coolwarm', edgecolor='k', s=80
+)
 plt.xlabel('Principal Component 1')
 plt.ylabel('Principal Component 2')
 plt.title('After PCA: Projected onto 2 Principal Components')
@@ -95,4 +108,4 @@ plt.colorbar(label='Target classes')
 plt.tight_layout()
 plt.show()
 
-Output:PCA AlgorithmLeft Plot Before PCA: This shows the original standardized data plotted using the first two features. There is no guarantee of clear separation between classes as these are raw input dimensions.Right Plot After PCA: This displays the transformed data using the top 2 principal components. These new components capture the maximum variance often showing better class separation and structure making it easier to analyze or model.You can download source code from here.AdvantagesMulticollinearity Handling: Creates new, uncorrelated variables to address issues when original features are highly correlated.Noise Reduction: Eliminates components with low variance enhance data clarity.Data Compression: Represents data with fewer components reduce storage needs and speeding up processing.Outlier Detection: Identifies unusual data points by showing which ones deviate significantly in the reduced space.DisadvantagesInterpretation Challenges: The new components are combinations of original variables which can be hard to explain.Data Scaling Sensitivity: Requires proper scaling of data before application or results may be misleading.Information Loss: Reducing dimensions may lose some important information if too few components are kept.Assumption of Linearity: Works best when relationships between variables are linear and may struggle with non-linear data.Computational Complexity: Can be slow and resource-intensive on very large datasets.
+Output: Left Plot Before PCA: This shows the original standardized data plotted using the first two features. There is no guarantee of clear separation between classes as these are raw input dimensions.Right Plot After PCA: This displays the transformed data using the top 2 principal components. These new components capture the maximum variance often showing better class separation and structure making it easier to analyze or model.You can download source code from here.AdvantagesMulticollinearity Handling: Creates new, uncorrelated variables to address issues when original features are highly correlated.Noise Reduction: Eliminates components with low variance enhance data clarity.Data Compression: Represents data with fewer components reduce storage needs and speeding up processing.Outlier Detection: Identifies unusual data points by showing which ones deviate significantly in the reduced space.DisadvantagesInterpretation Challenges: The new components are combinations of original variables which can be hard to explain.Data Scaling Sensitivity: Requires proper scaling of data before application or results may be misleading.Information Loss: Reducing dimensions may lose some important information if too few components are kept.Assumption of Linearity: Works best when relationships between variables are linear and may struggle with non-linear data.Computational Complexity: Can be slow and resource-intensive on very large datasets.

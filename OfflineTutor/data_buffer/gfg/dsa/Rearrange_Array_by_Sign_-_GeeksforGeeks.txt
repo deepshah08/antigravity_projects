@@ -1,16 +1,12 @@
 # Rearrange Array by Sign - GeeksforGeeks
 
-Given an array arr[] of size n, the task is to rearrange it in alternate positive and negative manner without changing the relative order of positive and negative numbers. In case of extra positive/negative numbers, they appear at the end of the array.Note: The rearranged array should start with a positive number and 0 (zero) should be considered as a positive number.Examples: Input:  arr[] = [1, 2, 3, -4, -1, 4]Output: arr[] = [1, -4, 2, -1, 3, 4]Input:  arr[] = [-5, -2, 5, 2, 4, 7, 1, 8, 0, -8]Output: arr[] = [5, -5, 2, -2, 4, -8, 7, 1, 8, 0]Try It YourselfThe idea is to separate the numbers into positive and negative arrays. Then, alternately place numbers from each array back into the original array. Also place any remaining positive or negative numbers at the end.Working of Code With Example : 1. Let us consider  arr = [1, 2, 3, -4, -1, 4]2. First we create two vectors to store positive and negative numbers of the given array        pos[] = [1, 2, 3, 4],  neg[] = [-4, -1]4. Now we traverse both pos[] and neg[] and fill elements back into arr[] at alternate indexsi = 0, Since i is even, we pick from pos, arr = [1, _, _, _, _, _]i = 1,  Since i is odd, we pick from neg, arr = [1, -4, _, _, _, _]i = 2, Since i is even, we pick from pos, arr = [1, -4, 2, _, _, _]i = 3,  Since i is odd, we pick from neg, arr = [1, -4, 2, -1, _, _]5. One List Exhausted, neg[] in this case, so we put remaining pos[] elementsRemaining pos[] = [3, 4]Final arr[] = [1, -4, 2, -1, 3, 4]
+Given an array arr[] of size n, rearrange its elements in alternate positive and negative order while maintaining the relative order of positive and negative numbers. The rearranged array should start with a positive number. If the number of positive and negative elements is unequal, place the remaining elements at the end in their original relative order.Note: Consider 0 as a positive number.Examples: Input: arr[] = [1, 2, 3, -4, -1, 4]Output: [1, -4, 2, -1, 3, 4]Explanation: Positive and negative numbers are placed alternately, starting with a positive number. The remaining positive numbers are placed at the end.Input: arr[] = [-5, -2, 5, 2, 4, 7, 1, 8, 0, -8]Output: [5, -5, 2, -2, 4, -8, 7, 1, 8, 0]Explanation: Positive and negative numbers are placed alternately while preserving their relative order. The remaining positive numbers are placed at the end.Try It YourselfTwo Auxiliary Arrays - O(n) Time and O(n) Auxiliary SpaceStore positive and negative numbers in separate arrays while maintaining their relative order. Then, place positive and negative numbers alternately into arr[], starting with a positive number. Append any remaining elements at the end.Consider arr[] = [1, 2, 3, -4, -1, 4].Separate the elements into pos[] = [1, 2, 3, 4] and neg[] = [-4, -1].Place elements alternately, starting with the positive array:  Place 1 from pos[].  Place -4 from neg[].  Place 2 from pos[].  Place -1 from neg[].The negative array is exhausted. Append the remaining positive elements 3 and 4.The final array is [1, -4, 2, -1, 3, 4].
             C++
 
-    // C++ program to rearrange positive and negative numbers 
-// alternately using Two pointers 
-#include <iostream>
+    #include <iostream>
 #include <vector>
 using namespace std;
 
-// Function to rearrange positive and negative numbers
-// in alternate fashion
 void rearrange(vector<int>& arr) {
     vector<int> pos, neg;
 
@@ -55,10 +51,7 @@ int main() {
 
             C
 
-    // C program to rearrange positive and negative numbers 
-// alternately using Two pointers 
-
-#include <stdio.h>
+    #include <stdio.h>
 
 // Function to rearrange positive and negative numbers
 // in alternate fashion
@@ -110,9 +103,7 @@ int main() {
 
             Java
 
-    // Java program to rearrange positive and negative numbers 
-// alternately using Two pointers 
-import java.util.*;
+    import java.util.ArrayList;
 
 class GfG {
 
@@ -162,10 +153,7 @@ class GfG {
 
             Python
 
-    # Python program to rearrange positive and negative numbers 
-# alternately using Two pointers 
-
-# Function to rearrange positive and negative integers 
+    # Function to rearrange positive and negative integers 
 # in alternate fashion
 def rearrange(arr):
     pos = []
@@ -213,54 +201,50 @@ if __name__ == "__main__":
 
             C#
 
-    // C# program to rearrange positive and negative numbers 
-// alternately using Two pointers 
-
-using System;
+    using System;
 using System.Collections.Generic;
 
-class GfG {
-    
-    // Function to rearrange positive and negative numbers
-    // in alternate fashion
-    static void rearrange(int[] arr) {
+class GFG {
+    static void rearrange(List<int> arr)
+    {
         List<int> pos = new List<int>();
         List<int> neg = new List<int>();
 
         // Separate positive and negative numbers
-        for (int i = 0; i < arr.Length; i++) {
-            if (arr[i] >= 0)
-                pos.Add(arr[i]);
+        for (int j = 0; j < arr.Count; j++) {
+            if (arr[j] >= 0)
+                pos.Add(arr[j]);
             else
-                neg.Add(arr[i]);
+                neg.Add(arr[j]);
         }
 
         int posIdx = 0, negIdx = 0;
-        int arrIdx = 0;
+        int i = 0;
 
         // Place positive and negative numbers alternately
         // in the original array
         while (posIdx < pos.Count && negIdx < neg.Count) {
-            if (arrIdx % 2 == 0)
-                arr[arrIdx++] = pos[posIdx++];
+            if (i % 2 == 0)
+                arr[i++] = pos[posIdx++];
             else
-                arr[arrIdx++] = neg[negIdx++];
+                arr[i++] = neg[negIdx++];
         }
 
         // Append remaining positive numbers (if any)
         while (posIdx < pos.Count)
-            arr[arrIdx++] = pos[posIdx++];
+            arr[i++] = pos[posIdx++];
 
         // Append remaining negative numbers (if any)
         while (negIdx < neg.Count)
-            arr[arrIdx++] = neg[negIdx++];
+            arr[i++] = neg[negIdx++];
     }
 
-    static void Main() {
-        int[] arr = { 1, 2, 3, -4, -1, 4 };
+    static void Main()
+    {
+        List<int> arr = new List<int>{ 1, 2, 3, -4, -1, 4 };
         rearrange(arr);
-        for (int i = 0; i < arr.Length; i++)
-            Console.Write(arr[i] + " ");
+
+        Console.WriteLine(string.Join(" ", arr));
     }
 }
 
@@ -310,4 +294,4 @@ let arr = [1, 2, 3, -4, -1, 4];
 rearrange(arr);
 console.log(arr.join(' '));
 
-Output1 -4 2 -1 3 4 Time Complexity : O(n)Auxiliary Space : O(n)
+Output1 -4 2 -1 3 4

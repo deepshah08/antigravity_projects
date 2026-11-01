@@ -1,6 +1,6 @@
 # Upper Bound - GeeksforGeeks
 
-Given a sorted array arr[] and a number target, find the upper bound of the target in this given array. The upper bound of a number is defined as the smallest index in the sorted array where the element is greater than the given number.Note: If all the elements in the given array are smaller than or equal to the target, the upper bound will be the length of the array.Examples: Input: arr[] = [2, 3, 7, 10, 11, 11, 25], target = 9Output: 3Explanation: 3 is the smallest index in arr[] at which element (arr[3] = 10) is larger than 9.Input: arr[] = [2, 3, 7, 10, 11, 11, 25], target = 11Output: 6Explanation: 6 is the smallest index in arr[] at which element (arr[6] = 25) is larger than 11.Input: arr[] = [2, 3, 7, 10, 11, 11, 25], target = 100Output: 7Explanation: As no element in arr[] is greater than 100, return the length of array.Try It YourselfTable of Content[Naive Approach] Using Linear Search - O(n) Time and O(1) Space[Expected Approach - 1] Using Binary Search - O(log n) Time and O(1) Space[Expected Approach - 2] Using Built-In Methods - O(log n) Time and O(1) Space[Naive Approach] Using Linear Search - O(n) Time and O(1) SpaceThe idea is to use linear search. We compare each element of the given array with the target and find the first index where the element is greater than target.
+Given a sorted array arr[] and a number target, find the upper bound of the target in this given array. The upper bound of a number is defined as the smallest index in the sorted array where the element is greater than the given number.Note: If all the elements in the given array are smaller than or equal to the target, the upper bound will be the length of the array.Examples: Input: arr[] = [2, 3, 7, 10, 11, 11, 25], target = 9Output: 3Explanation: 3 is the smallest index in arr[] at which element (arr[3] = 10) is larger than 9.Input: arr[] = [2, 3, 7, 10, 11, 11, 25], target = 11Output: 6Explanation: 6 is the smallest index in arr[]at which element (arr[6] = 25) is larger than 11.Input: arr[] = [2, 3, 7, 10, 11, 11, 25], target = 100Output: 7Explanation: As no element in arr[]is greater than 100, return the length of array.Try It YourselfTable of Content[Naive Approach] Linear Search - O(n) Time and O(1) Space[Expected Approach - 1] Binary Search - O(log n) Time and O(1) Space[Expected Approach - 2] Built-In Methods - O(log n) Time and O(1) Space[Naive Approach] Linear Search - O(n) Time and O(1) SpaceThe idea is to use linear search. We compare each element of the given array with the target and find the first index where the element is greater than target.
             C++
 
     #include <iostream>
@@ -166,7 +166,7 @@ let arr = [2, 3, 7, 10, 11, 11, 25];
 let target = 11;
 console.log(upperBound(arr, target));
 
-Output6[Expected Approach - 1] Using Binary Search - O(log n) Time and O(1) SpaceThe idea is to use the fact that the given array is sorted. We can apply binary search to find the index of the element just larger than the target. Step-by-step implementation:Set variables lo and hi to the starting and ending of array.Find mid = (lo + hi) / 2 and compare arr[mid] with target=> if arr[mid] <= target, then all elements in the range arr[lo...mid] will also be <= target, so update lo = mid+1.=> if arr[mid] > target, then upper bound will lie in the range arr[lo...mid], so update result to mid and update hi = mid - 1.Continue step 2 till lo <= hi.Return result as the upper bound.
+Output6[Expected Approach - 1] Binary Search - O(log n) Time and O(1) SpaceThe idea is to use the fact that the given array is sorted. We can apply binary search to find the index of the element just larger than the target. Initialize lo = 0, hi = arr.length - 1, and result = arr.length.Calculate the middle index using mid = lo + (hi - lo) / 2 and compare arr[mid] with target.If arr[mid] <= target, update lo = mid + 1 to search the right half. Otherwise, store mid in result and update hi = mid - 1 to search the left half.Repeat until lo > hi.Return result as the upper bound index. If no element is greater than the target, result remains equal to the array length.
             C++
 
     #include <iostream>
@@ -320,7 +320,7 @@ if __name__ == "__main__":
     using System;
 
 class GfG {
-    static int UpperBound(int[] arr, int target) {
+    static int upperBound(int[] arr, int target) {
         int lo = 0, hi = arr.Length - 1;
         int res = arr.Length;
         
@@ -350,7 +350,7 @@ class GfG {
         int[] arr = { 2, 3, 7, 10, 11, 11, 25 };
         int target = 11;
         
-        Console.WriteLine(UpperBound(arr, target));
+        Console.WriteLine(upperBound(arr, target));
     }
 }
 
@@ -388,7 +388,7 @@ let target = 11;
 
 console.log(upperBound(arr, target));
 
-Output6[Expected Approach - 2] Using Built-In Methods - O(log n) Time and O(1) SpaceWe can use built-in functions to find the Upper bound of an element in a sorted array efficiently.C++: std::upper_bound(v.begin(), v.end(), x) (from <algorithm>)Python: bisect.bisect_right(arr, x) (from bisect module)For more details see upper_bound in c++, bisect in python
+Output6[Expected Approach - 2] Built-In Methods - O(log n) Time and O(1) SpaceWe can use built-in functions to find the Upper bound of an element in a sorted array efficiently.C++: std::upper_bound(v.begin(), v.end(), x) (from <algorithm>)Python: bisect.bisect_right(arr, x) (from bisect module)
             C++
 
     #include <iostream>
@@ -431,4 +431,4 @@ if __name__ == "__main__":
     print(upperBound(arr, target))
 
 Output6
-Related Articles:Lower and Upper Bound Theoryupper_bound in C++Implementing upper_bound() and lower_bound() in CJava Equivalent of C++’s upper_bound() Method
+Related Articles:Lower and Upper Bound TheoryImplementing upper_bound() and lower_bound() in CJava Equivalent of C++’s upper_bound() Method

@@ -1,469 +1,140 @@
 # Smallest window in a String containing all characters of other String - GeeksforGeeks
 
-Given two strings s and p, the task is to find the smallest substring in s that contains all characters of p, including duplicates. If no such substring exists, return "". If multiple substrings of the same length are found, return the one with the smallest starting index.Examples: Input: s = "timetopractice", p = "toc"Output: topracExplanation: "toprac" is the smallest substring in which "toc" can be found.Input: s = "zoomlazapzo", p = "oza"Output: apzoExplanation: "apzo" is the smallest substring in which "oza" can be found.Try It YourselfTable of Content[Naive Approach] By Generating all the Substrings - O(n^3) time and O(n) space:[Better Approach] By using Binary Search on Answer - O(n*log(n)) Time and O(1) Space:[Expected Approach] Using Window Sliding - O(n) Time and O(1) Space:[Naive Approach] By Generating all the Substrings - O(n^3) time and O(n) space:The very basic idea to solve this problem is that we can generate all possible substrings of the given string s and checking each substring to see if it contains all characters of string p. This checking can be done by a helper function that counts the frequency of each character in p equals with frequency of the chosen substring. If a substring contains all characters of the p, then its length is compared to the current minimum length and the smallest substring is updated accordingly. The process continues until all substrings have been checked.
+Given two strings s and p, find the smallest substring in s consisting of all the characters (including duplicates) of the string p.Return an empty string in case no such substring is present. If there are multiple such substrings of the same length found, return the one with the least starting index.Examples: Input: s = "timetopractice", p = "toc"Output: "toprac"Explanation: "toprac" is the smallest substring in which "toc" can be found.Input: s = "zoomlazapzo", p = "oza"Output: "apzo"Explanation: "apzo" is the smallest substring in which "oza" can be found.Input: s = "zoom", p = "zooe"Output: ""Explanation: No substring is present containing all characters of p.Try It YourselfTable of Content[Naive Approach] Generating All Substrings - O(n ^ 2 * 26) Time and O(26) Space[Better Approach] Binary Search on Answer - O(n log n) Time and O(1) Space[Expected Approach] Sliding Window - O(n) Time and O(1) Space[Naive Approach] Generating All Substrings - O(n ^ 2 * 26) Time and O(26) SpaceThe idea is to generate all substrings of s and check which substrings contain all characters of p.Working of Approach:Store the frequency of every character in p.Select each index of s as the starting point.Extend the substring and update its character frequencies.Check whether all required characters are present in sufficient quantities.Update the answer whenever a shorter valid substring is found.
             C++
 
-    #include <climits>
-#include <iostream>
+    #include <iostream>
+#include <vector>
 #include <string>
+#include <climits>
 using namespace std;
 
-bool hasAllChars(string &sub, string &p) {
-    int count[256] = {0};
+string minWindow(string &s, string &p)
+{
+    int n = s.size();
 
-    // Count the frequency of each 
-    // character in the pattern
-    for (char ch : p)
-        count[ch]++;
+    // Store the frequency of each character in p
+    vector<int> need(26, 0);
+    for (char c : p)
+        need[c - 'a']++;
 
-    // For each character in the substring, 
-    // decrement its count
-    for (char ch : sub) {
-        if (count[ch] > 0)
-            count[ch]--;
-    }
-
-    // If all counts in the count array are zero,
-    // the substring contains all characters of the pattern
-    for (int i = 0; i < 256; i++) {
-        if (count[i] > 0)
-            return false;
-    }
-
-    return true;
-}
-
-// Function to find the smallest substring 
-// containing all characters of the pattern
-string minWindow(string &s, string &p) {
-    int n = s.length();
     int minLen = INT_MAX;
-    string res = "";
+    int start = -1;
 
-    // Generate all substrings 
-    // of the given string
-    for (int i = 0; i < n; i++) {
-        for (int j = i; j < n; j++) {
-            string sub = s.substr(i, j - i + 1);
+    // Generate all substrings
+    for (int i = 0; i < n; i++)
+    {
+        vector<int> freq(26, 0);
 
-            // Check if the substring contains 
-            // all characters of the pattern
-            if (hasAllChars(sub, p)) {
-                int currLen = sub.length();
+        for (int j = i; j < n; j++)
+        {
+            // Include the current character
+            freq[s[j] - 'a']++;
 
-                // Update the result if the current
-                // substring is smaller
-                if (currLen < minLen) {
-                    minLen = currLen;
-                    res = sub;
+            // Check whether all required characters are present
+            bool valid = true;
+
+            for (int k = 0; k < 26; k++)
+            {
+                if (freq[k] < need[k])
+                {
+                    valid = false;
+                    break;
                 }
+            }
+
+            // Update the smallest valid window
+            if (valid && j - i + 1 < minLen)
+            {
+                minLen = j - i + 1;
+                start = i;
             }
         }
     }
 
-    return res;
+    // Return an empty string if no valid window exists
+    if (start == -1)
+        return "";
+
+    return s.substr(start, minLen);
 }
 
-int main() {
-    string s = "timetopractice";
-    string p = "toc";
-
-    string res = minWindow(s, p);
-
-    if (!res.empty())
-        cout << res << endl;
-    else
-        cout << "" << endl;
+int main()
+{
+    string s = "zoomlazapzo", p = "oza";
+    cout << "\"" << minWindow(s, p) << "\"" << endl;
 
     return 0;
 }
 
 
-            Java
+            C
 
-    class GfG {
+    #include <limits.h>
+#include <stdio.h>
+#include <string.h>
 
-    // Function to check if a substring contains
-    // all characters of the pattern
-    static boolean hasAllChars(String sub, String p) {
-        int[] count = new int[256];
+char *minWindow(char *s, char *p)
+{
+    int n = strlen(s);
 
-        // Count the frequency of each 
-        // character in the pattern
-        for (int i = 0; i < p.length(); i++) {
-            count[p.charAt(i)]++;
-        }
+    // Store the frequency of each character in p
+    int need[26] = {0};
+    for (int i = 0; p[i] != '\0'; i++)
+        need[p[i] - 'a']++;
 
-        // For each character in the substring, 
-        // decrement its count
-        for (int i = 0; i < sub.length(); i++) {
-            if (count[sub.charAt(i)] > 0)
-                count[sub.charAt(i)]--;
-        }
+    int minLen = INT_MAX;
+    int start = -1;
 
-        // If all counts in the count array are zero,
-        // the substring contains all characters of the pattern
-        for (int i = 0; i < 256; i++) {
-            if (count[i] > 0)
-                return false;
-        }
+    // Generate all substrings
+    for (int i = 0; i < n; i++)
+    {
+        int freq[26] = {0};
 
-        return true;
-    }
+        for (int j = i; j < n; j++)
+        {
+            // Include the current character
+            freq[s[j] - 'a']++;
 
-    // Function to find the smallest substring 
-    // containing all characters of the pattern
-    static String minWindow(String s, String p) {
-        int n = s.length();
-        int minLen = Integer.MAX_VALUE;
-        String res = "";
+            // Check whether all required characters are present
+            int valid = 1;
 
-        // Generate all substrings 
-        // of the given string
-        for (int i = 0; i < n; i++) {
-            for (int j = i; j < n; j++) {
-                String sub = s.substring(i, j + 1);
-
-                // Check if the substring contains 
-                // all characters of the pattern
-                if (hasAllChars(sub, p)) {
-                    int currLen = sub.length();
-
-                    // Update the result if the current
-                    // substring is smaller
-                    if (currLen < minLen) {
-                        minLen = currLen;
-                        res = sub;
-                    }
+            for (int k = 0; k < 26; k++)
+            {
+                if (freq[k] < need[k])
+                {
+                    valid = 0;
+                    break;
                 }
             }
-        }
 
-        return res;
-    }
-
-    public static void main(String[] args) {
-        String s = "timetopractice";
-        String p = "toc";
-
-        String result = minWindow(s, p);
-
-        if (!result.isEmpty())
-            System.out.println(result);
-        else
-            System.out.println("");
-    }
-}
-
-
-            Python
-
-    def hasallchars(s: str, p: str) -> bool:
-    count = [0] * 256
-
-    # Count the frequency of each 
-    # character in the pattern
-    for ch in p:
-        count[ord(ch)] += 1
-
-    # For each character in the substring, 
-    # decrement its count
-    for ch in s:
-        if count[ord(ch)] > 0:
-            count[ord(ch)] -= 1
-
-    # If all counts in the count array are zero,
-    # the substring contains all characters of the pattern
-    for val in count:
-        if val > 0:
-            return False
-
-    return True
-
-
-# Function to find the smallest substring 
-# containing all characters of the pattern
-def minWindow(s: str, p: str) -> str:
-    n = len(s)
-    minLen = float('inf')
-    result = ""
-
-    # Generate all substrings 
-    # of the given string
-    for i in range(n):
-        for j in range(i, n):
-            sub = s[i:j + 1]
-
-            # Check if the substring contains 
-            # all characters of the pattern
-            if hasallchars(sub, p):
-                currLen = len(sub)
-
-                # Update the result if the current
-                # substring is smaller
-                if currLen < minLen:
-                    minLen = currLen
-                    result = sub
-
-    return result
-
-
-if __name__ == "__main__":
-    s = "timetopractice"
-    p = "toc"
-
-    res = minWindow(s, p)
-
-    if res:
-        print(res)
-    else:
-        print("")
-
-
-            C#
-
-    using System;
-
-class GfG {
-    // Function to check if the substring contains 
-    // all characters of the pattern
-    static bool hasAllChars(string s, string p){
-        int[] count = new int[256];
-
-        // Count the frequency of each 
-        // character in the pattern
-        foreach (char ch in p)
-            count[ch]++;
-
-        // For each character in the substring, 
-        // decrement its count
-        foreach (char ch in s){
-            if (count[ch] > 0)
-                count[ch]--;
-        }
-
-        // If all counts in the count array are zero,
-        // the substring contains all characters of the pattern
-        for (int i = 0; i < 256; i++){
-            if (count[i] > 0)
-                return false;
-        }
-
-        return true;
-    }
-
-    // Function to find the smallest substring 
-    // containing all characters of the pattern
-    static string minWindow(string s, string p){
-        int n = s.Length;
-        int minLen = int.MaxValue;
-        string result = "";
-
-        // Generate all substrings 
-        // of the given string
-        for (int i = 0; i < n; i++){
-            for (int j = i; j < n; j++){
-                string sub = s.Substring(i, j - i + 1);
-
-                // Check if the substring contains 
-                // all characters of the pattern
-                if (hasAllChars(sub, p)){
-                    int currLen = sub.Length;
-
-                    // Update the result if the current
-                    // substring is smaller
-                    if (currLen < minLen){
-                        minLen = currLen;
-                        result = sub;
-                    }
-                }
-            }
-        }
-
-        return result;
-    }
-
-    static void Main(){
-        string s = "timetopractice";
-        string p = "toc";
-
-        string res = minWindow(s, p);
-
-        if (!string.IsNullOrEmpty(res))
-            Console.WriteLine(res);
-        else
-            Console.WriteLine("");
-    }
-}
-
-
-            JavaScript
-
-    function hasAllChars(s, p) {
-    const count = new Array(256).fill(0);
-
-    // Count the frequency of each 
-    // character in the pattern
-    for (let ch of p) {
-        count[ch.charCodeAt(0)]++;
-    }
-
-    // For each character in the substring, 
-    // decrement its count
-    for (let ch of s) {
-        if (count[ch.charCodeAt(0)] > 0) {
-            count[ch.charCodeAt(0)]--;
-        }
-    }
-
-    // If all counts in the count array are zero,
-    // the substring contains all characters of the pattern
-    for (let val of count) {
-        if (val > 0) {
-            return false;
-        }
-    }
-
-    return true;
-}
-
-// Function to find the smallest substring 
-// containing all characters of the pattern
-function minWindow(s, p) {
-    const n = s.length;
-    let minLen = Infinity;
-    let result = "";
-
-    // Generate all substrings 
-    // of the given string
-    for (let i = 0; i < n; i++) {
-        for (let j = i; j < n; j++) {
-            const sub = s.substring(i, j + 1);
-
-            // Check if the substring contains 
-            // all characters of the pattern
-            if (hasAllChars(sub, p)) {
-                const currLen = sub.length;
-
-                // Update the result if the current
-                // substring is smaller
-                if (currLen < minLen) {
-                    minLen = currLen;
-                    result = sub;
-                }
+            // Update the smallest valid window
+            if (valid && j - i + 1 < minLen)
+            {
+                minLen = j - i + 1;
+                start = i;
             }
         }
     }
+
+    // Return an empty string if no valid window exists
+    if (start == -1)
+        return "";
+
+    // Create and return the smallest substring
+    static char result[100000];
+    strncpy(result, s + start, minLen);
+    result[minLen] = '\0';
 
     return result;
 }
 
-// Driver Code
-const s = "timetopractice";
-const p = "toc";
+int main()
+{
+    char s[] = "zoomlazapzo";
+    char p[] = "oza";
 
-const res = minWindow(s, p);
-
-if (res.length > 0) {
-    console.log(res);
-} else {
-    console.log("-1");
-}
-
-Outputtoprac
-[Better Approach] By using Binary Search on Answer - O(n*log(n)) Time and O(1) Space:The idea is to check if a window of a certain size "mid" is valid (contains all characters of the p string), then all windows of size greater than "mid" will also be valid. Similarly, if a window of size "mid" is not valid, then all windows of size smaller than "mid" will also not be valid. This property allows us to apply binary search effectively.Follow the steps below to solve the problem:Initialize low = 1 and high = string length. Denoting the minimum and maximum possible answer.For any value mid check if there is any substring of length mid in the string that contains all the characters of the P.If any such substring of length exists then store the starting index of that substring and update high to mid-1 and, check for substrings having lengths smaller than mid.Otherwise, if any such substring does not exist then update low to mid+1 and, check for substrings having lengths larger than mid.
-            C++
-
-    #include <iostream>
-#include <string>
-#include <climits>
-#include <cstring>
-using namespace std;
-
-bool isValid(string &s, string &p, int mid, int &start){
-    int count[256] = {0};
-
-    int distinct = 0;
-
-    // Count the frequency of each character in p
-    for (char x : p){
-        if (count[x] == 0)
-            distinct++;
-        count[x]++;
-    }
-
-    // Stores the number of characters in a substring of size
-    // mid in s whose frequency is the same as the frequency in p
-    int curr_count = 0;
-    for (int i = 0; i < s.size(); i++){
-        count[s[i]]--;
-        if (count[s[i]] == 0){
-            curr_count++;
-        }
-
-        if (i >= mid){
-            count[s[i - mid]]++;
-            if (count[s[i - mid]] == 1){
-                curr_count--;
-            }
-        }
-
-        if (i >= mid - 1){
-            // Substring of length mid found which contains
-            // all the characters of p
-            if (curr_count == distinct){
-                start = (i - mid) + 1;
-                return true;
-            }
-        }
-    }
-
-    return false;
-}
-
-string minWindow(string s, string p){
-    int m = s.length();
-    int n = p.length();
-
-    // If s is smaller than p, it's impossible
-    if (m < n)
-        return "-1";
-
-    int minLength = INT_MAX;
-
-    // Lower bound and Upper Bound for Binary Search
-    // The smallest valid window size is n (size of p)
-    int low = n, high = m;
-
-    int idx = -1;
-
-    while (low <= high){
-        int mid = (low + high) / 2;
-        int start;
-
-        if (isValid(s, p, mid, start)){
-            if (mid < minLength){
-                minLength = mid;
-                idx = start;
-            }
-            high = mid - 1;
-        }
-        else{
-            low = mid + 1;
-        }
-    }
-
-    if (idx == -1)
-        return "";
-
-    return s.substr(idx, minLength);
-}
-
-int main(){
-    string s = "timetopractice";
-    string p = "toc";
-
-    cout << minWindow(s, p) << endl;
+    printf("\"%s\"\n", minWindow(s, p));
 
     return 0;
 }
@@ -471,154 +142,109 @@ int main(){
 
             Java
 
-    import java.util.HashMap;
+    import java.util.Arrays;
 
-class GfG {
+public class GFG {
+    public static String minWindow(String s, String p)
+    {
+        int n = s.length();
 
-    public static boolean isValid(String s, String p,
-                                  int mid, int[] start){
-        int[] count = new int[256];
-        int distinct = 0;
+        // Store the frequency of each character in p
+        int[] need = new int[26];
+        for (char c : p.toCharArray())
+            need[c - 'a']++;
 
-        // Count the frequency of each character in p
-        for (char x : p.toCharArray()) {
-            if (count[x] == 0)
-                distinct++;
-            count[x]++;
-        }
+        int minLen = Integer.MAX_VALUE;
+        int start = -1;
 
-        int currCount = 0;
-        for (int i = 0; i < s.length(); i++) {
-            count[s.charAt(i)]--;
-            if (count[s.charAt(i)] == 0) {
-                currCount++;
-            }
+        // Generate all substrings
+        for (int i = 0; i < n; i++) {
+            int[] freq = new int[26];
 
-            if (i >= mid) {
-                count[s.charAt(i - mid)]++;
-                if (count[s.charAt(i - mid)] == 1) {
-                    currCount--;
+            for (int j = i; j < n; j++) {
+                // Include the current character
+                freq[s.charAt(j) - 'a']++;
+
+                // Check whether all required characters are
+                // present
+                boolean valid = true;
+
+                for (int k = 0; k < 26; k++) {
+                    if (freq[k] < need[k]) {
+                        valid = false;
+                        break;
+                    }
+                }
+
+                // Update the smallest valid window
+                if (valid && j - i + 1 < minLen) {
+                    minLen = j - i + 1;
+                    start = i;
                 }
             }
-
-            // If a valid substring is found
-            if (i >= mid - 1 && currCount == distinct) {
-                start[0] = i - mid + 1;
-                return true;
-            }
-        }
-        return false;
-    }
-
-    // Function to find the smallest window containing all
-    // characters of p in s
-    public static String minWindow(String s, String p){
-        int m = s.length();
-        int n = p.length();
-
-        // If s is smaller than p, it's impossible
-        if (m < n)
-            return "";
-
-        int minLength = Integer.MAX_VALUE;
-        int low = n, high = m;
-        int[] start = new int[1];
-
-        // Perform binary search to find the minimum window
-        // size
-        while (low <= high) {
-            int mid = (low + high) / 2;
-
-            if (isValid(s, p, mid, start)) {
-                minLength = mid;
-                high = mid - 1;
-            }
-            else {
-                low = mid + 1;
-            }
         }
 
-        if (minLength == Integer.MAX_VALUE)
+        // Return an empty string if no valid window exists
+        if (start == -1)
             return "";
 
-        return s.substring(start[0], start[0] + minLength);
+        return s.substring(start, start + minLen);
     }
 
-    public static void main(String[] args){
-        String s = "timetopractice";
-        String p = "toc";
-
-        System.out.println(minWindow(s, p));
+    public static void main(String[] args)
+    {
+        String s = "zoomlazapzo";
+        String p = "oza";
+        System.out.println("\"" + minWindow(s, p) + "\"");
     }
 }
 
 
             Python
 
-    def isValid(s, p, mid):
-    count = [0] * 256
-    distinct = 0
+    def minWindow(s, p):
+    n = len(s)
 
-    # Count the frequency of each character in p
-    for x in p:
-        if count[ord(x)] == 0:
-            distinct += 1
-        count[ord(x)] += 1
+    # Store the frequency of each character in p
+    need = [0] * 26
+    for c in p:
+        need[ord(c) - ord('a')] += 1
 
-    curr_count = 0
-    for i in range(len(s)):
-        count[ord(s[i])] -= 1
-        if count[ord(s[i])] == 0:
-            curr_count += 1
+    minLen = float('inf')
+    start = -1
 
-        if i >= mid:
-            count[ord(s[i - mid])] += 1
-            if count[ord(s[i - mid])] == 1:
-                curr_count -= 1
+    # Generate all substrings
+    for i in range(n):
+        freq = [0] * 26
 
-        if i >= mid - 1:
-            
-            # Substring of length mid found which contains
-            # all the characters of p
-            if curr_count == distinct:
-                return True, i - mid + 1
+        for j in range(i, n):
+            # Include the current character
+            freq[ord(s[j]) - ord('a')] += 1
 
-    return False, -1
+            # Check whether all required characters are present
+            valid = True
 
+            for k in range(26):
+                if freq[k] < need[k]:
+                    valid = False
+                    break
 
-def minWindow(s, p):
-    m = len(s)
-    n = len(p)
+            # Update the smallest valid window
+            if valid and j - i + 1 < minLen:
+                minLen = j - i + 1
+                start = i
 
-    # If s is smaller than p, it's impossible
-    if m < n:
+    # Return an empty string if no valid window exists
+    if start == -1:
         return ""
 
-    minLength = float('inf')
-    low, high = n, m
-    idx = -1
+    return s[start:start + minLen]
 
-    while low <= high:
-        mid = (low + high) // 2
-        valid, start = isValid(s, p, mid)
 
-        if valid:
-            if mid < minLength:
-                minLength = mid
-                idx = start
-            high = mid - 1
-        else:
-            low = mid + 1
-
-    if idx == -1:
-        return ""
-
-    return s[idx:idx + minLength]
-
-if __name__ == "__main__":
-    s = "timetopractice"
-    p = "toc"
-    print(minWindow(s, p))
+if __name__ == '__main__':
+    s = "zoomlazapzo"
+    p = "oza"
+    print("\"" + minWindow(s, p) + "\"")
 
 
             C#
@@ -627,258 +253,318 @@ if __name__ == "__main__":
 using System.Collections.Generic;
 using System.Linq;
 
-class GfG {
-    static bool IsValid(string s, string p, int mid,
-                        out int start){
-        int[] count = new int[256];
-        Array.Fill(count, 0);
+public class GFG {
+    public static string minWindow(string s, string p)
+    {
+        int n = s.Length;
 
-        int distinct = 0;
+        // Store the frequency of each character in p
+        int[] need = new int[26];
+        foreach(char c in p) need[c - 'a']++;
 
-        // Count the frequency of each character in p
-        foreach(char x in p)
-        {
-            if (count[x] == 0)
-                distinct++;
-            count[x]++;
-        }
+        int minLen = int.MaxValue;
+        int start = -1;
 
-        // Stores the number of characters in a substring of
-        // size mid in s whose frequency is the same as the
-        // frequency in p
-        int currCount = 0;
-        start = -1;
-        for (int i = 0; i < s.Length; i++) {
-            count[s[i]]--;
-            if (count[s[i]] == 0) {
-                currCount++;
-            }
+        // Generate all substrings
+        for (int i = 0; i < n; i++) {
+            int[] freq = new int[26];
 
-            if (i >= mid) {
-                count[s[i - mid]]++;
-                if (count[s[i - mid]] == 1) {
-                    currCount--;
+            for (int j = i; j < n; j++) {
+                // Include the current character
+                freq[s[j] - 'a']++;
+
+                // Check whether all required characters are
+                // present
+                bool valid = true;
+
+                for (int k = 0; k < 26; k++) {
+                    if (freq[k] < need[k]) {
+                        valid = false;
+                        break;
+                    }
                 }
-            }
 
-            if (i >= mid - 1) {
-                // Substring of length mid found which
-                // contains all the characters of p
-                if (currCount == distinct) {
-                    start = (i - mid) + 1;
-                    return true;
+                // Update the smallest valid window
+                if (valid && j - i + 1 < minLen) {
+                    minLen = j - i + 1;
+                    start = i;
                 }
             }
         }
 
-        return false;
-    }
-
-    static string minWindow(string s, string p){
-        int m = s.Length;
-        int n = p.Length;
-
-        // If s is smaller than p, it's impossible
-        if (m < n)
+        // Return an empty string if no valid window exists
+        if (start == -1)
             return "";
 
-        int minLength = int.MaxValue;
-
-        // Lower bound and Upper Bound for Binary Search
-        // The smallest valid window size is n (size of p)
-        int low = n, high = m;
-
-        int idx = -1;
-
-        while (low <= high) {
-            int mid = (low + high) / 2;
-            int start;
-
-            if (IsValid(s, p, mid, out start)) {
-                if (mid < minLength) {
-                    minLength = mid;
-                    idx = start;
-                }
-                high = mid - 1;
-            }
-            else {
-                low = mid + 1;
-            }
-        }
-
-        if (idx == -1)
-            return "";
-
-        return s.Substring(idx, minLength);
+        return s.Substring(start, minLen);
     }
 
-    static void Main(){
-        string s = "timetopractice";
-        string p = "toc";
-
-        Console.WriteLine(minWindow(s, p));
+    public static void Main()
+    {
+        string s = "zoomlazapzo";
+        string p = "oza";
+        Console.WriteLine("\"" + minWindow(s, p) + "\"");
     }
 }
 
 
             JavaScript
 
-    function isValid(s, p, mid){
-    const count = new Array(256).fill(0);
-    let distinct = 0;
+    function minWindow(s, p)
+{
+    const n = s.length;
 
-    // Count the frequency of each character in p
-    for (let x of p) {
-        if (count[x.charCodeAt(0)] === 0)
-            distinct++;
-        count[x.charCodeAt(0)]++;
+    // Store the frequency of each character in p
+    const need = new Array(26).fill(0);
+    for (const c of p) {
+        need[c.charCodeAt(0) - "a".charCodeAt(0)]++;
     }
 
-    // Stores the number of characters in a substring of
-    // size mid in s whose frequency is the same as the
-    // frequency in p
-    let currCount = 0;
+    let minLen = Infinity;
     let start = -1;
-    for (let i = 0; i < s.length; i++) {
-        count[s[i].charCodeAt(0)]--;
-        if (count[s[i].charCodeAt(0)] === 0) {
-            currCount++;
+
+    // Generate all substrings
+    for (let i = 0; i < n; i++) {
+        const freq = new Array(26).fill(0);
+
+        for (let j = i; j < n; j++) {
+            // Include the current character
+            freq[s.charCodeAt(j) - "a".charCodeAt(0)]++;
+
+            // Check whether all required characters are
+            // present
+            let valid = true;
+
+            for (let k = 0; k < 26; k++) {
+                if (freq[k] < need[k]) {
+                    valid = false;
+                    break;
+                }
+            }
+
+            // Update the smallest valid window
+            if (valid && j - i + 1 < minLen) {
+                minLen = j - i + 1;
+                start = i;
+            }
+        }
+    }
+
+    // Return an empty string if no valid window exists
+    if (start === -1)
+        return "";
+
+    return s.substring(start, start + minLen);
+}
+
+// Driver Code
+const s = "zoomlazapzo";
+const p = "oza";
+console.log(`\"${minWindow(s, p)}\"`);
+
+Output"apzo"
+[Better Approach] Binary Search on Answer - O(n log n) Time and O(1) SpaceThe idea is to use binary search on the window length from p.size() to n or s.size().For a window size, we can check in linear time whether the window contains all characters by storing frequencies and comparing frequencies.Working of Approach:Store the frequency of each character in p.Initialize low = p.size() and high = s.size().Calculate mid and check whether any substring of length mid contains all required characters.If a valid window exists, store its earliest starting index and search for a smaller length; otherwise, search for a larger length.Return the smallest valid substring found, or an empty string if no valid window exists.
+            C++
+
+    #include <iostream>
+#include <vector>
+#include <string>
+#include <climits>
+using namespace std;
+
+string minWindow(string &s, string &p)
+{
+    int n = s.size(), m = p.size();
+
+    // If s is shorter than p, no valid window is possible
+    if (n < m)
+        return "";
+
+    // Store the frequency of characters in p
+    vector<int> need(26, 0);
+    for (char c : p)
+        need[c - 'a']++;
+
+    int low = m, high = n;
+    int start = -1, minLen = INT_MAX;
+
+    // Check whether a valid window of the given length exists
+    auto isValid = [&](int len) {
+        vector<int> freq(26, 0);
+
+        // Check the first window
+        for (int i = 0; i < len; i++)
+            freq[s[i] - 'a']++;
+
+        auto containsAll = [&]() {
+            for (int k = 0; k < 26; k++)
+            {
+                if (freq[k] < need[k])
+                    return false;
+            }
+            return true;
+        };
+
+        if (containsAll())
+            return 0;
+
+        // Slide the window through s
+        for (int i = len; i < n; i++)
+        {
+            freq[s[i] - 'a']++;
+            freq[s[i - len] - 'a']--;
+
+            if (containsAll())
+                return i - len + 1;
         }
 
-        if (i >= mid) {
-            count[s[i - mid].charCodeAt(0)]++;
-            if (count[s[i - mid].charCodeAt(0)] === 1) {
-                currCount--;
+        return -1;
+    };
+
+    // Apply binary search on the window length
+    while (low <= high)
+    {
+        int mid = low + (high - low) / 2;
+        int idx = isValid(mid);
+
+        if (idx != -1)
+        {
+            // Store the valid window and search for a smaller one
+            start = idx;
+            minLen = mid;
+            high = mid - 1;
+        }
+        else
+        {
+            // Search for a larger window
+            low = mid + 1;
+        }
+    }
+
+    // Return an empty string if no valid window exists
+    if (start == -1)
+        return "";
+
+    // Return the smallest valid substring
+    return s.substr(start, minLen);
+}
+
+int main()
+{
+    string s = "zoomlazapzo", p = "oza";
+    cout << "\"" << minWindow(s, p) << "\"" << endl;
+
+    return 0;
+}
+
+
+            C
+
+    #include <limits.h>
+#include <stdio.h>
+#include <string.h>
+
+// Check whether a window of the given length exists
+int isValid(char *s, int n, int len, int need[])
+{
+    int freq[26] = {0};
+
+    // Check the first window
+    for (int i = 0; i < len; i++)
+        freq[s[i] - 'a']++;
+
+    // Check whether all required characters are present
+    int valid = 1;
+    for (int k = 0; k < 26; k++)
+    {
+        if (freq[k] < need[k])
+        {
+            valid = 0;
+            break;
+        }
+    }
+
+    if (valid)
+        return 0;
+
+    // Slide the window through s
+    for (int i = len; i < n; i++)
+    {
+        freq[s[i] - 'a']++;
+        freq[s[i - len] - 'a']--;
+
+        valid = 1;
+        for (int k = 0; k < 26; k++)
+        {
+            if (freq[k] < need[k])
+            {
+                valid = 0;
+                break;
             }
         }
 
-        if (i >= mid - 1) {
-            // Substring of length mid found which contains
-            // all the characters of p
-            if (currCount === distinct) {
-                start = (i - mid) + 1;
-                return start;
-            }
-        }
+        if (valid)
+            return i - len + 1;
     }
 
     return -1;
 }
 
-function minWindow(s, p){
-    const m = s.length;
-    const n = p.length;
+char *minWindow(char *s, char *p)
+{
+    int n = strlen(s);
+    int m = strlen(p);
 
-    // If s is smaller than p, it's impossible
-    if (m < n)
+    // If s is shorter than p, no valid window is possible
+    if (n < m)
         return "";
 
-    let minLength = Infinity;
+    // Store the frequency of characters in p
+    int need[26] = {0};
+    for (int i = 0; i < m; i++)
+        need[p[i] - 'a']++;
 
-    // Lower bound and Upper Bound for Binary Search
-    // The smallest valid window size is n (size of p)
-    let low = n, high = m;
-    let idx = -1;
+    int low = m, high = n;
+    int start = -1, minLen = INT_MAX;
 
-    while (low <= high) {
-        const mid = Math.floor((low + high) / 2);
-        const start = isValid(s, p, mid);
+    // Apply binary search on the window length
+    while (low <= high)
+    {
+        int mid = low + (high - low) / 2;
+        int idx = isValid(s, n, mid, need);
 
-        if (start !== -1) {
-            if (mid < minLength) {
-                minLength = mid;
-                idx = start;
-            }
+        if (idx != -1)
+        {
+            // Store the valid window and search for a smaller one
+            start = idx;
+            minLen = mid;
             high = mid - 1;
         }
-        else {
+        else
+        {
+            // Search for a larger window
             low = mid + 1;
         }
     }
 
-    if (idx === -1)
+    // Return an empty string if no valid window exists
+    if (start == -1)
         return "";
 
-    return s.substring(idx, idx + minLength);
+    // Create and return the smallest substring
+    static char result[100000];
+    strncpy(result, s + start, minLen);
+    result[minLen] = '\0';
+
+    return result;
 }
 
-// Driver Code
-const s = "timetopractice";
-const p = "toc";
+int main()
+{
+    char s[] = "zoomlazapzo";
+    char p[] = "oza";
 
-console.log(minWindow(s, p));
-
-Outputtoprac
-[Expected Approach] Using Window Sliding - O(n) Time and O(1) Space:The idea is to use Window Sliding (start and j) to maintain a sliding window over string S, while tracking character frequencies with two count arrays.Steps:Initialize:A count array to store the frequency of characters in P.Another count array to track the characters in the current window of S.Variables to track the minimum window length and its start index.Expand the Window:Move the j pointer through S, updating the window's character counts.When all characters of P are present in the window, a valid window is found.Shrink the Window before updating resultMove the start pointer right to minimize the window while ensuring all characters from P remain in the window.Track the smallest window during this process.Return Result:If a valid window is found, return the smallest substring. If no valid window exists, return "-1".Illustration:
-            C++
-
-    #include <iostream>
-#include <string>
-#include <vector>
-#include <climits>
-using namespace std;
-
-string minWindow(string s, string p){
-    int len1 = s.length();
-    int len2 = p.length();
-
-    if (len1 < len2)
-        return "";
-
-    vector<int> countP(256, 0);
-    vector<int> countS(256, 0);
-
-    // Store occurrence of characters of P
-    for (int i = 0; i < len2; i++)
-        countP[p[i]]++;
-
-    int start = 0, start_idx = -1, min_len = INT_MAX;
-
-    int count = 0;
-
-    for (int j = 0; j < len1; j++){
-        // Count occurrence of characters 
-        // of string S
-        countS[s[j]]++;
-
-        // If S's char matches with P's char,
-        // increment count
-        if (countP[s[j]] != 0 && countS[s[j]] <= countP[s[j]]){
-            count++;
-        }
-
-        // If all characters are matched
-        if (count == len2){
-            // Try to minimize the window
-            while (countS[s[start]] > countP[s[start]] || 
-                   countP[s[start]] == 0){
-                if (countS[s[start]] > countP[s[start]]){
-                    countS[s[start]]--;
-                }
-                start++;
-            }
-
-            // Update window size
-            int len = j - start + 1;
-            if (min_len > len){
-                min_len = len;
-                start_idx = start;
-            }
-        }
-    }
-
-    if (start_idx == -1)
-        return "";
-
-    return s.substr(start_idx, min_len);
-}
-
-int main(){
-    string s = "timetopractice";
-    string p = "toc";
-
-    string res = minWindow(s, p);
-    cout << res;
+    printf("\"%s\"\n", minWindow(s, p));
 
     return 0;
 }
@@ -886,68 +572,576 @@ int main(){
 
             Java
 
-    class GfG {
+    import java.util.Arrays;
+
+public class GFG {
+
+    static int[] need;
+
+    // Check whether the window contains all required characters
+    static boolean containsAll(int[] freq) {
+        for (int k = 0; k < 26; k++) {
+            if (freq[k] < need[k])
+                return false;
+        }
+        return true;
+    }
+
+    // Check whether a valid window of the given length exists
+    static int isValid(String s, int len) {
+        int n = s.length();
+        int[] freq = new int[26];
+
+        // Check the first window
+        for (int i = 0; i < len; i++)
+            freq[s.charAt(i) - 'a']++;
+
+        if (containsAll(freq))
+            return 0;
+
+        // Slide the window through s
+        for (int i = len; i < n; i++) {
+            freq[s.charAt(i) - 'a']++;
+            freq[s.charAt(i - len) - 'a']--;
+
+            if (containsAll(freq))
+                return i - len + 1;
+        }
+
+        return -1;
+    }
+
     public static String minWindow(String s, String p) {
+        int n = s.length(), m = p.length();
+
+        // If s is shorter than p, no valid window is possible
+        if (n < m)
+            return "";
+
+        // Store the frequency of characters in p
+        need = new int[26];
+        for (char c : p.toCharArray())
+            need[c - 'a']++;
+
+        int low = m, high = n;
+        int start = -1, minLen = Integer.MAX_VALUE;
+
+        // Apply binary search on the window length
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            int idx = isValid(s, mid);
+
+            if (idx != -1) {
+                // Store the valid window and search for a smaller one
+                start = idx;
+                minLen = mid;
+                high = mid - 1;
+            } else {
+                // Search for a larger window
+                low = mid + 1;
+            }
+        }
+
+        // Return an empty string if no valid window exists
+        if (start == -1)
+            return "";
+
+        // Return the smallest valid substring
+        return s.substring(start, start + minLen);
+    }
+
+    public static void main(String[] args) {
+        String s = "zoomlazapzo", p = "oza";
+        System.out.println("\"" + minWindow(s, p) + "\"");
+    }
+}
+
+
+            Python
+
+    def minWindow(s, p):
+    n = len(s)
+    m = len(p)
+
+    # If s is shorter than p, no valid window is possible
+    if n < m:
+        return ""
+
+    # Store the frequency of characters in p
+    need = [0] * 26
+    for c in p:
+        need[ord(c) - ord('a')] += 1
+
+    low = m
+    high = n
+    start = -1
+    minLen = float('inf')
+
+    # Check whether a valid window of the given length exists
+    def isValid(length):
+        freq = [0] * 26
+
+        # Check the first window
+        for i in range(length):
+            freq[ord(s[i]) - ord('a')] += 1
+
+        def containsAll():
+            for k in range(26):
+                if freq[k] < need[k]:
+                    return False
+            return True
+
+        if containsAll():
+            return 0
+
+        # Slide the window through s
+        for i in range(length, n):
+            freq[ord(s[i]) - ord('a')] += 1
+            freq[ord(s[i - length]) - ord('a')] -= 1
+
+            if containsAll():
+                return i - length + 1
+
+        return -1
+
+    # Apply binary search on the window length
+    while low <= high:
+        mid = low + (high - low) // 2
+        idx = isValid(mid)
+
+        if idx!= -1:
+            # Store the valid window and search for a smaller one
+            start = idx
+            minLen = mid
+            high = mid - 1
+        else:
+            # Search for a larger window
+            low = mid + 1
+
+    # Return an empty string if no valid window exists
+    if start == -1:
+        return ""
+
+    # Return the smallest valid substring
+    return s[start:start + minLen]
+
+if __name__ == '__main__':
+    s = "zoomlazapzo"
+    p = "oza"
+    print(f'"{minWindow(s, p)}"')
+
+
+            C#
+
+    using System;
+using System.Collections.Generic;
+using System.Linq;
+
+public class GFG {
+    public static string minWindow(string s, string p)
+    {
+        int n = s.Length, m = p.Length;
+
+        // If s is shorter than p, no valid window is
+        // possible
+        if (n < m)
+            return "";
+
+        // Store the frequency of characters in p
+        int[] need = new int[26];
+        foreach(char c in p) need[c - 'a']++;
+
+        int low = m, high = n;
+        int start = -1, minLen = int.MaxValue;
+
+        // Check whether a valid window of the given length
+        // exists
+        Func<int, int> isValid = (int len) =>
+        {
+            int[] freq = new int[26];
+
+            // Check the first window
+            for (int i = 0; i < len; i++)
+                freq[s[i] - 'a']++;
+
+            Func<bool> containsAll = () =>
+            {
+                for (int k = 0; k < 26; k++) {
+                    if (freq[k] < need[k])
+                        return false;
+                }
+                return true;
+            };
+
+            if (containsAll())
+                return 0;
+
+            // Slide the window through s
+            for (int i = len; i < n; i++) {
+                freq[s[i] - 'a']++;
+                freq[s[i - len] - 'a']--;
+
+                if (containsAll())
+                    return i - len + 1;
+            }
+
+            return -1;
+        };
+
+        // Apply binary search on the window length
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            int idx = isValid(mid);
+
+            if (idx != -1) {
+                // Store the valid window and search for a
+                // smaller one
+                start = idx;
+                minLen = mid;
+                high = mid - 1;
+            }
+            else {
+                // Search for a larger window
+                low = mid + 1;
+            }
+        }
+
+        // Return an empty string if no valid window exists
+        if (start == -1)
+            return "";
+
+        // Return the smallest valid substring
+        return s.Substring(start, minLen);
+    }
+
+    public static void Main()
+    {
+        string s = "zoomlazapzo";
+        string p = "oza";
+        Console.WriteLine("\"" + minWindow(s, p) + "\"");
+    }
+}
+
+
+            JavaScript
+
+    function minWindow(s, p)
+{
+    let n = s.length, m = p.length;
+
+    // If s is shorter than p, no valid window is possible
+    if (n < m)
+        return "";
+
+    // Store the frequency of characters in p
+    let need = new Array(26).fill(0);
+    for (let c of p)
+        need[c.charCodeAt(0) - "a".charCodeAt(0)]++;
+
+    let low = m, high = n;
+    let start = -1, minLen = Number.MAX_SAFE_INTEGER;
+
+    // Check whether a valid window of the given length
+    // exists
+    const isValid = (len) => {
+        let freq = new Array(26).fill(0);
+
+        // Check the first window
+        for (let i = 0; i < len; i++)
+            freq[s[i].charCodeAt(0) - "a".charCodeAt(0)]++;
+
+        const containsAll = () => {
+            for (let k = 0; k < 26; k++) {
+                if (freq[k] < need[k])
+                    return false;
+            }
+            return true;
+        };
+
+        if (containsAll())
+            return 0;
+
+        // Slide the window through s
+        for (let i = len; i < n; i++) {
+            freq[s[i].charCodeAt(0) - "a".charCodeAt(0)]++;
+            freq[s[i - len].charCodeAt(0)
+                 - "a".charCodeAt(0)]--;
+
+            if (containsAll())
+                return i - len + 1;
+        }
+
+        return -1;
+    };
+
+    // Apply binary search on the window length
+    while (low <= high) {
+        let mid = Math.floor(low + (high - low) / 2);
+        let idx = isValid(mid);
+
+        if (idx != -1) {
+            // Store the valid window and search for a
+            // smaller one
+            start = idx;
+            minLen = mid;
+            high = mid - 1;
+        }
+        else {
+            // Search for a larger window
+            low = mid + 1;
+        }
+    }
+
+    // Return an empty string if no valid window exists
+    if (start == -1)
+        return "";
+
+    // Return the smallest valid substring
+    return s.substring(start, start + minLen);
+}
+
+// Driver Code
+let s = "zoomlazapzo";
+let p = "oza";
+console.log("\"" + minWindow(s, p) + "\"");
+
+Output"apzo"
+[Expected Approach] Sliding Window - O(n) Time and O(1) SpaceThe idea is to maintain a window,Expand window from right end when some characters are yet to be included.Shrink the window from left end when all characters are already found.Working of Approach:Store the frequency of every character in p.Expand the window by moving the right pointer and update its frequency.Increase the matched count when a required character occurrence is included.When all characters are matched, shrink the window from the left as much as possible.Update the minimum window and return the substring, or an empty string if no valid window exists.Let us understand with an example:
+            C++
+
+    #include <climits>
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+string minWindow(string &s, string &p)
+{
+    int len1 = s.length();
+    int len2 = p.length();
+
+    // If s is shorter than p, no valid window is possible
+    if (len1 < len2)
+        return "";
+
+    vector<int> countP(256, 0);
+    vector<int> countS(256, 0);
+
+    // Store the frequency of characters in p
+    for (int i = 0; i < len2; i++)
+        countP[p[i]]++;
+
+    int start = 0, start_idx = -1, min_len = INT_MAX;
+    int count = 0;
+
+    // Expand the window using the right pointer
+    for (int j = 0; j < len1; j++)
+    {
+        countS[s[j]]++;
+
+        // Count only required character occurrences
+        if (countP[s[j]] != 0 && countS[s[j]] <= countP[s[j]])
+        {
+            count++;
+        }
+
+        // When all required characters are matched
+        if (count == len2)
+        {
+
+            // Shrink the window from the left
+            while (countS[s[start]] > countP[s[start]] || countP[s[start]] == 0)
+            {
+                if (countS[s[start]] > countP[s[start]])
+                    countS[s[start]]--;
+
+                start++;
+            }
+
+            // Update the smallest valid window
+            int len = j - start + 1;
+
+            if (len < min_len)
+            {
+                min_len = len;
+                start_idx = start;
+            }
+        }
+    }
+
+    // Return an empty string if no valid window exists
+    if (start_idx == -1)
+        return "";
+
+    return s.substr(start_idx, min_len);
+}
+
+int main()
+{
+    string s = "zoomlazapzo", p = "oza";
+    cout << "\"" << minWindow(s, p) << "\"" << endl;
+
+    return 0;
+}
+
+
+            C
+
+    #include <limits.h>
+#include <stdio.h>
+#include <string.h>
+
+char *minWindow(char *s, char *p)
+{
+    int len1 = strlen(s);
+    int len2 = strlen(p);
+
+    // If s is shorter than p, no valid window is possible
+    if (len1 < len2)
+        return "";
+
+    int countP[256] = {0};
+    int countS[256] = {0};
+
+    // Store the frequency of characters in p
+    for (int i = 0; i < len2; i++)
+        countP[(unsigned char)p[i]]++;
+
+    int start = 0, start_idx = -1;
+    int min_len = INT_MAX;
+    int count = 0;
+
+    // Expand the window using the right pointer
+    for (int j = 0; j < len1; j++)
+    {
+        unsigned char c = (unsigned char)s[j];
+        countS[c]++;
+
+        // Count only required character occurrences
+        if (countP[c] != 0 && countS[c] <= countP[c])
+            count++;
+
+        // When all required characters are matched
+        if (count == len2)
+        {
+            // Shrink the window from the left
+            while (countS[(unsigned char)s[start]] > countP[(unsigned char)s[start]] ||
+                   countP[(unsigned char)s[start]] == 0)
+            {
+                unsigned char left = (unsigned char)s[start];
+
+                if (countS[left] > countP[left])
+                    countS[left]--;
+
+                start++;
+            }
+
+            // Update the smallest valid window
+            int len = j - start + 1;
+
+            if (len < min_len)
+            {
+                min_len = len;
+                start_idx = start;
+            }
+        }
+    }
+
+    // Return an empty string if no valid window exists
+    if (start_idx == -1)
+        return "";
+
+    // Create and return the smallest substring
+    static char result[100000];
+    strncpy(result, s + start_idx, min_len);
+    result[min_len] = '\0';
+
+    return result;
+}
+
+int main()
+{
+    char s[] = "zoomlazapzo";
+    char p[] = "oza";
+
+    printf("\"%s\"\n", minWindow(s, p));
+
+    return 0;
+}
+
+
+            Java
+
+    import java.util.Arrays;
+
+public class GFG {
+    public static String minWindow(String s, String p)
+    {
         int len1 = s.length();
         int len2 = p.length();
 
+        // If s is shorter than p, no valid window is
+        // possible
         if (len1 < len2)
             return "";
 
         int[] countP = new int[256];
         int[] countS = new int[256];
 
-        // Store occurrence of characters of P
+        // Store the frequency of characters in p
         for (int i = 0; i < len2; i++)
             countP[p.charAt(i)]++;
 
-        int start = 0, start_idx = -1, min_len = Integer.MAX_VALUE;
+        int start = 0, start_idx = -1,
+            min_len = Integer.MAX_VALUE;
         int count = 0;
 
+        // Expand the window using the right pointer
         for (int j = 0; j < len1; j++) {
-            char currChar = s.charAt(j);
-            
-            // Count occurrence of characters of string S
-            countS[currChar]++;
+            countS[s.charAt(j)]++;
 
-            // If S's char matches with P's char, increment count
-            if (countP[currChar] > 0 && countS[currChar] <= countP[currChar]) {
+            // Count only required character occurrences
+            if (countP[s.charAt(j)] != 0
+                && countS[s.charAt(j)]
+                       <= countP[s.charAt(j)]) {
                 count++;
             }
 
-            // If all characters are matched
+            // When all required characters are matched
             if (count == len2) {
-                
-                // Try to minimize the window
-                char startChar;
-                while (countS[startChar = s.charAt(start)] > countP[startChar] || countP[startChar] == 0) {
-                    if (countS[startChar] > countP[startChar]) {
-                        countS[startChar]--;
-                    }
+
+                // Shrink the window from the left
+                while (countS[s.charAt(start)]
+                           > countP[s.charAt(start)]
+                       || countP[s.charAt(start)] == 0) {
+                    if (countS[s.charAt(start)]
+                        > countP[s.charAt(start)])
+                        countS[s.charAt(start)]--;
                     start++;
                 }
 
-                // Update window size
+                // Update the smallest valid window
                 int len = j - start + 1;
-                if (min_len > len) {
+
+                if (len < min_len) {
                     min_len = len;
                     start_idx = start;
                 }
             }
         }
 
+        // Return an empty string if no valid window exists
         if (start_idx == -1)
             return "";
 
         return s.substring(start_idx, start_idx + min_len);
     }
 
-    public static void main(String[] args) {
-        String s = "timetopractice";
-        String p = "toc";
-
-        String res = minWindow(s, p);
-        System.out.println(res);
+    public static void main(String[] args)
+    {
+        String s = "zoomlazapzo";
+        String p = "oza";
+        System.out.println("\"" + minWindow(s, p) + "\"");
     }
 }
 
@@ -958,189 +1152,197 @@ int main(){
     len1 = len(s)
     len2 = len(p)
 
+    # If s is shorter than p, no valid window is possible
     if len1 < len2:
         return ""
 
     countP = [0] * 256
     countS = [0] * 256
 
-    # Store occurrence of characters of P
-    for char in p:
-        countP[ord(char)] += 1
+    # Store the frequency of characters in p
+    for i in range(len2):
+        countP[ord(p[i])] += 1
 
     start = 0
     start_idx = -1
     min_len = float('inf')
     count = 0
 
+    # Expand the window using the right pointer
     for j in range(len1):
-        
-        # Count occurrence of characters of string S
         countS[ord(s[j])] += 1
 
-        # If S's char matches with P's char, increment count
-        if countP[ord(s[j])] != 0 and countS[ord(s[j])] <= countP[ord(s[j])]:
+        # Count only required character occurrences
+        if countP[ord(s[j])]!= 0 and countS[ord(s[j])] <= countP[ord(s[j])]:
             count += 1
 
-        # If all characters are matched
+        # When all required characters are matched
         if count == len2:
-            
-            # Try to minimize the window
+
+            # Shrink the window from the left
             while countS[ord(s[start])] > countP[ord(s[start])] or countP[ord(s[start])] == 0:
                 if countS[ord(s[start])] > countP[ord(s[start])]:
                     countS[ord(s[start])] -= 1
                 start += 1
 
-            # Update window size
-            length = j - start + 1
-            if min_len > length:
-                min_len = length
+            # Update the smallest valid window
+            len_window = j - start + 1
+
+            if len_window < min_len:
+                min_len = len_window
                 start_idx = start
 
+    # Return an empty string if no valid window exists
     if start_idx == -1:
-        return "-1"
+        return ""
 
     return s[start_idx:start_idx + min_len]
 
-s = "timetopractice"
-p = "toc"
-res = minWindow(s, p)
-print(res)
+if __name__ == '__main__':
+    s = "zoomlazapzo"
+    p = "oza"
+    print(f'"{minWindow(s, p)}"')
 
 
             C#
 
     using System;
-using System.Collections.Generic;
 
-class GfG {
-    public static string minWindow(string s, string p) {
+public class GFG {
+    public static string minWindow(string s, string p)
+    {
         int len1 = s.Length;
         int len2 = p.Length;
 
+        // If s is shorter than p, no valid window is
+        // possible
         if (len1 < len2)
             return "";
 
         int[] countP = new int[256];
         int[] countS = new int[256];
 
-        // Store occurrence of characters of P
+        // Store the frequency of characters in p
         for (int i = 0; i < len2; i++)
             countP[p[i]]++;
 
-        int start = 0, start_idx = -1, min_len = int.MaxValue;
+        int start = 0, start_idx = -1,
+            min_len = Int32.MaxValue;
         int count = 0;
 
+        // Expand the window using the right pointer
         for (int j = 0; j < len1; j++) {
-            char currChar = s[j];
-            
-            // Count occurrence of characters of string S
-            countS[currChar]++;
+            countS[s[j]]++;
 
-            // If S's char matches with P's char, increment count
-            if (countP[currChar] > 0 && countS[currChar] <= countP[currChar]) {
+            // Count only required character occurrences
+            if (countP[s[j]] != 0
+                && countS[s[j]] <= countP[s[j]]) {
                 count++;
             }
 
-            // If all characters are matched
+            // When all required characters are matched
             if (count == len2) {
-                
-                // Try to minimize the window
-                char startChar;
-                while (countS[startChar = s[start]] > countP[startChar] || countP[startChar] == 0) {
-                    if (countS[startChar] > countP[startChar]) {
-                        countS[startChar]--;
-                    }
+
+                // Shrink the window from the left
+                while (countS[s[start]] > countP[s[start]]
+                       || countP[s[start]] == 0) {
+                    if (countS[s[start]] > countP[s[start]])
+                        countS[s[start]]--;
                     start++;
                 }
 
-                // Update window size
+                // Update the smallest valid window
                 int len = j - start + 1;
-                if (min_len > len) {
+
+                if (len < min_len) {
                     min_len = len;
                     start_idx = start;
                 }
             }
         }
 
+        // Return an empty string if no valid window exists
         if (start_idx == -1)
             return "";
 
         return s.Substring(start_idx, min_len);
     }
 
-    public static void Main(string[] args) {
-        string s = "timetopractice";
-        string p = "toc";
-
-        string res = minWindow(s, p);
-        Console.WriteLine(res);
+    public static void Main()
+    {
+        string s = "zoomlazapzo";
+        string p = "oza";
+        Console.WriteLine("\"" + minWindow(s, p) + "\"");
     }
 }
 
 
             JavaScript
 
-    function minWindow(s, p) {
+    function minWindow(s, p)
+{
     let len1 = s.length;
     let len2 = p.length;
 
-    if (len1 < len2) {
+    // If s is shorter than p, no valid window is possible
+    if (len1 < len2)
         return "";
-    }
 
     let countP = new Array(256).fill(0);
     let countS = new Array(256).fill(0);
 
-    // Store occurrence of characters of P
-    for (let char of p) {
-        countP[char.charCodeAt(0)]++;
-    }
+    // Store the frequency of characters in p
+    for (let i = 0; i < len2; i++)
+        countP[p.charCodeAt(i)]++;
 
-    let start = 0;
-    let startIdx = -1;
-    let minLen = Infinity;
+    let start = 0, start_idx = -1,
+        min_len = Number.MAX_VALUE;
     let count = 0;
 
+    // Expand the window using the right pointer
     for (let j = 0; j < len1; j++) {
-        // Count occurrence of characters of string S
         countS[s.charCodeAt(j)]++;
 
-        // If S's char matches with P's char, increment count
-        if (countP[s.charCodeAt(j)] !== 0 && countS[s.charCodeAt(j)] <= countP[s.charCodeAt(j)]) {
+        // Count only required character occurrences
+        if (countP[s.charCodeAt(j)] != 0
+            && countS[s.charCodeAt(j)]
+                   <= countP[s.charCodeAt(j)]) {
             count++;
         }
 
-        // If all characters are matched
-        if (count === len2) {
-            // Try to minimize the window
-            while (countS[s.charCodeAt(start)] > countP[s.charCodeAt(start)] || countP[s.charCodeAt(start)] === 0) {
-                if (countS[s.charCodeAt(start)] > countP[s.charCodeAt(start)]) {
+        // When all required characters are matched
+        if (count == len2) {
+
+            // Shrink the window from the left
+            while (countS[s.charCodeAt(start)]
+                       > countP[s.charCodeAt(start)]
+                   || countP[s.charCodeAt(start)] == 0) {
+                if (countS[s.charCodeAt(start)]
+                    > countP[s.charCodeAt(start)])
                     countS[s.charCodeAt(start)]--;
-                }
                 start++;
             }
 
-            // Update window size
-            let length = j - start + 1;
-            if (minLen > length) {
-                minLen = length;
-                startIdx = start;
+            // Update the smallest valid window
+            let len = j - start + 1;
+
+            if (len < min_len) {
+                min_len = len;
+                start_idx = start;
             }
         }
     }
 
-    if (startIdx === -1) {
+    // Return an empty string if no valid window exists
+    if (start_idx == -1)
         return "";
-    }
 
-    return s.substring(startIdx, startIdx + minLen);
+    return s.substring(start_idx, start_idx + min_len);
 }
 
 // Driver Code
-let s = "timetopractice";
-let p = "toc";
-let result = minWindow(s, p);
-console.log(result);
+let s = "zoomlazapzo";
+let p = "oza";
+console.log("\"" + minWindow(s, p) + "\"");
 
-Outputtoprac
+Output"apzo"
