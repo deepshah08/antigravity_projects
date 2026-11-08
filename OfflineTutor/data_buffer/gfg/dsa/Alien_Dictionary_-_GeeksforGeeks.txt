@@ -1,6 +1,6 @@
 # Alien Dictionary - GeeksforGeeks
 
-Given an array of strings words[], sorted in an alien language. Determine the correct order of letters in this alien language based on the given words. If the order is valid, return a string containing the unique letters in lexicographically increasing order as per the new language's rules.Note: There can be multiple valid orders for a given input, so you may return any one of them. If no valid order exists due to conflicting constraints, return an empty string.Examples:  Input:  words[] = ["baa", "abcd", "abca", "cab", "cad"]                            Output: "bdac"Explanation: The pair “baa” and “abcd” suggests ‘b’ appears before ‘a’ in the alien dictionary.The pair “abcd” and “abca” suggests ‘d’ appears before ‘a’ in the alien dictionary.The pair “abca” and “cab” suggests ‘a’ appears before ‘c’ in the alien dictionary.The pair “cab” and “cad” suggests ‘b’ appears before ‘d’ in the alien dictionary.So, ‘b’→'d’ →‘a’ →‘c’ is a valid ordering.   Input:  words[] = ["caa", "aaa", "aab"]Output: "cab"Explanation: The pair "caa" and "aaa" suggests 'c' appears before 'a'.The pair "aaa" and "aab" suggests 'a' appear before 'b' in the alien dictionary.So, 'c' → 'a' → 'b' is a valid ordering.Try It YourselfTable of Content[Approach 1] Using Kahn's algorithm - O(n*m) Time and O(1) Space [Approach 2] Using Depth-First Search - O(n*m) Time and O(1) Space Key Concept:We are told the words are already sorted according to the alien dictionary — so the key observation is: we can use this ordering to deduce relationships between the letters. Think about how we learn the English alphabet order — we know “cat” comes before “car”, so we infer that 't' comes before 'r'. Similarly, in the alien language, if we take two consecutive words from the given list and compare them character by character, the first position where they differ gives us a direct clue about letter order.Now, to find an order that respects all these dependencies, we need to arrange the characters so that no dependency rule is broken. This is exactly what a topological sort does.[Approach 1] Using Kahn's algorithm - O(n*m) Time and O(1) Space For Topological sorting we use Kahn’s Algorithm.This algorithm helps us process all dependencies between characters in the correct order and also detect if there’s a cycle, which would mean that the given character order is conflicting.To apply it, we first create a graph of letters by comparing each pair of adjacent words.When we find the first different character between two words — say u from the first and v from the second — we add a directed edge u → v, Once the graph is built, we find all characters whose in-degree is 0 and push them into a queue.Then, we process the queue one by one  for each character removed, we decrease the in-degree of its adjacent letters.Whenever any letter’s in-degree becomes 0, we push it into the queue. By continuing this process, we can build the final order of characters in the alien language.If, in the end, not all characters are processed, it means there’s a cycle, and hence no valid order exists.
+Given an array of strings words[], sorted in an alien language. Determine the correct order of letters in this alien language based on the given words. If the order is valid, return a string containing the unique letters in lexicographically increasing order as per the new language's rules.Note: There can be multiple valid orders for a given input, so you may return any one of them. If no valid order exists due to conflicting constraints, return an empty string.Examples:  Input:  words[] = ["baa", "abcd", "abca", "cab", "cad"]                            Output: "bdac"Explanation: The pair "baa" and "abcd" suggests "b" appears before "a" in the alien dictionary.The pair "abcd" and "abca" suggests "d" appears before "a" in the alien dictionary.The pair "abca" and "cab" suggests "a" appears before "c" in the alien dictionary.The pair "cab" and "cad" suggests "b" appears before "d" in the alien dictionary.So, 'b' -> 'd'  -> 'a'  -> 'c' is a valid ordering.   Input:  words[] = ["caa", "aaa", "aab"]Output: "cab"Explanation: The pair "caa" and "aaa" suggests 'c' appears before 'a'.The pair "aaa" and "aab" suggests 'a' appear before 'b' in the alien dictionary.So, 'c' -> 'a' -> 'b' is a valid ordering.Try It YourselfTable of Content[Approach 1] Using Kahn's algorithm - O(n*m) Time and O(1) Space [Approach 2] Using Depth-First Search - O(n*m) Time and O(1) Space Key Concept:We are told the words are already sorted according to the alien dictionary - so the key observation is: we can use this ordering to deduce relationships between the letters. Think about how we learn the English alphabet order - we know "cat" comes before "car", so we infer that 't' comes before 'r'. Similarly, in the alien language, if we take two consecutive words from the given list and compare them character by character, the first position where they differ gives us a direct clue about letter order.Now, to find an order that respects all these dependencies, we need to arrange the characters so that no dependency rule is broken.This is exactly what a topological sort does.[Approach 1] Using Kahn's algorithm - O(n*m) Time and O(1) Space For Topological sorting we use Kahn’s Algorithm.This algorithm helps us process all dependencies between characters in the correct order and also detect if there’s a cycle, which would mean that the given character order is conflicting.To apply it, we first create a graph of letters by comparing each pair of adjacent words.When we find the first different character between two words - say u from the first and v from the second - we add a directed edge u -> v, Once the graph is built, we find all characters whose in-degree is 0 and push them into a queue.Then, we process the queue one by one  for each character removed, we decrease the in-degree of its adjacent letters.Whenever any letter’s in-degree becomes 0, we push it into the queue. By continuing this process, we can build the final order of characters in the alien language.If, in the end, not all characters are processed, it means there’s a cycle, and hence no valid order exists.
             C++
 
     //Driver Code Starts
@@ -440,7 +440,7 @@ console.log(order);
 
 //Driver Code Ends
 
-Outputbdac[Approach 2] Using Depth-First Search - O(n*m) Time and O(1) Space For topological sorting, we can also use DFS. The idea is similar to what we discussed in the key concept — we compare all adjacent words and create a graph based on the first differing character between them, where an edge u → v means character u appears before v.After building the graph, we perform a DFS traversal on each unvisited character to determine the correct order. We also use the same idea that we use in cycle detection in a directed graph. If, during DFS, we visit a node that is already in the current recursion stack, it means there’s a cycle, and hence, the character order is conflicting.During DFS, each character is added to the result after all the characters that depend on it are processed, Because of this, the characters are added in reverse topological order So, to get the correct order of characters as per the alien language, we reverse the final string.
+Outputbdac[Approach 2] Using Depth-First Search - O(n*m) Time and O(1) Space For topological sorting, we can also use DFS. The idea is similar to what we discussed in the key concept - we compare all adjacent words and create a graph based on the first differing character between them, where an edge u -> v means character u appears before v.After building the graph, we perform a DFS traversal on each unvisited character to determine the correct order. We also use the same idea that we use in cycle detection in a directed graph. If, during DFS, we visit a node that is already in the current recursion stack, it means there’s a cycle, and hence, the character order is conflicting.During DFS, each character is added to the result after all the characters that depend on it are processed, Because of this, the characters are added in reverse topological order So, to get the correct order of characters as per the alien language, we reverse the final string.
             C++
 
     //Driver Code Starts
@@ -452,7 +452,6 @@ using namespace std;
 
 //Driver Code Ends
 
-// dfs for topological sorting and cycle detection
 bool dfs(int u, vector<vector<int>> &graph, vector<int> &vis, 
                                     vector<int> &rec, string &ans) {
     
@@ -484,7 +483,6 @@ bool dfs(int u, vector<vector<int>> &graph, vector<int> &vis,
     return true;
 }
 
-// Function to find the correct order of characters in an alien dictionary
 string findOrder(vector<string> &words) {
   
     vector<vector<int>> graph(26, vector<int>(26, 0));
@@ -533,10 +531,10 @@ string findOrder(vector<string> &words) {
     return ans;
 }
 
-
-//Driver Code Starts
 int main() {
     vector<string> words = {"baa", "abcd", "abca", "cab", "cad"};
+
+//Driver Code Starts
 
     string order = findOrder(words);
     cout << order << endl;
@@ -549,106 +547,104 @@ int main() {
             Java
 
     //Driver Code Starts
-import java.util.ArrayList;
-import java.util.Collections;
-
-class GFG {
-
+public class GFG {
+    private static boolean dfs(int u, int[][] graph, int[] vis, int[] rec, StringBuilder ans) {
+        
+        // Mark the node as visited and part of the current recursion stack
+        vis[u] = 1;
 //Driver Code Ends
 
-    // dfs for topological sorting and cycle detection
-    static boolean dfs(int u, int[][] graph, int[] vis, int[] rec, ArrayList<Character> ans) {
-
-        // Mark the node as visited 
-        //and part of the current recursion stack
-        vis[u] = rec[u] = 1;
+        rec[u] = 1;
 
         for (int v = 0; v < 26; v++) {
             if (graph[u][v] == 1) {
                 if (vis[v] == 0) {
-
                     // Recurse and check for cycle
-                    if (!dfs(v, graph, vis, rec, ans))
+                    if (!dfs(v, graph, vis, rec, ans)) {
                         return false;
+                    }
                 } else if (rec[v] == 1) {
-
-                    // A cycle is detected if v is already 
-                    //in the current recursion stack
+                    // A cycle is detected if v is already in the current recursion stack
                     return false;
                 }
             }
         }
 
         // Add the character to the result after visiting all dependencies
-        ans.add((char) ('a' + u));
+        ans.append((char) ('a' + u));
 
         // Remove from recursion stack
         rec[u] = 0;
         return true;
     }
 
-    // Function to find the correct order of characters in an alien dictionary
-    static ArrayList<Character> findOrder(String[] words) {
-
+    public static String findOrder(String[] words) {
         int[][] graph = new int[26][26];
         int[] exist = new int[26];
         int[] vis = new int[26];
         int[] rec = new int[26];
-        ArrayList<Character> ans = new ArrayList<>();
+        StringBuilder ans = new StringBuilder();
 
         // Mark all characters that appear in the input
         for (String word : words) {
-            for (char ch : word.toCharArray()) {
-                exist[ch - 'a'] = 1;
+            for (int j = 0; j < word.length(); j++) {
+                exist[word.charAt(j) - 'a'] = 1;
             }
         }
 
-        //Build the graph 
+        // Build the graph
         for (int i = 0; i + 1 < words.length; i++) {
-            String a = words[i], b = words[i + 1];
-            int n = a.length(), m = b.length(), ind = 0;
+            String a = words[i];
+            String b = words[i + 1];
+            int n = a.length();
+            int m = b.length();
+            int ind = 0;
 
             // Find the first different character between a and b
-            while (ind < n && ind < m && a.charAt(ind) == b.charAt(ind))
+            while (ind < n && ind < m && a.charAt(ind) == b.charAt(ind)) {
                 ind++;
+            }
 
-            if (ind != n && ind == m)
-                return new ArrayList<>();
+            // Prefix check: if b is a prefix of a and shorter, ordering is invalid
+            if (ind != n && ind == m) {
+                return "";
+            }
 
-            if (ind < n && ind < m)
+            if (ind < n && ind < m) {
                 graph[a.charAt(ind) - 'a'][b.charAt(ind) - 'a'] = 1;
+            }
         }
 
         for (int i = 0; i < 26; i++) {
             if (exist[i] == 1 && vis[i] == 0) {
-                boolean x = dfs(i, graph, vis, rec, ans);
+                boolean isValid = dfs(i, graph, vis, rec, ans);
 
-                // Return empty list if a cycle is found
-                if (!x) return new ArrayList<>();
+                // Return empty string if a cycle is found
+                if (!isValid) {
+                    return "";
+                }
             }
         }
 
         // Reverse to get the correct topological order
-        Collections.reverse(ans);
-        return ans;
+        return ans.reverse().toString();
     }
 
+    public static void main(String[] args) {
 
 //Driver Code Starts
-    public static void main(String[] args) {
         String[] words = {"baa", "abcd", "abca", "cab", "cad"};
-        ArrayList<Character> order = findOrder(words);
-        for (char c : order) System.out.print(c);
+
+        String order = findOrder(words);
+        System.out.println(order);
     }
 }
-
 //Driver Code Ends
 
 
             Python
 
-    # dfs for topological sorting and cycle detection
-def dfs(u, graph, vis, rec, ans):
+    def dfs(u, graph, vis, rec, ans):
     
     # Mark the node as visited 
     #and part of the current recursion stack
@@ -675,7 +671,6 @@ def dfs(u, graph, vis, rec, ans):
     return True
 
 
-# Function to find the correct order of characters in an alien dictionary
 def findOrder(words):
     graph = [[0] * 26 for _ in range(26)]
     exist = [0] * 26
@@ -715,10 +710,10 @@ def findOrder(words):
     return ''.join(ans)
 
 
-
-#Driver Code Starts
 if __name__ == "__main__":
+
     words = ["baa", "abcd", "abca", "cab", "cad"]
+#Driver Code Starts
     order = findOrder(words)
     print(order)
 
@@ -729,111 +724,104 @@ if __name__ == "__main__":
 
     //Driver Code Starts
 using System;
-using System.Collections.Generic;
+using System.Text;
 
-class GFG
-{
+class GFG {
+        private static bool Dfs(int u, int[,] graph, int[] vis, int[] rec, StringBuilder ans) {
 //Driver Code Ends
 
-    // dfs for topological sorting and cycle detection
-    static bool dfs(int u, int[,] graph, int[] vis, int[] rec, List<char> ans)
-    {
-        // Mark the node as visited 
-        //and part of the current recursion stack
-        vis[u] = rec[u] = 1;
+        // Mark the node as visited and part of the current recursion stack
+        vis[u] = 1;
+        rec[u] = 1;
 
-        for (int v = 0; v < 26; v++)
-        {
-            if (graph[u, v] == 1)
-            {
-                if (vis[v] == 0)
-                {
+        for (int v = 0; v < 26; v++) {
+            if (graph[u, v] == 1) {
+                if (vis[v] == 0) {
                     // Recurse and check for cycle
-                    if (!dfs(v, graph, vis, rec, ans))
+                    if (!Dfs(v, graph, vis, rec, ans)) {
                         return false;
-                }
-                else if (rec[v] == 1)
-                {
-                    // A cycle is detected if v is already 
-                    //in the current recursion stack
+                    }
+                } else if (rec[v] == 1) {
+                    // A cycle is detected if v is already in the current recursion stack
                     return false;
                 }
             }
         }
 
         // Add the character to the result after visiting all dependencies
-        ans.Add((char)('a' + u));
+        ans.Append((char)('a' + u));
 
         // Remove from recursion stack
         rec[u] = 0;
         return true;
     }
 
-    // Function to find the correct order of characters in an alien dictionary
-    static List<char> findOrder(string[] words)
-    {
+    public static string findOrder(string[] words) {
         int[,] graph = new int[26, 26];
         int[] exist = new int[26];
         int[] vis = new int[26];
         int[] rec = new int[26];
-        List<char> ans = new List<char>();
+        StringBuilder ans = new StringBuilder();
 
         // Mark all characters that appear in the input
-        foreach (var word in words)
-        {
-            foreach (char ch in word)
+        foreach (string word in words) {
+            foreach (char ch in word) {
                 exist[ch - 'a'] = 1;
+            }
         }
 
-        //Build the graph 
-        for (int i = 0; i + 1 < words.Length; i++)
-        {
-            string a = words[i], b = words[i + 1];
-            int n = a.Length, m = b.Length, ind = 0;
+        // Build the graph
+        for (int i = 0; i + 1 < words.Length; i++) {
+            string a = words[i];
+            string b = words[i + 1];
+            int n = a.Length;
+            int m = b.Length;
+            int ind = 0;
 
             // Find the first different character between a and b
-            while (ind < n && ind < m && a[ind] == b[ind])
+            while (ind < n && ind < m && a[ind] == b[ind]) {
                 ind++;
+            }
 
-            if (ind != n && ind == m)
-                return new List<char>();
+            // Prefix check: if b is a prefix of a and shorter, ordering is invalid
+            if (ind != n && ind == m) {
+                return "";
+            }
 
-            if (ind < n && ind < m)
+            if (ind < n && ind < m) {
                 graph[a[ind] - 'a', b[ind] - 'a'] = 1;
+            }
         }
 
-        for (int i = 0; i < 26; i++)
-        {
-            if (exist[i] == 1 && vis[i] == 0)
-            {
-                bool x = dfs(i, graph, vis, rec, ans);
-                // Return empty list if a cycle is found
-                if (!x) return new List<char>();
+        for (int i = 0; i < 26; i++) {
+            if (exist[i] == 1 && vis[i] == 0) {
+                if (!Dfs(i, graph, vis, rec, ans)) {
+                    return "";
+                }
             }
         }
 
         // Reverse to get the correct topological order
-        ans.Reverse();
-        return ans;
+        char[] charArray = ans.ToString().ToCharArray();
+        Array.Reverse(charArray);
+        return new string(charArray);
     }
 
+    static void Main() {
+        string[] words = { "baa", "abcd", "abca", "cab", "cad" };
+
+        string order = findOrder(words);
+        Console.WriteLine(order);
 
 //Driver Code Starts
-    static void Main()
-    {
-        string[] words = { "baa", "abcd", "abca", "cab", "cad" };
-        List<char> order = findOrder(words);
-        Console.WriteLine(new string(order.ToArray()));
     }
 }
-
 //Driver Code Ends
 
 
             JavaScript
 
-    // dfs for topological sorting and cycle detection
-function dfs(u, graph, vis, rec, ans) {
+    function dfs(u, graph, vis, rec, ans) {
     
     // Mark the node as visited 
     //and part of the current recursion stack
@@ -863,7 +851,6 @@ function dfs(u, graph, vis, rec, ans) {
     return true;
 }
 
-// Function to find the correct order of characters in an alien dictionary
 function findOrder(words) {
     const graph = Array.from({ length: 26 }, () => Array(26).fill(0));
     const exist = Array(26).fill(0);
@@ -908,11 +895,11 @@ function findOrder(words) {
     return ans.join('');
 }
 
-
 // Driver code
-//Driver Code Starts
 let words = ["baa", "abcd", "abca", "cab", "cad"];
+
 let order = findOrder(words);
+//Driver Code Starts
 console.log(order);
 
 //Driver Code Ends

@@ -1,6 +1,6 @@
 # Smallest subarray with sum greater than a given value - GeeksforGeeks
 
-Given an array arr[] of integers and a number x, the task is to find the smallest subarray with a sum strictly greater than x.Examples:Input: x = 51, arr[] = [1, 4, 45, 6, 0, 19]Output: 3Explanation: Minimum length subarray is [4, 45, 6]Input: x = 100, arr[] = [1, 10, 5, 2, 7]Output: 0Explanation: No subarray existTry It YourselfTable of Content[Naive Approach] Using Two Nested Loops - O(n^2) Time and O(1) Space[Better Approach] - Prefix Sum and Binary Search - O(n Log n) Time and O(n) Space[Expected Approach] - Using Sliding Window - O(n) Time and O(1) Space[Naive Approach] Using Two Nested Loops - O(n^2) Time and O(1) SpaceThe idea is to use two nested loops. The outer loop picks a starting element, the inner loop considers all elements (on right side of current start) as ending element. Whenever sum of elements between current start and end becomes greater than x, update the result if current length is smaller than the smallest length so far. 
+Given a number x and an array of integers arr, find the smallest subarray with sum strictly greater than the given value. If such a subarray do not exist return 0 in that case.Examples:Input: x = 51, arr[] = [1, 4, 45, 6, 0, 19]Output: 3Explanation: Minimum length subarray is [4, 45, 6]Input: x = 100, arr[] = [1, 10, 5, 2, 7]Output: 0Explanation: No subarray exists.Try It YourselfTable of Content[Naive Approach] Nested Loops - O(n ^ 2) Time and O(1) Space[Better Approach] Prefix Sum and Binary Search - O(n log n) Time and O(n) Space[Expected Approach] Sliding Window - O(n) Time and O(1) Space[Naive Approach] Nested Loops - O(n ^ 2) Time and O(1) SpacePick each index as a starting point and initialize the current sum to 0.Extend the subarray by adding elements to the current sum.When the sum becomes greater than x, update the minimum length and stop extending that subarray.
             C++
 
     #include <iostream>
@@ -48,7 +48,7 @@ int main()
 
             Java
 
-    class GfG {
+    class GFG {
     static int smallestSubWithSum(int x, int[] arr)
     {
         int n = arr.length;
@@ -117,7 +117,8 @@ if __name__ == "__main__":
             C#
 
     using System;
-class GfG {
+
+class GFG {
     static int smallestSubWithSum(int x, int[] arr)
     {
         int n = arr.Length;
@@ -155,42 +156,43 @@ class GfG {
 
             Javascript
 
-    function smallestSubWithSum(x, arr)
+    function smallestSubWithSum(arr, x)
 {
     let n = arr.length;
-    let res = Infinity;
+    let min_len = n + 1;
 
-    // Pick every element as starting point
+    // Pick every element as a starting point
     for (let i = 0; i < n; i++) {
-        let curr = 0;
+        let curr_sum = 0;
 
+        // Extend the subarray
         for (let j = i; j < n; j++) {
-            curr += arr[j];
+            curr_sum += arr[j];
 
-            if (curr > x) {
-                res = Math.min(res, j - i + 1);
+            // Check if the sum exceeds x
+            if (curr_sum > x) {
+                min_len = Math.min(min_len, j - i + 1);
                 break;
             }
         }
     }
 
-    // Return 0 if answer does not exist.
-    if (res === Infinity)
-        return 0;
-    return res;
+    // Return 0 if no valid subarray exists
+    return min_len === n + 1 ? 0 : min_len;
 }
 
-// driver code
+// Driver code
 let arr = [ 1, 4, 45, 6, 10, 19 ];
 let x = 51;
 
-console.log(smallestSubWithSum(x, arr));
+console.log(smallestSubWithSum(arr, x));
 
-Output3[Better Approach] - Prefix Sum and Binary Search - O(n Log n) Time and O(n) SpaceThe idea is to store the prefix sum in an array and then for every index i, perform binary search in the range [i+1, n] to find the minimum index such that preSum[j] > preSum[i] + x.Below is the step by step of above approach:Compute prefix sum in an array preSum[].Iterate through preSum[] and find lower bound for x + preSum[i], here lower bound means index of first value greater than x + preSum[i].If the lower bound is found and it's not equal to x i.e., the subarray sum is greater than the x, calculate the length of current subarray and update result if the current result is a smaller value.
+Output3[Better Approach] Prefix Sum and Binary Search - O(n log n) Time and O(n) SpaceThe idea is to store the prefix sum in an array and then for every index i, perform binary search in the range [i + 1, n] to find the minimum index such that preSum[j] > preSum[i] + x.Working of Approach:Compute the prefix sum array preSum[] to store the cumulative sum of elements.Iterate through each starting index and calculate toFind = x + preSum[i - 1].Use lower_bound() to find the first prefix sum greater than or equal to toFind.If the found value equals toFind, use upper_bound() to skip all equal values and find the first strictly greater prefix sum.Calculate the subarray length and update the minimum length.
             C++
 
-    #include <iostream>
+    #include <bits/stdc++.h>
 using namespace std;
+
 int smallestSubWithSum(int x, vector<int> &arr)
 {
     int n = arr.size();
@@ -205,16 +207,23 @@ int smallestSubWithSum(int x, vector<int> &arr)
     for (int i = 1; i <= n; i++)
     {
         int toFind = x + preSum[i - 1];
-        auto bound = lower_bound(preSum.begin(), preSum.end(), toFind);
 
-        if (bound != preSum.end() && *bound != toFind)
+        // Find the first prefix sum greater than or equal to toFind
+        auto bound = lower_bound(preSum.begin() + i, preSum.end(), toFind);
+
+        // Skip all equal values to get a strictly greater sum
+        if (bound != preSum.end() && *bound == toFind)
+            bound = upper_bound(bound, preSum.end(), toFind);
+
+        // Update the minimum subarray length
+        if (bound != preSum.end())
         {
             int len = bound - (preSum.begin() + i - 1);
             res = min(res, len);
         }
     }
 
-    // If subarray does not exists
+    // Return 0 if no valid subarray exists
     if (res == INT_MAX)
         return 0;
 
@@ -223,7 +232,6 @@ int smallestSubWithSum(int x, vector<int> &arr)
 
 int main()
 {
-
     vector<int> arr = {1, 4, 45, 6, 10, 19};
     int x = 51;
 
@@ -235,58 +243,66 @@ int main()
 
             Java
 
-    import java.util.*;
-class GfG {
-    static int smallestSubWithSum(int x, int[] arr)
+    import java.util.Arrays;
+
+public class GFG {
+    int smallestSubWithSum(int x, int[] arr)
     {
         int n = arr.length;
-
         int res = Integer.MAX_VALUE;
         int[] preSum = new int[n + 1];
 
         // Compute the prefix sums
-        for (int i = 1; i <= n; i++) {
+        for (int i = 1; i <= n; i++)
             preSum[i] = preSum[i - 1] + arr[i - 1];
-        }
 
         // Iterate through each starting index
         for (int i = 1; i <= n; i++) {
-            int toFind = x + preSum[i - 1] + 1;
-            int bound = Arrays.binarySearch(preSum, toFind);
-            if (bound < 0) {
-                bound = -(bound + 1);
-            }
+            int toFind = x + preSum[i - 1];
 
-            if (bound <= n) {
+            // Find the first prefix sum greater than or
+            // equal to toFind
+            int bound = Arrays.binarySearch(preSum, i,
+                                            n + 1, toFind);
+            if (bound < 0)
+                bound = -bound - 1;
+
+            // Skip all equal values to get a strictly
+            // greater sum
+            while (bound < n + 1 && preSum[bound] == toFind)
+                bound++;
+
+            // Update the minimum subarray length
+            if (bound < n + 1) {
                 int len = bound - (i - 1);
                 res = Math.min(res, len);
             }
         }
 
-        // If subarray does not exists
+        // Return 0 if no valid subarray exists
         if (res == Integer.MAX_VALUE)
             return 0;
+
         return res;
     }
 
     public static void main(String[] args)
     {
+        GFG m = new GFG();
         int[] arr = { 1, 4, 45, 6, 10, 19 };
         int x = 51;
 
-        System.out.println(smallestSubWithSum(x, arr));
+        System.out.println(m.smallestSubWithSum(x, arr));
     }
 }
 
 
             Python
 
-    from bisect import bisect_left
-
+    from bisect import bisect_left, bisect_right
 
 def smallestSubWithSum(x, arr):
     n = len(arr)
-
     res = float('inf')
     preSum = [0] * (n + 1)
 
@@ -296,20 +312,27 @@ def smallestSubWithSum(x, arr):
 
     # Iterate through each starting index
     for i in range(1, n + 1):
-        toFind = x + preSum[i - 1] + 1
-        bound = bisect_left(preSum, toFind)
-        if bound <= n:
-            len_sub = bound - (i - 1)
-            res = min(res, len_sub)
+        toFind = x + preSum[i - 1]
 
-    # If subarray does not exists
+        # Find the first prefix sum greater than or equal to toFind
+        bound = bisect_left(preSum, toFind, i)
+
+        # Skip all equal values to get a strictly greater sum
+        if bound!= len(preSum) and preSum[bound] == toFind:
+            bound = bisect_right(preSum, toFind, bound)
+
+        # Update the minimum subarray length
+        if bound!= len(preSum):
+            len_ = bound - (i - 1)
+            res = min(res, len_)
+
+    # Return 0 if no valid subarray exists
     if res == float('inf'):
         return 0
 
     return res
 
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     arr = [1, 4, 45, 6, 10, 19]
     x = 51
 
@@ -319,129 +342,142 @@ if __name__ == "__main__":
             C#
 
     using System;
-class GfG {
-    static int smallestSubWithSum(int x, int[] arr)
+using System.Collections.Generic;
+
+public class GFG {
+    public int smallestSubWithSum(int x, int[] arr)
     {
         int n = arr.Length;
-
         int res = int.MaxValue;
-        int[] preSum = new int[n + 1];
+        List<int> preSum = new List<int>(new int[n + 1]);
 
         // Compute the prefix sums
-        for (int i = 1; i <= n; i++) {
+        for (int i = 1; i <= n; i++)
             preSum[i] = preSum[i - 1] + arr[i - 1];
-        }
 
         // Iterate through each starting index
         for (int i = 1; i <= n; i++) {
-            int toFind = x + preSum[i - 1] + 1;
-            int bound = Array.BinarySearch(preSum, toFind);
-            if (bound < 0) {
-                bound = ~bound;
-            }
+            int toFind = x + preSum[i - 1];
 
-            if (bound <= n) {
+            // Find the first prefix sum greater than or
+            // equal to toFind
+            int bound = preSum.BinarySearch(i, n - i + 1,
+                                            toFind, null);
+            if (bound < 0)
+                bound = ~bound;
+
+            // Skip all equal values to get a strictly
+            // greater sum
+            while (bound < n + 1 && preSum[bound] == toFind)
+                bound++;
+
+            // Update the minimum subarray length
+            if (bound < n + 1) {
                 int len = bound - (i - 1);
                 res = Math.Min(res, len);
             }
         }
 
-        // If subarray does not exists
+        // Return 0 if no valid subarray exists
         if (res == int.MaxValue)
             return 0;
 
         return res;
     }
 
-    static void Main(string[] args)
+    public static void Main()
     {
+        GFG p = new GFG();
         int[] arr = { 1, 4, 45, 6, 10, 19 };
         int x = 51;
 
-        Console.WriteLine(smallestSubWithSum(x, arr));
+        Console.WriteLine(p.smallestSubWithSum(x, arr));
     }
 }
 
 
             JavaScript
 
-    function smallestSubWithSum(x, arr)
+    function smallestSubWithSum(arr, x)
 {
     let n = arr.length;
-
     let res = Infinity;
     let preSum = new Array(n + 1).fill(0);
 
     // Compute the prefix sums
-    for (let i = 1; i <= n; i++) {
+    for (let i = 1; i <= n; i++)
         preSum[i] = preSum[i - 1] + arr[i - 1];
-    }
 
     // Iterate through each starting index
     for (let i = 1; i <= n; i++) {
-        let toFind = x + preSum[i - 1] + 1;
-        let bound = preSum.findIndex(val => val >= toFind);
+        let toFind = x + preSum[i - 1];
 
-        if (bound !== -1) {
-            let len = bound - (i - 1);
+        // Find the first prefix sum strictly greater than
+        // toFind
+        let low = i, high = n + 1;
+
+        while (low < high) {
+            let mid = Math.floor((low + high) / 2);
+
+            if (preSum[mid] > toFind)
+                high = mid;
+            else
+                low = mid + 1;
+        }
+
+        // Update the minimum subarray length
+        if (low <= n) {
+            let len = low - (i - 1);
             res = Math.min(res, len);
         }
     }
 
-    // If subarray does not exists
-    if (res === Infinity)
-        return 0;
-
-    return res;
+    // Return 0 if no valid subarray exists
+    return res === Infinity ? 0 : res;
 }
 
-// driver code
+// Driver code
 let arr = [ 1, 4, 45, 6, 10, 19 ];
 let x = 51;
 
-console.log(smallestSubWithSum(x, arr));
+console.log(smallestSubWithSum(arr, x));
 
-Output3[Expected Approach] - Using Sliding Window - O(n) Time and O(1) SpaceThe idea is to maintain a sliding window, where we keep expanding the window by adding elements until the sum becomes greater than x, then we try to minimize this window by shrinking it from the start while maintaining the sum > x condition. This way, we explore all possible subarrays and keep track of the smallest valid length.
+Output3[Expected Approach] Sliding Window - O(n) Time and O(1) SpaceThe idea is to maintain a sliding window Expand the window until its sum exceeds x. Then, shrink the window from the left while maintaining a sum greater than x to find the minimum length.Working of Approach:Expand the window by adding elements to the current sum.Whenever the sum exceeds x, update the minimum subarray length.Shrink the window from the left while the sum remains greater than x.Return the minimum length, or 0 if no valid subarray exists.
             C++
 
-    #include <iostream>
+    #include <bits/stdc++.h>
 using namespace std;
+
 int smallestSubWithSum(int x, vector<int> &arr)
 {
-
-    int i = 0, j = 0;
-    int sum = 0;
+    int n = arr.size();
+    int i = 0, sum = 0;
     int ans = INT_MAX;
 
-    while (j < arr.size())
+    // Expand the window
+    for (int j = 0; j < n; j++)
     {
-        while (j < arr.size() && sum <= x)
+        sum += arr[j];
+
+        // Shrink the window while sum exceeds x
+        while (sum > x)
         {
-            sum += arr[j++];
+            ans = min(ans, j - i + 1);
+            sum -= arr[i];
+            i++;
         }
-        if (j == arr.size() && sum <= x)
-            break;
-
-        // Minimize window from start while maintaining sum > x
-        while (i < j && sum - arr[i] > x)
-        {
-            sum -= arr[i++];
-        }
-
-        ans = min(ans, j - i);
-
-        // Remove current start element and shift window
-        sum -= arr[i];
-        i++;
     }
+
+    // Return 0 if no valid subarray exists
     if (ans == INT_MAX)
         return 0;
+
     return ans;
 }
 
 int main()
 {
-    vector<int> arr = {1, 4, 45, 6, 10, 19};
+    vector<int> arr = {1, 4, 45, 6, 0, 19};
     int x = 51;
 
     cout << smallestSubWithSum(x, arr);
@@ -452,45 +488,41 @@ int main()
 
             Java
 
-    import java.util.*;
+    import java.util.Arrays;
 
-class GfG {
-    static int smallestSubWithSum(int x, int[] arr)
+public class GFG {
+    int smallestSubWithSum(int x, int[] arr)
     {
-        int i = 0, j = 0;
-        int sum = 0;
+        int n = arr.length;
+        int i = 0, sum = 0;
         int ans = Integer.MAX_VALUE;
 
-        while (j < arr.length) {
-            while (j < arr.length && sum <= x) {
-                sum += arr[j++];
+        // Expand the window
+        for (int j = 0; j < n; j++) {
+            sum += arr[j];
+
+            // Shrink the window while sum exceeds x
+            while (sum > x) {
+                ans = Math.min(ans, j - i + 1);
+                sum -= arr[i];
+                i++;
             }
-            if (j == arr.length && sum <= x)
-                break;
-
-            // Minimize window from start while maintaining
-            // sum > x
-            while (i < j && sum - arr[i] > x) {
-                sum -= arr[i++];
-            }
-
-            ans = Math.min(ans, j - i);
-
-            // Remove current start element and shift window
-            sum -= arr[i];
-            i++;
         }
+
+        // Return 0 if no valid subarray exists
         if (ans == Integer.MAX_VALUE)
             return 0;
+
         return ans;
     }
 
     public static void main(String[] args)
     {
-        int[] arr = { 1, 4, 45, 6, 10, 19 };
+        GFG obj = new GFG();
+        int[] arr = { 1, 4, 45, 6, 0, 19 };
         int x = 51;
 
-        System.out.println(smallestSubWithSum(x, arr));
+        System.out.println(obj.smallestSubWithSum(x, arr));
     }
 }
 
@@ -498,32 +530,26 @@ class GfG {
             Python
 
     def smallestSubWithSum(x, arr):
-
-    i, j = 0, 0
+    n = len(arr)
+    i = 0
     sum = 0
     ans = float('inf')
 
-    while j < len(arr):
-        while j < len(arr) and sum <= x:
-            sum += arr[j]
-            j += 1
-        if j == len(arr) and sum <= x:
-            break
+    # Expand the window
+    for j in range(n):
+        sum += arr[j]
 
-        # Minimize window from start while maintaining sum > x
-        while i < j and sum - arr[i] > x:
+        # Shrink the window while sum exceeds x
+        while sum > x:
+            ans = min(ans, j - i + 1)
             sum -= arr[i]
             i += 1
 
-        ans = min(ans, j - i)
-
-        # Remove current start element and shift window
-        sum -= arr[i]
-        i += 1
+    # Return 0 if no valid subarray exists
     if ans == float('inf'):
         return 0
-    return ans
 
+    return ans
 
 if __name__ == "__main__":
     arr = [1, 4, 45, 6, 10, 19]
@@ -536,41 +562,35 @@ if __name__ == "__main__":
 
     using System;
 
-class GfG {
-    static int smallestSubWithSum(int x, int[] arr)
+public class GFG {
+    public static int smallestSubWithSum(int x, int[] arr)
     {
-
-        int i = 0, j = 0;
-        int sum = 0;
+        int n = arr.Length;
+        int i = 0, sum = 0;
         int ans = int.MaxValue;
 
-        while (j < arr.Length) {
-            while (j < arr.Length && sum <= x) {
-                sum += arr[j++];
+        // Expand the window
+        for (int j = 0; j < n; j++) {
+            sum += arr[j];
+
+            // Shrink the window while sum exceeds x
+            while (sum > x) {
+                ans = Math.Min(ans, j - i + 1);
+                sum -= arr[i];
+                i++;
             }
-            if (j == arr.Length && sum <= x)
-                break;
-
-            // Minimize window from start while maintaining
-            // sum > x
-            while (i < j && sum - arr[i] > x) {
-                sum -= arr[i++];
-            }
-
-            ans = Math.Min(ans, j - i);
-
-            // Remove current start element and shift window
-            sum -= arr[i];
-            i++;
         }
+
+        // Return 0 if no valid subarray exists
         if (ans == int.MaxValue)
             return 0;
+
         return ans;
     }
 
-    static void Main(string[] args)
+    public static void Main()
     {
-        int[] arr = { 1, 4, 45, 6, 10, 19 };
+        int[] arr = { 1, 4, 45, 6, 0, 19 };
         int x = 51;
 
         Console.WriteLine(smallestSubWithSum(x, arr));
@@ -578,43 +598,34 @@ class GfG {
 }
 
 
-            Javascript
+            JavaScript
 
-    function smallestSubWithSum(x, arr)
+    function smallestSubWithSum(arr, x)
 {
-
-    let i = 0, j = 0;
-    let sum = 0;
+    let n = arr.length;
+    let i = 0, sum = 0;
     let ans = Infinity;
 
-    while (j < arr.length) {
-        while (j < arr.length && sum <= x) {
-            sum += arr[j++];
+    // Expand the window
+    for (let j = 0; j < n; j++) {
+        sum += arr[j];
+
+        // Shrink the window while sum exceeds x
+        while (sum > x) {
+            ans = Math.min(ans, j - i + 1);
+            sum -= arr[i];
+            i++;
         }
-        if (j === arr.length && sum <= x)
-            break;
-
-        // Minimize window from start while maintaining sum
-        // > x
-        while (i < j && sum - arr[i] > x) {
-            sum -= arr[i++];
-        }
-
-        ans = Math.min(ans, j - i);
-
-        // Remove current start element and shift window
-        sum -= arr[i];
-        i++;
     }
-    if (ans === Infinity)
-        return 0;
-    return ans;
+
+    // Return 0 if no valid subarray exists
+    return ans === Infinity ? 0 : ans;
 }
 
-// driver code
-let arr = [ 1, 4, 45, 6, 10, 19 ];
+// Driver Code
+let arr = [1, 4, 45, 6, 0, 19];
 let x = 51;
 
-console.log(smallestSubWithSum(x, arr));
+console.log(smallestSubWithSum(arr, x));
 
 Output3

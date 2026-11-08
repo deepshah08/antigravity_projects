@@ -1,59 +1,68 @@
 # Reverse Doubly Linked List - GeeksforGeeks
 
-Given  a doubly linked list, reverse the list and return the head of the reversed doubly linked list.Example:Input: Output: 3 <-> 2 <-> 1  Input:  Output: 1 Explanation: Reverse of single node is same.Try It YourselfTable of Content[Naive Approach] Using Recursion - O(n) Time and O(n) Space[Expected Approach] Using Two Pointers - O(n) Time and O(1) Space[Naive Approach] Using Recursion - O(n) Time and O(n) SpaceThe idea is to reverse the doubly linked list by swapping the next and prev pointers of each node. Once the pointers of the current node are swapped, we make a recursive call on the new prev pointer (which originally was the next node) to process the rest of the list.
+Given the head of a doubly linked list, reverse the list and return the head of the reversed doubly linked list.Note: Driver code will print the returned list in both forward and backward directions.Examples:Input: Output: 5 <-> 4 <-> 33 <-> 4 <-> 5Explanation: After reversing the given doubly linked list the new list will be 5 <-> 4 <-> 3. Input:  Output: 196 <-> 59 <-> 122 <-> 7575 <-> 122 <-> 59 <-> 196Explanation: After reversing the given doubly linked list the new list will be 196 <-> 59 <-> 122 <-> 75. Try It YourselfTable of Content[Naive Approach] Recursion - O(n) Time and O(n) Space[Expected Approach] Two Pointers - O(n) Time and O(1) Space[Naive Approach] Recursion - O(n) Time and O(n) SpaceThe idea is to reverse the doubly linked list by swapping the next and prev pointers of each node.Swap the pointers of the current node and recursively process the next node using curr->prev.Return the current node when curr->prev becomes nullptr, as it is the new head.Working of Approach:If curr is nullptr, return nullptr.Swap curr->prev and curr->next.If curr->prev is nullptr after swapping, return curr as the new head.Otherwise, recursively process the next node in the original list using reverse(curr->prev).
             C++
 
     #include <iostream>
 using namespace std;
 
-class Node {
-public:
+class Node
+{
+  public:
     int data;
     Node *next, *prev;
 
-    Node(int val) {
+    Node(int val)
+    {
         data = val;
-        next = nullptr;
-        prev = nullptr;
+        next = prev = nullptr;
     }
 };
 
-Node *reverse(Node *curr) { 
-  
-    // Base case: if the list is empty or we
-  	// reach the end of the list
+Node *reverse(Node *curr)
+{
+    // Base case: if the list is empty or we reach the end
     if (curr == nullptr)
         return nullptr;
 
     swap(curr->prev, curr->next);
 
-    // If the previous node (after swap) is null,
-  	// this is the new head
+    // If the previous node after swapping is null, this is the new head
     if (curr->prev == nullptr)
         return curr;
 
     return reverse(curr->prev);
 }
 
-void printList(Node *node) {
-    while (node != nullptr) {
+void printList(Node *node)
+{
+    while (node != nullptr)
+    {
         cout << node->data;
-        if(node->next != nullptr){
+        if (node->next != nullptr)
             cout << " <-> ";
-        }
         node = node->next;
     }
+    cout << endl;
 }
 
-int main() {
-  
-    Node *head = new Node(1);
-    head->next = new Node(2);
+int main()
+{
+    // Create the doubly linked list: 196 <-> 59 <-> 122 <-> 75
+    Node *head = new Node(196);
+    head->next = new Node(59);
     head->next->prev = head;
-    head->next->next = new Node(3);
+
+    head->next->next = new Node(122);
     head->next->next->prev = head->next;
 
+    head->next->next->next = new Node(75);
+    head->next->next->next->prev = head->next->next;
+
+    printList(head);
+
     head = reverse(head);
+
     printList(head);
 
     return 0;
@@ -63,60 +72,65 @@ int main() {
             C
 
     #include <stdio.h>
+#include <stdlib.h>
 
-struct Node {
+typedef struct Node
+{
     int data;
-    struct Node *next;
-    struct Node *prev;
-};
+    struct Node *next, *prev;
+} Node;
 
-struct Node *reverse(struct Node *curr) {
-  
-    // Base case: If the list is empty or we
-  	// reach the end of the list
-    if (curr == NULL) return NULL;
+Node *createNode(int val)
+{
+    Node *newNode = (Node *)malloc(sizeof(Node));
+    newNode->data = val;
+    newNode->next = newNode->prev = NULL;
+    return newNode;
+}
 
-    // Swap the next and prev pointers
-    struct Node *temp = curr->prev;
-    curr->prev = curr->next;
-    curr->next = temp;
+Node *reverse(Node *curr)
+{
+    if (curr == NULL)
+        return NULL;
 
-    // If the previous node (after swap) is NULL
-  	// his is the new head
-    if (curr->prev == NULL) return curr;
+    Node *temp = curr->next;
+    curr->next = curr->prev;
+    curr->prev = temp;
+
+    if (curr->prev == NULL)
+        return curr;
 
     return reverse(curr->prev);
 }
 
-void printList(struct Node *node) {
-    while (node != NULL) {
-        printf("%d ", node->data);
-        if(node->next != NULL){
-            printf("<-> ");
-        }
+void printList(Node *node)
+{
+    while (node != NULL)
+    {
+        printf("%d", node->data);
+        if (node->next != NULL)
+            printf(" <-> ");
         node = node->next;
     }
     printf("\n");
 }
 
-struct Node *createNode(int new_data) { 
-    struct Node *new_node = 
-      (struct Node *)malloc(sizeof(struct Node));
-    new_node->data = new_data;
-    new_node->next = NULL;
-    new_node->prev = NULL;
-    return new_node;
-}
-
-int main() {
-  
-    struct Node *head = createNode(1);
-    head->next = createNode(2);
+int main()
+{
+    Node *head = createNode(196);
+    head->next = createNode(59);
     head->next->prev = head;
-    head->next->next = createNode(3);
+
+    head->next->next = createNode(122);
     head->next->next->prev = head->next;
-    
+
+    head->next->next->next = createNode(75);
+    head->next->next->next->prev = head->next->next;
+
+    printList(head);
+
     head = reverse(head);
+
     printList(head);
 
     return 0;
@@ -125,57 +139,65 @@ int main() {
 
             Java
 
-    class GFG {
-    static Node head;
+    import java.util.*;
 
-    static class Node {
-        int data;
-        Node next, prev;
+class Node {
+    public int data;
+    public Node next, prev;
 
-        Node(int d) {
-            data = d;
-            next = prev = null;
-        }
+    public Node(int val)
+    {
+        data = val;
+        next = prev = null;
     }
+}
 
-    static Node reverse(Node curr) {
-      
-        // Base case: If list is empty or we 
-      	// reach the end of the list
+public class GFG {
+    public static Node reverse(Node curr)
+    {
+        // Base case: if the list is empty or we reach the
+        // end
         if (curr == null)
             return null;
 
-        // Swap the next and prev pointers
-        Node temp = curr.prev;
-        curr.prev = curr.next;
-        curr.next = temp;
+        Node temp = curr.next;
+        curr.next = curr.prev;
+        curr.prev = temp;
 
-        // If prev is null after swap, this is the new head
-        if (curr.prev == null) {
+        // If the previous node after swapping is null, this
+        // is the new head
+        if (curr.prev == null)
             return curr;
-        }
 
         return reverse(curr.prev);
     }
 
-    static void printList(Node node) {
+    public static void printList(Node node)
+    {
         while (node != null) {
             System.out.print(node.data);
-            if(node.next != null){
+            if (node.next != null)
                 System.out.print(" <-> ");
-            }
             node = node.next;
         }
         System.out.println();
     }
 
-    public static void main(String[] args) {
-      
-        head = new Node(1);
-        head.next = new Node(2);
+    public static void main(String[] args)
+    {
+        // Create the doubly linked list: 196 <-> 59 <-> 122
+        // <-> 75
+        Node head = new Node(196);
+        head.next = new Node(59);
         head.next.prev = head;
-        head.next.next = new Node(3);
+
+        head.next.next = new Node(122);
         head.next.next.prev = head.next;
+
+        head.next.next.next = new Node(75);
+        head.next.next.next.prev = head.next.next;
+
+        printList(head);
 
         head = reverse(head);
 
@@ -189,21 +211,16 @@ int main() {
     class Node:
     def __init__(self, val):
         self.data = val
-        self.next = None
-        self.prev = None
+        self.next = self.prev = None
 
 def reverse(curr):
-  
-    # Base case: if the list is
-    # empty or we reach the end of the list
+    # Base case: if the list is empty or we reach the end
     if curr is None:
         return None
 
-    # Swap the next and prev pointers
-    temp = curr.prev
-    curr.prev = curr.next
-    curr.next = temp
+    curr.prev, curr.next = curr.next, curr.prev
 
+    # If the previous node after swapping is None, this is the new head
     if curr.prev is None:
         return curr
 
@@ -211,21 +228,28 @@ def reverse(curr):
 
 def printList(node):
     while node is not None:
-        print(node.data, end="")
+        print(node.data, end='')
         if node.next is not None:
-            print(" <-> ", end="")
+            print(' <-> ', end='')
         node = node.next
     print()
 
-if __name__ == "__main__":
-
-    head = Node(1)
-    head.next = Node(2)
+if __name__ == '__main__':
+    # Create the doubly linked list: 196 <-> 59 <-> 122 <-> 75
+    head = Node(196)
+    head.next = Node(59)
     head.next.prev = head
-    head.next.next = Node(3)
+
+    head.next.next = Node(122)
     head.next.next.prev = head.next
 
+    head.next.next.next = Node(75)
+    head.next.next.next.prev = head.next.next
+
+    printList(head)
+
     head = reverse(head)
+
     printList(head)
 
 
@@ -235,59 +259,63 @@ if __name__ == "__main__":
 
 public class Node {
     public int data;
-    public Node next;
-    public Node prev;
+    public Node next, prev;
 
-    public Node(int val) {
+    public Node(int val)
+    {
         data = val;
-        next = null;
-        prev = null;
+        next = prev = null;
     }
 }
 
-class GFG {
-
-    static Node reverse(Node curr) {
-
-        // Base case: if the list is empty or we reach the
-        // end of the list
+public class GFG {
+    public static Node reverse(Node curr)
+    {
+        // Base case
         if (curr == null)
             return null;
 
-        // Swap the next and prev pointers
-        Node temp = curr.prev;
-        curr.prev = curr.next;
-        curr.next = temp;
+        // Swap next and prev pointers
+        var temp = curr.next;
+        curr.next = curr.prev;
+        curr.prev = temp;
 
-        // If the previous node (after swap) is null,
-        // this is the new head
+        // Return the new head
         if (curr.prev == null)
             return curr;
 
         return reverse(curr.prev);
     }
 
-    static void printList(Node node) {
+    public static void PrintList(Node node)
+    {
         while (node != null) {
             Console.Write(node.data);
-            if (node.next != null) {
+            if (node.next != null)
                 Console.Write(" <-> ");
-            }
             node = node.next;
         }
         Console.WriteLine();
     }
 
-    static void Main() {
-
-        Node head = new Node(1);
-        head.next = new Node(2);
+    public static void Main()
+    {
+        // Create the doubly linked list
+        Node head = new Node(196);
+        head.next = new Node(59);
         head.next.prev = head;
-        head.next.next = new Node(3);
+
+        head.next.next = new Node(122);
         head.next.next.prev = head.next;
 
+        head.next.next.next = new Node(75);
+        head.next.next.next.prev = head.next.next;
+
+        PrintList(head);
+
         head = reverse(head);
-        printList(head);
+
+        PrintList(head);
     }
 }
 
@@ -295,79 +323,84 @@ class GFG {
             JavaScript
 
     class Node {
-    constructor(val) {
+    constructor(val)
+    {
         this.data = val;
-        this.next = null;
-        this.prev = null;
+        this.next = this.prev = null;
     }
 }
 
-function reverse(curr) {
-    
-    // Base case: if the list is empty 
-    // or we reach the end of the list
-    if (curr === null) {
+function reverse(curr)
+{
+    // Base case: if the list is empty or we reach the end
+    if (curr === null)
         return null;
-    }
 
-    // Swap the next and prev pointers
-    const temp = curr.prev;
-    curr.prev = curr.next;
-    curr.next = temp;
+    [curr.prev, curr.next] = [ curr.next, curr.prev ];
 
-    // If the previous node (after swap) is null,
-    // this is the new head
-    if (curr.prev === null) {
+    // If the previous node after swapping is null, this is
+    // the new head
+    if (curr.prev === null)
         return curr;
-    }
 
     return reverse(curr.prev);
 }
 
-function printList(node) {
-    let output = '';
+function printList(node)
+{
     while (node !== null) {
-        output += node.data;
-        if(node.next !== null)
-            output += " <-> ";
+        process.stdout.write(node.data.toString());
+        if (node.next !== null)
+            process.stdout.write(" <-> ");
         node = node.next;
     }
-    console.log(output.trim());
+    console.log();
 }
 
 // Driver Code
-
-const head = new Node(1);
-head.next = new Node(2);
+// Create the doubly linked list: 196 <-> 59 <-> 122 <-> 75
+let head = new Node(196);
+head.next = new Node(59);
 head.next.prev = head;
-head.next.next = new Node(3);
+
+head.next.next = new Node(122);
 head.next.next.prev = head.next;
 
-const reversedHead = reverse(head);
-printList(reversedHead);
+head.next.next.next = new Node(75);
+head.next.next.next.prev = head.next.next;
 
-Output3 <-> 2 <-> 1[Expected Approach] Using Two Pointers - O(n) Time and O(1) SpaceThe idea is to reverse doubly linked list using two pointers for traversing through the list and swapping the next and previous pointers of every two consecutive nodes. Step-by-step algorithm:Initialize prevNode as NULL and set currNode to the head of the list.Traverse the linked list until currNode becomes NULL.For each node, swap currNode->next and currNode->prev.Move currNode to the next node using currNode = currNode->prev.After traversal, prevNode points to the second node of the reversed list.Update the head as head = prevNode->prev.Return the updated head.
+printList(head);
+
+head = reverse(head);
+
+printList(head);
+
+Output196 <-> 59 <-> 122 <-> 75
+75 <-> 122 <-> 59 <-> 196
+[Expected Approach] Two Pointers - O(n) Time and O(1) SpaceThe idea is to reverse the doubly linked list by swapping the next and prev pointers of each node and moving to the next node in the original list.Working of Approach:Initialize prevNode as nullptr and currNode as head.Traverse the list until currNode becomes nullptr.Store currNode->prev in prevNode, then swap currNode->next and currNode->prev.Move to the next node in the original list using currNode = currNode->prev.After traversal, return prevNode->prev as the new head of the reversed list.
             C++
 
     #include <iostream>
 using namespace std;
 
-class Node {
+class Node
+{
   public:
     int data;
     Node *next;
     Node *prev;
-    Node(int new_data) {
+    Node(int new_data)
+    {
         data = new_data;
-        next = nullptr;
-        prev = nullptr;
+        next = prev = nullptr;
     }
 };
 
-Node *reverse(Node *head) {
+Node *reverse(Node *head)
+{
 
     // If the list is empty or has only one node,
-  	// return the head as is
+    // return the head as is
     if (head == nullptr || head->next == nullptr)
         return head;
 
@@ -375,25 +408,29 @@ Node *reverse(Node *head) {
     Node *currNode = head;
 
     // Traverse the list and reverse the links
-    while (currNode != nullptr) {
-      
-      	// Swap the next and prev pointers
+    while (currNode != nullptr)
+    {
+
+        // Swap the next and prev pointers
         prevNode = currNode->prev;
         currNode->prev = currNode->next;
         currNode->next = prevNode;
-      
-      	// Move to the next node in the original list 
-      	// (which is now previous due to reversal)
+
+        // Move to the next node in the original list
+        // (which is now previous due to reversal)
         currNode = currNode->prev;
     }
 
     return prevNode->prev;
 }
 
-void printList(Node *node) {
-    while (node != nullptr) {
+void printList(Node *node)
+{
+    while (node != nullptr)
+    {
         cout << node->data;
-        if(node->next != nullptr){
+        if (node->next != nullptr)
+        {
             cout << " <-> ";
         }
         node = node->next;
@@ -401,16 +438,25 @@ void printList(Node *node) {
     cout << endl;
 }
 
-int main() {
-  
-    Node *head = new Node(1);
-    head->next = new Node(2);
+int main()
+{
+    // Create the doubly linked list: 196 <-> 59 <-> 122 <-> 75
+    Node *head = new Node(196);
+    head->next = new Node(59);
     head->next->prev = head;
-    head->next->next = new Node(3);
+
+    head->next->next = new Node(122);
     head->next->next->prev = head->next;
-   
-    head = reverse(head);
+
+    head->next->next->next = new Node(75);
+    head->next->next->next->prev = head->next->next;
+
     printList(head);
+
+    head = reverse(head);
+
+    printList(head);
+
     return 0;
 }
 
@@ -418,67 +464,61 @@ int main() {
             C
 
     #include <stdio.h>
-struct Node {
+#include <stdlib.h>
+
+typedef struct Node
+{
     int data;
     struct Node *next;
     struct Node *prev;
-};
+} Node;
 
-
-struct Node *reverse(struct Node *head) {
+Node *reverse(Node *head)
+{
     if (head == NULL || head->next == NULL)
         return head;
 
-    struct Node *prevNode = NULL;
-    struct Node *currNode = head;
+    Node *prevNode = NULL;
+    Node *currNode = head;
 
-    // Traverse the list and reverse the links
-    while (currNode != NULL) {
-      
-        // Swap the next and prev pointers
+    while (currNode != NULL)
+    {
         prevNode = currNode->prev;
         currNode->prev = currNode->next;
         currNode->next = prevNode;
-
-        // Move to the next node in the original list 
-      	// (which is now previous due to reversal)
         currNode = currNode->prev;
     }
 
-    if (prevNode != NULL)
-        head = prevNode->prev;
-
-    return head;
+    return prevNode->prev;
 }
 
-void printList(struct Node *node) {
-    while (node != NULL) {
+void printList(Node *node)
+{
+    while (node != NULL)
+    {
         printf("%d", node->data);
-        if(node->next != NULL){
+        if (node->next != NULL)
             printf(" <-> ");
-        }
         node = node->next;
     }
     printf("\n");
 }
 
-struct Node *createNode(int new_data){
-    struct Node *new_node = 
-      (struct Node *)malloc(sizeof(struct Node));
-    new_node->data = new_data;
-    new_node->next = NULL;
-    new_node->prev = NULL;
-    return new_node;
-}
-
-int main() {
-
-    struct Node *head = createNode(1);
-    head->next = createNode(2);
+int main()
+{
+    Node *head = (Node *)malloc(sizeof(Node));
+    head->data = 196;
+    head->next = (Node *)malloc(sizeof(Node));
     head->next->prev = head;
-    head->next->next = createNode(3);
+    head->next->data = 59;
+    head->next->next = (Node *)malloc(sizeof(Node));
     head->next->next->prev = head->next;
+    head->next->next->data = 122;
+    head->next->next->next = (Node *)malloc(sizeof(Node));
+    head->next->next->next->prev = head->next->next;
+    head->next->next->next->data = 75;
 
+    printList(head);
     head = reverse(head);
     printList(head);
 
@@ -488,142 +528,23 @@ int main() {
 
             Java
 
-    class Node {
-    int data;
-    Node next;
-    Node prev;
-
-    Node(int data) {
-        this.data = data;
-        this.next = null;
-        this.prev = null;
-    }
-}
-
-public class GFG {
-
-    static Node reverse(Node head) {
-        if (head == null || head.next == null) {
-            return head;
-        }
-
-        Node currNode = head;
-        Node prevNode = null;
-
-        // Traverse the list and reverse the links
-        while (currNode != null) {
-          
-            // Swap the next and prev pointers
-            prevNode = currNode.prev;
-            currNode.prev = currNode.next;
-            currNode.next = prevNode;
-
-            // Move to the next node in the original list
-            // (which is now previous due to reversal)
-            currNode = currNode.prev;
-        }
-
-        head = prevNode.prev;
-
-        return head;
-    }
-
-    static void printList(Node node) {
-        while (node != null) {
-            System.out.print(node.data);
-            if(node.next != null){
-                System.out.print(" <-> ");
-            }
-            node = node.next;
-        }
-        System.out.println();
-    }
-
-    public static void main(String[] args) {
-
-        Node head = new Node(1);
-        head.next = new Node(2);
-        head.next.prev = head;
-        head.next.next = new Node(3);
-        head.next.next.prev = head.next;
-        
-        head = reverse(head);
-        printList(head);
-    }}
-
-
-            Python
-
-    class Node:
-    def __init__(self, new_data):
-        self.data = new_data
-        self.next = None
-        self.prev = None
-
-def reverse(head):
-  	
-    # If the list is empty or has only one node,
-    # return the head as is
-    if head is None or head.next is None:
-        return head
-
-    prevNode = None
-    currNode = head
-
-    # Traverse the list and reverse the links
-    while currNode is not None:
-        
-        # Swap the next and prev pointers
-        prevNode = currNode.prev
-        currNode.prev = currNode.next
-        currNode.next = prevNode
-        
-        # Move to the next node in the original list
-        # (which is now previous due to reversal)
-        currNode = currNode.prev
-
-    return prevNode.prev
-
-def printList(node):
-    while node is not None:
-        print(node.data, end="")
-        if node.next is not None:
-            print(" <-> ", end="")
-        node = node.next
-    print()
-
-if __name__ == "__main__":
-  	
-    head = Node(1)
-    head.next = Node(2)
-    head.next.prev = head
-    head.next.next = Node(3)
-    head.next.next.prev = head.next
-
-    head = reverse(head)
-    printList(head)
-
-
-            C#
-
-    using System;
+    import java.util.Scanner;
 
 class Node {
     public int data;
     public Node next;
     public Node prev;
 
-    public Node(int newData) {
-        data = newData;
-        next = null;
-        prev = null;
+    public Node(int new_data)
+    {
+        data = new_data;
+        next = prev = null;
     }
 }
 
-class GFG {
-
-    static Node reverse(Node head) {
-
+public class FDF {
+    public static Node reverse(Node head)
+    {
         // If the list is empty or has only one node,
         // return the head as is
         if (head == null || head.next == null)
@@ -634,7 +555,6 @@ class GFG {
 
         // Traverse the list and reverse the links
         while (currNode != null) {
-
             // Swap the next and prev pointers
             prevNode = currNode.prev;
             currNode.prev = currNode.next;
@@ -648,7 +568,132 @@ class GFG {
         return prevNode.prev;
     }
 
-    static void printList(Node node) {
+    public static void printList(Node node)
+    {
+        while (node != null) {
+            System.out.print(node.data);
+            if (node.next != null) {
+                System.out.print(" <-> ");
+            }
+            node = node.next;
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args)
+    {
+        // Create the doubly linked list: 196 <-> 59 <-> 122
+        // <-> 75
+        Node head = new Node(196);
+        head.next = new Node(59);
+        head.next.prev = head;
+
+        head.next.next = new Node(122);
+        head.next.next.prev = head.next;
+
+        head.next.next.next = new Node(75);
+        head.next.next.next.prev = head.next.next;
+
+        printList(head);
+
+        head = reverse(head);
+
+        printList(head);
+    }
+}
+
+
+            Python
+
+    class Node:
+    def __init__(self, new_data):
+        self.data = new_data
+        self.next = None
+        self.prev = None
+
+def reverse(head):
+    if head is None or head.next is None:
+        return head
+
+    prevNode = None
+    currNode = head
+
+    while currNode is not None:
+        prevNode = currNode.prev
+        currNode.prev = currNode.next
+        currNode.next = prevNode
+        currNode = currNode.prev
+
+    return prevNode.prev
+
+def printList(node):
+    while node is not None:
+        print(node.data, end='')
+        if node.next is not None:
+            print(' <-> ', end='')
+        node = node.next
+    print()
+
+if __name__ == '__main__':
+    head = Node(196)
+    head.next = Node(59)
+    head.next.prev = head
+
+    head.next.next = Node(122)
+    head.next.next.prev = head.next
+
+    head.next.next.next = Node(75)
+    head.next.next.next.prev = head.next.next
+
+    printList(head)
+    head = reverse(head)
+    printList(head)
+
+
+            C#
+
+    using System;
+
+public class Node {
+    public int data;
+    public Node next;
+    public Node prev;
+
+    public Node(int new_data)
+    {
+        data = new_data;
+        next = prev = null;
+    }
+}
+
+public class GFG {
+    public static Node reverse(Node head)
+    {
+        // If the list is empty or has only one node,
+        // return the head as is
+        if (head == null || head.next == null)
+            return head;
+
+        Node prevNode = null;
+        Node currNode = head;
+
+        // Traverse the list and reverse the links
+        while (currNode != null) {
+            // Swap the next and prev pointers
+            prevNode = currNode.prev;
+            currNode.prev = currNode.next;
+            currNode.next = prevNode;
+
+            // Move to the next node in the original list
+            // (which is now previous due to reversal)
+            currNode = currNode.prev;
+        }
+
+        return prevNode ?.prev;
+    }
+
+    public static void printList(Node node)
+    {
         while (node != null) {
             Console.Write(node.data);
             if (node.next != null) {
@@ -659,15 +704,24 @@ class GFG {
         Console.WriteLine();
     }
 
-    public static void Main() {
-
-        Node head = new Node(1);
-        head.next = new Node(2);
+    public static void Main()
+    {
+        // Create the doubly linked list: 196 <-> 59 <-> 122
+        // <-> 75
+        Node head = new Node(196);
+        head.next = new Node(59);
         head.next.prev = head;
-        head.next.next = new Node(3);
+
+        head.next.next = new Node(122);
         head.next.next.prev = head.next;
 
+        head.next.next.next = new Node(75);
+        head.next.next.next.prev = head.next.next;
+
+        printList(head);
+
         head = reverse(head);
+
         printList(head);
     }
 }
@@ -676,15 +730,16 @@ class GFG {
             JavaScript
 
     class Node {
-    constructor(new_data) {
+    constructor(new_data)
+    {
         this.data = new_data;
         this.next = null;
         this.prev = null;
     }
 }
 
-function reverse(head) {
-    
+function reverse(head)
+{
     // If the list is empty or has only one node,
     // return the head as is
     if (head === null || head.next === null)
@@ -695,40 +750,48 @@ function reverse(head) {
 
     // Traverse the list and reverse the links
     while (currNode !== null) {
-        
         // Swap the next and prev pointers
         prevNode = currNode.prev;
         currNode.prev = currNode.next;
         currNode.next = prevNode;
 
-        // Move to the next node in the original list 
+        // Move to the next node in the original list
         // (which is now previous due to reversal)
         currNode = currNode.prev;
     }
 
-    return prevNode.prev;
+    return prevNode?.prev;
 }
 
-function printList(node) {
-    let output = "";
+function printList(node)
+{
     while (node !== null) {
-        output += node.data;
-        if(node.next != null){
-            output += " <-> ";
+        process.stdout.write(node.data.toString());
+        if (node.next !== null) {
+            process.stdout.write(" <-> ");
         }
         node = node.next;
     }
-    console.log(output);
+    console.log();
 }
 
 // Driver Code
-let head = new Node(1);
-head.next = new Node(2);
+// Create the doubly linked list: 196 <-> 59 <-> 122 <-> 75
+let head = new Node(196);
+head.next = new Node(59);
 head.next.prev = head;
-head.next.next = new Node(3);
+
+head.next.next = new Node(122);
 head.next.next.prev = head.next;
 
-head = reverse(head);
+head.next.next.next = new Node(75);
+head.next.next.next.prev = head.next.next;
+
 printList(head);
 
-Output3 <-> 2 <-> 1
+head = reverse(head);
+
+printList(head);
+
+Output196 <-> 59 <-> 122 <-> 75
+75 <-> 122 <-> 59 <-> 196

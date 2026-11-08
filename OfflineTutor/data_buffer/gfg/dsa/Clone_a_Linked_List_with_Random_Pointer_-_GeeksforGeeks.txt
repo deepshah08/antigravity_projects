@@ -1,6 +1,6 @@
 # Clone a Linked List with Random Pointer - GeeksforGeeks
 
-Given a head of linked list where each node has two links: next pointer pointing to the next node and random pointer to any random node in the list. Create a clone of this linked list. Table of Content[Naive Approach] Using Hashing - O(n) Time and O(n) Space[Expected Approach] By Inserting Nodes In-place - O(n) Time and O(1) Space[Naive Approach] Using Hashing - O(n) Time and O(n) SpaceThe idea is to create a new node for each original node, store them in a hash table, then update the next and random pointers of the new nodes.Try It YourselfCreate a hash table mp to map original nodes to new nodes.  Traverse the original list and for each node curr, create a new node and store it in the hash table mp[curr] = new Node().  Traverse the list again to update the next and random pointers of the new nodes: mp[curr]->next = mp[curr->next] and mp[curr]->random = mp[curr->random].  Return mp[head] as the head of the cloned linked list.
+Given a special linked list with n nodes where each node has two pointers a next pointer that points to the next node of the singly linked list, and a random pointer that points to the random node of the linked list.Construct a copy of this linked list. The copy should consist of the same number of new nodes, where each new node has the value corresponding to its original node.Both the next and random pointer of the new nodes should point to new nodes in the copied list, such that it also represent the same list structure.None of the pointers in the new list should point to nodes in the original list and original linked list should remain unchanged.Return the head of the copied linked list.Each node of the linked list is represented as a pair of [val, random_index] where:val represents node.data.random_index (1-based index) represents the index of the node that the random pointer of the current node points to, or NULL if it does not point to any node.Input: head = [[1, 3], [3, 3], [5, NULL], [9, 3]]  Output: [[1, 3], [3, 3], [5, NULL], [9, 3]]Explanation: Node 1 points to Node 3 as its NEXT and Node 5 as its RANDOM.Node 3 points to Node 5 as its NEXT and Node 5 as its RANDOM.Node 5 points to Node 9 as its NEXT and NULL as its RANDOM.Node 9 points to NULL as its NEXT and Node 5 as its RANDOM.Input: head = [[1, 3], [2, 1], [3, 5], [4, 3], [5, 2]] Output: [[1, 3], [2, 1], [3, 5], [4, 3], [5, 2]]Explanation: Node 1 points to Node 2 as its NEXT and Node 3 as its RANDOM.Node 2 points to Node 3 as its NEXT and Node 1 as its RANDOM.Node 3 points to Node 4 as its NEXT and Node 5 as its RANDOM.Node 4 points to Node 5 as its NEXT and Node 3 as its RANDOM.Node 5 points to NULL as its NEXT and Node 2 as its RANDOM.Try It YourselfTable of Content[Naive Approach] Hashing - O(n) Time and O(n) Space[Expected Approach] By Inserting Nodes In-place - O(n) Time and O(1) Space[Naive Approach] Hashing - O(n) Time and O(n) SpaceThe idea is to create a new node for each original node, store them in a hash table, then update the next and random pointers of the new nodes.Create a hash table mp to map original nodes to new nodes.  Traverse the original list and for each node curr, create a new node and store it in the hash table mp[curr] = new Node().  Traverse the list again to update the next and random pointers of the new nodes: mp[curr]->next = mp[curr->next] and mp[curr]->random = mp[curr->random].  Return mp[head] as the head of the cloned linked list.
             C++
 
     #include <iostream>
@@ -107,7 +107,7 @@ class Node {
     }
 }
 
-class GfG {
+class GFG {
 
     static Node cloneLinkedList(Node head) {
   
@@ -257,86 +257,89 @@ if __name__ == "__main__":
 using System.Collections.Generic;
 
 class Node {
-    public int Data;
-    public Node Next;
-    public Node Random;
+    public int data;
+    public Node next;
+    public Node random;
 
     public Node(int x) {
-        Data = x;
-        Next = null;
-        Random = null;
+        data = x;
+        next = null;
+        random = null;
     }
 }
 
-class GfG {
-  
+class GFG {
+
     static Node cloneLinkedList(Node head) {
-      
+        if (head == null) return null;
+
         Dictionary<Node, Node> mp = new Dictionary<Node, Node>();
         Node curr = head;
 
-        // Traverse original linked list to store new nodes
-      	// corresponding to original linked list
+        // Create a new node for every original node
         while (curr != null) {
-            mp[curr] = new Node(curr.Data);
-            curr = curr.Next;
+            mp[curr] = new Node(curr.data);
+            curr = curr.next;
         }
 
         curr = head;
 
-        // Loop to update the next and random pointers of new nodes
+        // Set next and random pointers of the new nodes
         while (curr != null) {
             Node newNode = mp[curr];
-          	if(curr.Next != null)
-            	newNode.Next = mp[curr.Next];
-            newNode.Random = mp[curr.Random];
-            curr = curr.Next;
+
+            // Dictionary does not allow null keys, so check first
+            if (curr.next != null)
+                newNode.next = mp[curr.next];
+
+            if (curr.random != null)
+                newNode.random = mp[curr.random];
+
+            curr = curr.next;
         }
 
         return mp[head];
     }
 
-    static void PrintList(Node head) {
+    static void printList(Node head) {
         while (head != null) {
-            Console.Write(head.Data + "(");
-            if (head.Random != null)
-                Console.Write(head.Random.Data);
-            else
-                Console.Write("null");
-            Console.Write(")");
+            Console.Write(head.data + "(");
 
-            if (head.Next != null)
+            if (head.random != null)
+                Console.Write(head.random.data + ")");
+            else
+                Console.Write("null)");
+
+            if (head.next != null)
                 Console.Write(" -> ");
 
-            head = head.Next;
+            head = head.next;
         }
         Console.WriteLine();
     }
 
     static void Main(string[] args) {
-      
-        // Creating a linked list with random pointer
+
+        // Create a linked list with random pointers
         Node head = new Node(1);
-        head.Next = new Node(2);
-        head.Next.Next = new Node(3);
-        head.Next.Next.Next = new Node(4);
-        head.Next.Next.Next.Next = new Node(5);
-        head.Random = head.Next.Next;
-        head.Next.Random = head;
-        head.Next.Next.Random = head.Next.Next.Next.Next;
-        head.Next.Next.Next.Random = head.Next.Next;
-        head.Next.Next.Next.Next.Random = head.Next;
+        head.next = new Node(2);
+        head.next.next = new Node(3);
+        head.next.next.next = new Node(4);
+        head.next.next.next.next = new Node(5);
+        head.random = head.next.next;
+        head.next.random = head;
+        head.next.next.random = head.next.next.next.next;
+        head.next.next.next.random = head.next.next;
+        head.next.next.next.next.random = head.next;
 
         // Print the original list
         Console.WriteLine("Original linked list:");
-        PrintList(head);
+        printList(head);
 
         Node clonedList = cloneLinkedList(head);
 
+        // Print the cloned list
         Console.WriteLine("Cloned linked list:");
-        PrintList(clonedList);
-    }
-}
 
 
             JavaScript
@@ -535,7 +538,7 @@ int main() {
     }
 }
 
-class GfG {
+class GFG {
     
     static Node cloneLinkedList(Node head) {
         if (head == null) {
@@ -718,16 +721,16 @@ if __name__ == "__main__":
 using System.Collections.Generic;
 
 class Node {
-    public int Data;
-    public Node Next, Random;
+    public int data;
+    public Node next, random;
 
     public Node(int x) {
-        Data = x;
-        Next = Random = null;
+        data = x;
+        next = random = null;
     }
 }
 
-class GfG {
+class GFG {
     static Node cloneLinkedList(Node head) {
         if (head == null)
             return null;
@@ -736,54 +739,54 @@ class GfG {
         // the original nodes
         Node curr = head;
         while (curr != null) {
-            Node newNode = new Node(curr.Data);
-            newNode.Next = curr.Next;
-            curr.Next = newNode;
-            curr = newNode.Next;
+            Node newNode = new Node(curr.data);
+            newNode.next = curr.next;
+            curr.next = newNode;
+            curr = newNode.next;
         }
 
         // Set the random pointers of the new nodes
         curr = head;
         while (curr != null) {
-            if (curr.Random != null)
-                curr.Next.Random = curr.Random.Next;
-            curr = curr.Next.Next;
+            if (curr.random != null)
+                curr.next.random = curr.random.next;
+            curr = curr.next.next;
         }
 
         // Separate the new nodes from the original nodes
         curr = head;
-        Node clonedHead = head.Next;
+        Node clonedHead = head.next;
         Node clone = clonedHead;
-        while (clone.Next != null) {
+        while (clone.next != null) {
           
             // Update the next nodes of original node 
             // and cloned node
-            curr.Next = curr.Next.Next;
-            clone.Next = clone.Next.Next;
+            curr.next = curr.next.next;
+            clone.next = clone.next.next;
 
             // Move pointers of original as well as  
             // cloned linked list to their next nodes
-            curr = curr.Next;
-            clone = clone.Next;
+            curr = curr.next;
+            clone = clone.next;
         }
-        curr.Next = null;
-        clone.Next = null;
+        curr.next = null;
+        clone.next = null;
 
         return clonedHead;
     }
 
     static void printList(Node head) {
         while (head != null) {
-            Console.Write(head.Data + "(");
-            if (head.Random != null)
-                Console.Write(head.Random.Data + ")");
+            Console.Write(head.data + "(");
+            if (head.random != null)
+                Console.Write(head.random.data + ")");
             else
                 Console.Write("null)");
             
 
-            if (head.Next != null)
+            if (head.next != null)
                 Console.Write(" -> ");
-            head = head.Next;
+            head = head.next;
         }
         Console.WriteLine();
     }
@@ -792,15 +795,15 @@ class GfG {
       
         // Creating a linked list with random pointer
         Node head = new Node(1);
-        head.Next = new Node(2);
-        head.Next.Next = new Node(3);
-        head.Next.Next.Next = new Node(4);
-        head.Next.Next.Next.Next = new Node(5);
-        head.Random = head.Next.Next;
-        head.Next.Random = head;
-        head.Next.Next.Random = head.Next.Next.Next.Next;
-        head.Next.Next.Next.Random = head.Next.Next;
-        head.Next.Next.Next.Next.Random = head.Next;
+        head.next = new Node(2);
+        head.next.next = new Node(3);
+        head.next.next.next = new Node(4);
+        head.next.next.next.next = new Node(5);
+        head.random = head.next.next;
+        head.next.random = head;
+        head.next.next.random = head.next.next.next.next;
+        head.next.next.next.random = head.next.next;
+        head.next.next.next.next.random = head.next;
 
         // Print the original list
         Console.WriteLine("Original linked list:");

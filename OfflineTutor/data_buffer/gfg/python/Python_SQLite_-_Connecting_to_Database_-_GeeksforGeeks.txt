@@ -1,34 +1,70 @@
 # Python SQLite - Connecting to Database - GeeksforGeeks
 
-An SQLite database can be connected to a Python program using the sqlite3.connect() method. It establishes a connection by opening the specified database file and creates the file if it does not already exist.Establishing Database ConnectionTo interact with an SQLite database, we first need to establish a connection to it using the connect() method. If the specified database file doesn't exist, SQLite will create it automatically.sqliteConnection = sqlite3.connect('database_name.db')After establishing the connection, we need to create a cursor object to execute SQL queries on the database.cursor = sqliteConnection.cursor()SQL query to be executed can be written in form of a string, and then executed using the cursor.execute() method. and the results can be fetched from the server by using the fetchall() method.Syntax:query = 'SQL query;'cursor.execute(query)result = cursor.fetchall()print('SQLite Version is {}'.format(result))Example: Connecting to SQLite and Querying the VersionBelow is an example that connects to an SQLite database, runs a simple query to retrieve the version of SQLite, and handles any potential errors during the process.
+sqlite3.connect() method opens a connection to the specified database file and returns a Connection object. If the file does not exist, SQLite creates it automatically, provided the path and permissions allow creation.Syntaxconnection = sqlite3.connect( "database_name.db" )Explanation:import sqlite3: Imports the module required to interact with SQLite databases.sqlite3.connect(): Establishes the connection to the specified database file.connection: Stores the returned Connection object, which manages communication with the database.Connecting an Existing DatabaseTo connect to an existing database, pass its filename or path to connect(). Relative paths are resolved from the program's current working directory, while absolute paths identify the database's location explicitly.Example:
+            Python
+
+    import sqlite3
+
+connection = sqlite3.connect("students.db")
+
+print("Database connected successfully")
+
+connection.close()
+
+OutputDatabase connected successfullyExplanation:connect("students.db") opens the database file if it exists.If the file does not exist, SQLite creates a new database file at the specified location.close() terminates the connection and releases its associated resources.Example 2: Connecting to SQLite and Checking Its Version. Following example establishes a connection, executes a simple SQL query, and retrieves the SQLite engine version. It also handles database errors and closes resources safely.
+            Python
+
+    import sqlite3
+
+connection = None
+cursor = None
+
+try:
+    
+    connection = sqlite3.connect("sql.db")
+    print("Database connected successfully")
+
+
+    cursor = connection.cursor()
+
+
+    cursor.execute("SELECT sqlite_version()")
+
+
+    result = cursor.fetchone()
+    print("SQLite version:", result[0])
+
+except sqlite3.Error as error:
+    print("Database error:", error)
+
+finally:
+
+    if cursor is not None:
+        cursor.close()
+
+
+    if connection is not None:
+        connection.close()
+        print("Database connection closed")
+
+OutputDatabase connected successfully SQLite version: 3.45.1 Database connection closedExplanation:sqlite3.connect("sql.db") opens or creates the database and returns a connection object.connection.cursor() creates a cursor used to execute SQL statements and retrieve results.cursor.execute() executes the version query.cursor.fetchone() retrieves the first row returned by the query. The expression result[0] accesses the version string.except sqlite3.Error catches SQLite-related errors and displays their messages.Finally ensures that any successfully created cursor and connection are closed, including when an SQLite error occurs.Connecting Without Creating a Missing DatabaseSometimes a program must connect to an existing database without creating a new file if the specified path is incorrect. SQLite URI mode allows this behavior through the mode=rw option.
             Python
 
     import sqlite3
 
 try:
-    # Connect to SQLite Database and create a cursor
-    sqliteConnection = sqlite3.connect('sql.db')
-    cursor = sqliteConnection.cursor()
-    print('DB Init')
+    connection = sqlite3.connect(
+        "file:students.db?mode=rw",
+        uri=True
+    )
 
-    # Execute a query to get the SQLite version
-    query = 'SELECT sqlite_version();'
-    cursor.execute(query)
-
-    # Fetch and print the result
-    result = cursor.fetchall()
-    print('SQLite Version is {}'.format(result[0][0]))
-
-    # Close the cursor after use
-    cursor.close()
+    print("Connected to existing database")
 
 except sqlite3.Error as error:
-    print('Error occurred -', error)
+    print("Connection failed:", error)
 
 finally:
-    # Ensure the database connection is closed
-    if sqliteConnection:
-        sqliteConnection.close()
-        print('SQLite Connection closed')
+    if "connection" in locals():
+        connection.close()
 
-OutputExplanation:sqlite3.connect('sql.db') establishes a connection to the SQLite database named sql.db. If the database doesn't exist, it will be created automatically.cursor = sqliteConnection.cursor() creates a cursor object, which is used to interact with the database and execute SQL queries.query SELECT sqlite_version(): fetches the SQLite version being used.cursor.execute() method runs the query, and cursor.fetchall() retrieves the result.except sqlite3.Error as error: block catches SQLite-related errors (e.g., connection or query issues). error variable shows the specific problem, allowing the program to handle it without crashing.
+Explanation:mode=rw option opens an existing database for reading and writing without creating a missing file.uri=True enables URI interpretation of the database path.If the database file does not exist or cannot be opened, SQLite raises an error rather than creating a new database.

@@ -1,31 +1,42 @@
 # OOP Concepts for System Design - GeeksforGeeks
 
-Object-Oriented Programming (OOP) is a way of writing code by organizing it into objects and classes. It helps in making code more modular, reusable, and easy to manage. In simple terms, OOP focuses on creating objects that contain both data and behavior.Modularity: Code is divided into small, manageable parts (objects).Reusability: Classes can be reused to avoid writing code again.Scalability: Makes it easier to build and maintain large applications.Example: In a car system, a Car class can have properties like color and speed, and methods like start() and stop(). Different car objects (like BMW, Audi) can be created from the same class.OOPs ConceptsReal-World ExamplesOOP is widely used to model real-world systems by representing real entities as objects with classes and relationships. Banking System: Classes like Account, Customer, and Transaction are used to manage deposits, withdrawals, and transfers in a structured way.  E-commerce System: Classes like Product, Cart, and Order handle product listing, purchasing, and order processing efficiently.  Library Management System: Classes like Book, Member, and Librarian manage issuing, returning, and tracking books.Need of OOPAs software systems grow larger and multiple developers work on the same project, managing code becomes difficult without proper structure. OOP helps solve these problems by organizing code into modular and reusable components.Better Maintainability: Changes in one part of the system do not affect or break the entire application, making updates easier.Reduced Complexity: Avoids passing too many parameters in functions by organizing code into structured objects.Team Collaboration: Codebase can be divided into modules, allowing multiple developers to work efficiently in parallel.Code Reusability: Classes and components can be reused in different parts of the application, reducing duplication.Scalability: Modular design makes it easier to expand the system and handle increasing requirements or users.Classes and Objects in OOPClasses and objects are fundamental concepts in object-oriented programming (OOP), which is a system design approach used to simulate real-world items and their interactions1. ClassesA class is a template or blueprint used to create objects. It specifies the characteristics (properties) and actions (methods) that objects of that class will have. Attributes: Data an object holds (e.g., make, model, year in a Car class).Methods: Actions an object can perform (e.g., startEngine(), accelerate()).Classes and Objects2. ObjectsAn object is an instance of a class. It is created based on the blueprint defined by the class. Attributes: These are the  values represent the state of the object. For example, an object of the "Car" class might have attributes like "make" = "Toyota," "model" = "Camry," and "year" = 2022.Methods: To carry out certain tasks or processes, objects can call methods defined by their class. These methods can change the object's state and work with its data (attributes). The "start_engine," "accelerate," and "turn_off_engine" methods, for instance, can be used to manage the behavior of an object of the "Car" class.Example:
+Object-Oriented Programming (OOP) is a programming approach that organizes software into objects containing data and behavior. In system design, OOP concepts help developers build modular, reusable, and maintainable applications by defining clear responsibilities and relationships between classes.Organizes application functionality into classes with specific responsibilities.Allows common functionality to be reused through inheritance, composition, and interfaces.Helps developers modify or extend components without unnecessarily affecting other parts of the system.Example: In an e-commerce system, classes such as Product, Customer, Order, and Payment represent different entities. Each class manages its own data and operations, making the application easier to develop and maintain.Classes and ObjectsClasses and objects are the basic building blocks of Object-Oriented Programming.ClassA class is a blueprint that defines the common properties and behaviors of objects created from it.Attributes: Represent the data or current state stored by an object.Methods: Define the actions or operations that an object can perform.ObjectAn object is an instance of a class. Each object maintains its own state and can execute the methods defined by its class.Classes and ObjectsExample: A Student class can define attributes such as roll and name, along with methods such as takeLeave() and bunkClass(), which represent the student's behavior.
             C++
 
     #include <iostream>
+#include <string>
 using namespace std;
 
 class Student {
-
 public:
     int roll;
     string name;
 
     void takeLeave() {
-        cout << "on leave" << endl;
+        cout << name << " is on leave." << endl;
     }
 
     void bunkClass() {
-        cout << "Go out and play: " << endl;
+        cout << name << " goes out to play." << endl;
     }
 };
 
 int main() {
+    // Create a Student object
     Student sid;
+
+    // Assign object attributes
+    sid.roll = 101;
+    sid.name = "Siddhartha";
+
+    // Access attributes
+    cout << "Roll Number: " << sid.roll << endl;
+    cout << "Name: " << sid.name << endl;
+
+    // Call object behaviors
     sid.bunkClass();
-    sid.name = "Siddhartha Hazra";
-    cout << sid.name << endl;
+    sid.takeLeave();
+
     return 0;
 }
 
@@ -33,26 +44,34 @@ int main() {
             C
 
     #include <stdio.h>
-#include <string.h>
 
-typedef struct Student {
+// Structure representing student data
+struct Student {
     int roll;
     char name[50];
-} Student;
+};
 
-void takeLeave(Student *s) {
-    printf("on leave\n");
+// Function representing student behavior
+void takeLeave(struct Student *s) {
+    printf("%s is on leave.\n", s->name);
 }
 
-void bunkClass(Student *s) {
-    printf("Go out and play: \n");
+void bunkClass(struct Student *s) {
+    printf("%s goes out to play.\n", s->name);
 }
 
 int main() {
-    Student sid;
+    // Create a student instance
+    struct Student sid = {101, "Siddhartha"};
+
+    // Access attributes
+    printf("Roll Number: %d\n", sid.roll);
+    printf("Name: %s\n", sid.name);
+
+    // Call behaviors
     bunkClass(&sid);
-    strcpy(sid.name, "Siddhartha Hazra");
-    printf("%s\n", sid.name);
+    takeLeave(&sid);
+
     return 0;
 }
 
@@ -60,27 +79,34 @@ int main() {
             Java
 
     class Student {
-
     int roll;
     String name;
 
     void takeLeave() {
-        System.out.println("on leave");
+        System.out.println(name + " is on leave.");
     }
 
     void bunkClass() {
-        System.out.println("Go out and play: ");
+        System.out.println(name + " goes out to play.");
     }
 }
 
 public class Main {
-
-    public static void main(String args[]) {
-
+    public static void main(String[] args) {
+        // Create a Student object
         Student sid = new Student();
+
+        // Assign attributes
+        sid.roll = 101;
+        sid.name = "Siddhartha";
+
+        // Access attributes
+        System.out.println("Roll Number: " + sid.roll);
+        System.out.println("Name: " + sid.name);
+
+        // Call object behaviors
         sid.bunkClass();
-        sid.name = "Siddhartha Hazra";
-        System.out.println(sid.name);
+        sid.takeLeave();
     }
 }
 
@@ -88,47 +114,58 @@ public class Main {
             Python
 
     class Student:
-
-    def __init__(self):
-        self.roll = None
-        self.name = None
+    def __init__(self, roll, name):
+        self.roll = roll
+        self.name = name
 
     def takeLeave(self):
-        print("on leave")
+        print(f"{self.name} is on leave.")
 
     def bunkClass(self):
-        print("Go out and play: ")
+        print(f"{self.name} goes out to play.")
 
-sid = Student()
+
+# Create a Student object
+sid = Student(101, "Siddhartha")
+
+# Access attributes
+print("Roll Number:", sid.roll)
+print("Name:", sid.name)
+
+# Call object behaviors
 sid.bunkClass()
-sid.name = "Siddhartha Hazra"
-print(sid.name)
+sid.takeLeave()
 
 
             JavaScript
 
     class Student {
-
-    constructor() {
-        this.roll = null;
-        this.name = null;
+    constructor(roll, name) {
+        this.roll = roll;
+        this.name = name;
     }
 
     takeLeave() {
-        console.log('on leave');
+        console.log(`${this.name} is on leave.`);
     }
 
     bunkClass() {
-        console.log('Go out and play: ');
+        console.log(`${this.name} goes out to play.`);
     }
 }
 
-const sid = new Student();
-sid.bunkClass();
-sid.name = 'Siddhartha Hazra';
-console.log(sid.name);
+// Create a Student object
+const sid = new Student(101, "Siddhartha");
 
-Four Pillars of OOPThese are the core concepts that define Object-Oriented Programming and help in building structured and efficient code. They make systems more secure, reusable, and easy to maintain.1. Encapsulation Encapsulation is the process of combining data and methods for working with the data into a single unit called a class. It makes it possible to hide a class's implementation details from outside users who engage with the class via its public interface.EncapsulationClass as a Unit of Encapsulation: Classes include information (attributes) and actions (methods) associated with a particular entity or concept. The class's public methods allow users to interact with it without having to understand the inner workings of those methods.Access Modifiers: Access modifiers that regulate the visibility of class members (attributes and methods), such as public, private and protected, are used to enforce encapsulation. Private members can only be reached from within the class, whilst public members can be reached from outside.Example:
+// Access attributes
+console.log("Roll Number:", sid.roll);
+console.log("Name:", sid.name);
+
+// Call object behaviors
+sid.bunkClass();
+sid.takeLeave();
+
+OutputRoll Number: 101Name: SiddharthaSiddhartha goes out to play.Siddhartha is on leave.Explanation:Student is a class, while sid is an object with attributes such as roll and name. The methods bunkClass() and takeLeave() define the object's behavior.In system design, classes are used to model entities such as students, customers, products, orders, and payments.Four Pillars of OOPThe four fundamental pillars of OOP are Encapsulation, Abstraction, Inheritance, and Polymorphism. These concepts help organize software and manage relationships between components.1. EncapsulationEncapsulation combines data and related methods within a class while restricting direct access to the object's internal state. It ensures that data is modified through controlled operations.EncapsulationExample: An Employee class keeps employee details private and provides methods such as setId(), setName(), getId(), and getName() to manage them.
             C++
 
     #include <iostream>
@@ -320,7 +357,7 @@ emp.setName('Geek');
 console.log('Employee ID: ' + emp.getId());
 console.log('Employee Name: ' + emp.getName());
 
-2. Abstraction Abstraction is the process of concentrating on an object's or system's key features while disregarding unimportant elements. It enables programmers to produce models that simply and easily convey the core of real-world objects and ideas. We can achieve abstraction in two ways:Abstract Class: Abstract classes provide a way to create blueprints for objects without providing complete implementations. They serve as templates for other classes to inherit from, defining common behaviors and attributes that subclasses can extend and customize.Using Interface: Interfaces serve as blueprints for classes, defining a set of method signatures without specifying their implementations. Unlike classes, interfaces cannot contain instance fields but can include constants. They provide a way to achieve abstraction.AbstractionExample:
+OutputEmployee ID: 101Employee Name: GeekExplanation: The Employee class encapsulates the private attributes id and name and provides public getter and setter methods to access and modify them. This prevents direct access to internal data and allows the class to control how its attributes are managed.2. AbstractionAbstraction exposes essential functionality while hiding unnecessary implementation details. It allows other components to use an operation without knowing how it is implemented internally. Abstraction is commonly achieved through abstract classes and interfaces.Abstract Class: Provides partial abstraction by defining common behavior while allowing subclasses to implement or extend specific functionality.Interface: Defines a contract that specifies required behavior while hiding implementation details from the users of the interface.AbstractionExample: A Vehicle class defines operations such as accelerate() and brake(), while the Car class provides their implementations.
             C++
 
     #include <iostream>
@@ -518,163 +555,140 @@ myCar.startEngine();
 myCar.accelerate();
 myCar.brake();
 
-3. Inheritance A class (subclass or derived class) can inherit properties and methods from another class (superclass or base class) through inheritance. While retaining its common characteristics, the subclass has the ability to add or change the superclass's functionality.InheritanceSyntax:// Superclassclass Superclass {    // Superclass members}// Subclassclass Subclass extends Superclass {    // Subclass members}Example:
+OutputEngine started!Car: Pressing gas pedal...Car: Applying brakes...Explanation: The Vehicle abstract class defines essential operations such as accelerate() and brake() without specifying their implementation. The Car class implements these operations, allowing users to interact with the vehicle through a common interface without knowing its internal working.3. Inheritance Inheritance allows a class to acquire accessible properties and methods from another class. It establishes an is-a relationship between a parent class and its derived class.InheritanceExample: A manager is a type of employee and can reuse common employee functionality.
             C++
 
-    // Superclass (Parent)
-#include<iostream>
-class Animal {
-public:
-    void eat() {
-        std::cout << "Animal is eating..." << std::endl;
-    }
+    #include <iostream>
+using namespace std;
 
-    void sleep() {
-        std::cout << "Animal is sleeping..." << std::endl;
+// Base class
+class Employee {
+public:
+    void work() {
+        cout << "Employee is working" << endl;
     }
 };
 
-// Subclass (Child) - Inherits from Animal
-class Dog : public Animal {
+// Derived class
+class Manager : public Employee {
 public:
-    void bark() {
-        std::cout << "Dog is barking!" << std::endl;
+    void manage() {
+        cout << "Manager is managing a team" << endl;
     }
 };
 
 int main() {
-    Dog myDog;
+    Manager manager;
 
-    // Inherited methods (from Animal)
-    myDog.eat();
-    myDog.sleep();
+    manager.work();
+    manager.manage();
 
-    // Child class method
-    myDog.bark();
     return 0;
 }
 
 
             C
 
-    // Superclass (Parent)
-#include <stdio.h>
+    #include <stdio.h>
 
-void eat() {
-    printf("Animal is eating...\n");
+// Base structure
+struct Employee {
+    int id;
+};
+
+// Derived-like structure
+struct Manager {
+    struct Employee employee;
+};
+
+// Employee behavior
+void work(struct Employee *emp) {
+    printf("Employee is working\n");
 }
 
-void sleep() {
-    printf("Animal is sleeping...\n");
-}
-
-void bark() {
-    printf("Dog is barking!\n");
+// Manager behavior
+void manage(struct Manager *mgr) {
+    printf("Manager is managing a team\n");
 }
 
 int main() {
-    // Inherited methods (from Animal)
-    eat();
-    sleep();
+    struct Manager manager = {{101}};
 
-    // Child class method
-    bark();
+    work(&manager.employee);
+    manage(&manager);
+
     return 0;
 }
 
 
             Java
 
-    // Superclass (Parent)
-class Animal {
-    void eat() {
-        System.out.println("Animal is eating...");
-    }
-
-    void sleep() {
-        System.out.println("Animal is sleeping...");
+    class Employee {
+    void work() {
+        System.out.println("Employee is working");
     }
 }
 
-// Subclass (Child) - Inherits from Animal
-class Dog extends Animal {
-    void bark() {
-        System.out.println("Dog is barking!");
+class Manager extends Employee {
+    void manage() {
+        System.out.println("Manager is managing a team");
     }
 }
 
 public class Main {
     public static void main(String[] args) {
-        Dog myDog = new Dog();
+        Manager manager = new Manager();
 
-        // Inherited methods (from Animal)
-        myDog.eat();    
-        myDog.sleep();  
-
-        // Child class method
-        myDog.bark();   
+        manager.work();
+        manager.manage();
     }
 }
 
 
             Python
 
-    # Superclass (Parent)
-class Animal:
-    def eat(self):
-        print("Animal is eating...")
+    # Base class
+class Employee:
+    def work(self):
+        print("Employee is working")
 
-    def sleep(self):
-        print("Animal is sleeping...")
 
-# Subclass (Child) - Inherits from Animal
-class Dog(Animal):
-    def bark(self):
-        print("Dog is barking!")
+# Derived class
+class Manager(Employee):
+    def manage(self):
+        print("Manager is managing a team")
 
-# Main
-if __name__ == '__main__':
-    myDog = Dog()
 
-    # Inherited methods (from Animal)
-    myDog.eat()
-    myDog.sleep()
+# Create an object
+manager = Manager()
 
-    # Child class method
-    myDog.bark()
+manager.work()
+manager.manage()
 
 
             JavaScript
 
-    // Superclass (Parent)
-class Animal {
-    eat() {
-        console.log('Animal is eating...');
-    }
-
-    sleep() {
-        console.log('Animal is sleeping...');
+    // Base class
+class Employee {
+    work() {
+        console.log("Employee is working");
     }
 }
 
-// Subclass (Child) - Inherits from Animal
-class Dog extends Animal {
-    bark() {
-        console.log('Dog is barking!');
+// Derived class
+class Manager extends Employee {
+    manage() {
+        console.log("Manager is managing a team");
     }
 }
 
-// Main
-const myDog = new Dog();
+// Create an object
+const manager = new Manager();
 
-// Inherited methods (from Animal)
-myDog.eat();
-myDog.sleep();
+manager.work();
+manager.manage();
 
-// Child class method
-myDog.bark();
-
-4. Polymorphism It makes code reuse, extension and flexibility possible by treating objects of different classes as belonging to the same superclass. Through a standard interface, it enables uniform treatment of objects of various categories. It allows the same code to work with several kinds of objects.Method Overriding: Method overriding, in which subclasses offer their own implementation of a method defined in their superclass, is a common way to establish polymorphism. Depending on the object's real type, the runtime environment chooses which implementation to call when a method is called on it.Interface-Based Polymorphism: Another way to accomplish polymorphism is by using interfaces or abstract classes, in which case several classes extend the same abstract class or implement the same interface.Method Overloading: This is a feature that allows a class to have multiple methods with the same name but different parameters. This enables developers to create methods that perform similar tasks but operate on different types of input or different numbers of parameters.PolymorphismExample:
+OutputEmployee is workingManager is managing a teamExplanation: The Employee class defines the work() method, while the Manager class inherits from Employee and adds the manage() method. The Manager object can access both methods, demonstrating how inheritance enables code reuse.4. Polymorphism Polymorphism allows different classes to provide different implementations of the same operation. It enables a common interface or method name to work with multiple object types.Method Overriding: Allows a subclass to provide its own implementation of a method already defined in its parent class. The method that runs is determined by the actual object type at runtime.Method Overloading: Allows multiple methods to have the same name but different parameter lists, enabling similar operations for different inputs.PolymorphismExample: A Calculator class can define multiple add() methods to perform addition on two integers, three integers, or two decimal numbers.
             C++
 
     #include <iostream>
@@ -816,4 +830,231 @@ console.log('Sum of 5 and 3:', sum1);
 console.log('Sum of 4, 6, and 2:', sum2);
 console.log('Sum of 3.5 and 2.7:', sum3);
 
-Note: Python does not support method overloading in the same direct way that languages like Java or C++ do. Here, only the last definition will be accessible and callable as it "override" any previously defined methods with the same name.Next Reads : Relationships between classes SOLID Principles
+OutputSum of 5 and 3: 8Sum of 4, 6, and 2: 12Sum of 3.5 and 2.7: 6.2Explanation: The Calculator class demonstrates compile-time polymorphism by overloading the add() method with different parameter lists. The compiler selects the appropriate method based on the arguments provided.Relationships Between ClassesIn object-oriented system design, classes interact through relationships such as association, aggregation, and composition.1. AssociationAssociation represents a general relationship between independently existing objects.Example: A customer places an order. Both Customer and Order represent separate entities. 2. AggregationAggregation represents a weak whole-part relationship in which the contained objects can exist independently of the container.Example: A department has employees, but employees can exist independently of a particular department. 3. CompositionComposition represents a strong whole-part relationship in which the containing object owns its components.Example: An order contains order items. In this model, order items belong to a specific order and are removed when the order is deleted. SOLID Principles in System DesignSOLID is a set of five object-oriented design principles used to create maintainable, flexible, and loosely coupled software.PrincipleDescriptionExampleSingle Responsibility Principle (SRP)A class should have one primary responsibility or reason to change.OrderService handles orders, while EmailService handles emails.Open/Closed Principle (OCP)Components should be open for extension but closed for unnecessary modification.Add a new payment method by implementing an existing interface.Liskov Substitution Principle (LSP)Derived types must preserve the expected behavior of their base types.Payment implementations follow the contract of Payment.Interface Segregation Principle (ISP)Prefer focused interfaces over large interfaces with unrelated methods.Separate PaymentProcessor and RefundProcessor interfaces.Dependency Inversion Principle (DIP)High-level components should depend on abstractions rather than concrete implementations.OrderService depends on PaymentGateway, not a specific provider.Real-World Example of OOP in System DesignConsider an e-commerce application where customers select products, place orders, and make payments using different payment methods.The system contains the following classes and interfaces:Customer represents the customer placing an order.Order stores order information and contains its order items.OrderItem represents a purchased product and quantity.OrderService coordinates order processing.PaymentGateway defines a common payment-processing contract.UpiPayment and CardPayment implement different payment methods. How OOP is Applied in This SystemEncapsulation: The Order class controls order status and item modifications through its methods.Abstraction: PaymentGateway defines a common interface for processing payments.Inheritance: Appropriate domain hierarchies may reuse shared behavior through base classes.Polymorphism: UPI and Card payment classes implement the same payment operation differently.Composition: An Order owns its OrderItem objects.Example: Payment Processing
+            C++
+
+    #include <iostream>
+using namespace std;
+
+// Payment abstraction
+class PaymentGateway {
+public:
+    virtual void pay(double amount) = 0;
+    virtual ~PaymentGateway() = default;
+};
+
+// UPI payment implementation
+class UpiPayment : public PaymentGateway {
+public:
+    void pay(double amount) override {
+        cout << "UPI payment: " << amount << endl;
+    }
+};
+
+// Card payment implementation
+class CardPayment : public PaymentGateway {
+public:
+    void pay(double amount) override {
+        cout << "Card payment: " << amount << endl;
+    }
+};
+
+// Order service depends on abstraction
+class OrderService {
+private:
+    PaymentGateway& paymentGateway;
+
+public:
+    OrderService(PaymentGateway& gateway)
+        : paymentGateway(gateway) {}
+
+    void placeOrder(double amount) {
+        paymentGateway.pay(amount);
+        cout << "Order processed" << endl;
+    }
+};
+
+int main() {
+    // Inject UPI payment implementation
+    UpiPayment upi;
+    OrderService order(upi);
+
+    order.placeOrder(1500);
+
+    return 0;
+}
+
+
+            C
+
+    #include <stdio.h>
+
+// Payment abstraction using function pointer
+typedef struct {
+    void (*pay)(double amount);
+} PaymentGateway;
+
+// UPI payment implementation
+void upiPay(double amount) {
+    printf("UPI payment: %.1f\n", amount);
+}
+
+// Card payment implementation
+void cardPay(double amount) {
+    printf("Card payment: %.1f\n", amount);
+}
+
+// Order service depends on abstraction
+typedef struct {
+    PaymentGateway gateway;
+} OrderService;
+
+void placeOrder(OrderService *order, double amount) {
+    order->gateway.pay(amount);
+    printf("Order processed\n");
+}
+
+int main() {
+    // Inject UPI payment implementation
+    PaymentGateway upi = {upiPay};
+    OrderService order = {upi};
+
+    placeOrder(&order, 1500);
+
+    return 0;
+}
+
+
+            Java
+
+    // Payment abstraction
+interface PaymentGateway {
+    void pay(double amount);
+}
+
+// UPI payment implementation
+class UpiPayment implements PaymentGateway {
+    public void pay(double amount) {
+        System.out.println("UPI payment: " + amount);
+    }
+}
+
+// Card payment implementation
+class CardPayment implements PaymentGateway {
+    public void pay(double amount) {
+        System.out.println("Card payment: " + amount);
+    }
+}
+
+// Order service depends on abstraction
+class OrderService {
+    private final PaymentGateway paymentGateway;
+
+    OrderService(PaymentGateway paymentGateway) {
+        this.paymentGateway = paymentGateway;
+    }
+
+    void placeOrder(double amount) {
+        paymentGateway.pay(amount);
+        System.out.println("Order processed");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Inject UPI payment implementation
+        OrderService order = new OrderService(
+            new UpiPayment()
+        );
+
+        order.placeOrder(1500);
+    }
+}
+
+
+            Python
+
+    from abc import ABC, abstractmethod
+
+# Payment abstraction
+class PaymentGateway(ABC):
+
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+
+# UPI payment implementation
+class UpiPayment(PaymentGateway):
+
+    def pay(self, amount):
+        print(f"UPI payment: {amount}")
+
+
+# Card payment implementation
+class CardPayment(PaymentGateway):
+
+    def pay(self, amount):
+        print(f"Card payment: {amount}")
+
+
+# Order service depends on abstraction
+class OrderService:
+
+    def __init__(self, payment_gateway: PaymentGateway):
+        self.payment_gateway = payment_gateway
+
+    def place_order(self, amount):
+        self.payment_gateway.pay(amount)
+        print("Order processed")
+
+
+# Inject UPI payment implementation
+order = OrderService(UpiPayment())
+
+order.place_order(1500)
+
+
+            JavaScript
+
+    // Payment abstraction
+class PaymentGateway {
+    pay(amount) {
+        throw new Error("pay() must be implemented");
+    }
+}
+
+// UPI payment implementation
+class UpiPayment extends PaymentGateway {
+    pay(amount) {
+        console.log(`UPI payment: ${amount}`);
+    }
+}
+
+// Card payment implementation
+class CardPayment extends PaymentGateway {
+    pay(amount) {
+        console.log(`Card payment: ${amount}`);
+    }
+}
+
+// Order service depends on payment contract
+class OrderService {
+    constructor(paymentGateway) {
+        this.paymentGateway = paymentGateway;
+    }
+
+    placeOrder(amount) {
+        this.paymentGateway.pay(amount);
+        console.log("Order processed");
+    }
+}
+
+// Inject UPI payment implementation
+const order = new OrderService(
+    new UpiPayment()
+);
+
+order.placeOrder(1500);
+
+OutputUPI payment: 1500.0Order processedExplanation:OrderService depends on the PaymentGateway interface rather than a specific payment implementation. A different payment method can be supplied without modifying OrderService.

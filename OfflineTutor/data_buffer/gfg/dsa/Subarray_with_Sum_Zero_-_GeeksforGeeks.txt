@@ -1,16 +1,17 @@
 # Subarray with Sum Zero - GeeksforGeeks
 
-Given an array arr[] containing both positive and negative integers, check whether there exists a non-empty subarray whose sum is equal to zero.Examples: Input: arr[] = [4, 2, -3, 1, 6]Output: true Explanation: There is a subarray with zero sum from index 1 to 3 .Sum of subarray [2,-3,1]  is 0 .Input: arr[]=[4, 2, 0, 1, 6]Output: trueExplanation: The third element is zero. A single element is also a sub-array.Input: arr[]=[-3, 2, 3, 1, 6]Output: falseTry It YourselfTable of Content[Naive Approach] Using Nested Loop - O(n^2) Time and O(1) Space[Expected Approach] Using Hashing - O(n) Time and O(n) Space[Naive Approach] Using Nested Loop - O(n^2) Time and O(1) SpaceGenerate every subarray using two nested loops and calculate the sum of each subarray. Check if subarray sum is 0 then return true. Otherwise, if no such subarray found then return false.
+Given an array of integers, arr[]. Find if there is a subarray(of size at least one) with 0 sum. Return true/false depending upon whether there is a subarray present with 0-sum or not. Examples: Input: arr[] = [4, 2, -3, 1, 6]Output: true Explanation: There is a subarray with zero sum from index 1 to 3 .Sum of subarray [2,-3,1]  is 0 .Input: arr[]=[4, 2, 0, 1, 6]Output: trueExplanation: The third element is zero. A single element is also a sub-array.Input: arr[]=[-3, 2, 3, 1, 6]Output: falseTry It YourselfTable of Content[Naive Approach] Nested Loop - O(n ^ 2) Time and O(1) Space[Expected Approach] Hashing - O(n) Time and O(n) Space[Naive Approach] Nested Loop - O(n ^ 2) Time and O(1) SpaceThe idea is to generate every subarray using two nested loops and calculate the sum of each subarray. Check if subarray sum is 0 then return true. Otherwise, if no such subarray found then return false.
             C++
 
     #include <iostream>
 #include <vector>
 using namespace std;
 
-bool subArrayExists(vector<int>& arr)
+bool subArrayExists(vector<int> &arr)
 {
-    for (int i = 0; i < arr.size(); i++) {
-      
+    for (int i = 0; i < arr.size(); i++)
+    {
+
         // starting point of the sub arrray and
         // sum is initialized with first element of subarray
         // a[i]
@@ -18,8 +19,9 @@ bool subArrayExists(vector<int>& arr)
         if (sum == 0)
             return true;
 
-        for (int j = i + 1; j < arr.size(); j++) {
-          
+        for (int j = i + 1; j < arr.size(); j++)
+        {
+
             // we are finding the sum till jth index
             // starting from ith index
             sum += arr[j];
@@ -32,7 +34,7 @@ bool subArrayExists(vector<int>& arr)
 
 int main()
 {
-    vector<int> arr = { -3, 2, 3, 1, 6 };
+    vector<int> arr = {-3, 2, 3, 1, 6};
     if (subArrayExists(arr))
         cout << "true";
     else
@@ -46,36 +48,33 @@ int main()
 
     import java.util.ArrayList;
 
-public class Main {
-    public static boolean subArrayExists(ArrayList<Integer> arr) {
-        for (int i = 0; i < arr.size(); i++) {
-            
-            // starting point of the sub arrray and
-            // sum is initialized with first element of subarray
-            // a[i]
-            int sum = arr.get(i);
+class GFG {
+    public boolean subArrayExists(int[] arr)
+    {
+        for (int i = 0; i < arr.length; i++) {
+
+            int sum = arr[i];
+
             if (sum == 0)
                 return true;
-            for (int j = i + 1; j < arr.size(); j++) {
-                
-                // we are finding the sum till jth index
-                // starting from ith index
-                sum += arr.get(j);
+
+            for (int j = i + 1; j < arr.length; j++) {
+                sum += arr[j];
+
                 if (sum == 0)
                     return true;
             }
         }
+
         return false;
     }
 
-    public static void main(String[] args) {
-        ArrayList<Integer> arr = new ArrayList<Integer>();
-        arr.add(-3);
-        arr.add(2);
-        arr.add(3);
-        arr.add(1);
-        arr.add(6);
-        if (subArrayExists(arr))
+    public static void main(String[] args)
+    {
+
+        int[] arr = { -3, 2, 3, 1, 6 };
+
+        if (new GFG().subArrayExists(arr))
             System.out.println("true");
         else
             System.out.println("false");
@@ -114,33 +113,34 @@ if __name__ == '__main__':
             C#
 
     using System;
-using System.Collections.Generic;
 
-class Program {
-    static bool subArrayExists(List<int> arr) {
-        for (int i = 0; i < arr.Count; i++) {
-            
-            // starting point of the sub arrray and
-            // sum is initialized with first element of subarray
-            // a[i]
+class GFG {
+    public bool subArrayExists(int[] arr)
+    {
+        for (int i = 0; i < arr.Length; i++) {
+
             int sum = arr[i];
+
             if (sum == 0)
                 return true;
-            for (int j = i + 1; j < arr.Count; j++) {
-                
-                // we are finding the sum till jth index
-                // starting from ith index
+
+            for (int j = i + 1; j < arr.Length; j++) {
                 sum += arr[j];
+
                 if (sum == 0)
                     return true;
             }
         }
+
         return false;
     }
 
-    static void Main() {
-        List<int> arr = new List<int> { -3, 2, 3, 1, 6 };
-        if (subArrayExists(arr))
+    public static void Main()
+    {
+
+        int[] arr = { -3, 2, 3, 1, 6 };
+
+        if (new GFG().subArrayExists(arr))
             Console.WriteLine("true");
         else
             Console.WriteLine("false");
@@ -177,7 +177,7 @@ if (subArrayExists(arr))
 else
     console.log('false');
 
-Outputfalse[Expected Approach] Using Hashing - O(n) Time and O(n) SpaceThe idea is to iterate through the array and for every element arr[i], calculate the sum of elements from 0 to i (this can simply be done as sum += arr[i]). If the current sum has been seen before, then there must be a zero-sum subarray. Hashing is used to store the sum values so that sum can be stored quickly and find out whether the current sum is seen before or not.arr[] = {1, 4, -2, -2, 5, -4, 3}Consider all prefix sums, one can notice that there is a subarray with 0 sum when :Either a prefix sum repeatsOr, prefix sum becomes 0.Prefix sums for above array are: 1, 5, 3, 1, 6, 2, 5Since prefix sum 1 repeats, we have a subarray with 0 sum. Corner Case :  The whole prefix can also be 0, so along with repetition of prefix sum, we also need to check if prefix sum becomes 0.
+Outputfalse[Expected Approach] Hashing - O(n) Time and O(n) SpaceThe idea is to traverse the array and maintain the prefix sum by adding each element to sum. If the same prefix sum occurs again, the elements between the two occurrences form a subarray with sum 0.Use a hash set to store the prefix sums.If sum is already present in the set, return true.If sum becomes 0, return true; otherwise, add it to the set and continue.Consider the array: arr[] = {1, 4, -2, -2, 5, -4, 3}We calculate the prefix sum while traversing the array.The prefix sums are: 1, 5, 3, 1, 6, 2, 5A subarray with sum 0 exists in either of the following cases:If the prefix sum becomes 0, then the subarray from the beginning has sum 0.If the same prefix sum occurs again, then the elements between the two occurrences have sum 0.In the above example, the prefix sum 1 occurs twice. Therefore, the elements between these two occurrences form a subarray with sum 0.Corner Case: The complete prefix can itself have a sum of 0. Therefore, along with checking for a repeated prefix sum, we also need to check whether the current prefix sum becomes 0.
             C++
 
     #include <iostream>
@@ -185,14 +185,15 @@ Outputfalse[Expected Approach] Using Hashing - O(n) Time and O(n) SpaceThe idea 
 #include <vector>
 using namespace std;
 
-bool subArrayExists(vector<int>& arr)
+bool subArrayExists(vector<int> &arr)
 {
     unordered_set<int> sumSet;
 
     // Traverse through array
     // and track prefix sums
     int sum = 0;
-    for (int i = 0; i < arr.size(); i++) {
+    for (int i = 0; i < arr.size(); i++)
+    {
         sum += arr[i];
 
         // If prefix sum is 0 or it is already present
@@ -222,8 +223,9 @@ int main()
     import java.util.HashSet;
 import java.util.Set;
 
-public class Main {
-    public static boolean subArrayExists(int[] arr) {
+public class GFG {
+    public static boolean subArrayExists(int[] arr)
+    {
         Set<Integer> sumSet = new HashSet<>();
 
         // Traverse through array
@@ -241,8 +243,9 @@ public class Main {
         return false;
     }
 
-    public static void main(String[] args) {
-        int[] arr = {-3, 2, 3, 1, 6};
+    public static void main(String[] args)
+    {
+        int[] arr = { -3, 2, 3, 1, 6 };
 
         if (subArrayExists(arr))
             System.out.println("true");
@@ -284,8 +287,7 @@ if __name__ == '__main__':
     using System;
 using System.Collections.Generic;
 
-public class Program
-{
+public class GFG {
     public static bool subArrayExists(int[] arr)
     {
         HashSet<int> sumSet = new HashSet<int>();
@@ -293,8 +295,7 @@ public class Program
         // Traverse through array
         // and track prefix sums
         int sum = 0;
-        for (int i = 0; i < arr.Length; i++)
-        {
+        for (int i = 0; i < arr.Length; i++) {
             sum += arr[i];
 
             // If prefix sum is 0 or it is already present
@@ -320,7 +321,8 @@ public class Program
 
             JavaScript
 
-    function subArrayExists(arr) {
+    function subArrayExists(arr)
+{
     let sumSet = new Set();
 
     // Traverse through array
@@ -338,11 +340,11 @@ public class Program
     return false;
 }
 
-let arr = [-3, 2, 3, 1, 6];
-
+// Driver Code
+let arr = [ -3, 2, 3, 1, 6 ];
 if (subArrayExists(arr))
-    console.log('true');
+    console.log("true");
 else
-    console.log('false');
+    console.log("false");
 
 Outputfalse

@@ -1,302 +1,276 @@
 # Number occurring  odd number of  times - GeeksforGeeks
 
-Given an array arr[] of positive integers. All numbers occur an even number of times except one number which occurs an odd number of times. Examples : Input : arr[]= [1, 2, 3, 2, 3, 1, 3]Output : 3Input : arr[] = [5, 7, 2, 7, 5, 2, 5]Output : 5Try It YourselfTable of Content[Naive Approach] Using Nested Loop[Another Approach]Using Hashing[Expected Approach] Using Bit Manipulation[Naive Approach] Using Nested LoopA Simple Solution is to run two nested loops. The outer loop picks all elements one by one and the inner loop counts the number of occurrences of the element picked by the outer loop. 
+Given an array arr[] of positive integers. All numbers occur an even number of times except one number which occurs an odd number of times. Examples : Input : arr[]= [1, 2, 3, 2, 3, 1, 3]Output : 3                                                                                                                                                                                                                Explanation : In the first array, only 3 occurs an odd number of times (3 times), so the answer is 3.Input : arr[] = [5, 7, 2, 7, 5, 2, 5]Output : 5                                                                                                                                                                                                                 Explanation : In the second array, only 5 occurs an odd number of times (3 times), so the answer is 5.Try It YourselfTable of Content[Naive Approach] Nested Loop - O(n^2) Time and O(1) Space[Better Approach] Hashing - O(n) Time and O(n) Space[Expected Approach] Bit Manipulation - O(n) Time and O(1) Space[Naive Approach] Nested Loop - O(n^2) Time and O(1) SpaceA simple solution is to run two nested loops. The outer loop picks all elements one by one and the inner loop counts the number of occurrences of the element picked by the outer loop. 
             C++
 
-    #include<iostream>
+    #include <iostream>
 #include <vector>
 using namespace std;
 
-// Function to find the element 
-// occurring odd number of times
-int getOddOccurrence(vector<int>&arr, int n)
+// Function to find the element occurring odd number of times
+int getOddOccurrence(vector<int>& arr)
 {
-    for (int i = 0; i < n ; i++) {
-        
+    int n = arr.size();
+
+    // Pick each element one by one
+    for (int i = 0; i < n; i++)
+    {
         int count = 0;
-        
+
+        // Count occurrences of the current element
         for (int j = 0; j < n; j++)
         {
             if (arr[i] == arr[j])
                 count++;
         }
+
+        // Return the element if its count is odd
         if (count % 2 != 0)
             return arr[i];
     }
+
     return -1;
 }
 
-
 int main()
-    {
-       vector<int>arr { 2, 3, 5, 4, 5, 2,
-                      4, 3, 5, 2, 4, 4, 2 };
-        int n = arr.size();
-        cout << getOddOccurrence(arr, n);
+{
+    vector<int> arr = {1, 2, 3, 2, 3, 1, 3};
 
-        return 0;
-    }
+    cout << getOddOccurrence(arr) << endl;
+
+    return 0;
+}
 
 
             Java
 
-    import java.util.*;
+    class GfG {
 
-public class Main {
-
-    // Function to find the element 
-    // occurring odd number of times
-    static int getOddOccurrence(ArrayList<Integer> arr, int n) {
-        for (int i = 0; i < n; i++) {
-
-            int count = 0;
-
-            for (int j = 0; j < n; j++) {
-                if (arr.get(i).equals(arr.get(j)))
-                    count++;
-            }
-
-            if (count % 2 != 0)
-                return arr.get(i);
-        }
-        return -1;
-    }
-
-    public static void main(String[] args) {
-        ArrayList<Integer> arr = new 
-            ArrayList<>(Arrays.asList
-               (2, 3, 5, 4, 5, 2, 4, 3, 5, 2, 4, 4, 2));
-        int n = arr.size();
-
-        System.out.println(getOddOccurrence(arr, n));
-    }
-}
-
-
-            Python
-
-    # function to find the element occurring odd
-# number of times
-def getOddOccurrence(arr, arr_size):
-    
-    for i in range(0,arr_size):
-        count = 0
-        for j in range(0, arr_size):
-            if arr[i] == arr[j]:
-                count+=1
-            
-        if (count % 2 != 0):
-            return arr[i]
-        
-    return -1
-    
-    
-if __name__ == "__main__":
-    arr = [2, 3, 5, 4, 5, 2, 4, 3, 5, 2, 4, 4, 2 ]
-    n = len(arr)
-    print(getOddOccurrence(arr, n))
-
-
-            C#
-
-    using System;
-using System.Collections.Generic;
-
-class GFG
-{
-    // Function to find the element 
-    // occurring odd number of times
-    static int GetOddOccurrence(List<int> arr, int arr_size)
+    // Function to find the element occurring odd number of times
+    static int getOddOccurrence(int[] arr)
     {
-        for (int i = 0; i < arr_size; i++)
+        int n = arr.length;
+
+        // Pick each element one by one
+        for (int i = 0; i < n; i++)
         {
             int count = 0;
 
-            for (int j = 0; j < arr_size; j++)
+            // Count occurrences of the current element
+            for (int j = 0; j < n; j++)
             {
                 if (arr[i] == arr[j])
                     count++;
             }
+
+            // Return the element if its count is odd
             if (count % 2 != 0)
                 return arr[i];
         }
+
         return -1;
     }
 
-    public static void Main()
+    public static void main(String[] args)
     {
-        List<int> arr = new List<int> { 2, 3, 5, 4, 5, 2, 4, 3, 5, 2, 4, 4, 2 };
-        int n = arr.Count;
-        Console.Write(GetOddOccurrence(arr, n));
-    }
-}
+        int[] arr = {1, 2, 3, 2, 3, 1, 3};
 
-
-            JavaScript
-
-    // Function to find the element 
-// occurring odd number of times 
-function getOddOccurrence(arr, arr_size) 
-{ 
-    for (let i = 0; i < arr_size; i++) { 
-        
-        let count = 0; 
-        
-        for (let j = 0; j < arr_size; j++) 
-        { 
-            if (arr[i] == arr[j]) 
-                count++; 
-        } 
-        if (count % 2 != 0) 
-            return arr[i]; 
-    } 
-    return -1; 
-} 
-
-//Driver Code 
-        let arr = [ 2, 3, 5, 4, 5, 2, 
-                    4, 3, 5, 2, 4, 4, 2 ]; 
-        let n = arr.length; 
-        console.log(getOddOccurrence(arr, n)); 
-
-
-            PHP
-
-    <?php
-// Function to find the element 
-// occurring odd number of times
-function getOddOccurrence(&$arr, $arr_size)
-{
-    $count = 0;
-    for ($i = 0; 
-         $i < $arr_size; $i++) 
-    {
-        
-        for ($j = 0;
-             $j < $arr_size; $j++)
-        {
-            if ($arr[$i] == $arr[$j])
-                $count++;
-        }
-        if ($count % 2 != 0)
-            return $arr[$i];
-    }
-    return -1;
-}
-
-
-$arr = array(2, 3, 5, 4, 5, 2, 
-             4, 3, 5, 2, 4, 4, 2);
-$n = sizeof($arr);
-echo(getOddOccurrence($arr, $n));
-
-?>
-
-Output5Time Complexity: O(n^2)Auxiliary Space: O(1)[Another Approach]Using HashingA Better Solution is to use Hashing. Use array elements as a key and their counts as values. Create an empty hash table. One by one traverse the given array elements and store counts. 
-            C++
-
-    #include <iostream>
-#include<vector>
-#include <unordered_map>
-using namespace std;
-
-// function to find the element 
-// occurring odd number of times 
-int getOddOccurrence(vector<int>&arr,int size)
-{
-    
-    // Defining HashMap in C++
-    unordered_map<int, int> hash;
-
-    // Putting all elements into the HashMap 
-    for(int i = 0; i < size; i++)
-    {
-        hash[arr[i]]++;
-    }
-    // Iterate through HashMap to check an element
-    // occurring odd number of times and return it
-    for(auto i : hash)
-    {
-        if(i.second % 2 != 0)
-        {
-            return i.first;
-        }
-    }
-    return -1;
-}
-
-int main() 
-{ 
-    vector<int>arr { 2, 3, 5, 4, 5, 2, 4,
-                    3, 5, 2, 4, 4, 2 }; 
-    int n = arr.size();
-    cout << getOddOccurrence(arr, n); 
-
-    return 0; 
-} 
-
-
-            Java
-
-    import java.util.*;
-
-class OddOccurrence {
-
-    // Function to find the element
-    // occurring odd number of times
-    static int getOddOccurrence(ArrayList<Integer> arr, int n) {
-        for (int i = 0; i < n; i++) {
-            int count = 0;
-
-            // Count occurrences of arr.get(i)
-            for (int j = 0; j < n; j++) {
-                if (arr.get(i).equals(arr.get(j)))
-                    count++;
-            }
-
-            // If count is odd, return it
-            if (count % 2 != 0)
-                return arr.get(i);
-        }
-        return -1; // No odd occurrence found
-    }
-
-    public static void main(String[] args) {
-        ArrayList<Integer> arr = 
-        new ArrayList<>(Arrays.asList(2, 3, 5, 4, 5, 2,
-                                  4, 3, 5, 2, 4, 4, 2));
-        int n = arr.size();
-        System.out.println(getOddOccurrence(arr, n));
+        System.out.println(getOddOccurrence(arr));
     }
 }
 
 
             Python
 
-    # function to find the element 
-# occurring odd number of times 
-def getOddOccurrence(arr,size):
-     
-    # Defining HashMap in C++
-    Hash=dict()
- 
-    # Putting all elements into the HashMap 
-    for i in range(size):
-        Hash[arr[i]]=Hash.get(arr[i],0) + 1;
-    
-    # Iterate through HashMap to check an element
-    # occurring odd number of times and return it
-    for i in Hash:
+    # Function to find the element occurring odd number of times
+def getOddOccurrence(arr):
+    n = len(arr)
 
-        if(Hash[i]% 2 != 0):
-            return i
+    # Pick each element one by one
+    for i in range(n):
+        count = 0
+
+        # Count occurrences of the current element
+        for j in range(n):
+            if arr[i] == arr[j]:
+                count += 1
+
+        # Return the element if its count is odd
+        if count % 2 != 0:
+            return arr[i]
+
     return -1
 
- 
+
 if __name__ == "__main__":
-    arr=[2, 3, 5, 4, 5, 2, 4,3, 5, 2, 4, 4, 2]
-    n = len(arr)
-    print(getOddOccurrence(arr, n)) 
+    arr = [1, 2, 3, 2, 3, 1, 3]
+
+    print(getOddOccurrence(arr))
+
+
+            C#
+
+    using System;
+
+class GfG
+{
+    // Function to find the element occurring odd number of times
+    static int getOddOccurrence(int[] arr)
+    {
+        int n = arr.Length;
+
+        // Pick each element one by one
+        for (int i = 0; i < n; i++)
+        {
+            int count = 0;
+
+            // Count occurrences of the current element
+            for (int j = 0; j < n; j++)
+            {
+                if (arr[i] == arr[j])
+                    count++;
+            }
+
+            // Return the element if its count is odd
+            if (count % 2 != 0)
+                return arr[i];
+        }
+
+        return -1;
+    }
+
+    static void Main()
+    {
+        int[] arr = {1, 2, 3, 2, 3, 1, 3};
+
+        Console.WriteLine(getOddOccurrence(arr));
+    }
+}
+
+
+            JavaScript
+
+    // Function to find the element occurring odd number of times
+function getOddOccurrence(arr) {
+    let n = arr.length;
+
+    // Pick each element one by one
+    for (let i = 0; i < n; i++) {
+        let count = 0;
+
+        // Count occurrences of the current element
+        for (let j = 0; j < n; j++) {
+            if (arr[i] === arr[j])
+                count++;
+        }
+
+        // Return the element if its count is odd
+        if (count % 2 !== 0)
+            return arr[i];
+    }
+
+    return -1;
+}
+
+// Driver code
+const arr = [1, 2, 3, 2, 3, 1, 3];
+
+console.log(getOddOccurrence(arr));
+
+Output3
+[Better Approach] Hashing - O(n) Time and O(n) SpaceA better solution is to use Hashing. Use array elements as a key and their counts as values. Create an empty hash table. One by one traverse the given array elements and store counts. 
+            C++
+
+    #include <iostream>
+#include <vector>
+#include <unordered_map>
+using namespace std;
+
+// Function to find the element occurring odd number of times
+int getOddOccurrence(vector<int>& arr)
+{
+    unordered_map<int, int> freq;
+
+    // Store the frequency of each element
+    for (int x : arr)
+        freq[x]++;
+
+    // Find the element with odd frequency
+    for (auto& p : freq)
+    {
+        if (p.second % 2 != 0)
+            return p.first;
+    }
+
+    return -1;
+}
+
+int main()
+{
+    vector<int> arr = {1, 2, 3, 2, 3, 1, 3};
+
+    cout << getOddOccurrence(arr) << endl;
+
+    return 0;
+}
+
+
+            Java
+
+    import java.util.HashMap;
+
+class GfG {
+
+    // Function to find the element occurring odd number of times
+    static int getOddOccurrence(int[] arr)
+    {
+        HashMap<Integer, Integer> freq = new HashMap<>();
+
+        // Store the frequency of each element
+        for (int x : arr)
+            freq.put(x, freq.getOrDefault(x, 0) + 1);
+
+        // Find the element with odd frequency
+        for (int x : arr)
+        {
+            if (freq.get(x) % 2 != 0)
+                return x;
+        }
+
+        return -1;
+    }
+
+    public static void main(String[] args)
+    {
+        int[] arr = {1, 2, 3, 2, 3, 1, 3};
+
+        System.out.println(getOddOccurrence(arr));
+    }
+}
+
+
+            Python
+
+    # Function to find the element occurring odd number of times
+def getOddOccurrence(arr):
+    freq = {}
+
+    # Store the frequency of each element
+    for x in arr:
+        freq[x] = freq.get(x, 0) + 1
+
+    # Find the element with odd frequency
+    for x in arr:
+        if freq[x] % 2 != 0:
+            return x
+
+    return -1
+
+
+if __name__ == "__main__":
+    arr = [1, 2, 3, 2, 3, 1, 3]
+
+    print(getOddOccurrence(arr))
 
 
             C#
@@ -304,273 +278,182 @@ if __name__ == "__main__":
     using System;
 using System.Collections.Generic;
 
-public class GFG
+class GfG
 {
-    // Function to find the element
-    // occurring odd number of times
-    static int GetOddOccurrence(List<int> arr, int n)
+    // Function to find the element occurring odd number of times
+    static int getOddOccurrence(int[] arr)
     {
-        Dictionary<int, int> hmap = new Dictionary<int, int>();
+        Dictionary<int, int> freq = new Dictionary<int, int>();
 
-        // Putting all elements into the Dictionary
-        for (int i = 0; i < n; i++)
+        // Store the frequency of each element
+        foreach (int x in arr)
         {
-            if (hmap.ContainsKey(arr[i]))
-            {
-                int val = hmap[arr[i]];
-
-                // If element is already present then 
-                // increase its count
-                hmap[arr[i]] = val + 1;
-            }
+            if (freq.ContainsKey(x))
+                freq[x]++;
             else
-            {
-                // If element is not present then add 
-                // it with count = 1
-                hmap.Add(arr[i], 1);
-            }
+                freq[x] = 1;
         }
 
-        // Checking for odd occurrence of each
-        // element present in the Dictionary
-        foreach (KeyValuePair<int, int> entry in hmap)
+        // Find the element with odd frequency
+        foreach (int x in arr)
         {
-            if (entry.Value % 2 != 0)
-            {
-                return entry.Key;
-            }
+            if (freq[x] % 2 != 0)
+                return x;
         }
+
         return -1;
     }
 
-    // Driver code
-    public static void Main(String[] args)
+    static void Main()
     {
-        List<int> arr = new List<int> 
-        { 2, 3, 5, 4, 5, 2, 4, 3, 5, 2, 4, 4, 2 };
-        int n = arr.Count;
-        Console.WriteLine(GetOddOccurrence(arr, n));
+        int[] arr = {1, 2, 3, 2, 3, 1, 3};
+
+        Console.WriteLine(getOddOccurrence(arr));
     }
 }
 
 
             JavaScript
 
-        // function to find the element occurring odd
-    // number of times
-    function getOddOccurrence(arr,n)
-    {
-        let hmap = new Map();
-         
-        // Putting all elements into the HashMap
-        for(let i = 0; i < n; i++)
-        {
-            if(hmap.has(arr[i]))
-            {
-                let val = hmap.get(arr[i]);
-                // If array element is already present then
-                // increase the count of that element.
-                hmap.set(arr[i], val + 1);
-            }
-            else
-            {     
-                // if array element is not present then put
-                // element into the HashMap and initialize
-                // the count to one.
-                hmap.set(arr[i], 1);
-            }
-        }
-        
- 
-        // Checking for odd occurrence of
-        //  each element present in the HashMap
-        for(let [key, value] of hmap.entries())
-        {
-            //console.log(hmap[a]+"<br>")
-            if(hmap.get(key) % 2 != 0)
-                return key;
-        }
-        return -1;
-    }
-    
-    // Driver code   
-    let arr=[2, 3, 5, 4, 5, 2, 4, 3, 5, 2, 4, 4, 2];
-    let n = arr.length;
-    console.log(getOddOccurrence(arr, n));
-    
-    
-    // This code is contributed by unknown2108
+    // Function to find the element occurring odd number of times
+function getOddOccurrence(arr) {
+    const freq = new Map();
 
-Output5Time Complexity: O(n)Auxiliary Space: O(n)[Expected Approach] Using Bit ManipulationThe Best Solution is to do bitwise XOR of all the elements. XOR of all elements gives us odd occurring elements. Here ^ is the XOR operators;Note : x ^ 0 = xx ^ y=y ^ x (Commutative property holds)(x ^ y) ^ z = x ^ ( y ^ z) (Distributive property holds)x ^ x=0
+    // Store the frequency of each element
+    for (const x of arr) {
+        freq.set(x, (freq.get(x) || 0) + 1);
+    }
+
+    // Find the element with odd frequency
+    for (const x of arr) {
+        if (freq.get(x) % 2 !== 0)
+            return x;
+    }
+
+    return -1;
+}
+
+// Driver code
+const arr = [1, 2, 3, 2, 3, 1, 3];
+
+console.log(getOddOccurrence(arr));
+
+Output5Time Complexity: O(n)Auxiliary Space: O(n)[Expected Approach] Bit Manipulation - O(n) Time and O(1) SpaceThe best solution is to do bitwise XOR of all the elements. XOR of all elements gives us odd occurring elements. Here ^ is the XOR operators;Note : x ^ 0 = xx ^ y=y ^ x (Commutative property holds)(x ^ y) ^ z = x ^ ( y ^ z) (Distributive property holds)x ^ x=0
             C++
 
     #include <iostream>
 #include <vector>
 using namespace std;
 
-// Function to find element occurring odd number of times
-int getOddOccurrence(vector<int>& ar)
+// Function to find the element occurring odd number of times
+int getOddOccurrence(vector<int>& arr)
 {
-    int res = 0; 
-    for (int i = 0; i < ar.size(); i++)     
-        res ^= ar[i];
-    
-    return res;
+    int result = 0;
+
+    // XOR all elements
+    for (int x : arr)
+        result ^= x;
+
+    return result;
 }
 
 int main()
 {
-    vector<int> ar = {2, 3, 5, 4, 5, 2, 4, 3, 5, 2, 4, 4, 2};
+    vector<int> arr = {1, 2, 3, 2, 3, 1, 3};
 
-    // Function calling
-    cout << getOddOccurrence(ar);
-    
-    return 0;
-}
+    cout << getOddOccurrence(arr) << endl;
 
-
-            C
-
-    #include <stdio.h>
-
-// Function to find element occurring
-// odd number of times
-int getOddOccurrence(int ar[], int ar_size)
-{
-    int res = 0; 
-    for (int i = 0; i < ar_size; i++)     
-        res = res ^ ar[i];
-    
-    return res;
-}
-
-int main()
-{
-    int ar[] = {2, 3, 5, 4, 5, 2, 4, 3, 5, 2, 4, 4, 2};
-    int n = sizeof(ar) / sizeof(ar[0]);
-    
-    // Function calling
-    printf("%d", getOddOccurrence(ar, n));
     return 0;
 }
 
 
             Java
 
-    import java.util.*;
+    class GfG {
 
-public class Main {
+    // Function to find the element occurring odd number of times
+    static int getOddOccurrence(int[] arr)
+    {
+        int result = 0;
 
-    // Function to find element occurring odd number of times
-    static int getOddOccurrence(ArrayList<Integer> ar) {
-        int res = 0;
-        for (int i = 0; i < ar.size(); i++)
-            res ^= ar.get(i);
+        // XOR all elements
+        for (int x : arr)
+            result ^= x;
 
-        return res;
+        return result;
     }
 
-    public static void main(String[] args) {
-        ArrayList<Integer> ar = 
-        new ArrayList<>(Arrays.asList
-           (2, 3, 5, 4, 5, 2, 4, 3, 5, 2, 4, 4, 2));
+    public static void main(String[] args)
+    {
+        int[] arr = {1, 2, 3, 2, 3, 1, 3};
 
-        // Function calling
-        System.out.println(getOddOccurrence(ar));
+        System.out.println(getOddOccurrence(arr));
     }
 }
 
 
             Python
 
-        
-# Python program to find the element occurring odd number of times
-
+    # Function to find the element occurring odd number of times
 def getOddOccurrence(arr):
+    result = 0
 
-    # Initialize result
-    res = 0
-    
-    # Traverse the array
-    for element in arr:
-        # XOR with the result
-        res = res ^ element
+    # XOR all elements
+    for x in arr:
+        result ^= x
 
-    return res
+    return result
 
-# Test array
-arr = [ 2, 3, 5, 4, 5, 2, 4, 3, 5, 2, 4, 4, 2]
 
-print("%d" % getOddOccurrence(arr))
+if __name__ == "__main__":
+    arr = [1, 2, 3, 2, 3, 1, 3]
+
+    print(getOddOccurrence(arr))
 
 
             C#
 
     using System;
-using System.Collections.Generic;
 
-class GFG
+class GfG
 {
-    // Function to find element occurring odd number of times
-    static int GetOddOccurrence(List<int> ar)
+    // Function to find the element occurring odd number of times
+    static int getOddOccurrence(int[] arr)
     {
-        int res = 0;
-        for (int i = 0; i < ar.Count; i++)
-            res ^= ar[i];
+        int result = 0;
 
-        return res;
+        // XOR all elements
+        foreach (int x in arr)
+            result ^= x;
+
+        return result;
     }
 
     static void Main()
     {
-        List<int> ar = new List<int> { 2, 3, 5, 4, 5, 2, 4, 3, 5, 2, 4, 4, 2 };
+        int[] arr = {1, 2, 3, 2, 3, 1, 3};
 
-        // Function calling
-        Console.WriteLine(GetOddOccurrence(ar));
+        Console.WriteLine(getOddOccurrence(arr));
     }
 }
 
 
             JavaScript
 
-    function getOddOccurrence(arr) {
-    let res = 0;
+    // Function to find the element occurring odd number of times
+function getOddOccurrence(arr) {
+    let result = 0;
 
-    for (let i = 0; i < arr.length; i++) {
-        res ^= arr[i];
-    }
+    // XOR all elements
+    for (const x of arr)
+        result ^= x;
 
-    return res;
+    return result;
 }
 
 // Driver code
-let arr = [2, 3, 5, 4, 5, 2, 4, 3, 5, 2, 4, 4, 2];
+const arr = [1, 2, 3, 2, 3, 1, 3];
+
 console.log(getOddOccurrence(arr));
 
-
-            PHP
-
-    <?php
-
-// Function to find element 
-// occurring odd number of times
-function getOddOccurrence(&$ar, $ar_size)
-{
-    $res = 0; 
-    for ($i = 0; $i < $ar_size; $i++)     
-        $res = $res ^ $ar[$i];
-    
-    return $res;
-}
-
-// Driver Code
-$ar = array(2, 3, 5, 4, 5, 2,
-            4, 3, 5, 2, 4, 4, 2);
-$n = sizeof($ar);
-
-// Function calling
-echo(getOddOccurrence($ar, $n));
-
-?>
-
-Output5Time Complexity: O(n)Auxiliary Space: O(1)
+Output3

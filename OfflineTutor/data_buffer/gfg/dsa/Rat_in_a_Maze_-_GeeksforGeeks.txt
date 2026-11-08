@@ -171,38 +171,34 @@ class GFG {
 
             Python
 
-    # Directions: Down, Left, Right, Up
-dir = "DLRU"
-dr = [1, 0, 0, -1]
-dc = [0, -1, 1, 0]
-
-# Check if a cell is valid (inside the maze and open)
+    # Check if a cell is valid (inside the maze and open)
 def isValid(r, c, n, maze):
     return r >= 0 and c >= 0 and r < n and c < n and maze[r][c] == 1
 
 # Function to find all valid paths
-def findPath(r, c, maze, path, res):
+def findPath(r, c, maze, path, res, dir, dr, dc):
     n = len(maze)
 
     # If destination is reached, store the path
     if r == n - 1 and c == n - 1:
         res.append("".join(path))
         return
-    
+
     # Mark current cell as visited
     maze[r][c] = 0
 
     for i in range(4):
         nr, nc = r + dr[i], c + dc[i]
+
         if isValid(nr, nc, n, maze):
             path.append(dir[i])
-            
+
             # Move to the next cell recursively
-            findPath(nr, nc, maze, path, res)
-            
+            findPath(nr, nc, maze, path, res, dir, dr, dc)
+
             # Backtrack
             path.pop()
-    
+
     # Unmark current cell
     maze[r][c] = 1
 
@@ -212,15 +208,21 @@ def ratInMaze(maze):
     n = len(maze)
     path = []
 
+    # Directions: Down, Left, Right, Up
+    dir = "DLRU"
+    dr = [1, 0, 0, -1]
+    dc = [0, -1, 1, 0]
+
     if maze[0][0] == 1 and maze[n - 1][n - 1] == 1:
-        
-        # Start from (0,0)
-        findPath(0, 0, maze, path, result)
+
+        # Start from (0, 0)
+        findPath(0, 0, maze, path, result, dir, dr, dc)
 
     # Sort results lexicographically
     result.sort()
-        
+
     return result
+
 
 if __name__ == "__main__":
     maze = [
@@ -320,18 +322,13 @@ class GFG {
 
             JavaScript
 
-    // Directions: Down, Left, Right, Up
-const dir = "DLRU";
-const dr = [1, 0, 0, -1];
-const dc = [0, -1, 1, 0];
-
-// Check if a cell is valid (inside the maze and open)
-function isValid(r, c, n, maze) {
+    // Check if a cell is valid (inside the maze and open)
+function isValid(r, c, n, maze, dr, dc) {
     return r >= 0 && c >= 0 && r < n && c < n && maze[r][c] === 1;
 }
 
 // Function to find all valid paths
-function findPath(r, c, maze, path, res) {
+function findPath(r, c, maze, path, res, dir, dr, dc) {
     const n = maze.length;
 
     // If destination is reached, store the path
@@ -345,11 +342,12 @@ function findPath(r, c, maze, path, res) {
 
     for (let i = 0; i < 4; i++) {
         const nr = r + dr[i], nc = c + dc[i];
-        if (isValid(nr, nc, n, maze)) {
+
+        if (isValid(nr, nc, n, maze, dr, dc)) {
             path += dir[i];
 
             // Move to the next cell recursively
-            findPath(nr, nc, maze, path, res);
+            findPath(nr, nc, maze, path, res, dir, dr, dc);
 
             // Backtrack
             path = path.slice(0, -1);
@@ -366,28 +364,33 @@ function ratInMaze(maze) {
     const n = maze.length;
     let path = "";
 
+    // Directions: Down, Left, Right, Up
+    const dir = "DLRU";
+    const dr = [1, 0, 0, -1];
+    const dc = [0, -1, 1, 0];
+
     if (maze[0][0] === 1 && maze[n - 1][n - 1] === 1) {
 
-        // Start from (0,0)
-        findPath(0, 0, maze, path, result);
+        // Start from (0, 0)
+        findPath(0, 0, maze, path, result, dir, dr, dc);
     }
 
     // Sort results lexicographically
     result.sort();
-    
+
     return result;
 }
 
 // Driver Code
-const maze = [
-    [1, 0, 0, 0],
-    [1, 1, 0, 1],
-    [1, 1, 0, 0],
-    [0, 1, 1, 1]
-];
+    const maze = [
+        [1, 0, 0, 0],
+        [1, 1, 0, 1],
+        [1, 1, 0, 0],
+        [0, 1, 1, 1]
+    ];
 
-const result = ratInMaze(maze);
+    const result = ratInMaze(maze);
 
-console.log(result.join(" "));
+    console.log(result.join(" "));
 
 OutputDDRDRR DRDDRR

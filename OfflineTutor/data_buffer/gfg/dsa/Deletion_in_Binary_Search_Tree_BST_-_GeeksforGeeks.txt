@@ -1,10 +1,9 @@
 # Deletion in Binary Search Tree (BST) - GeeksforGeeks
 
-Given the root of a Binary Search Tree (BST) and an integer x, delete the node with value x from the BST while maintaining the BST property.Input: x = 15 Output: [[10], [5, 18], [N, N, 12, N]]Explanation:  The node with value x (15) is deleted from BST. Try It YourselfDeleting a node in a BST means removing the target node while ensuring that the tree remains a valid BST. Depending on the structure of the node to be deleted, there are three possible scenarios:Case 1: Node has No Children (Leaf Node)If the target node is a leaf node, it can be directly removed from the tree since it has no child to maintain.Working: Case 2: Node has One Child(Left or Right Child)If the target node has only one child, we remove the node and connect its parent directly to its only child. This way, the tree remains valid after deletion of target node.Working:Case 3: Node has Two ChildrenIf the target node has two children, deletion is slightly more complex.To maintain the BST property, we need to find a replacement node for the target. The replacement can be either:The inorder successor — the smallest value in the right subtree, which is the next greater value than the target node.The inorder predecessor — the largest value in the left subtree, which is the next smaller value than the target node.Once the replacement node is chosen, we replace the target node’s value with that node’s value, and then delete the replacement node, which will now fall under Case 1 (no children) or Case 2 (one child).Note: Inorder predecessor can also be used.Working:The deletion process in BST depends on the number of children of the node.No children means simply remove the node.One child means remove the node and connect its parent to the node’s only child.Two children means replace the node with its inorder successor/predecessor and delete that node.This ensures that the BST property remains intact after every deletion.
+Given the root of a Binary Search Tree (BST) and an integer x, delete the node with value x from the BST while maintaining the BST property.Input: x = 15 Output: [[10], [5, 18], [N, N, 12, N]]Explanation:  The node with value x (15) is deleted from BST. Try It YourselfDeleting a node in a BST means removing the target node while ensuring that the tree remains a valid BST. Depending on the structure of the node to be deleted, there are three possible scenarios:Case 1: Node has No Children (Leaf Node)If the target node is a leaf node, it can be directly removed from the tree since it has no child to maintain.Working: Case 2: Node has One Child(Left or Right Child)If the target node has only one child, we remove the node and connect its parent directly to its only child. This way, the tree remains valid after deletion of target node.Working:Case 3: Node has Two ChildrenIf the target node has two children, deletion is slightly more complex.To maintain the BST property, we need to find a replacement node for the target. The replacement can be either:The inorder successor - the smallest value in the right subtree, which is the next greater value than the target node.The inorder predecessor - the largest value in the left subtree, which is the next smaller value than the target node.Once the replacement node is chosen, we replace the target node’s value with that node’s value, and then delete the replacement node, which will now fall under Case 1 (no children) or Case 2 (one child).Note: Inorder predecessor can also be used.Working:The deletion process in BST depends on the number of children of the node.No children means simply remove the node.One child means remove the node and connect its parent to the node’s only child.Two children means replace the node with its inorder successor/predecessor and delete that node.This ensures that the BST property remains intact after every deletion.
             C++
 
-    //Driver Code Starts
-#include <iostream>
+    #include <iostream>
 #include<vector>
 #include<unordered_map>
 #include <queue>
@@ -47,8 +46,7 @@ void levelOrder(Node* root) {
         int lvl = top.second;
 
         if (lvl > lastLevel) {
-            cout << "
-";
+            cout << "\n";
             lastLevel = lvl;
         }
 
@@ -71,8 +69,6 @@ void levelOrder(Node* root) {
         else q.push({node->right, lvl + 1});
     }
 }
-
-//Driver Code Ends
 
 // Get inorder successor (smallest in right subtree)
 Node* getSuccessor(Node* curr) {
@@ -112,8 +108,6 @@ Node* delNode(Node* root, int x) {
     return root;
 }
 
-//Driver Code Starts
-
 int main() {
     Node* root = new Node(10);
     root->left = new Node(5);
@@ -128,8 +122,6 @@ int main() {
 
     return 0;
 }
-
-//Driver Code Ends
 
 
             C
@@ -688,8 +680,7 @@ class GfG {
 
             JavaScript
 
-    //Driver Code Starts
-const Denque = require("denque");
+    const Denque = require("denque");
 
 // Node structure
 class Node {
@@ -745,8 +736,6 @@ function levelOrder(root) {
         else q.push([node.right, lvl + 1]);
     }
 }
-//Driver Code Ends
-
 
 // Get inorder successor (smallest in right subtree)
 function getSuccessor(curr) {
@@ -780,8 +769,6 @@ function delNode(root, x) {
     return root;
 }
 
-
-//Driver Code Starts
 // Driver code
 let root = new Node(10);
 root.left = new Node(5);
@@ -792,8 +779,6 @@ root.right.right = new Node(18);
 const x = 15;
 root = delNode(root, x);
 levelOrder(root);
-
-//Driver Code Ends
 
 Output10 
 5 18 
