@@ -1,27 +1,28 @@
 # Program to calculate value of nCr - GeeksforGeeks
 
-Given two numbers n and r, The task is to find the value of  nCr . Combinations represent the number of ways to choose r elements from a set of n distinct elements, without regard to the order in which they are selected. The formula for calculating combinations is :  Note: If r is greater than n, return 0.Examples Input: n = 5, r = 2Output: 10 Explanation: The value of  5C2 is calculated as 5! / ((5−2)! * 2!​)= 10.Input: n = 2, r = 4Output: 0Explanation: Since r is greater than n, thus 2C4 = 0Input: n = 5, r = 0Output: 1Explanation:  The value of  5C0 is calculated as 5!/(5−0)!*0! = 5!/5!*0! = 1.Try It YourselfTable of Content[Naive Approach] Using Recursion - O(2^n) Time and O(n) Space[Better Approach - 1] Using Factorial - O(n) Time and O(1) Space [Better Approach - 2] Avoiding Factorial Computations - O(n) Time and O(1) Space[Expected Approach] By using Binomial Coefficient formula - O(r) Time and O(1) Space[Alternate Approach] Using Logarithmic Formula - O(r) Time and O(1)[Naive Approach] Using Recursion - O(2^n) Time and O(n) SpaceThe idea is to use a recursive function to calculate the value of  nCr. The base cases are:if r is greater than n, return 0 (there are no combinations possible)if r is 0 or r is n, return 1 (there is only 1 combination possible in these cases)For other values of n and r, the function calculates the value of  nCr by adding the number of combinations possible by including the current element and the number of combinations possible by not including the current element. 
+Given two integers n and r, find the value of the binomial coefficient nCrA binomial coefficient nCr can be defined as the coefficient of xr in the expansion of (1 + x)n that gives the number of ways to choose r objects from a set of n objects without considering the order.The binomial coefficient nCr is calculated as : C(n,r) = n! / r! * (n-r) !Note: If r is greater than n, return 0. It is guaranteed that the value of nCr will fit within a 32-bit integer.Combinations represent the number of ways to choose r elements from a set of n distinct elements, without regard to the order in which they are selected. The formula for calculating combinations is :  Examples:Input: n = 5, r = 2Output: 10 Explanation: The value of  5C2 is calculated as 5! / ((5−2)! * 2!​)= 10.Input: n = 2, r = 4Output: 0Explanation: Since r is greater than n, thus 2C4 = 0Input: n = 5, r = 0Output: 1Explanation:  The value of  5C0 is calculated as 5!/(5−0)!*0! = 5!/5!*0! = 1.Try It YourselfTable of Content[Naive Approach] Recursion - O(2 ^n) Time and O(n) Space[Better Approach] Factorial - O(n) Time and O(1) Space [Expected Approach] Binomial Coefficient formula - O(r) Time and O(1) Space[Alternate Approach] Logarithmic Formula - O(r) Time and O(1)[Naive Approach] Recursion - O(2 ^n) Time and O(n) SpaceThe idea is to use a recursive function to calculate the value of  nCr. The base cases are:if r is greater than n, return 0 (there are no combinations possible)if r is 0 or r is n, return 1 (there is only 1 combination possible in these cases)For other values of n and r, the function calculates the value of  nCr by adding the following Number of combinations possible by including the current element Number of combinations possible by not including
             C++
 
     #include <iostream>
 using namespace std;
 
-int nCr(int n, int r) {
-  
+int nCr(int n, int r)
+{
+
     // No valid combinations if r is greater than n
-    if (r > n) 
+    if (r > n)
         return 0;
-  
+
     // Base case: only one way to choose 0 or all elements
-    if (r == 0 || r == n) 
+    if (r == 0 || r == n)
         return 1;
-  
+
     // include or exclude current element
     return nCr(n - 1, r - 1) + nCr(n - 1, r);
 }
 
-// Driver Code
-int main() {
+int main()
+{
     int n = 5;
     int r = 2;
     cout << nCr(n, r);
@@ -33,27 +34,29 @@ int main() {
 
     import java.util.*;
 
-class GfG {
+class GFG {
 
-    public static int nCr(int n, int r) {
-      
+    public static int nCr(int n, int r)
+    {
+
         // No valid combinations if r is greater than n
-        if (r > n) 
+        if (r > n)
             return 0;
-      
-        // Base case: only one way to choose 0 or all elements    
-        if (r == 0 || r == n) 
+
+        // Base case: only one way to choose 0 or all
+        // elements
+        if (r == 0 || r == n)
             return 1;
-      
+
         // include or exclude current element
         return nCr(n - 1, r - 1) + nCr(n - 1, r);
     }
 
-// Driver Code
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         int n = 5;
         int r = 2;
-        System.out.println(nCr(n, r)); 
+        System.out.println(nCr(n, r));
     }
 }
 
@@ -73,7 +76,6 @@ class GfG {
     # include or exclude current element
     return nCr(n - 1, r - 1) + nCr(n - 1, r)
 
-# Driver Code
 if __name__ == "__main__":
     n = 5
     r = 2
@@ -84,43 +86,45 @@ if __name__ == "__main__":
 
     using System;
 
-class GfG {
-    
-    static public int nCr(int n, int r) {
-       
+class GFG {
+    public static int nCr(int n, int r)
+    {
         // No valid combinations if r is greater than n
-        if (r > n) 
+        if (r > n)
             return 0;
-       
-        // Base case: only one way to choose 0 or all elements    
-        if (r == 0 || r == n) 
+
+        // Base case: only one way to choose 0 or all
+        // elements
+        if (r == 0 || r == n)
             return 1;
-       
-        // include or exclude current element
+
+        // Include or exclude the current element
         return nCr(n - 1, r - 1) + nCr(n - 1, r);
     }
 
-// Driver Code
-    static public void Main(string[] args) {
+    public static void Main(string[] args)
+    {
         int n = 5;
         int r = 2;
-        Console.WriteLine(nCr(n, r)); 
+
+        Console.WriteLine(nCr(n, r));
     }
 }
 
 
             JavaScript
 
-    function nCr(n, r) {
-   
+    function nCr(n, r)
+{
+
     // No valid combinations if r is greater than n
-    if (r > n) 
+    if (r > n)
         return 0;
-   
-    // Base case: only one way to choose 0 or all elements    
-    if (r === 0 || r === n) 
+
+    // Base case: only one way to choose 0 or all elements
+    if (r === 0 || r === n)
         return 1;
-   
+
     // include or exclude current element
     return nCr(n - 1, r - 1) + nCr(n - 1, r);
 }
@@ -128,61 +132,80 @@ class GfG {
 // Driver Code
 let n = 5;
 let r = 2;
-console.log(nCr(n, r)); 
+console.log(nCr(n, r));
 
-Output10[Better Approach - 1] Using Factorial - O(n) Time and O(1) Space This approach calculates the nCr using the factorial formula. It first computes the factorial of a given number by multiplying all integers from 1 to that number. To find  nCr, it calculates the factorial of n, r, and (n - r) separately, then applies the formula n! / (r!(n-r)!) to determine the result. Since factorial values grow rapidly, this method is inefficient for large values due to integer overflow and excessive computations. Note: This approach may produce incorrect results due to integer overflow when handling large values of n and r.
+Output10[Better Approach] Factorial - O(n) Time and O(1) Space The formula for nCr is n! / (r! × (n-r)!). Instead of calculating the complete factorials, we simplify the formula by cancelling the common terms and calculating only the required products.To reduce the number of multiplications, we choose the larger value between r and (n-r) as max_val and the smaller value as min_val. We then calculate the product of numbers from max_val + 1 to n for the numerator and from 1 to min_val for the denominator. This avoids computing large factorial values and reduces unnecessary calculations.Choose max(r, n-r) to minimize the number of terms in the numerator.Calculate the numerator and denominator using the Multiplier() function.Divide the numerator by the denominator to obtain nCr.
             C++
 
     #include <iostream>
 using namespace std;
 
-// Returns factorial of n
-int fact(int n) {
-    int res = 1;
-    for (int i = 2; i <= n; i++)
-        res *= i;
-    return res;
-}
-
-int nCr(int n, int r) {
-    
-    // No valid combinations if r is greater than n
+int nCr(int n, int r)
+{
+    // No valid combinations if r > n
     if (r > n)
         return 0;
-    return fact(n) / (fact(r) * fact(n - r));
+
+    // Use the smaller value of r
+    r = min(r, n - r);
+
+    // Base cases
+    if (r == 0)
+        return 1;
+
+    long long res = 1;
+
+    for (int i = 1; i <= r; i++)
+    {
+        res = res * (n - r + i) / i;
+    }
+
+    return (int)res;
 }
 
-// Driver Code
-int main() {
-    int n = 5, r = 2;
-    cout << nCr(n, r); 
+int main()
+{
+    int n = 5;
+    int r = 2;
+
+    cout << nCr(n, r) << endl;
+
     return 0;
 }
 
 
             Java
 
-    class GfG {
+    import java.util.Scanner;
 
-    static int nCr(int n, int r) {
-        
-        // No valid combinations if r is greater than n
-        if (r > n) 
+public class GFG {
+    static int nCr(int n, int r)
+    {
+        // No valid combinations if r > n
+        if (r > n)
             return 0;
-        return fact(n) / (fact(r) * fact(n - r));
+
+        // Use the smaller value of r
+        r = Math.min(r, n - r);
+
+        // Base cases
+        if (r == 0)
+            return 1;
+
+        long res = 1;
+
+        for (int i = 1; i <= r; i++) {
+            res = res * (n - r + i) / i;
+        }
+
+        return (int)res;
     }
 
-    // Returns factorial of n
-    static int fact(int n) {
-        int res = 1;
-        for (int i = 2; i <= n; i++)
-            res *= i;
-        return res;
-    }
+    public static void main(String[] args)
+    {
+        int n = 5;
+        int r = 2;
 
-    // Driver code
-    public static void main(String[] args) {
-        int n = 5, r = 2;
         System.out.println(nCr(n, r));
     }
 }
@@ -191,25 +214,28 @@ int main() {
             Python
 
     def nCr(n, r):
-    
-    # No valid combinations if r is greater than n
-    if r > n:  
+    # No valid combinations if r > n
+    if r > n:
         return 0
-        
-    # Calculate nCr using factorial formula
-    return fact(n) // (fact(r) * fact(n - r))
 
-# Returns factorial of n
-def fact(n):
+    # Use the smaller value of r
+    r = min(r, n - r)
+
+    # Base cases
+    if r == 0:
+        return 1
+
     res = 1
-    for i in range(2, n + 1):
-        res *= i
-    return res
+
+    for i in range(1, r + 1):
+        res = res * (n - r + i) // i
+
+    return int(res)
 
 if __name__ == "__main__":
     n = 5
     r = 2
-    print(int(nCr(n, r)))
+    print(nCr(n, r))
 
 
             C#
@@ -217,223 +243,33 @@ if __name__ == "__main__":
     using System;
 
 class GFG {
-
-    // Calculates nCr using factorial formula
-    static int nCr(int n, int r) {
-        
-        // No valid combinations if r is greater than n
-        if (r > n) 
-            return 0;
-        return fact(n) / (fact(r) * fact(n - r));
-    }
-
-    // Returns factorial of n
-    static int fact(int n) {
-        int res = 1;
-        for (int i = 2; i <= n; i++)
-            res *= i;
-        return res;
-    }
-
-    public static void Main() {
-        int n = 5, r = 2;
-        Console.Write(nCr(n, r)); 
-    }
-}
-
-
-            JavaScript
-
-    function nCr(n, r) {
-    
-    // No valid combinations if r is greater than n
-    if (r > n) 
-        return 0;
-        
-    // Calculate nCr using factorial formula
-    return fact(n) / (fact(r) * fact(n - r)); 
-}
-
-// Returns factorial of n 
-function fact(n) {
-    let res = 1;
-    for (let i = 2; i <= n; i++) 
-        res *= i;
-    return res;
-}
-
-// Driver code 
-let n = 5, r = 2;
-console.log(nCr(n, r));
-
-Output10[Better Approach - 2] Avoiding Factorial Computations - O(n) Time and O(1) SpaceThe formula for nCr is n! / (r!(n-r)!).Instead of computing full factorials, we avoid redundant calculations by recognizing that r! and (n-r)! share common terms that cancel out.To optimize, we compute the product of numbers from r+1 to n and divide it by the product of numbers from 1 to (n-r).Here, r is chosen as the maximum of r and (n-r) to reduce the number of multiplications.This approach avoids large factorial values, reducing computational overhead and preventing integer overflow.Note: This approach may produce incorrect results due to integer overflow when handling large values of n and r.
-            C++
-
-    #include <iostream>
-using namespace std;
-
-// Calculates the product of natural 
-// numbers from start to end
-double Multiplier(int start, int end) {
-    if (start == end)
-        return start;
-
-    double res = 1;
-    while (start <= end) {
-        res *= start;
-        start++;
-    }
-    return res;
-}
-
-int nCr(int n, int r) {
-    // No valid combinations if r > n
-    if (n < r) 
-        return 0;
-    // Base cases: nC0 or nCn = 1    
-    if (n == r || r == 0) 
-        return 1;
-
-    // Use max(r, n-r) to minimize the 
-    // number of multiplications
-    int max_val = max(r, n - r);
-    int min_val = min(r, n - r);
-
-    double nume = Multiplier(max_val + 1, n);
-    double deno = Multiplier(1, min_val);
-
-    return int(nume / deno);
-}
-
-int main() {
-    int n = 5;
-    int r = 2;
-    cout << nCr(n,min(r,n-r)) << endl; 
-    return 0;
-}
-
-
-            Java
-
-    class GfG {
-
-    // Calculates the product of natural 
-    // numbers from start to end
-    public static double Multiplier(int start, int end) {
-        if (start == end)
-            return start;
-
-        double res = 1;
-        while (start <= end) {
-            res *= start;
-            start++;
-        }
-        return res;
-    }
-
-    public static int nCr(int n, int r) {
+    static int nCr(int n, int r)
+    {
         // No valid combinations if r > n
-        if (n < r) 
+        if (r > n)
             return 0;
-        // Base cases: nC0 or nCn = 1
-        if (n == r || r == 0) 
+
+        // Use the smaller value of r
+        r = Math.Min(r, n - r);
+
+        // Base cases
+        if (r == 0)
             return 1;
 
-        // Use max(r, n-r) to reduce the 
-        // number of multiplications
-        int max_val = Math.max(r, n - r);
-        int min_val = Math.min(r, n - r);
+        long res = 1;
 
-        double nume = Multiplier(max_val + 1, n);
-        double deno = Multiplier(1, min_val);
-
-        return (int)(nume / deno);
-    }
-
-    public static void main(String[] args) {
-        int n = 5;
-        int r = 2;
-        System.out.println(nCr(n, r)); // Output the result of 5C2
-    }
-}
-
-
-            Python
-
-    def Multiplier(start, end):
-    if start == end:
-        return start
-    res = 1
-    while start <= end:
-        res *= start
-        start += 1
-    return res
-
-def nCr(n, r):
-    # No valid combinations if r > n
-    if n < r:  
-        return 0
-    # Base cases: nC0 or nCn = 1
-    if n == r or r == 0:  
-        return 1
-
-    # Use max(r, n - r) to reduce 
-    # number of multiplications
-    max_val = max(r, n - r)
-    min_val = min(r, n - r)
-
-    nume = Multiplier(max_val + 1, n)
-    deno = Multiplier(1, min_val)
-    return nume // deno
-
-if __name__ == "__main__":
-    n = 5
-    r = 2
-    print(nCr(n, r))  
-
-
-            C#
-
-    using System;
-
-class Program {
-    
-    // Calculates the product of natural 
-    // numbers from start to end
-    static double Multiplier(int start, int end) {
-        if (start == end)
-            return start;
-
-        double res = 1;
-        while (start <= end) {
-            res *= start;
-            start++;
+        for (int i = 1; i <= r; i++) {
+            res = res * (n - r + i) / i;
         }
-        return res;
+
+        return (int)res;
     }
 
-    static int nCr(int n, int r) {
-        // No valid combinations if r > n
-        if (n < r) 
-            return 0;
-        // Base cases: nC0 or nCn = 1
-        if (n == r || r == 0) 
-            return 1;
-
-        // Use max(r, n - r) to minimize 
-        // number of multiplications
-        int max_val = Math.Max(r, n - r);
-        int min_val = Math.Min(r, n - r);
-
-        double nume = Multiplier(max_val + 1, n);
-        double deno = Multiplier(1, min_val);
-
-        return (int)(nume / deno);
-    }
-
-    static void Main() {
+    static void Main()
+    {
         int n = 5;
         int r = 2;
+
         Console.WriteLine(nCr(n, r));
     }
 }
@@ -441,66 +277,58 @@ class Program {
 
             JavaScript
 
-    // Calculate multiplication of natural 
-// numbers from start to end
-function Multiplier(start, end) {
-    if (start === end) {
-        return start;
-    }
-    let res = 1;
-    while (start <= end) {
-        res *= start;
-        start++;
-    }
-    return res;
-}
-
-function nCr(n, r) {
+    function nCr(n, r)
+{
     // No valid combinations if r > n
-    if (n < r) { 
+    if (r > n)
         return 0;
-    }
-    // Base cases: nC0 or nCn = 1
-    if (n === r || r === 0) { 
+
+    // Use the smaller value of r
+    r = Math.min(r, n - r);
+
+    // Base cases
+    if (r == 0)
         return 1;
+
+    let res = 1;
+
+    for (let i = 1; i <= r; i++) {
+        res = res * (n - r + i) / i;
     }
 
-    // Use max(r, n - r) to reduce the 
-    // number of multiplications
-    const max_val = Math.max(r, n - r);
-    const min_val = Math.min(r, n - r);
-
-    const nume = Multiplier(max_val + 1, n);
-    const deno = Multiplier(1, min_val);
-
-    return Math.round(nume / deno);
+    return Math.floor(res);
 }
 
 // Driver Code
-const n = 5;
-const r = 2;
+let n = 5;
+let r = 2;
+
 console.log(nCr(n, r));
 
 Output10
-[Expected Approach] By using Binomial Coefficient formula - O(r) Time and O(1) SpaceA binomial coefficient C(n, k) can be defined as the coefficient of Xk in the expansion of (1 + X)n.A binomial coefficient C(n, k) also gives the number of ways, disregarding order, that k objects can be chosen from among n objects; more formally, the number of k-element subsets (or k-combinations) of an n-element set.Iterative way of calculating nCr   using binomial coefficient formula.
+Note: This approach may produce incorrect results due to integer overflow when handling large values of n and r.[Expected Approach] Binomial Coefficient formula - O(r) Time and O(1) SpaceA binomial coefficient C(n, k) is the coefficient of X^k in the expansion of (1 + X)^n. It also represents the number of ways to choose k objects from n objects without considering their order.The idea is to calculate nCr iteratively using the binomial coefficient formula. Instead of calculating factorials separately, we update the result at each step using multiplication and division, which avoids unnecessary computations and large intermediate factorial values.Initialize res = 1 and iterate from 0 to r - 1.Update res using res = res * (n - i) / (i + 1).Return res as the value of nCr.
             C++
 
     #include <iostream>
 using namespace std;
-int nCr(int n, int r){
-    
+
+int nCr(int n, int r)
+{
+
     double sum = 1;
 
     // Calculate the value of n choose
     // r using the binomial coefficient formula
-    for (int i = 1; i <= r; i++){
-        
+    for (int i = 1; i <= r; i++)
+    {
+
         sum = sum * (n - r + i) / i;
     }
     return (int)sum;
 }
-int main(){
-    
+
+int main()
+{
     int n = 5;
     int r = 2;
     cout << nCr(n, r);
@@ -513,10 +341,11 @@ int main(){
 
     import java.util.*;
 
-class GfG{
-    
-    public static int nCr(int n, int r){
-        
+class GFG {
+
+    public static int nCr(int n, int r)
+    {
+
         double sum = 1;
 
         // Calculate the value of n choose r using the
@@ -527,11 +356,13 @@ class GfG{
 
         return (int)sum;
     }
-    public static void main(String[] args){
+    
+    public static void main(String[] args)
+    {
 
         int n = 5;
         int r = 2;
-        System.out.println(nCr(n,r));
+        System.out.println(nCr(n, r));
     }
 }
 
@@ -560,37 +391,46 @@ if __name__ == "__main__":
 
     using System;
 
-class GfG {
-    static int nCr(int n, int r){
+class GFG {
+    
+    static int nCr(int n, int r)
+    {
         double sum = 1;
-        
+
         // Calculate the value of n choose r
         // using the binomial coefficient formula
-        for(int i = 1; i <= r; i++){
+        for (int i = 1; i <= r; i++) {
             sum = sum * (n - r + i) / i;
         }
         return (int)sum;
     }
-    static void Main() {
+    
+    static void Main()
+    {
         int n = 5;
         int r = 2;
-        
-        Console.WriteLine(nCr(n,r));
+
+        Console.WriteLine(nCr(n, r));
     }
 }
 
 
             JavaScript
 
-    function nCr(n, r){
+    function nCr(n, r)
+{
+    // No valid combination if r is greater than n
+    if (r > n)
+        return 0;
+
     let sum = 1;
 
-    // Calculate the value of n choose r 
+    // Calculate the value of n choose r
     // using the binomial coefficient formula
-    for(let i = 1; i <= r; i++){
-      sum = sum * (n - r + i) / i;
+    for (let i = 1; i <= r; i++) {
+        sum = sum * (n - r + i) / i;
     }
-    
+
     return Math.floor(sum);
 }
 
@@ -598,35 +438,40 @@ class GfG {
 let n = 5;
 let r = 2;
 
-console.log(nCr(n,r));
+console.log(nCr(n, r));
 
-Output10[Alternate Approach] Using Logarithmic Formula - O(r) Time and O(1)Logarithmic formula for nCr is an alternative to the factorial formula that avoids computing factorials directly and it's more efficient for large values of n and r. It uses the identity log(n!) = log(1) + log(2) + ... + log(n) to express the numerator and denominator of the nCr in terms of sums of logarithms which allows to calculate the nCr using the Logarithmic operations. This approach is faster and very efficient.The logarithmic formula for nCr is: nCr = exp( log(n!) - log(r!) - log((n-r)!))
+Output10[Alternate Approach] Logarithmic Formula - O(r) Time and O(1)The logarithmic formula for nCr is an alternative to the factorial formula that avoids computing factorials directly. Instead, it uses the identity log(n!) = log(1) + log(2) + ... + log(n) to calculate the logarithms of the required factorials.The logarithms of n!, r!, and (n-r)! are computed separately and then combined using log(n!) - log(r!) - log((n-r)!). Finally, we use the exponential function to obtain the value of nCr. This avoids calculating large factorial values directly and is more suitable for large values of n and r.Calculate log(n!), log(r!), and log((n-r)!) by summing logarithms.Compute exp(log(n!) - log(r!) - log((n-r)!)) to obtain nCr.This avoids direct factorial computation and reduces the risk of overflow from intermediate factorial values.
             C++
 
-    #include <iostream>
-#include <cmath>
+    #include <cmath>
+#include <iostream>
 using namespace std;
 
 // Calculates the binomial coefficient nCr using logarithmic formula
-int nCr(int n, int r) {
+int nCr(int n, int r)
+{
     // Invalid case
-    if (r > n) return 0;  
+    if (r > n)
+        return 0;
     // Base cases
-    if (r == 0 || n == r) return 1;    
+    if (r == 0 || n == r)
+        return 1;
 
     double res = 0;
-    for (int i = 0; i < r; i++) {
+    for (int i = 0; i < r; i++)
+    {
         // log(n!) - log(r!) - log((n-r)!)
-        res += log(n - i) - log(i + 1);  
+        res += log(n - i) - log(i + 1);
     }
 
     return (int)round(exp(res));
 }
 
-int main() {
+int main()
+{
     int n = 5;
     int r = 2;
-    cout << nCr(n, r) << endl; 
+    cout << nCr(n, r) << endl;
     return 0;
 }
 
@@ -635,27 +480,30 @@ int main() {
 
     import java.lang.Math;
 
-// Calculates the binomial coefficient nCr using the logarithmic formula
-public class GfG {
-    public static int nCr(int n, int r) {
+public class GFG {
+    public static int nCr(int n, int r)
+    {
         // Invalid case
-        if (r > n) return 0;   
+        if (r > n)
+            return 0;
         // Base cases
-        if (r == 0 || n == r) return 1;      
+        if (r == 0 || n == r)
+            return 1;
 
         double res = 0;
         for (int i = 0; i < r; i++) {
             // log(n!) - log(r!) - log((n-r)!)
-            res += Math.log(n - i) - Math.log(i + 1);  
+            res += Math.log(n - i) - Math.log(i + 1);
         }
 
-        return (int)Math.round(Math.exp(res));  
+        return (int)Math.round(Math.exp(res));
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         int n = 5;
         int r = 2;
-        System.out.println(nCr(n, r)); 
+        System.out.println(nCr(n, r));
     }
 }
 
@@ -665,78 +513,90 @@ public class GfG {
     import math
 
 # Calculates the binomial coefficient nCr using the logarithmic formula
+
+
 def nCr(n, r):
-     # Invalid case
-    if r > n:                 
+    # Invalid case
+    if r > n:
         return 0
     # Base cases
-    if r == 0 or n == r:       
+    if r == 0 or n == r:
         return 1
 
     res = 0
     for i in range(r):
         # log(n!) - log(r!) - log((n-r)!)
-        res += math.log(n - i) - math.log(i + 1)  
+        res += math.log(n - i) - math.log(i + 1)
 
-    return round(math.exp(res))  
+    return round(math.exp(res))
+
 
 if __name__ == "__main__":
     n = 5
     r = 2
-    print(nCr(n, r)) 
+    print(nCr(n, r))
 
 
             C#
 
     using System;
 
-class GfG {
+class GFG {
 
-    // Calculates the binomial coefficient nCr using the logarithmic formula
-    public static int nCr(int n, int r) {
+    // Calculates the binomial coefficient nCr using the
+    // logarithmic formula
+    public static int nCr(int n, int r)
+    {
         // Invalid case
-        if (r > n) return 0;    
+        if (r > n)
+            return 0;
         // Base cases
-        if (r == 0 || n == r) return 1;       
+        if (r == 0 || n == r)
+            return 1;
 
         double res = 0;
         for (int i = 0; i < r; i++) {
             // log(n!) - log(r!) - log((n-r)!)
-            res += Math.Log(n - i) - Math.Log(i + 1);  
+            res += Math.Log(n - i) - Math.Log(i + 1);
         }
 
-        return (int)Math.Round(Math.Exp(res)); 
+        return (int)Math.Round(Math.Exp(res));
     }
 
-    static void Main(string[] args) {
+    static void Main(string[] args)
+    {
         int n = 5;
         int r = 2;
-        Console.WriteLine(nCr(n, r));  
+        Console.WriteLine(nCr(n, r));
     }
 }
 
 
             JavaScript
 
-    // Calculates the binomial coefficient nCr using the logarithmic formula
-function nCr(n, r) {
+    // Calculates the binomial coefficient nCr using the
+// logarithmic formula
+function nCr(n, r)
+{
     // Invalid case
-    if (r > n) return 0;     
+    if (r > n)
+        return 0;
     // Base cases
-    if (r === 0 || n === r) return 1;        
+    if (r === 0 || n === r)
+        return 1;
 
     let res = 0;
     for (let i = 0; i < r; i++) {
-         // log(n!) - log(r!) - log((n-r)!)
-        res += Math.log(n - i) - Math.log(i + 1); 
+        // log(n!) - log(r!) - log((n-r)!)
+        res += Math.log(n - i) - Math.log(i + 1);
     }
 
-    return Math.round(Math.exp(res));  
+    return Math.round(Math.exp(res));
 }
 
 // Driver code
 const n = 5;
 const r = 2;
-console.log(nCr(n, r));  
+console.log(nCr(n, r));
 
 Output10

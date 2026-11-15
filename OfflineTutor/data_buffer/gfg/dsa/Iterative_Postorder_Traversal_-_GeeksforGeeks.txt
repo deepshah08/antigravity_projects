@@ -339,8 +339,8 @@ class GfG {
     // JavaScript program to find the postorder 
 // traversal using 2 Stacks
 class Node {
-    constructor(key) {
-        this.key = key;
+    constructor(data) {
+        this.data = data;
         this.left = null;
         this.right = null;
     }
@@ -360,7 +360,7 @@ function postOrder(root) {
         const node = stk1.pop();
         
          // Push node's key to stk2
-        stk2.push(node.key); 
+        stk2.push(node.data); 
 
         // Push left and right children to stk1
         if (node.left) stk1.push(node.left);
@@ -708,6 +708,62 @@ class GfG {
     }
 }
 
+
+            JavaScript
+
+    class Node {
+    constructor(x) {
+        this.data = x;
+        this.left = null;
+        this.right = null;
+    }
+}
+
+function postOrder(root) {
+    const result = [];
+    if (root === null) return result;
+
+    const stk = [];
+
+    while (root !== null || stk.length > 0) {
+        while (root !== null) {
+            if (root.right !== null) {
+                stk.push(root.right);
+            }
+
+            stk.push(root);
+            root = root.left;
+        }
+
+        root = stk.pop();
+
+        // Check if the top of the stack is the unvisited right child of root
+        if (stk.length > 0 && root.right !== null && stk[stk.length - 1] === root.right) {
+            stk.pop(); // Remove right child from stack
+            stk.push(root); // Push root back
+            root = root.right; // Process right child first
+        } else {
+            result.push(root.data);
+            root = null;
+        }
+    }
+
+    return result;
+}
+
+// Driver Code
+
+const root = new Node(1);
+
+root.left = new Node(2);
+root.right = new Node(3);
+root.left.left = new Node(4);
+root.left.right = new Node(5);
+
+const result = postOrder(root);
+
+console.log(result.join(" "));
+
 Output4 5 2 3 1 [Single Stack] Tracking Last Visited Node - O(n) Time and O(n) SpaceUse one stack to simulate recursion. Move left while pushing nodes onto the stack. When the left subtree is done, check the top node’s right child. If it is not visited, process the right subtree; otherwise, process the node itself.Step 1: Create an empty stack and set lastVisited as NULL.Step 2: Go to the leftmost node.Push the current node into the stack.Move to the left child.Repeat until the current node becomes NULL.Step 3: When the current node is NULL, check the top node of the stack.If it has a right child that has not been visited, move to the right child.Otherwise, add the node to the result, mark it as lastVisited, and pop it from the stack.Step 4: Repeat the above steps until both the stack is empty and the current node is NULL.Step 5: The result gives the nodes in Left -> Right -> Root order, which is the postorder traversal.Let us consider the following tree : Step 1: Start with an empty stack and lastVisited = NULL.Push 1, 2, and 4 while moving to the leftmost node.Current node becomes NULL.Stack: 1, 2, 4Step 2: Check the top node 4.4 has no right child, so process 4.Result: 4, lastVisited = 4Stack: 1, 2Step 3: Check the top node 2.Its right child 5 is not visited, so move to 5.Push 5 and move to NULL.Stack: 1, 2, 5Step 4: Check the top node 5.5 has no right child, so process 5.Result: 4, 5, lastVisited = 5Stack: 1, 2Step 5: Check 2 again.Its right child 5 is already visited, so process 2.Result: 4, 5, 2, lastVisited = 2Stack: 1Step 6: Check 1.Its right child 3 is not visited, so move to 3 and process it.Result: 4, 5, 2, 3, lastVisited = 3Stack: 1Step 7: Check 1 again.Its right child 3 is already visited, so process 1.Result: 4, 5, 2, 3, 1Stack: empty.Final Postorder : 4 5 2 3 1
             C++
 
@@ -908,8 +964,8 @@ class Node {
     }
 }
 
-class Program {
-    static List<int> PostOrder(Node root) {
+class GFG {
+    static List<int> postOrder(Node root) {
         List<int> res = new List<int>();
         if (root == null) return res;
 
@@ -941,11 +997,64 @@ class Program {
         root.left.right = new Node(5);
       
 
-        List<int> res = PostOrder(root);
+        List<int> res = postOrder(root);
         Console.Write(string.Join(" ", res));
         
     }
 }
+
+
+            JavaScript
+
+    class Node {
+    constructor(val) {
+        this.data = val;
+        this.left = null;
+        this.right = null;
+    }
+}
+
+function postOrder(root) {
+    const res = [];
+    if (!root) return res;
+
+    const s = [];
+    let lastVisited = null;
+
+    while (s.length > 0 || root !== null) {
+        // Keep moving to the left until we reach null
+        if (root !== null) {
+            s.push(root);
+            root = root.left;
+        } else {
+            // Peek the top element of the stack
+            const peekNode = s[s.length - 1];
+
+            // If right child exists and hasn't been visited yet, move right
+            if (peekNode.right !== null && lastVisited !== peekNode.right) {
+                root = peekNode.right;
+            } else {
+                // If there's no right child or it's already visited,
+                // process peekNode and pop it from stack
+                res.push(peekNode.data);
+                lastVisited = s.pop();
+            }
+        }
+    }
+
+    return res;
+}
+
+// Driver code
+
+const root = new Node(1);
+root.left = new Node(2);
+root.right = new Node(3);
+root.left.left = new Node(4);
+root.left.right = new Node(5);
+
+const res = postOrder(root);
+console.log(res.join(" "));
 
 Output4 5 2 3 1 [Single Stack] Iterative Postorder Traversal - O(n) Time and O(n) SpaceThe main idea is to simulate the recursive postorder traversal using a stack. Along with each node, we store an extra field that tells us whether the node is being processed for its left child, right child, or itself. 0 : Left child needs to be processed1 :  Right child needs to be processed2 : Node itself is ready to be added to the postorder traversalStep 1: Initialize the stackCreate a stack that stores pairs of (node, state).If the tree is not empty, push the root node with state 0.Step 2: Process the top elementPop the top pair (node, state) from the stack.The state tells us what should be processed next for that node.Step 3: Process according to the stateIf state = 0:Push (node, 1) back into the stack.Push the left child as (node->left, 0) if it exists.This ensures that the left subtree is processed before moving to the right subtree.If state = 1:Push (node, 2) back into the stack.Push the right child as (node->right, 0) if it exists.This ensures that the right subtree is processed before the node itself.If state = 2:The left and right subtrees have been processed.Add node->data to the result.Step 4: RepeatContinue processing while the stack is not empty.The nodes are added to the result in the order Left → Right → Root, which is the postorder traversal.Let us consider the following tree : Step 1: Start with the rootPush (1, 0) into the stack.State 0 means the left subtree needs to be processed.Stack: [(1, 0)]Result: []Step 2: Process node 1Pop (1, 0).Push (1, 1) back into the stack.Push its left child (2, 0).Stack: [(1, 1), (2, 0)]Result: []Step 3: Process node 2 and its left subtreePop (2, 0).Push (2, 1) and then push its left child (4, 0).Node 4 has no children, so add 4 to the result.Then process the right child of 2 by pushing (2, 2) and (5, 0).Node 5 has no children, so add 5 to the result.Stack: [(1, 1), (2, 2)]Result: [4, 5]Step 4: Process node 2Pop (2, 2).Both its left and right subtrees are processed.Add 2 to the result.Stack: [(1, 1)]Result: [4, 5, 2]Step 5: Process node 1's right subtreePop (1, 1).Push (1, 2) and then push its right child (3, 0).Node 3 has no children, so add 3 to the result.Stack: [(1, 2)]Result: [4, 5, 2, 3]Step 6: Process node 1Pop (1, 2).Both its left and right subtrees are processed.Add 1 to the result.Stack: []Result: [4, 5, 2, 3, 1]Therefore, the postorder traversal is [4, 5, 2, 3, 1].
             C++
@@ -1024,51 +1133,61 @@ int main() {
     import java.util.ArrayList;
 import java.util.Stack;
 
-public class GFG {
+class Node {
+    public int data;
+    public Node left;
+    public Node right;
 
-    static class NodeState {
+    public Node(int val) {
+        data = val;
+        left = null;
+        right = null;
+    }
+}
+
+class GFG {
+
+    // Helper class to represent the tuple (Node, state)
+    static class Pair {
         Node node;
         int state;
 
-        NodeState(Node node, int state) {
+        Pair(Node node, int state) {
             this.node = node;
             this.state = state;
         }
     }
 
-    static ArrayList<Integer> postOrder(Node root) {
+    public static ArrayList<Integer> postOrder(Node root) {
         ArrayList<Integer> ans = new ArrayList<>();
 
         if (root == null)
             return ans;
 
-        // Stack stores each node along with its current state.
-        Stack<NodeState> st = new Stack<>();
-        st.push(new NodeState(root, 0));
+        // Stack stores Pair(Node, state)
+        Stack<Pair> st = new Stack<>();
+        st.push(new Pair(root, 0));
 
-        while (!st.empty()) {
-            NodeState current = st.pop();
+        while (!st.isEmpty()) {
+            Pair curr = st.pop();
+            Node node = curr.node;
+            int state = curr.state;
 
-            Node node = current.node;
-            int state = current.state;
-
-            // State 0: Process the left subtree.
+            // State 0: Process the left subtree
             if (state == 0) {
-                st.push(new NodeState(node, 1));
+                st.push(new Pair(node, 1));
 
                 if (node.left != null)
-                    st.push(new NodeState(node.left, 0));
+                    st.push(new Pair(node.left, 0));
             }
-
-            // State 1: Process the right subtree.
+            // State 1: Process the right subtree
             else if (state == 1) {
-                st.push(new NodeState(node, 2));
+                st.push(new Pair(node, 2));
 
                 if (node.right != null)
-                    st.push(new NodeState(node.right, 0));
+                    st.push(new Pair(node.right, 0));
             }
-
-            // State 2: Both subtrees are processed, so add the node.
+            // State 2: Both subtrees are processed, so add the node
             else {
                 ans.add(node.data);
             }
@@ -1086,41 +1205,48 @@ public class GFG {
 
         ArrayList<Integer> ans = postOrder(root);
 
-        for (int x : ans)
+        for (int x : ans) {
             System.out.print(x + " ");
+        }
+        System.out.println();
     }
 }
 
 
             Python
 
-    def postOrder(root):
+    class Node:
+    def __init__(self, val):
+        self.data = val
+        self.left = None
+        self.right = None
+
+
+def postOrder(root):
     ans = []
 
     if root is None:
         return ans
 
-    # Stack stores the node along with its current state.
-    stack = [(root, 0)]
+    # Stack stores tuples of (node, state)
+    st = [(root, 0)]
 
-    while stack:
-        node, state = stack.pop()
+    while st:
+        node, state = st.pop()
 
-        # State 0: Process the left subtree.
+        # State 0: Process the left subtree
         if state == 0:
-            stack.append((node, 1))
-
+            st.append((node, 1))
             if node.left:
-                stack.append((node.left, 0))
+                st.append((node.left, 0))
 
-        # State 1: Process the right subtree.
+        # State 1: Process the right subtree
         elif state == 1:
-            stack.append((node, 2))
-
+            st.append((node, 2))
             if node.right:
-                stack.append((node.right, 0))
+                st.append((node.right, 0))
 
-        # State 2: Both subtrees are processed, so add the node.
+        # State 2: Both subtrees are processed, collect the node's value
         else:
             ans.append(node.data)
 
@@ -1134,7 +1260,11 @@ if __name__ == "__main__":
     root.left.left = Node(4)
     root.left.right = Node(5)
 
-    print(*postOrder(root))
+    ans = postOrder(root)
+
+    for x in ans:
+        print(x, end=" ")
+    print()
 
 
             C#
@@ -1142,57 +1272,54 @@ if __name__ == "__main__":
     using System;
 using System.Collections.Generic;
 
-class NodeState
+class Node
 {
-    public Node node;
-    public int state;
+    public int data;
+    public Node left;
+    public Node right;
 
-    public NodeState(Node node, int state)
+    public Node(int val)
     {
-        this.node = node;
-        this.state = state;
+        data = val;
+        left = null;
+        right = null;
     }
 }
 
-public class GFG
+class GFG
 {
-    static List<int> postOrder(Node root)
+    public static List<int> postOrder(Node root)
     {
         List<int> ans = new List<int>();
 
         if (root == null)
             return ans;
 
-        // Stack stores the node along with its current state.
-        Stack<NodeState> st = new Stack<NodeState>();
-        st.Push(new NodeState(root, 0));
+        // Stack stores a tuple of (Node, state)
+        Stack<(Node node, int state)> st = new Stack<(Node node, int state)>();
+        st.Push((root, 0));
 
         while (st.Count > 0)
         {
-            NodeState current = st.Pop();
+            var (node, state) = st.Pop();
 
-            Node node = current.node;
-            int state = current.state;
-
-            // State 0: Process the left subtree.
+            // State 0: Process the left subtree
             if (state == 0)
             {
-                st.Push(new NodeState(node, 1));
+                st.Push((node, 1));
 
                 if (node.left != null)
-                    st.Push(new NodeState(node.left, 0));
+                    st.Push((node.left, 0));
             }
-
-            // State 1: Process the right subtree.
+            // State 1: Process the right subtree
             else if (state == 1)
             {
-                st.Push(new NodeState(node, 2));
+                st.Push((node, 2));
 
                 if (node.right != null)
-                    st.Push(new NodeState(node.right, 0));
+                    st.Push((node.right, 0));
             }
-
-            // State 2: Both subtrees are processed, so add the node.
+            // State 2: Both subtrees are processed, so add the node
             else
             {
                 ans.Add(node.data);
@@ -1202,7 +1329,7 @@ public class GFG
         return ans;
     }
 
-    public static void Main()
+    public static void Main(string[] args)
     {
         Node root = new Node(1);
         root.left = new Node(2);
@@ -1213,8 +1340,72 @@ public class GFG
         List<int> ans = postOrder(root);
 
         foreach (int x in ans)
+        {
             Console.Write(x + " ");
+        }
+        Console.WriteLine();
     }
 }
+
+
+            JavaScript
+
+    class Node {
+    constructor(val) {
+        this.data = val;
+        this.left = null;
+        this.right = null;
+    }
+}
+
+function postOrder(root) {
+    const ans = [];
+
+    if (root === null) {
+        return ans;
+    }
+
+    // Stack stores [node, state]
+    const st = [];
+    st.push([root, 0]);
+
+    while (st.length > 0) {
+        const [node, state] = st.pop();
+
+        // State 0: Process the left subtree
+        if (state === 0) {
+            st.push([node, 1]);
+
+            if (node.left !== null) {
+                st.push([node.left, 0]);
+            }
+        }
+        // State 1: Process the right subtree
+        else if (state === 1) {
+            st.push([node, 2]);
+
+            if (node.right !== null) {
+                st.push([node.right, 0]);
+            }
+        }
+        // State 2: Both subtrees are processed, so add the node
+        else {
+            ans.push(node.data);
+        }
+    }
+
+    return ans;
+}
+
+// Driver code
+const root = new Node(1);
+root.left = new Node(2);
+root.right = new Node(3);
+root.left.left = new Node(4);
+root.left.right = new Node(5);
+
+const ans = postOrder(root);
+
+console.log(ans.join(" "));
 
 Output4 5 2 3 1

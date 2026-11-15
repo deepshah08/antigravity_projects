@@ -1,57 +1,73 @@
 # M-Coloring Problem - GeeksforGeeks
 
-Given an edges of graph and a number m, the your task is to check it is possible to color the given graph with at most m colors such that no two adjacent vertices of the graph are colored with the same color.ExamplesInput: V = 4, edges[][] = [[0, 1], [0, 2], [0,3], [1, 3], [2, 3]], m = 3Output: trueExplanation: Structure allows enough separation between connected vertices, so using 3 colors is sufficient to ensure no two adjacent vertices share the same color—hence, the answer is true Input: V = 3, edges[][] = [[0, 1], [1, 2], [0, 2]], m = 2Output: falseExplanation: It is not possible to color the given graph using only 2 colors because vertices 0, 1, and 2 form a triangle.Try It YourselfTable of ContentGenerate all possible configurations - O((V + E)*m^V) Time and O(E+V) SpaceUsing Backtracking - O(V * m^V) Time and O(V+E) SpaceGenerate all possible configurations - O((V + E)*m^V) Time and O(E+V) SpaceGenerate all possible configurations of length V of colors. Since each node can be colored using any of the m available colors, the total number of color configurations possible is mV. After generating a configuration of color, check if the adjacent vertices have the same color or not. If the conditions are met, print the combination.
+Given an undirected graph consisting of V vertices represented by an adjacency list adj[][] and an integer m, check whether the graph can be colored using at most m different colors such that no two adjacent vertices have the same color.Note: The graph uses 0-based indexing and may be connected or disconnected.ExamplesInput: adj[][] = [[1, 3, 2], [0, 3], [3, 0], [1, 2, 0]], m = 3Output: trueExplanation: Structure allows enough separation between connected vertices, so using 3 colors is sufficient to ensure no two adjacent vertices share the same color—hence, the answer is true Input: adj[][] = [[1, 2], [0, 2], [0, 1]], m = 2Output: falseExplanation: It is not possible to color the given graph using only 2 colors because vertices 0, 1, and 2 form a triangle.Try It YourselfTable of ContentGenerate All Colorings - O((V + E)*m^V) Time and O(V + E) SpaceBacktracking - O(V * m^V) Time and O(V + E) SpaceGenerate All Colorings - O((V + E)*m^V) Time and O(V + E) SpaceGenerate all possible colorings of the V vertices. Since each vertex can have any of the m colors, there are (m^V) possible colorings.For each coloring, check whether any two adjacent vertices have the same color.If a valid coloring is found, return true.If no valid coloring exists after checking all possibilities, return false.
             C++
 
     #include <bits/stdc++.h>
 using namespace std;
 
-bool goodcolor(vector<int> adj[], vector<int> col){
-     
-    for(int i=0;i<col.size();i++){
-       for(auto it:adj[i]){
-        if(i != it && col[i] == col[it])return false;
-       }
+// Function to check whether the current coloring is valid
+bool goodcolor(vector<vector<int>> &adj, vector<int> col) {
+
+    for (int i = 0; i < col.size(); i++) {
+        for (auto it : adj[i]) {
+
+            // Check if adjacent vertices have the same color
+            if (i!= it && col[i] == col[it])
+                return false;
+        }
     }
     return true;
 }
-bool genratecolor(int i,vector<int> col, int m, vector<int> adj[]){
-    if(i>=col.size()){
-        if(goodcolor(adj, col))return true;
+
+// Recursive function to generate all possible colorings
+bool generateColor(int i, vector<int> col, int m, vector<vector<int>> &adj) {
+
+    // If all vertices are colored, check whether the coloring is valid
+    if (i >= col.size()) {
+        if (goodcolor(adj, col))
+            return true;
 
         return false;
     }
-    
-    
-    for(int j=0;j<m;j++){
+
+    // Try all colors from 0 to m-1
+    for (int j = 0; j < m; j++) {
         col[i] = j;
-        if(genratecolor(i+1,col,m, adj)) return true;
+
+        if (generateColor(i + 1, col, m, adj))
+            return true;
+
+        // Backtrack by resetting the current vertex color
         col[i] = -1;
-   }
-   return false;
-}
-
-bool graphColoring(int v, vector<vector<int>> &edges, int m) {
-    vector<int> adj[v];
-
-    // Build adjacency list from edges
-    for (auto it : edges) {
-        adj[it[0]].push_back(it[1]);
-        adj[it[1]].push_back(it[0]); 
     }
 
-    vector<int> color(v, -1); 
-    return genratecolor(0, color, m, adj);
+    return false;
+}
+
+// Function to check if the graph can be colored with m colors
+bool graphColoring(vector<vector<int>> &adj, int m) {
+    int v = adj.size();
+
+    // Initialize all vertices with no color
+    vector<int> color(v, -1);
+
+    return generateColor(0, color, m, adj);
 }
 
 int main() {
-    int V = 4; 
-    vector<vector<int>> edges = {{0, 1}, {0, 2},{0,3}, {1, 3}, {2, 3}}; 
-    int m = 3; 
+    vector<vector<int>> adj = {
+        {1, 2, 3},
+        {0, 3},
+        {0, 3},
+        {0, 1, 2}
+    };
 
-    // Check if the graph can be colored with m colors 
-    // such that no adjacent nodes share the same color
-    cout << (graphColoring(V, edges, m) ? "true" : "false") << endl;
+    int m = 3;
+
+    // Check if the graph can be colored with m colors
+    // such that no adjacent vertices share the same color
+    cout << (graphColoring(adj, m) ? "true" : "false") << endl;
 
     return 0;
 }
@@ -59,106 +75,135 @@ int main() {
 
             Java
 
-    import java.util.*;
+    import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 
-class GfG {
+class GFG {
 
-    static boolean goodcolor(List<Integer> adj[], int[] col) {
-        for (int i = 0; i < col.length; i++) {
-            for (int it : adj[i]) {
-                if (i != it && col[i] == col[it]) return false;
+    // Function to check whether the current coloring is valid
+    static boolean goodcolor(ArrayList<ArrayList<Integer>> adj, ArrayList<Integer> col) {
+
+        for (int i = 0; i < col.size(); i++) {
+            for (int it : adj.get(i)) {
+
+                // Check if adjacent vertices have the same color
+                if (i!= it && col.get(i).equals(col.get(it)))
+                    return false;
             }
         }
         return true;
     }
 
-    static boolean genratecolor(int i, int[] col, int m, List<Integer> adj[]) {
-        if (i >= col.length) {
-            if (goodcolor(adj, col)) return true;
+    // Recursive function to generate all possible colorings
+    static boolean generateColor(int i, ArrayList<Integer> col, int m, ArrayList<ArrayList<Integer>> adj) {
+
+        // If all vertices are colored, check whether the coloring is valid
+        if (i >= col.size()) {
+            if (goodcolor(adj, col))
+                return true;
+
             return false;
         }
 
+        // Try all colors from 0 to m-1
         for (int j = 0; j < m; j++) {
-            col[i] = j;
-            if (genratecolor(i + 1, col, m, adj)) return true;
-            col[i] = -1;
+            col.set(i, j);
+
+            if (generateColor(i + 1, new ArrayList<>(col), m, adj))
+                return true;
+
+            // Backtrack by resetting the current vertex color
+            col.set(i, -1);
         }
+
         return false;
     }
 
-    static boolean graphColoring(int v, int[][] edges, int m) {
-        List<Integer>[] adj = new ArrayList[v];
+    // Function to check if the graph can be colored with m colors
+    static boolean graphColoring(ArrayList<ArrayList<Integer>> adj, int m) {
+        int v = adj.size();
 
-        // Build adjacency list from edges
-        for (int i = 0; i < v; i++) {
-            adj[i] = new ArrayList<>();
-        }
+        // Initialize all vertices with no color
+        ArrayList<Integer> color = new ArrayList<>(Collections.nCopies(v, -1));
 
-        for (int[] it : edges) {
-            adj[it[0]].add(it[1]);
-            adj[it[1]].add(it[0]);
-        }
-
-        int[] color = new int[v];
-        Arrays.fill(color, -1);
-
-        return genratecolor(0, color, m, adj);
+        return generateColor(0, color, m, adj);
     }
 
     public static void main(String[] args) {
-        int V = 4;
-        int[][] edges = {{0, 1}, {0, 2},{0,3}, {1, 3}, {2, 3}};
+        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
+
+        adj.add(new ArrayList<>(Arrays.asList(1, 2, 3)));
+        adj.add(new ArrayList<>(Arrays.asList(0, 3)));
+        adj.add(new ArrayList<>(Arrays.asList(0, 3)));
+        adj.add(new ArrayList<>(Arrays.asList(0, 1, 2)));
+
         int m = 3;
 
-        // Check if the graph can be colored with m colors
-        // such that no adjacent nodes share the same color
-        System.out.println(graphColoring(V, edges, m) ? "true" : "false");
+        System.out.println(graphColoring(adj, m)? "true" : "false");
     }
 }
 
 
             Python
 
-    def goodcolor(adj, col):
-    # Check if the coloring is valid
+    # Function to check whether the current coloring is valid
+def goodcolor(adj, col):
+
     for i in range(len(col)):
         for it in adj[i]:
-            if i != it and col[i] == col[it]:
+
+            # Check if adjacent vertices have the same color
+            if i!= it and col[i] == col[it]:
                 return False
+
     return True
 
-def genratecolor(i, col, m, adj):
+
+# Recursive function to generate all possible colorings
+def generateColor(i, col, m, adj):
+
+    # If all vertices are colored, check whether the coloring is valid
     if i >= len(col):
         if goodcolor(adj, col):
             return True
+
         return False
 
+    # Try all colors from 0 to m-1
     for j in range(m):
         col[i] = j
-        if genratecolor(i + 1, col, m, adj):
+
+        if generateColor(i + 1, col.copy(), m, adj):
             return True
+
+        # Backtrack by resetting the current vertex color
         col[i] = -1
+
     return False
 
-def graphColoring(v, edges, m):
-    adj = [[] for _ in range(v)]
 
-    # Build adjacency list from edges
-    for u, w in edges:
-        adj[u].append(w)
-        adj[w].append(u)
+# Function to check if the graph can be colored with m colors
+def graphColoring(adj, m):
+    v = len(adj)
 
+    # Initialize all vertices with no color
     color = [-1] * v
-    return genratecolor(0, color, m, adj)
 
-# Test
-V = 4
-edges = [[0, 1], [0, 2], [0,3], [1, 3], [2, 3]]
-m = 3
+    return generateColor(0, color, m, adj)
 
-# Check if the graph can be colored with m colors
-# such that no adjacent nodes share the same color
-print("true" if graphColoring(V, edges, m) else "false")
+
+if __name__ == "__main__":
+    adj = [
+        [1, 2, 3],
+        [0, 3],
+        [0, 3],
+        [0, 1, 2]
+    ]
+
+    m = 3
+
+    print("true" if graphColoring(adj, m) else "false")
 
 
             C#
@@ -166,123 +211,141 @@ print("true" if graphColoring(V, edges, m) else "false")
     using System;
 using System.Collections.Generic;
 
-class GfG{
-    
-    static bool goodcolor(List<int>[] adj, int[] col){
-        
-        for (int i = 0; i < col.Length; i++){
-            
-            foreach (int it in adj[i]){
-                
-                if (i != it && col[i] == col[it]) return false;
+class GFG {
+
+    // Function to check whether the current coloring is valid
+    static bool goodcolor(List<List<int>> adj, List<int> col) {
+
+        for (int i = 0; i < col.Count; i++) {
+            foreach (int it in adj[i]) {
+
+                // Check if adjacent vertices have the same color
+                if (i!= it && col[i] == col[it])
+                    return false;
             }
         }
         return true;
     }
 
-    static bool genratecolor(int i, int[] col, int m, List<int>[] adj){
-        if (i >= col.Length){
-            
-            if (goodcolor(adj, col)) return true;
+    // Recursive function to generate all possible colorings
+    static bool generateColor(int i, List<int> col, int m, List<List<int>> adj) {
+
+        // If all vertices are colored, check whether the coloring is valid
+        if (i >= col.Count) {
+            if (goodcolor(adj, col))
+                return true;
+
             return false;
         }
 
-        for (int j = 0; j < m; j++){
-            
+        // Try all colors from 0 to m-1
+        for (int j = 0; j < m; j++) {
             col[i] = j;
-            if (genratecolor(i + 1, col, m, adj)) return true;
+
+            if (generateColor(i + 1, new List<int>(col), m, adj))
+                return true;
+
+            // Backtrack by resetting the current vertex color
             col[i] = -1;
         }
+
         return false;
     }
 
-    static bool graphColoring(int v, int[,] edges, int m){
-        
-        List<int>[] adj = new List<int>[v];
+    // Function to check if the graph can be colored with m colors
+    static bool graphColoring(List<List<int>> adj, int m) {
+        int v = adj.Count;
 
-        // Build adjacency list from edges
-        for (int i = 0; i < v; i++){
-            
-          adj[i] = new List<int>();
-        }
+        // Initialize all vertices with no color
+        List<int> color = new List<int>();
 
-        for (int i = 0; i < edges.GetLength(0); i++)
-        {
-            int u = edges[i, 0];
-            int v2 = edges[i, 1];
-            adj[u].Add(v2);
-            adj[v2].Add(u);
-        }
+        for (int i = 0; i < v; i++)
+            color.Add(-1);
 
-        int[] color = new int[v];
-        for (int i = 0; i < v; i++) color[i] = -1;
-
-        return genratecolor(0, color, m, adj);
+        return generateColor(0, color, m, adj);
     }
 
-    public static void Main(string[] args)
-    {
-        int V = 4;
-        int[,] edges = {{0, 1}, {0, 2},{0,3}, {1, 3}, {2, 3}};
+    static void Main() {
+        List<List<int>> adj = new List<List<int>> {
+            new List<int> {1, 2, 3},
+            new List<int> {0, 3},
+            new List<int> {0, 3},
+            new List<int> {0, 1, 2}
+        };
+
         int m = 3;
 
-        // Check if the graph can be colored with m colors
-        // such that no adjacent nodes share the same color
-        Console.WriteLine(graphColoring(V, edges, m) ? "true" : "false");
+
+        Console.WriteLine(graphColoring(adj, m)? "true" : "false");
     }
 }
 
 
             JavaScript
 
-    function goodcolor(adj, col) {
-    // Check if the coloring is valid
+    // Function to check whether the current coloring is valid
+function goodcolor(adj, col) {
+
     for (let i = 0; i < col.length; i++) {
         for (let it of adj[i]) {
-            if (i !== it && col[i] === col[it]) return false;
+
+            // Check if adjacent vertices have the same color
+            if (i!== it && col[i] === col[it])
+                return false;
         }
     }
     return true;
 }
 
-function genratecolor(i, col, m, adj) {
+// Recursive function to generate all possible colorings
+function generateColor(i, col, m, adj) {
+
+    // If all vertices are colored, check whether the coloring is valid
     if (i >= col.length) {
-        if (goodcolor(adj, col)) return true;
+        if (goodcolor(adj, col))
+            return true;
+
         return false;
     }
 
+    // Try all colors from 0 to m-1
     for (let j = 0; j < m; j++) {
         col[i] = j;
-        if (genratecolor(i + 1, col, m, adj)) return true;
+
+        if (generateColor(i + 1, [...col], m, adj))
+            return true;
+
+        // Backtrack by resetting the current vertex color
         col[i] = -1;
     }
+
     return false;
 }
 
-function graphColoring(v, edges, m) {
-    let adj = Array.from({ length: v }, () => []);
+// Function to check if the graph can be colored with m colors
+function graphColoring(adj, m) {
+    let v = adj.length;
 
-    // Build adjacency list from edges
-    for (let [u, w] of edges) {
-        adj[u].push(w);
-        adj[w].push(u);
-    }
-
+    // Initialize all vertices with no color
     let color = new Array(v).fill(-1);
-    return genratecolor(0, color, m, adj);
+
+    return generateColor(0, color, m, adj);
 }
 
-// Test
-let V = 4;
-let edges = [[0, 1], [0, 2], [0,3], [1, 3], [2, 3]];
+// Driver code
+let adj = [
+    [1, 2, 3],
+    [0, 3],
+    [0, 3],
+    [0, 1, 2]
+];
+
 let m = 3;
 
-// Check if the graph can be colored with m colors
-// such that no adjacent nodes share the same color
-console.log(graphColoring(V, edges, m) ? "true" : "false");
+console.log(graphColoring(adj, m)? "true" : "false");
 
 Outputtrue
-Using Backtracking - O(V * m^V) Time and O(V+E) SpaceAssign colors one by one to different vertices, starting from vertex 0. Before assigning a color, check for safety by considering already assigned colors to the adjacent vertices i.e check if the adjacent vertices have the same color or not. If there is any color assignment that does not violate the conditions, mark the color assignment as part of the solution. If no assignment of color is possible then backtrack and return falseIllustration:
+Backtracking - O(V * m^V) Time and O(V + E) SpaceAssign colors to vertices one by one, starting from vertex 0. Before assigning a color, check whether any adjacent vertex already has the same color.Try all available colors from 0 to m-1 for the current vertex.If a color is valid, assign it and recursively color the next vertex.If no valid color is available, backtrack by resetting the current vertex's color and try another possibility.If all vertices are colored successfully, return true; otherwise, return false.Illustration:
             C++
 
     #include <bits/stdc++.h>
@@ -290,7 +353,7 @@ using namespace std;
 
 // Function to check if it's safe to color the current vertex
 // with the given color
-bool issafe(int vertex, int col, vector<int> adj[], vector<int> &color) {
+bool issafe(int vertex, int col, vector<vector<int>> &adj, vector<int> &color) {
     for (auto it : adj[vertex]) {
         // If adjacent vertex has the same color, not safe
         if (color[it] != -1 && col == color[it])
@@ -300,8 +363,8 @@ bool issafe(int vertex, int col, vector<int> adj[], vector<int> &color) {
 }
 
 // Recursive function to try all colorings
-bool cancolor(int vertex, int m, vector<int> adj[], vector<int> &color) {
-    
+bool cancolor(int vertex, int m, vector<vector<int>> &adj, vector<int> &color) {
+
     // If all vertices are colored successfully
     if (vertex == color.size())
         return true;
@@ -309,40 +372,41 @@ bool cancolor(int vertex, int m, vector<int> adj[], vector<int> &color) {
     // Try all colors from 0 to m-1
     for (int i = 0; i < m; i++) {
         if (issafe(vertex, i, adj, color)) {
-            color[vertex] = i; 
+            color[vertex] = i;
+
             if (cancolor(vertex + 1, m, adj, color))
-            
+
                 // If the rest can be colored, return true
-                return true; 
-            color[vertex] = -1; 
+                return true;
+
+            color[vertex] = -1;
         }
     }
-    
+
     // No valid coloring found
-    return false; 
+    return false;
 }
 
-bool graphColoring(int v, vector<vector<int>> &edges, int m) {
-    vector<int> adj[v];
+bool graphColoring(vector<vector<int>> &adj, int m) {
+    int v = adj.size();
 
-    // Build adjacency list from edges
-    for (auto it : edges) {
-        adj[it[0]].push_back(it[1]);
-        adj[it[1]].push_back(it[0]); 
-    }
-
-    vector<int> color(v, -1); 
+    vector<int> color(v, -1);
     return cancolor(0, m, adj, color);
 }
 
 int main() {
-    int V = 4; 
-    vector<vector<int>> edges = {{0, 1}, {0, 2},{0,3}, {1, 3}, {2, 3}}; 
-    int m = 3; 
+    vector<vector<int>> adj = {
+        {1, 2, 3},
+        {0, 3},
+        {0, 3},
+        {0, 1, 2}
+    };
 
-    // Check if the graph can be colored with m colors 
-    // such that no adjacent nodes share the same color
-    cout << (graphColoring(V, edges, m) ? "true" : "false") << endl;
+    int m = 3;
+
+    // Check if the graph can be colored with m colors
+    // such that no adjacent vertices share the same color
+    cout << (graphColoring(adj, m) ? "true" : "false") << endl;
 
     return 0;
 }
@@ -350,88 +414,86 @@ int main() {
 
             Java
 
-    import java.util.*;
+    import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Arrays;
 
-public class Main {
+class GFG {
 
-    // Function to check if it's safe to color the current 
-    // vertex with the given color
-    static boolean issafe(int vertex, int col, List<Integer>[] adj,
-                                                 int[] color) {
-                                                     
-        for (int it : adj[vertex]) {
+    // Function to check if it's safe to color the current vertex
+    // with the given color
+    static boolean issafe(int vertex, int col, ArrayList<ArrayList<Integer>> adj, ArrayList<Integer> color) {
+        for (int it : adj.get(vertex)) {
             // If adjacent vertex has the same color, not safe
-            if (color[it] != -1 && col == color[it])
+            if (color.get(it) != -1 && col == color.get(it))
                 return false;
         }
         return true;
     }
 
     // Recursive function to try all colorings
-    static boolean cancolor(int vertex, int m, List<Integer>[] adj, 
-                                                          int[] color) {
-                                                              
+    static boolean cancolor(int vertex, int m, ArrayList<ArrayList<Integer>> adj, ArrayList<Integer> color) {
+
         // If all vertices are colored successfully
-        if (vertex == color.length)
+        if (vertex == color.size())
             return true;
 
         // Try all colors from 0 to m-1
         for (int i = 0; i < m; i++) {
             if (issafe(vertex, i, adj, color)) {
-                color[vertex] = i;
+                color.set(vertex, i);
+
                 if (cancolor(vertex + 1, m, adj, color))
-                
+
                     // If the rest can be colored, return true
                     return true;
-                color[vertex] = -1;
+
+                color.set(vertex, -1);
             }
         }
 
-        return false; // No valid coloring found
+        // No valid coloring found
+        return false;
     }
 
-    static boolean graphColoring(int v, int[][] edges, int m) {
-        List<Integer>[] adj = new ArrayList[v];
-        for (int i = 0; i < v; i++)
-            adj[i] = new ArrayList<>();
+    static boolean graphColoring(ArrayList<ArrayList<Integer>> adj, int m) {
+        int v = adj.size();
 
-        // Build adjacency list from edges
-        for (int[] it : edges) {
-            adj[it[0]].add(it[1]);
-            adj[it[1]].add(it[0]);
-        }
-
-        int[] color = new int[v];
-        Arrays.fill(color, -1);
+        ArrayList<Integer> color = new ArrayList<>(Collections.nCopies(v, -1));
         return cancolor(0, m, adj, color);
     }
 
     public static void main(String[] args) {
-        int V = 4;
-        int[][] edges = {{0, 1}, {0, 2},{0,3}, {1, 3}, {2, 3}};
+        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
+
+        adj.add(new ArrayList<>(Arrays.asList(1, 2, 3)));
+        adj.add(new ArrayList<>(Arrays.asList(0, 3)));
+        adj.add(new ArrayList<>(Arrays.asList(0, 3)));
+        adj.add(new ArrayList<>(Arrays.asList(0, 1, 2)));
+
         int m = 3;
 
-        // Check if the graph can be colored with m colors 
-        // such that no adjacent nodes share the same color
-        System.out.println(graphColoring(V, edges, m) ? "true" : "false");
+        System.out.println(graphColoring(adj, m) ? "true" : "false");
     }
 }
 
 
             Python
 
-    # Function to check if it's safe to color the current vertex 
+    # Function to check if it's safe to color the current vertex
 # with the given color
 def issafe(vertex, col, adj, color):
     for it in adj[vertex]:
         # If adjacent vertex has the same color, not safe
         if color[it] != -1 and col == color[it]:
             return False
+
     return True
+
 
 # Recursive function to try all colorings
 def cancolor(vertex, m, adj, color):
-    
+
     # If all vertices are colored successfully
     if vertex == len(color):
         return True
@@ -440,36 +502,36 @@ def cancolor(vertex, m, adj, color):
     for i in range(m):
         if issafe(vertex, i, adj, color):
             color[vertex] = i
+
             if cancolor(vertex + 1, m, adj, color):
-                
+
                 # If the rest can be colored, return true
                 return True
-            color[vertex] = -1  # Backtrack
-    
+
+            color[vertex] = -1
+
     # No valid coloring found
-    return False  
+    return False
 
-# Main function to set up the graph and call coloring logic
-def graphColoring(v, edges, m):
-    adj = [[] for _ in range(v)]
 
-    # Build adjacency list from edges
-    for u, w in edges:
-        adj[u].append(w)
-        adj[w].append(u)
+def graphColoring(adj, m):
+    v = len(adj)
 
     color = [-1] * v
     return cancolor(0, m, adj, color)
 
-# Driver code
+
 if __name__ == "__main__":
-    V = 4
-    edges = [[0, 1], [0, 2], [0,3], [1, 3], [2, 3]]
+    adj = [
+        [1, 2, 3],
+        [0, 3],
+        [0, 3],
+        [0, 1, 2]
+    ]
+
     m = 3
 
-    # Check if the graph can be colored with m colors
-    # such that no adjacent nodes share the same color
-    print("true" if graphColoring(V, edges, m) else "false")
+    print("true" if graphColoring(adj, m) else "false")
 
 
             C#
@@ -477,14 +539,12 @@ if __name__ == "__main__":
     using System;
 using System.Collections.Generic;
 
-class GfG{
-    
-    // Function to check if it's safe to color the current 
-    // vertex with the given color
-    static bool issafe(int vertex, int col, List<int>[] adj, int[] color){
-        
-        foreach (int it in adj[vertex]){
-            
+class GFG {
+
+    // Function to check if it's safe to color the current vertex
+    // with the given color
+    static bool issafe(int vertex, int col, List<List<int>> adj, List<int> color) {
+        foreach (int it in adj[vertex]) {
             // If adjacent vertex has the same color, not safe
             if (color[it] != -1 && col == color[it])
                 return false;
@@ -493,70 +553,65 @@ class GfG{
     }
 
     // Recursive function to try all colorings
-    static bool cancolor(int vertex, int m, List<int>[] adj, int[] color){
-        
+    static bool cancolor(int vertex, int m, List<List<int>> adj, List<int> color) {
+
         // If all vertices are colored successfully
-        if (vertex == color.Length)
+        if (vertex == color.Count)
             return true;
 
         // Try all colors from 0 to m-1
-        for (int i = 0; i < m; i++){
-            
-            if (issafe(vertex, i, adj, color)){
-                
+        for (int i = 0; i < m; i++) {
+            if (issafe(vertex, i, adj, color)) {
                 color[vertex] = i;
+
                 if (cancolor(vertex + 1, m, adj, color))
+
                     // If the rest can be colored, return true
                     return true;
+
                 color[vertex] = -1;
             }
         }
 
-        return false; // No valid coloring found
+        // No valid coloring found
+        return false;
     }
 
-    static bool graphColoring(int v, int[,] edges, int m){
-        
-        List<int>[] adj = new List<int>[v];
-        for (int i = 0; i < v; i++)
-            adj[i] = new List<int>();
+    static bool graphColoring(List<List<int>> adj, int m) {
+        int v = adj.Count;
 
-        // Build adjacency list from edges
-        for (int i = 0; i < edges.GetLength(0); i++){
-            
-            int u = edges[i, 0];
-            int v2 = edges[i, 1];
-            adj[u].Add(v2);
-            adj[v2].Add(u);
-        }
+        List<int> color = new List<int>();
 
-        int[] color = new int[v];
+        // Initialize all vertices with no color
         for (int i = 0; i < v; i++)
-            color[i] = -1;
+            color.Add(-1);
 
         return cancolor(0, m, adj, color);
     }
 
-    static void Main(string[] args){
-        
-        int V = 4;
-        int[,] edges = {{0, 1}, {0, 2},{0,3}, {1, 3}, {2, 3}};
+    static void Main() {
+        List<List<int>> adj = new List<List<int>> {
+            new List<int> {1, 2, 3},
+            new List<int> {0, 3},
+            new List<int> {0, 3},
+            new List<int> {0, 1, 2}
+        };
+
         int m = 3;
 
-        // Check if the graph can be colored with m colors 
-        // such that no adjacent nodes share the same color
-        Console.WriteLine(graphColoring(V, edges, m) ? "true" : "false");
+        // Check if the graph can be colored with m colors
+        // such that no adjacent vertices share the same color
+        Console.WriteLine(graphColoring(adj, m) ? "true" : "false");
     }
 }
 
 
             JavaScript
 
-    // Function to check if it's safe to color the current vertex 
+    // Function to check if it's safe to color the current vertex
 // with the given color
 function issafe(vertex, col, adj, color) {
     for (let it of adj[vertex]) {
-        
         // If adjacent vertex has the same color, not safe
         if (color[it] !== -1 && col === color[it])
             return false;
@@ -566,6 +621,7 @@ function issafe(vertex, col, adj, color) {
 
 // Recursive function to try all colorings
 function cancolor(vertex, m, adj, color) {
+
     // If all vertices are colored successfully
     if (vertex === color.length)
         return true;
@@ -574,40 +630,38 @@ function cancolor(vertex, m, adj, color) {
     for (let i = 0; i < m; i++) {
         if (issafe(vertex, i, adj, color)) {
             color[vertex] = i;
+
             if (cancolor(vertex + 1, m, adj, color))
-            
+
                 // If the rest can be colored, return true
                 return true;
+
             color[vertex] = -1;
         }
     }
-    
+
     // No valid coloring found
     return false;
 }
 
-// Main function to set up the graph and call coloring logic
-function graphColoring(v, edges, m) {
-    let adj = new Array(v).fill(0).map(() => []);
-
-    // Build adjacency list from edges
-    for (let [u, w] of edges) {
-        adj[u].push(w);
-        adj[w].push(u);
-    }
+function graphColoring(adj, m) {
+    let v = adj.length;
 
     let color = new Array(v).fill(-1);
     return cancolor(0, m, adj, color);
 }
 
 // Driver code
-const V = 4;
-const edges = [[0, 1], [0, 2], [0,3], [1, 3], [2, 3]];
-const m = 3;
+let adj = [
+    [1, 2, 3],
+    [0, 3],
+    [0, 3],
+    [0, 1, 2]
+];
 
-// Check if the graph can be colored with m colors
-// such that no adjacent nodes share the same color
-console.log(graphColoring(V, edges, m) ? "true" : "false");
+let m = 3;
+
+console.log(graphColoring(adj, m) ? "true" : "false");
 
 Outputtrue
-Time Complexity: O(V * mV). There is a total of O(mV) combinations of colors. For each attempted coloring of a vertex you call issafe(), can have up to V–1 neighbors, so issafe() is O(V)Auxiliary Space: O(V + E). The recursive Stack of the graph coloring function will require O(V) space, Adjacency list and color array will required O(V+E).
+Time Complexity: O(V * m^V). There is a total of O(m^V) combinations of colors. For each attempted coloring of a vertex you call issafe(), can have up to V-1 neighbors, so issafe() is O(V)Auxiliary Space: O(V + E). The recursive Stack of the graph coloring function will require O(V) space, Adjacency list and color array will required O(V+E).
