@@ -1,56 +1,88 @@
 # Basic Input / Output in C++ - GeeksforGeeks
 
-In C++, data is read and written using streams, which are sequences of bytes.Input stream: Data flows from a device (like the keyboard) to the computer’s memory.Output stream: Data flows from memory to an output device (like the screen).These streams are defined in the <iostream> header file.The most common stream objects are - "cin": for taking input and "cout": for displaying output. Standard Output Stream - coutcout is an instance of the ostream class used to display output on the screen.Data is sent to cout using the insertion operator <<.
+Input and output streams are used to read and write data through devices such as keyboards, screens, and files. The <iostream> header provides standard stream objects for performing these operations.cin reads input, while cout displays output.cerr and clog are used to display error and logging messages.The >> and << operators are used for formatted input and output.Example: Program to demonstrate input and output in C++:
             C++
 
     #include <iostream>
 using namespace std;
 
-int main()
-{
-    cout << "GeeksforGeeks";
-    return 0;
-}
-
-OutputGeeksforGeeksStandard Input Stream - cincin is an instance of the istream class used to read input from the keyboard.The extraction operator >> is used with cin to get data from the input stream and store it in a variable.
-            C++
-
-    #include <iostream>
-using namespace std;
-
-int main()
-{
+int main(){
     int age;
-    // Taking input from user and store it in variable
+
+    // Read input from user
     cin >> age;
+
+    // Display output
+    cout << "Age: " << age;
+
+    return 0;
+}
+
+Output:18Age: 18Explanation: The cin object reads the value entered by the user, while cout displays the stored value.Types of Standard StreamsC++ provides four commonly used standard stream objects through the <iostream> header.1. Standard Output Stream – coutThe cout object is an instance of std::ostream used to display standard output, usually on the screen. It uses the insertion operator (<<) to write data.Syntax:cout << value;
+            C++
+
+    #include <iostream>
+using namespace std;
+
+int main(){
     
-    // Output the entered age
-    cout << "Age entered: " << age;
+    // Display a message
+    cout << "GeeksforGeeks";
+
     return 0;
 }
 
-Output18 (Enter by user)Age entered: 18Un-buffered Standard Error Stream - cerrcerr is the standard error stream used to display error messages. It is an instance of the ostream class.It is an unbuffered output stream used to display error or warning messages immediately, ensuring they appear instantly without any buffering delays like coutNote: cerr is unbuffered, so its output appears immediately, while cout is buffered and may be delayed. Both can be redirected to files unbuffered does not prevent file output.
+OutputGeeksforGeeks2. Standard Input Stream – cinThe cin object is an instance of std::istream used to read standard input, usually from the keyboard. It uses the extraction operator (>>) to read formatted data.Syntax:cin >> variable;
             C++
 
     #include <iostream>
 using namespace std;
 
-int main()
-{
-    cerr << "An error occurred";
+int main(){
+    int num;
+
+    // Read an integer
+    cout << "Enter a number: ";
+    cin >> num;
+
+    cout << "Number: " << num;
+
     return 0;
 }
 
-ErrorAn error occurredBuffered Standard Error Stream - clogclog is the standard logging stream used to display error or log messages. It is an instance of the ostream class, like cerr.Messages are first stored in a buffer and displayed only when the buffer is full or explicitly flushed using flush() (Buffered output)Useful for logging messages that don’t need to appear immediately on the screen.Unlike cerr, output from clog may be delayed due to buffering.
+Output:Enter a number: 25Number: 25Explanation: The cin object reads the entered integer and stores it in num, which is then displayed using cout.3. Standard Error Stream – cerrThe cerr object is an instance of std::ostream used to display error messages. The stream has the unitbuf setting enabled by default, which causes it to flush after each output operation.Syntax:cerr << error_message;
             C++
 
     #include <iostream>
 using namespace std;
 
-int main()
-{
-    clog << "An error occurred";
+int main(){
+    
+    int divisor = 0;
+
+    // Display an error message
+    if (divisor == 0){
+        cerr << "Error: Division by zero";
+        return 1;
+    }
+
     return 0;
 }
 
-ErrorAn error occurredRelated ArticlesDifference between cerr and clog
+Output:Error: Division by zeroExplanation: The cerr object writes the error message to the standard error stream instead of standard output.4. Standard Logging Stream – clogThe clog object is an instance of std::ostream used for logging messages. Unlike cerr, it does not have automatic flushing after every output operation enabled by default.Syntax:clog << log_message;
+            C++
+
+    #include <iostream>
+using namespace std;
+
+int main(){
+    
+    // Display a log message
+    clog << "Log: Program started" << endl;
+
+    cout << "Program running";
+
+    return 0;
+}
+
+Output:Log: Program startedProgram runningRelated Articles: Difference between cerr and clog

@@ -1,42 +1,36 @@
 # Java Constructors - GeeksforGeeks
 
-A constructor in Java is a special member that is called when an object is created. It initializes the new object’s state. It is used to set default or user-defined values for the object's attributes.A constructor does not have a return type, not even void. A constructor is called automatically when an object is created using new. Constructors can have parameters and can be overloaded. 
+A constructor is a special class member used to initialize an object when it is created. It has the same name as the class in which it is declared.Constructors do not have a return type, not even void.Constructors are invoked automatically during object creation using the new keyword.A class can have multiple constructors with different parameter lists.
             Java
 
-    class Student {
+    class Student{
     String name;
 
     // Constructor
-    Student(String name) {
+    Student(String name){
         this.name = name;
     }
+    public static void main(String[] args){
 
-    void display() {
-        System.out.println("Name: " + name);
-    }
-
-    public static void main(String[] args) {
+        // Create an object
         Student s1 = new Student("Vishnu");
-        s1.display();
+        System.out.println("Name: " + s1.name);
     }
 }
 
 OutputName: Vishnu
-Explanation: The Student class has a constructor that accepts a String parameter. When new Student("Vishnu") is executed, the constructor is called automatically and assigns "Vishnu" to the name variable. The display() method then prints the initialized value.Types of Constructors in Java There are four types of constructors in JavaConstructor1. Default ConstructorA default constructor has no parameters. It’s used to assign default values to an object. If no constructor is explicitly defined, Java provides a default constructor.
+Explanation: The constructor initializes the instance variable name with the value passed during object creation. The this keyword refers to the current object.Syntax of a ConstructoraccessModifier ClassName(parameters) {    // Constructor body}The access modifier and parameters are optional.Types of ConstructorsConstructors can be categorized based on their parameters, initialization behavior and access modifiers. These categories are not mutually exclusive.Classification of Constructors in Java1. Default ConstructorA default constructor is a no-argument constructor automatically provided by the compiler when a class does not explicitly declare any constructor.
             Java
 
-    class Student {
-
+    class Student{
     String name;
     int age;
 }
+public class Geeks{
+    public static void main(String[] args){
 
-public class Main {
-
-    public static void main(String[] args) {
-
+        // Invoke the default constructor
         Student s = new Student();
-
         System.out.println(s.name);
         System.out.println(s.age);
     }
@@ -44,169 +38,69 @@ public class Main {
 
 Outputnull
 0
-Explanation: No constructor is declared in the Student class. Therefore, the compiler provides a default no-argument constructor. When new Student() is executed, that constructor is called. The instance variables receive their default values, such as null for String and 0 for int. Note: If you declare any constructor yourself, the compiler does not automatically provide the default constructor.2. Parameterized Constructor A constructor that has parameters is known as parameterized constructor. If we want to initialize fields of the class with our own values, then use a parameterized constructor. 
+Explanation: The compiler provides a default constructor for the Student class. Its instance variables receive their default values.Note: A default constructor is compiler-generated, whereas a no-argument constructor can also be explicitly defined by a programmer. 2. Parameterized ConstructorA parameterized constructor accepts one or more parameters to initialize an object with specific values.
+            Java
+
+    class Geeks{
+    String name;
+    int id;
+
+    // Parameterized constructor
+    Geeks(String name, int id){
+        this.name = name;
+        this.id = id;
+    }
+    public static void main(String[] args){
+        Geeks obj = new Geeks("Sweta", 68);
+        System.out.println("Name: " + obj.name);
+        System.out.println("ID: " + obj.id);
+    }
+}
+
+OutputName: Sweta
+ID: 68
+Explanation: The constructor receives two arguments and initializes the corresponding instance variables.3. Copy ConstructorA copy constructor creates a new object by copying data from an existing object of the same class. Java does not automatically provide a copy constructor.
+            Java
+
+    class Geeks{
+    String name;
+    Geeks(String name){
+        this.name = name;
+    }
+
+    // Copy constructor
+    Geeks(Geeks obj){
+        this.name = obj.name;
+    }
+    public static void main(String[] args){
+        Geeks obj1 = new Geeks("Sweta");
+        Geeks obj2 = new Geeks(obj1);
+        System.out.println(obj1.name);
+        System.out.println(obj2.name);
+    }
+}
+
+OutputSweta
+Sweta
+Explanation: The copy constructor initializes obj2 using the data from obj1. Both references point to separate objects.To learn more, refer to Copy Constructor in Java.4. Private ConstructorA private constructor restricts access to object creation outside the declaring class. It is commonly used in utility classes and the Singleton design pattern.
             Java
 
     class Geeks{
 
-    // data members of the class
-    String name;
-    int id;
-
-    // Parameterized Constructor
-    Geeks(String name, int id)
-    {
-        this.name = name;
-        this.id = id;
-    }
-
-    // Method to display object data
-    void display(){
-        
-        System.out.println("GeekName: " + name
-                           + " and GeekId: " + id);
-    }
-
-    // main() method — placed inside the same class for
-    // universal compatibility
-    public static void main(String[] args){
-        
-        // This will invoke the parameterized constructor
-        Geeks geek1 = new Geeks("Sweta", 68);
-        geek1.display();
-    }
-}
-
-OutputGeekName: Sweta and GeekId: 68
-Explanation: The Geeks constructor accepts name and id as parameters. When new Geeks("Sweta", 68) is executed, these values are passed to the constructor. The this keyword refers to the current object, so this.name and this.id initialize the object's instance variables.3. Copy Constructor in JavaUnlike other constructors copy constructor is passed with another object which copies the data available from the passed object to the newly created object.  
-            Java
-
-    import java.io.*;
-
-class Geeks{
-    
-    // data members of the class
-    String name;
-    int id;
-
-    // Parameterized Constructor
-    Geeks(String name, int id)
-    {
-        this.name = name;
-        this.id = id;
-    }
-
-    // Copy Constructor
-    Geeks(Geeks obj2)
-    {
-        this.name = obj2.name;
-        this.id = obj2.id;
-    }
-}
-
-class GFG {
-    public static void main(String[] args)
-    {
-        // This would invoke the parameterized constructor
-        System.out.println("First Object");
-        Geeks geek1 = new Geeks("Sweta", 68);
-        System.out.println("GeekName: " + geek1.name
-                           + " and GeekId: " + geek1.id);
-
-        System.out.println();
-
-        // This would invoke the copy constructor
-        Geeks geek2 = new Geeks(geek1);
-        System.out.println(
-            "Copy Constructor used Second Object");
-        System.out.println("GeekName: " + geek2.name
-                           + " and GeekId: " + geek2.id);
-    }
-}
-
-OutputFirst Object
-GeekName: Sweta and GeekId: 68
-
-Copy Constructor used Second Object
-GeekName: Sweta and GeekId: 68
-Explanation: This depicts a copy constructor, where the second Geeks object (geek2) is created by passing the first object (geek1) to the constructor. The copy constructor copies name and id from geek1 to geek2, resulting in two objects with the same data.Note: Java does not provide a built-in copy constructor like C++. We can create our own by writing a constructor that takes an object of the same class as a parameter and copies its fields.4. Private ConstructorA private constructor cannot be accessed from outside the class. It is commonly used in:Singleton Pattern: To ensure only one instance of a class is created.Utility/Helper Classes: To prevent instantiation of a class containing only static methods.
-            Java
-
-    class GFG {
-
     // Private constructor
-    private GFG(){
-        
-        System.out.println("Private constructor called");
+    private Geeks(){
     }
-
-    // Static method
-    public static void displayMessage(){
-        
-        System.out.println("Hello from GFG class!");
+    static void display(){
+        System.out.println("Hello, Geeks!");
     }
 }
-
 class Main{
-    
     public static void main(String[] args){
-        
-        // GFG u = new GFG(); // Error: constructor is
-        // private
-       GFG.displayMessage();
+
+        // Access static method without creating an object
+        Geeks.display();
     }
 }
 
-OutputHello from GFG class!
-Explanation: The GFG constructor is declared private, so an object of GFG cannot be created in main(). The class is accessed only through the static method displayMessage(), which is called directly using the class name.Constructor OverloadingThis is a key concept in OOP related to constructors. Constructor overloading allows a class to have multiple constructors with different parameter lists. It provides different ways to initialize objects based on the values available at the time of object creation. Constructor overloading is resolved at compile time. It allows objects of the same class to be initialized in different ways. It helps avoid writing separate initialization methods for different sets of values.
-            Java
-
-    import java.io.*;
-
-class Geeks{
-    
-    // constructor with one argument
-    Geeks(String name){
-        
-        System.out.println("Constructor with one "
-                           + "argument - String: " + name);
-    }
-
-    // constructor with two arguments
-    Geeks(String name, int age){
-
-        System.out.println(
-            "Constructor with two arguments: "
-            + " String and Integer: " + name + " " + age);
-    }
-
-    // Constructor with one argument but with different
-    // type than previous
-    Geeks(long id)
-    {
-        System.out.println(
-            "Constructor with one argument: "
-            + "Long: " + id);
-    }
-}
-
-class GFG {
-    public static void main(String[] args){
-        
-        // Creating the objects of the class named 'Geek'
-        // by passing different arguments
-        Geeks geek2 = new Geeks("Sweta");
-
-        // Invoke the constructor with two arguments
-        Geeks geek3 = new Geeks("Amiya", 28);
-
-        // Invoke the constructor with one argument of
-        // type 'Long'.
-        Geeks geek4 = new Geeks(325614567);
-    }
-}
-
-OutputConstructor with one argument - String: Sweta
-Constructor with two arguments:  String and Integer: Amiya 28
-Constructor with one argument: Long: 325614567
-Explanation: Demonstrates constructor overloading by defining multiple Geeks constructors with different parameter lists. Based on the arguments passed while creating objects (geek2, geek3, geek4), the corresponding constructor is invoked at compile time.Related ArticlesConstructors vs MethodsConstructor Chaining
+OutputHello, Geeks!
+Explanation: The Main class cannot directly invoke the private constructor of the Geeks class. However, it can access the static display() method.Note: A private constructor alone does not guarantee a single instance. Additional instance management is required to implement the Singleton Design Pattern.Related Articles:Constructors vs MethodsConstructor Chaining in JavaConstructor Overloading in Java.

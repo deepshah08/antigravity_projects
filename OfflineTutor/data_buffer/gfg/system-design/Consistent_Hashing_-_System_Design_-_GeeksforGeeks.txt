@@ -1,74 +1,132 @@
 # Consistent Hashing - System Design - GeeksforGeeks
 
-Consistent hashing is a technique used in distributed systems to distribute data or requests across multiple servers while minimizing key reassignment when servers are added or removed. Unlike traditional modulo-based hashing, it uses a logical hash ring to make scaling and changes in server membership more manageable.Minimal Key Remapping: Only keys in affected hash ranges are reassigned when servers join or leave.Scalable Distribution: Supports adding or removing servers without remapping the entire keyspace.Improved Load Distribution: Uses virtual nodes to distribute keys more evenly across physical servers.Example: In a distributed cache, adding a new server using traditional hashing may change the server assignments of many cached keys. Consistent hashing reduces this disruption by moving only the keys that fall into the new server's assigned range.Issues with Traditional HashingTraditional hash-based distribution often assigns keys to servers using a modulo operation:serverIndex = hash(key) % numberOfServersThis works when the number of servers remains fixed. However, adding or removing servers changes the modulo value, potentially causing many keys to be reassigned.Large-Scale Remapping: Changes in server count can cause many keys to map to different servers.Data Movement: Remapped keys may require redistribution, increasing network and storage overhead.Scaling Disruption: Adding or removing servers can increase operational complexity.Cache Misses: In distributed caches, key reassignment may temporarily reduce cache hit rates.Consistent hashing addresses these issues by limiting reassignment to specific portions of the hash ring.How Consistent Hashing WorksConsistent hashing uses a circular hash space, known as a hash ring, where both servers and data keys are mapped using a deterministic hash function.Create the Hash Ring: Define a circular range of hash values representing the available hash space.Place Servers: Hash each server identifier to determine its position on the ring.Map Keys: Hash each data key into the same hash space.Assign Keys: Move clockwise from a key's position and select the first server encountered.Handle Node Changes: When a server is added or removed, only the affected key ranges are reassigned.Mapping in the HashingAdding and Removing ServersOne of the main benefits of consistent hashing is its ability to handle changes in cluster membership without redistributing the entire keyspace.1. Adding a ServerWhen a new server is added, its hash position is placed on the ring.The new server takes responsibility for keys in the range between its predecessor and itself.Only the affected keys are reassigned from the next server clockwise.Keys in other ranges retain their existing assignments.2. Removing a ServerWhen a server fails or is removed, the ring is updated to exclude its position.The removed server's keys are assigned to the next available server clockwise.Other server assignments remain unchanged.Data availability depends on replication, backups, or recovery mechanisms.Virtual NodesA basic consistent-hashing ring can distribute keys unevenly when each physical server occupies only one position. To improve distribution, a physical server can be represented by multiple positions called virtual nodes (vnodes).Improves key distribution across physical servers.Reduces the effect of uneven node placement.Makes node addition and removal smoother.Can assign different numbers of virtual nodes to servers with different capacities.Implementation of Consistent Hashing algorithm
+Consistent hashing is a technique used in distributed systems to distribute data or requests across multiple servers while minimizing key reassignment when servers are added or removed. It uses a logical hash ring to manage server membership changes efficiently.It assigns keys to servers based on their positions in a circular hash space.Virtual nodes help distribute keys more evenly across physical servers.For example, in a distributed cache, adding a new server using traditional hashing may change the assignments of many cached keys. Consistent hashing reduces this disruption by reassigning only the keys in the affected ranges.Issues with Traditional HashingTraditional hash-based distribution commonly uses the modulo operation to assign keys to servers.serverIndex = hash(key) % numberOfServersThis works when the number of servers remains fixed. However, changing the server count can cause many existing keys to map to different servers.Large-Scale Remapping: Adding or removing servers can change the assignments of many keys.Increased Data Movement: Reassigned keys may require data migration between servers.Cache Misses: Existing cached data may become unavailable at the newly assigned locations, reducing cache hit rates.Consistent hashing reduces these problems by limiting reassignment to affected portions of the hash space.How Consistent Hashing WorksConsistent hashing organizes servers and data keys in a circular hash space called a hash ring. A deterministic hash function maps both server identifiers and data keys to positions on this ring.The process involves the following steps:Create the Hash Ring: Define a circular range of possible hash values.Place Servers: Hash each server identifier to determine its position on the ring.Map Keys: Apply the same hash function to each data key.Assign Keys: Move clockwise from a key's position and assign it to the first server encountered.Handle Server Changes: Update the ring when servers join or leave, reassigning only the affected key ranges. Adding and Removing ServersConsistent hashing handles changes in server membership by transferring responsibility for specific key ranges.Adding a ServerWhen a new server joins, it is placed at its hashed position on the ring.The new server takes responsibility for keys between its predecessor and its own position.These keys were previously assigned to the next server clockwise.Keys outside the affected range retain their assignments.Removing a ServerWhen a server is removed, its assigned keys move to the next available server clockwise.The removed server's hash position is deleted from the ring.Its assigned key range is transferred to its clockwise successor.Other key ranges remain unchanged.For configurations using virtual nodes, each virtual-node position is handled separately. Consistent hashing determines key ownership but does not itself guarantee data recovery when a server fails. Virtual Nodes in Consistent HashingA basic consistent-hashing ring may distribute keys unevenly because each physical server occupies only one position. Virtual nodes (vnodes) address this problem by representing each physical server at multiple positions on the ring.For example, a physical server named Node_A can have three virtual nodes: Node_A_0, Node_A_1, and Node_A_2.Multiple positions help distribute key ranges more evenly.Different numbers of virtual nodes can support servers with different capacities.Server additions and removals affect multiple smaller ranges instead of one large range.Virtual nodes improve statistical distribution, but balanced request traffic is not guaranteed because some keys may be accessed more frequently than others.Implementation of Consistent Hashing AlgorithmConsistent hashing can be implemented in C++, Java, and Python using a deterministic hash function, virtual nodes, and a sorted data structure to manage the hash ring.C++ uses std::map and uint64_t to store and organize hash positions.Java uses TreeMap and long to manage the hash ring.Python uses a sorted list and the bisect module to locate the responsible server.All three implementations follow the same principle: each key is assigned to the first server encountered while moving clockwise around the hash ring. Collision handling prevents virtual nodes from overwriting one another.
             C++
 
-    #include <bits/stdc++.h>
-
+    #include <cstdint>
+#include <iostream>
+#include <map>
+#include <set>
+#include <stdexcept>
+#include <string>
+#include <utility>
 using namespace std;
 
-class ConsistentHashRing {
-private:
-    map<int, string> ring;
-    set<int> sorted_keys;
-    int replicas;
+class ConsistentHashRing
+{
+  private:
+    using RingPosition = pair<uint64_t, string>;
 
-    int get_hash(const string& value) {
-        hash<string> hash_function;
-        return hash_function(value);
+    map<RingPosition, string> ring;
+    set<string> servers;
+    int virtualNodes;
+
+    // Generate a stable 64-bit FNV-1a hash
+    static uint64_t getHash(const string &value)
+    {
+        uint64_t result = 14695981039346656037ULL;
+
+        for (unsigned char ch : value)
+        {
+            result ^= ch;
+            result *= 1099511628211ULL;
+        }
+
+        return result;
     }
 
-public:
-    ConsistentHashRing(int replicas = 3) : replicas(replicas) {}
+    // Generate a unique identifier for each virtual node
+    static string replicaId(const string &server, int index)
+    {
+        return to_string(server.size()) + ":" + server + ":" + to_string(index);
+    }
 
-      // Function to add Node in the ring
-    void add_node(const string& node) {
-        for (int i = 0; i < replicas; ++i) {
-            int replica_key = get_hash(node + "_" + to_string(i));
-            ring[replica_key] = node;
-            sorted_keys.insert(replica_key);
+  public:
+    explicit ConsistentHashRing(int count = 3) : virtualNodes(count)
+    {
+        if (count <= 0)
+        {
+            throw invalid_argument("Virtual node count must be positive");
         }
     }
 
-      // Function to remove Node from the ring
-    void remove_node(const string& node) {
-        for (int i = 0; i < replicas; ++i) {
-            int replica_key = get_hash(node + "_" + to_string(i));
-            ring.erase(replica_key);
-            sorted_keys.erase(replica_key);
+    // Add a server and its virtual nodes
+    void addServer(const string &server)
+    {
+        if (!servers.insert(server).second)
+            return;
+
+        for (int i = 0; i < virtualNodes; ++i)
+        {
+            string id = replicaId(server, i);
+
+            // Composite key preserves hash collisions
+            ring.emplace(RingPosition{getHash(id), id}, server);
         }
     }
 
-    string get_node(const string& key) {
-        if (ring.empty()) {
+    // Remove a server and its virtual nodes
+    void removeServer(const string &server)
+    {
+        if (servers.erase(server) == 0)
+            return;
+
+        for (int i = 0; i < virtualNodes; ++i)
+        {
+            string id = replicaId(server, i);
+
+            ring.erase(RingPosition{getHash(id), id});
+        }
+    }
+
+    // Find the server responsible for a key
+    string getServer(const string &key) const
+    {
+        if (ring.empty())
             return "";
-        }
 
-        int hash_value = get_hash(key);
-        auto it = sorted_keys.lower_bound(hash_value);
+        auto it = ring.lower_bound(RingPosition{getHash(key), ""});
 
-        if (it == sorted_keys.end()) {
-            // Wrap around to the beginning of the ring
-            it = sorted_keys.begin();
-        }
+        // Wrap around to the beginning of the ring
+        if (it == ring.end())
+            it = ring.begin();
 
-        return ring[*it];
+        return it->second;
     }
 };
 
-int main() {
-    ConsistentHashRing hash_ring;
+int main()
+{
+    ConsistentHashRing hashRing(3);
 
-    // Add nodes to the ring
-    hash_ring.add_node("Node_A");
-    hash_ring.add_node("Node_B");
-    hash_ring.add_node("Node_C");
+    // Add three servers
+    hashRing.addServer("Node_A");
+    hashRing.addServer("Node_B");
+    hashRing.addServer("Node_C");
 
-    // Get the node for a key
-    string key = "first_key";
-    string node = hash_ring.get_node(key);
+    const string key1 = "key_0";
+    const string key2 = "key_600";
 
-    cout << "The key '" << key << "' is mapped to node: " << node << endl;
+    // Display assignments for both keys
+    auto printAssignments = [&]() {
+        cout << key1 << " -> " << hashRing.getServer(key1) << '\n';
+        cout << key2 << " -> " << hashRing.getServer(key2) << '\n';
+    };
+
+    cout << "Initial ring:\n";
+    printAssignments();
+
+    // Add a new server
+    hashRing.addServer("Node_D");
+
+    cout << "After adding Node_D:\n";
+    printAssignments();
+
+    // Remove an existing server
+    hashRing.removeServer("Node_B");
+
+    cout << "After removing Node_B:\n";
+    printAssignments();
 
     return 0;
 }
@@ -76,125 +134,238 @@ int main() {
 
             Java
 
-    import java.util.*;
-import java.util.stream.*;
+    import java.nio.charset.StandardCharsets;
+import java.util.*;
 
-class ConsistentHashRing {
-    private Map<Integer, String> ring = new HashMap<>();
-    private TreeSet<Integer> sortedKeys = new TreeSet<>();
-    private int replicas;
+class GFG {
 
-    private int getHash(String value) {
-        return value.hashCode();
-    }
+    private static class RingPosition
+        implements Comparable<RingPosition> {
 
-    public ConsistentHashRing(int replicas) {
-        this.replicas = replicas;
-    }
+        final long hash;
+        final String id;
 
-    public void addNode(String node) {
-        for (int i = 0; i < replicas; ++i) {
-            int replicaKey = getHash(node + "_" + i);
-            ring.put(replicaKey, node);
-            sortedKeys.add(replicaKey);
+        RingPosition(long hash, String id)
+        {
+            this.hash = hash;
+            this.id = id;
+        }
+
+        @Override public int compareTo(RingPosition other)
+        {
+            int comparison = Long.compareUnsigned(
+                this.hash, other.hash);
+
+            return comparison != 0
+                ? comparison
+                : this.id.compareTo(other.id);
         }
     }
 
-    public void removeNode(String node) {
-        for (int i = 0; i < replicas; ++i) {
-            int replicaKey = getHash(node + "_" + i);
-            ring.remove(replicaKey);
-            sortedKeys.remove(replicaKey);
+    private final TreeMap<RingPosition, String> ring
+        = new TreeMap<>();
+
+    private final Set<String> servers = new HashSet<>();
+    private final int virtualNodes;
+
+    // Generate deterministic 64-bit FNV-1a hash
+    private static long getHash(String value)
+    {
+        long result = 0xcbf29ce484222325L;
+
+        for (byte b :
+             value.getBytes(StandardCharsets.UTF_8)) {
+            result ^= (b & 0xffL);
+            result *= 0x100000001b3L;
+        }
+
+        return result;
+    }
+
+    // Generate a unique virtual node identifier
+    private static String replicaId(String server,
+                                    int index)
+    {
+        return server.getBytes(StandardCharsets.UTF_8)
+                   .length
+            + ":" + server + ":" + index;
+    }
+
+    // Constructor
+    public GFG(int count)
+    {
+        if (count <= 0) {
+            throw new IllegalArgumentException(
+                "Virtual node count must be positive");
+        }
+
+        this.virtualNodes = count;
+    }
+
+    // Add a server and its virtual nodes
+    public void addServer(String server)
+    {
+        if (!servers.add(server))
+            return;
+
+        for (int i = 0; i < virtualNodes; i++) {
+            String id = replicaId(server, i);
+
+            ring.put(new RingPosition(getHash(id), id),
+                     server);
         }
     }
 
-    public String getNode(String key) {
-        if (ring.isEmpty()) {
+    // Remove a server and its virtual nodes
+    public void removeServer(String server)
+    {
+        if (!servers.remove(server))
+            return;
+
+        for (int i = 0; i < virtualNodes; i++) {
+            String id = replicaId(server, i);
+
+            ring.remove(new RingPosition(getHash(id), id));
+        }
+    }
+
+    // Find the server responsible for a key
+    public String getServer(String key)
+    {
+        if (ring.isEmpty())
             return "";
-        }
 
-        int hashValue = getHash(key);
-        Integer it = sortedKeys.ceiling(hashValue);
+        RingPosition position
+            = new RingPosition(getHash(key), "");
 
-        if (it == null) {
-            it = sortedKeys.first();
-        }
+        Map.Entry<RingPosition, String> entry
+            = ring.ceilingEntry(position);
 
-        return ring.get(it);
+        return entry != null ? entry.getValue()
+                             : ring.firstEntry().getValue();
     }
-}
 
-public class Main {
-    public static void main(String[] args) {
-        ConsistentHashRing hashRing = new ConsistentHashRing(3);
+    public static void main(String[] args)
+    {
+        GFG hashRing = new GFG(3);
 
-        hashRing.addNode("Node_A");
-        hashRing.addNode("Node_B");
-        hashRing.addNode("Node_C");
+        // Add three servers
+        hashRing.addServer("Node_A");
+        hashRing.addServer("Node_B");
+        hashRing.addServer("Node_C");
 
-        String key = "first_key";
-        String node = hashRing.getNode(key);
+        String key1 = "key_0";
+        String key2 = "key_600";
 
-        System.out.println("The key '" + key + "' is mapped to node: " + node);
+        // Display key assignments
+        Runnable printAssignments = () ->
+        {
+            System.out.println(key1 + " -> "
+                               + hashRing.getServer(key1));
+            System.out.println(key2 + " -> "
+                               + hashRing.getServer(key2));
+        };
+
+        System.out.println("Initial ring:");
+        printAssignments.run();
+
+        // Add a new server
+        hashRing.addServer("Node_D");
+
+        System.out.println("After adding Node_D:");
+        printAssignments.run();
+
+        // Remove an existing server
+        hashRing.removeServer("Node_B");
+
+        System.out.println("After removing Node_B:");
+        printAssignments.run();
     }
 }
 
 
             Python
 
-    from hashlib import md5
-from bisect import bisect, insort
+    import bisect
+
 
 class ConsistentHashRing:
-    def __init__(self, replicas):
-        self.ring = {}
-        self.sorted_keys = []
-        self.replicas = replicas
+    def __init__(self, count=3):
+        if count <= 0:
+            raise ValueError('Virtual node count must be positive')
+        self.virtual_nodes = count
+        self.ring = []
+        self.servers = set()
+        self.node_map = {}
 
-    def get_hash(self, value):
-        return int(md5(value.encode()).hexdigest(), 16)
+    @staticmethod
+    def get_hash(value):
+        result = 14695981039346656037
+        for ch in value:
+            result ^= ord(ch)
+            result *= 1099511628211
+        return result
 
-    def add_node(self, node):
-        for i in range(self.replicas):
-            replica_key = self.get_hash(node + "_" + str(i))
-            self.ring[replica_key] = node
+    @staticmethod
+    def replica_id(server, index):
+        return f'{len(server)}:{server}:{index}'
 
-            # Insert replica key while keeping the list sorted
-            insort(self.sorted_keys, replica_key)
+    def add_server(self, server):
+        if server in self.servers:
+            return
+        self.servers.add(server)
+        for i in range(self.virtual_nodes):
+            id = self.replica_id(server, i)
+            hash_value = self.get_hash(id)
+            bisect.insort(self.ring, (hash_value, id))
+            self.node_map[id] = server
 
-    def remove_node(self, node):
-        for i in range(self.replicas):
-            replica_key = self.get_hash(node + "_" + str(i))
+    def remove_server(self, server):
+        if server not in self.servers:
+            return
+        self.servers.remove(server)
+        for i in range(self.virtual_nodes):
+            id = self.replica_id(server, i)
+            if id in self.node_map:
+                hash_value = self.get_hash(id)
+                self.ring.remove((hash_value, id))
+                del self.node_map[id]
 
-            if replica_key in self.ring:
-                del self.ring[replica_key]
-                self.sorted_keys.remove(replica_key)
-
-    def get_node(self, key):
+    def get_server(self, key):
         if not self.ring:
-            return ""
-
+            return ''
         hash_value = self.get_hash(key)
-
-        # Find the first server clockwise from the key
-        idx = bisect(self.sorted_keys, hash_value)
-
-        # Wrap around to the beginning of the ring
-        idx = idx % len(self.sorted_keys)
-
-        return self.ring[self.sorted_keys[idx]]
+        idx = bisect.bisect(self.ring, (hash_value, ''))-1
+        return self.node_map[self.ring[idx][1]]
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     hash_ring = ConsistentHashRing(3)
+    hash_ring.add_server('Node_A')
+    hash_ring.add_server('Node_B')
+    hash_ring.add_server('Node_C')
+    key1 = 'key_0'
+    key2 = 'key_600'
+    def print_assignments():
+        print(f'{key1} -> {hash_ring.get_server(key1)}')
+        print(f'{key2} -> {hash_ring.get_server(key2)}')
 
-    hash_ring.add_node("Node_A")
-    hash_ring.add_node("Node_B")
-    hash_ring.add_node("Node_C")
+    print('Initial ring:')
+    print_assignments()
+    hash_ring.add_server('Node_D')
+    print('After adding Node_D:')
+    print_assignments()
+    hash_ring.remove_server('Node_B')
+    print('After removing Node_B:')
+    print_assignments()
 
-    key = "first_key"
-    node = hash_ring.get_node(key)
-
-    print(f"The key '{key}' is mapped to node: {node}")
-
-OutputThe key 'first_key' is mapped to node: Node_CNote: This example uses a simple hash function and a binary search to find the position on the ring.Uses of Consistent HashingConsistent hashing is useful in distributed systems where data or requests must be distributed across changing sets of servers.Distributed Caching: Maps cache keys to cache nodes while reducing remapping during cluster changes.Database Sharding: Can distribute records or partitions across multiple database nodes.Request Routing: Assigns requests or identifiers to backend servers using stable hash-based routing.Distributed Storage: Helps determine ownership of data partitions across storage nodes.Cluster Scaling: Supports server additions and removals with limited key reassignment.Advantages of Consistent HashingConsistent hashing offers several benefits for managing distributed workloads.Minimal Key Remapping: Only the affected key ranges are reassigned when nodes are added or removed.Scalability: Supports incremental changes to cluster capacity without redistributing the entire keyspace.Improved Load Distribution: Virtual nodes can reduce uneven key distribution across physical servers.Reduced Data Movement: Limits the amount of data that may need relocation during cluster changes.Operational Flexibility: Makes cluster membership changes easier to manage compared with simple modulo-based partitioning.Limitations of Consistent HashingDespite its advantages, consistent hashing has several limitations.Uneven Distribution: Poor hash functions or too few virtual nodes can cause unbalanced key assignments and hotspots.Implementation Complexity: Maintaining the ring, virtual nodes, and cluster membership requires additional logic.Rebalancing Overhead: Adding or removing nodes still requires data movement or cache repopulation.No Built-In Fault Tolerance: Consistent hashing does not automatically provide replication, failover, or data recovery.Key Distribution Limitations: Evenly distributing keys does not guarantee balanced server workloads because some keys may receive significantly more requests than others.
+OutputInitial ring:
+key_0 -> Node_B
+key_600 -> Node_B
+After adding Node_D:
+key_0 -> Node_B
+key_600 -> Node_D
+After removing Node_B:
+key_0 -> Node_C
+key_600 -> Node_D
+Explanation:Initially, both keys are assigned to Node_B based on their positions in the hash ring.After adding Node_D, only key_600 moves to Node_D. The assignment of key_0 remains unchanged.When Node_B is removed, key_0 moves to Node_C, while key_600 remains assigned to Node_D.The program uses an ordered map to locate the next clockwise virtual node and handles collisions by ordering virtual nodes with both their hash values and identifiers.A composite key containing the hash value and virtual-node identifier prevents hash collisions from overwriting existing nodes.Colliding virtual nodes are ordered by their identifiers, but adding one may change ownership of keys at the same hash position.All participating clients must use consistent hash functions, collision-handling rules, and ring configurations.Uses of Consistent HashingConsistent hashing is commonly used in distributed systems where server membership changes over time.Distributed Caching: Assigns cache keys to servers while limiting reassignment during scaling.Database Sharding: Distributes data partitions across database nodes.Request Routing: Maps requests or identifiers to backend servers using consistent assignments.Distributed Storage: Determines ownership of stored objects or partitions.Cluster Management: Supports changes in server membership without rebuilding all key assignments.Advantages of Consistent HashingReduces data movement and cache repopulation when servers are added or removed.Allows servers to join or leave without recalculating every key assignment.Uses virtual nodes to distribute key ranges more evenly across servers.Limitations of Consistent HashingDespite its benefits, consistent hashing has some limitations.Uniform key distribution does not guarantee equal server load because some keys may receive more requests than others.Managing virtual nodes, ring membership, and consistent configurations increases implementation complexity.Adding or removing servers may still require data migration or cache repopulation.Consistent hashing does not provide built-in replication, failover, or data recovery.Poor hash distribution or too few virtual nodes can cause uneven key assignments and hotspots.

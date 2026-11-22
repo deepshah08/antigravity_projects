@@ -1,95 +1,63 @@
 # Java Writer Class - GeeksforGeeks
 
-The Java Writer class is an abstract class in the java.io package used for writing character-based data to an output destination. It serves as the base class for character output classes such as FileWriter, BufferedWriter, and StringWriter.Supports writing characters, character arrays, and strings.Provides common operations such as write(), append(), flush(), and close().WriterDeclaration of the Writer Classpublic abstract class Writer implements Appendable, Closeable, FlushableSince it’s an abstract class, we can’t instantiate it directly; instead, we use concrete subclasses like FileWriter, BufferedWriter or PrintWriter.
+The Java Writer class is an abstract class in the java.io package used for writing character-based data to an output destination. It serves as the base class for character output classes such as FileWriter, BufferedWriter, and StringWriter.Supports writing characters, character arrays, and strings.Provides common operations such as write(), append(), flush(), and close(). Declaration of the Writer Classpublic abstract class Writer      implements Appendable, Closeable, FlushableSince it’s an abstract class, we can’t instantiate it directly; instead, we use concrete subclasses like FileWriter, BufferedWriter or PrintWriter.Constructors of the Writer ClassThe Writer class provides two protected constructors used by subclasses to initialize character output streams.// Uses the writer itself as the synchronization lockprotected Writer()// Uses a specified object as the synchronization lockprotected Writer(Object lock)These constructors are intended for subclasses and cannot be used to create a Writer object directly.Writing Characters to a FileExample: Program uses FileWriter, a subclass of Writer, to write text to example.txt.
             Java
 
     import java.io.FileWriter;
 import java.io.IOException;
+import java.io.Writer;
 
-public class Geeks {
+public class GFG {
     public static void main(String[] args)
     {
-        try {
-          
-            // Create a FileWriter to write to a file named "example.txt"
-            FileWriter w = new FileWriter("example.txt");
 
-            // Write a simple message to the file
-            w.write("Hello, World!");
-
-            // Close the writer
-            w.close();
-
-            System.out.println("Message written");
-        }
-        catch (IOException e) {
-            System.out.println("An error occurred: " + e.getMessage());
-        }
-    }
-}
-
-OutputMessage written
-Explanation: Creates a FileWriter object to write "Hello, World!" into example.txt. After writing, it closes the stream to ensure data is saved and resources are released.Constructors of the Writer ClassThe Writer class in Java has two protected constructors that allow for the creation of character streams with synchronization capabilities.Protected Writer(): Creates a new character stream that can itself synchronize on the writer.protected Writer(Object obj): Creates a new character stream that can itself synchronize on the given object – ‘obj’.Example: Writing Characters to a File
-            Java
-
-    import java.io.*;
-
-public class GFG{
-    public static void main(String[] args)
-    {
-        try {
-            Writer writer = new FileWriter("example.txt");
+        // Write text to a file
+        try (Writer writer
+             = new FileWriter("example.txt")) {
             writer.write("Hello, Java Writer Class!");
-            writer.close();
+
             System.out.println(
                 "Data written successfully.");
         }
         catch (IOException e) {
-            e.printStackTrace();
+            System.out.println("Error: " + e.getMessage());
         }
     }
 }
 
-OutputData written successfully.
-Output File: example.txtoutputExplanation: Creates a FileWriter instance to write text data to example.txt. Writes the message "Hello, Java Writer Class!" and closes the writer to finish safely.Example: Using BufferedWriter for Efficiency
+Output (Console):Data written successfully.Content of example.txt:Hello, Java Writer Class!Explanation:FileWriter creates or opens example.txt for writing.write() writes the specified text to the file.Try-with-resources automatically closes the writer, even if an exception occurs.Appending Data to a FileExample: Program creates a file with initial content and then uses append mode to add another line without overwriting it.
             Java
 
-    import java.io.*;
+    import java.io.FileWriter;
+import java.io.IOException;
+import java.io.Writer;
 
 public class GFG{
-    public static void main(String[] args)
-    {
-        try (Writer writer = new BufferedWriter(
-                 new FileWriter("buffered.txt"))) {
-            writer.write(
-                "BufferedWriter makes writing more efficient.");
-            writer.write(
-                "\nIt reduces disk I/O by using a buffer.");
+    public static void main(String[] args){
+
+        try{
+            
+            // Create a file with initial content
+            try (Writer writer
+                 = new FileWriter("example.txt")) {
+                writer.write("Hello, Java!");
+            }
+
+            // Append text to the existing file
+            try (Writer writer
+                 = new FileWriter("example.txt", true)){
+                writer.write(System.lineSeparator());
+                writer.write(
+                    "This line was appended later.");
+            }
+
             System.out.println(
-                "Data written using BufferedWriter.");
+                "Data appended successfully.");
         }
-        catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-}
-
-OutputData written using BufferedWriter.
-Output File: buffered.txtoutputExplanation: Uses BufferedWriter to improve performance by temporarily storing data before writing it. Writes two lines of text into buffered.txt and automatically closes the stream using try-with-resources.Example: Appending Data to a File
-            Java
-
-    import java.io.*;
-
-public class GFG{
-    public static void main(String[] args) {
-        try (Writer writer = new FileWriter("example.txt", true)) {
-            writer.write("\nThis line was appended later.");
-            System.out.println("Data appended successfully.");
-        } catch (IOException e) {
-            e.printStackTrace();
+        catch (IOException e){
+            System.out.println("Error: " + e.getMessage());
         }
     }
 }
 
-OutputData appended successfully.
-Output File: example.txtOutputExplanation: Opens the existing file example.txt in append mode by passing true to FileWriter. Adds a new line "This line was appended later." without overwriting the previous data.Java Writer Class MethodsThere are certain methods associated with the Java Writer class as mentioned below:MethodDescriptionwrite(int c)Writes a single character using the lower 16 bits of the integer value.write(String str)Writes the specified string to the character stream.write(String str, int offset, int len)Writes len characters from the string starting at the specified offset.write(char[] cbuf)Writes the specified character array to the character stream.write(char[] cbuf, int offset, int len)Writes len characters from the array starting at the specified offset.close()Closes the writer after flushing it.flush()Flushes buffered output to the underlying destination.append(char c)Appends the specified character to the writer.append(CharSequence csq)Appends the specified character sequence. If csq is null, the four characters "null" are appended.append(CharSequence csq, int start, int end)Appends the subsequence from start (inclusive) to end (exclusive).
+Output (Console):Data appended successfully.Content of example.txt:Hello, Java!This line was appended later.Explanation:The first FileWriter creates the file with initial text.Passing true to the second FileWriter enables append mode.The new line is added without overwriting the existing content.Java Writer Class MethodsThere are certain methods associated with the Java Writer class as mentioned below:MethodDescriptionwrite(int c)Writes a single character using the lower 16 bits of the integer value.write(String str)Writes the specified string to the character stream.write(String str, int offset, int len)Writes len characters from the string starting at the specified offset.write(char[] cbuf)Writes the specified character array to the character stream.write(char[] cbuf, int offset, int len)Writes len characters from the array starting at the specified offset.close()Closes the writer after flushing it.flush()Flushes buffered output to the underlying destination.append(char c)Appends the specified character to the writer.append(CharSequence csq)Appends the specified character sequence. If csq is null, the four characters "null" are appended.append(CharSequence csq, int start, int end)Appends the subsequence from start (inclusive) to end (exclusive).

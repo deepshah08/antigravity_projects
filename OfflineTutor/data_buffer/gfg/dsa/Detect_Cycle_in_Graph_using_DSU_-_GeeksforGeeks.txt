@@ -1,662 +1,345 @@
 # Detect Cycle in Graph using DSU - GeeksforGeeks
 
-Given an undirected graph, the task is to check if the graph contains a cycle or not, using DSU.
-
-Examples:
-
-Input: The following is the graph
-
-
-
-Output: YesExplanation: There is a cycle of vertices {0, 1, 2}.
-
-Try It YourselfRecommended PracticeDetect Cycle using DSUTry It!We already have discussed an algorithm to detect cycle in directed graph. Here Union-Find Algorithm can be used to check whether an undirected graph contains cycle or not. The idea is that, 
-
-Initially create subsets containing only a single node which are the parent of itself. Now while traversing through the edges, if the two end nodes of the edge belongs to the same set then they form a cycle. Otherwise, perform union to merge the subsets together.
-
-Note: This method assumes that the graph doesn't contain any self-loops.
-
-Illustration:
-
-Follow the below illustration for a better understanding
-
-Let us consider the following graph: 
-
-
-
-Use an array to keep track of the subsets and which nodes belong to that subset. Let the array be parent[].
-
-Initially, all slots of parent array are initialized to hold the same values as the node.
-
-parent[] = {0, 1, 2}. Also when the value of the node and its parent are same, that is the root of that subset of nodes.
-
-Now process all edges one by one.Edge 0-1:         => Find the subsets in which vertices 0 and 1 are.         => 0 and 1 belongs to subset 0 and 1.        => Since they are in different subsets, take the union of them.         => For taking the union, either make node 0 as parent of node 1 or vice-versa.         => 1 is made parent of 0 (1 is now representative of subset {0, 1})        => parent[] = {1, 1, 2}
-
-Edge 1-2:         => 1 is in subset 1 and 2 is in subset 2.        => Since they are in different subsets, take union.        => Make 2 as parent of 1. (2 is now representative of subset {0, 1, 2})        => parent[] = {1, 2, 2}
-
-Edge 0-2:         => 0 is in subset 2 and 2 is also in subset 2.         => Because 1 is parent of 0 and 2 is parent of 1. So 0 also belongs to subset 2        => Hence, including this edge forms a cycle. 
-
-Therefore, the above graph contains a cycle.
-
-Follow the below steps to implement the idea:
-
-Initially create a parent[] array to keep track of the subsets.Traverse through all the edges:Check to which subset each of the nodes belong to by finding the parent[] array till the node and the parent are the same.If the two nodes belong to the same subset then they belong to a cycle.Otherwise, perform union operation on those two subsets.If no cycle is found, return false.Below is the implementation of the above approach.
-
-
-
+Given an undirected graph with V vertices numbered from 0 to V-1, represented by an adjacency list adj[][], check whether the graph contains a cycle.Note: Solve the problem using disjoint set union (DSU).Examples:Input: adj[][] = [[2, 3, 4], [3], [0, 4], [0, 1], [0, 2]] Output: trueExplanation: There is a cycle between 0->2->4->0Input: adj[][] = [[2, 3], [3], [0, 4], [0, 1], [2]] Output: falseExplanation: The graph doesn't contain any cycleTry It YourselfWe have already discussed an approach to detect a cycle in an undirected graph. Here, we use the Disjoint Set Union (DSU) data structure to detect a cycle in the graph.The idea is to initially consider every vertex as a separate set. While traversing the edges, find the representatives of both endpoints of each edge.If both endpoints have the same representative, they already belong to the same set. This means a path already exists between them, so adding the current edge creates a cycle.If their representatives are different, they belong to separate connected components. Adding the current edge connects these components, so merge their sets using the union operation. This updates DSU to keep track of the new connection and helps detect cycles in subsequent edges.Initialize parent[i] = i and size[i] = 1 for every vertex.Traverse the adjacency list and process each undirected edge only once. Skip the edge if u > v to avoid processing the same edge twice.Find the representatives of u and v using findSet().If both representatives are equal, return true.Otherwise, merge their sets using unionn() with union by size.If no cycle is found after processing all edges, return false.Let us consider the following graph:  Initially, every vertex belongs to its own set. Create a parent[] array to store the representative of each set and initialize every vertex as its own parent.parent[] = [0, 1, 2]Now, process the edges one by one.Edge (0, 1):Find the representatives of vertices 0 and 1. They are 0 and 1.Since they belong to different sets, merge their sets.Make 0 the parent of 1.parent[] = [0, 0, 2]Edge (1, 2):The representative of vertex 1 is 0, and that of vertex 2 is 2.Since they belong to different sets, merge their sets.Make 0 the parent of 2.parent[] = [0, 0, 0]Edge (0, 2):Both vertices have the same representative 0.This means a path already exists between them through vertex 1.Adding this edge creates a cycle.Therefore, the graph contains a cycle.
             C++
 
-    // A union-find algorithm to detect cycle in a graph
-#include <bits/stdc++.h>
+    #include <bits/stdc++.h>
 using namespace std;
 
-// a structure to represent an edge in graph
-class Edge {
-public:
-    int src, dest;
-};
+// Function to find the representative of a set.
+int findSet(int v, vector<int>& parent) {
+    if (v != parent[v])
+        parent[v] = findSet(parent[v], parent);
 
-// a structure to represent a graph
-class Graph {
-public:
-    // V-> Number of vertices, E-> Number of edges
-    int V, E;
-
-    // graph is represented as an array of edges
-    Edge* edge;
-};
-
-// Creates a graph with V vertices and E edges
-Graph* createGraph(int V, int E)
-{
-    Graph* graph = new Graph();
-    graph->V = V;
-    graph->E = E;
-
-    graph->edge = new Edge[graph->E * sizeof(Edge)];
-
-    return graph;
+    return parent[v];
 }
 
-// A utility function to find the subset of an element i
-int find(int parent[], int i)
-{
-    if (parent[i] == i)
-        return i;
-    return find(parent, parent[i]);
+// Function to merge two sets using union by size.
+void unionn(int x, int y, vector<int>& parent, vector<int>& size) {
+    x = findSet(x, parent);
+    y = findSet(y, parent);
+
+    if (size[x] < size[y])
+        swap(x, y);
+
+    parent[y] = x;
+    size[x] += size[y];
 }
 
-// A utility function to do union of two subsets
-void Union(int parent[], int x, int y) { parent[x] = y; }
+// Function to detect a cycle in an undirected graph.
+bool detectCycle(vector<vector<int>>& adj) {
+    int V = adj.size();
 
-// The main function to check whether a given graph contains
-// cycle or not
-int isCycle(Graph* graph)
-{
-    // Allocate memory for creating V subsets
-    int* parent = new int[graph->V];
+    vector<int> parent(V);
+    vector<int> size(V, 1);
 
-    // Initialize all subsets as single element sets
-    for(int i = 0; i < graph->V; i++) {
+    for (int i = 0; i < V; i++)
         parent[i] = i;
+
+    for (int u = 0; u < V; u++) {
+        for (int v : adj[u]) {
+
+            // Process each undirected edge only once.
+            if (u > v)
+                continue;
+
+            int x = findSet(u, parent);
+            int y = findSet(v, parent);
+
+            if (x == y)
+                return true;
+
+            unionn(x, y, parent, size);
+        }
     }
 
-    // Iterate through all edges of graph, find subset of
-    // both vertices of every edge, if both subsets are
-    // same, then there is cycle in graph.
-    for (int i = 0; i < graph->E; ++i) {
-        int x = find(parent, graph->edge[i].src);
-        int y = find(parent, graph->edge[i].dest);
-
-        if (x == y)
-            return 1;
-
-        Union(parent, x, y);
-    }
-    return 0;
+    return false;
 }
 
-// Driver code
-int main()
-{
-    /* Let us create the following graph
-        0
-        | \
-        |  \
-        1---2 */
-    int V = 3, E = 3;
-    Graph* graph = createGraph(V, E);
+int main() {
+    vector<vector<int>> adj = {
+        {2, 3, 4},
+        {3},
+        {0, 4},
+        {0, 1},
+        {0, 2}
+    };
 
-    // add edge 0-1
-    graph->edge[0].src = 0;
-    graph->edge[0].dest = 1;
+    cout << (detectCycle(adj) ? "true" : "false");
 
-    // add edge 1-2
-    graph->edge[1].src = 1;
-    graph->edge[1].dest = 2;
-
-    // add edge 0-2
-    graph->edge[2].src = 0;
-    graph->edge[2].dest = 2;
-
-    if (isCycle(graph))
-        cout << "Graph contains cycle";
-    else
-        cout << "Graph doesn't contain cycle";
-
-    return 0;
-}
-
-// This code is contributed by rathbhupendra
-
-
-            C
-
-    // A union-find algorithm to detect cycle in a graph
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-  
-// a structure to represent an edge in graph
-struct Edge {
-    int src, dest;
-};
-  
-// a structure to represent a graph
-struct Graph {
-    // V-> Number of vertices, E-> Number of edges
-    int V, E;
-  
-    // graph is represented as an array of edges
-    struct Edge* edge;
-};
-  
-// Creates a graph with V vertices and E edges
-struct Graph* createGraph(int V, int E)
-{
-    struct Graph* graph
-        = (struct Graph*)malloc(sizeof(struct Graph));
-    graph->V = V;
-    graph->E = E;
-  
-    graph->edge = (struct Edge*)malloc(
-        graph->E * sizeof(struct Edge));
-  
-    return graph;
-}
-  
-// A utility function to find the subset of an element i
-int find(int parent[], int i)
-{
-    if (parent[i] == -1)
-        return i;
-    return find(parent, parent[i]);
-}
-  
-// A utility function to do union of two subsets
-void Union(int parent[], int x, int y) 
-{
-    parent[y] = x; 
-}
-  
-// The main function to check whether a given graph contains
-// cycle or not
-int isCycle(struct Graph* graph)
-{
-    // Allocate memory for creating V subsets
-    int* parent = (int*)malloc(graph->V);
-  
-    // Initialize all subsets as single element sets
-    memset(parent, -1, sizeof(graph->V));
-  
-    // Iterate through all edges of graph, find subset of
-    // both vertices of every edge, if both subsets are
-    // same, then there is cycle in graph.
-    for (int i = 0; i < graph->E; ++i) {
-        int x = find(parent, graph->edge[i].src);
-        int y = find(parent, graph->edge[i].dest);
-    
-        if (x == y && (x!=-1 && y!=-1))
-            return 1;
-  
-        Union(parent, x,y);
-    }
-    return 0;
-}
-  
-// Driver program to test above functions
-int main()
-{
-    /* Let us create the following graph
-        0
-        | \
-        |  \
-        1---2 */
-    int V = 3, E = 3;
-    struct Graph* graph = createGraph(V, E);
-  
-    // // add edge 0-1
-    graph->edge[0].src = 0;
-    graph->edge[0].dest = 1;
-  
-    // add edge 1-2
-    graph->edge[1].src = 1;
-    graph->edge[1].dest = 2;
-
-    //add edge 0-2
-    graph->edge[2].src = 0;
-    graph->edge[2].dest = 2;
-  
-    if (isCycle(graph))
-        printf("Graph contains cycle");
-    else
-        printf("Graph doesn't contain cycle");
-  
     return 0;
 }
 
 
             Java
 
-    // Java Program for union-find algorithm to detect cycle in
-// a graph
-import java.io.*;
-import java.lang.*;
-import java.util.*;
+    import java.util.Arrays;
+import java.util.ArrayList;
 
-public class Graph {
-    int V, E; // V-> no. of vertices & E->no.of edges
-    Edge edge[]; // /collection of all edges
+class GFG {
 
-    class Edge {
-        int src, dest;
-    };
+    // Function to find the representative of a set.
+    static int findSet(int v, int[] parent) {
+        if (v != parent[v])
+            parent[v] = findSet(parent[v], parent);
 
-    // Creates a graph with V vertices and E edges
-    Graph(int v, int e)
-    {
-        V = v;
-        E = e;
-        edge = new Edge[E];
-        for (int i = 0; i < e; ++i)
-            edge[i] = new Edge();
+        return parent[v];
     }
 
-    // A utility function to find the subset of an element i
-    int find(int parent[], int i)
-    {
-        if (parent[i] == i)
-            return i;
-        return find(parent, parent[i]);
+    // Function to merge two sets using union by size.
+    static void unionn(int x, int y, int[] parent, int[] size) {
+        x = findSet(x, parent);
+        y = findSet(y, parent);
+
+        if (size[x] < size[y]) {
+            int temp = x;
+            x = y;
+            y = temp;
+        }
+
+        parent[y] = x;
+        size[x] += size[y];
     }
 
-    // A utility function to do union of two subsets
-    void Union(int parent[], int x, int y)
-    {
-        parent[x] = y;
-    }
+    // Function to detect a cycle in an undirected graph.
+    static boolean detectCycle(ArrayList<ArrayList<Integer>> adj) {
+        int V = adj.size();
 
-    // The main function to check whether a given graph
-    // contains cycle or not
-    int isCycle(Graph graph)
-    {
-        // Allocate memory for creating V subsets
-        int parent[] = new int[graph.V];
+        int[] parent = new int[V];
+        int[] size = new int[V];
+        Arrays.fill(size, 1);
 
-        // Initialize all subsets as single element sets
-        for (int i = 0; i < graph.V; ++i)
+        for (int i = 0; i < V; i++)
             parent[i] = i;
 
-        // Iterate through all edges of graph, find subset
-        // of both vertices of every edge, if both subsets
-        // are same, then there is cycle in graph.
-        for (int i = 0; i < graph.E; ++i) {
-            int x = graph.find(parent, graph.edge[i].src);
-            int y = graph.find(parent, graph.edge[i].dest);
+        for (int u = 0; u < V; u++) {
+            for (int v : adj.get(u)) {
 
-            if (x == y)
-                return 1;
+                // Process each undirected edge only once.
+                if (u > v)
+                    continue;
 
-            graph.Union(parent, x, y);
+                int x = findSet(u, parent);
+                int y = findSet(v, parent);
+
+                if (x == y)
+                    return true;
+
+                unionn(x, y, parent, size);
+            }
         }
-        return 0;
+
+        return false;
     }
 
-    // Driver Method
-    public static void main(String[] args)
-    {
-        /* Let us create the following graph
-        0
-        | \
-        |  \
-        1---2 */
-        int V = 3, E = 3;
-        Graph graph = new Graph(V, E);
+    public static void main(String[] args) {
+        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
 
-        // add edge 0-1
-        graph.edge[0].src = 0;
-        graph.edge[0].dest = 1;
+        adj.add(new ArrayList<>(Arrays.asList(2, 3, 4)));
+        adj.add(new ArrayList<>(Arrays.asList(3)));
+        adj.add(new ArrayList<>(Arrays.asList(0, 4)));
+        adj.add(new ArrayList<>(Arrays.asList(0, 1)));
+        adj.add(new ArrayList<>(Arrays.asList(0, 2)));
 
-        // add edge 1-2
-        graph.edge[1].src = 1;
-        graph.edge[1].dest = 2;
-
-        // add edge 0-2
-        graph.edge[2].src = 0;
-        graph.edge[2].dest = 2;
-
-        if (graph.isCycle(graph) == 1)
-            System.out.println("Graph contains cycle");
-        else
-            System.out.println(
-                "Graph doesn't contain cycle");
+        System.out.println(detectCycle(adj));
     }
 }
 
 
-            Python3
+            Python
 
-    # Python Program for union-find algorithm
-# to detect cycle in a undirected graph
-# we have one edge for any two vertex
-# i.e 1-2 is either 1-2 or 2-1 but not both
+    # Function to find the representative of a set.
+def findSet(v, parent):
+    if v != parent[v]:
+        parent[v] = findSet(parent[v], parent)
 
-from collections import defaultdict
-
-# This class represents a undirected graph
-# using adjacency list representation
+    return parent[v]
 
 
-class Graph:
+# Function to merge two sets using union by size.
+def unionn(x, y, parent, size):
+    x = findSet(x, parent)
+    y = findSet(y, parent)
 
-    def __init__(self, vertices):
-        self.V = vertices  # No. of vertices
-        self.graph = defaultdict(list)  # default dictionary to store graph
+    if size[x] < size[y]:
+        x, y = y, x
 
-    # function to add an edge to graph
-    def addEdge(self, u, v):
-        self.graph[u].append(v)
-
-    # A utility function to find the subset of an element i
-    def find_parent(self, parent, i):
-        if parent[i] == i:
-            return i
-        if parent[i] != i:
-            return self.find_parent(parent, parent[i])
-
-    # A utility function to do union of two subsets
-    def union(self, parent, x, y):
-        parent[x] = y
-
-    # The main function to check whether a given graph
-    # contains cycle or not
-
-    def isCyclic(self):
-
-        # Allocate memory for creating V subsets and
-        # Initialize all subsets as single element sets
-        parent = [0]*(self.V)
-        for i in range(self.V):
-            parent[i] = i
-
-        # Iterate through all edges of graph, find subset of both
-        # vertices of every edge, if both subsets are same, then
-        # there is cycle in graph.
-        for i in self.graph:
-            for j in self.graph[i]:
-                x = self.find_parent(parent, i)
-                y = self.find_parent(parent, j)
-                if x == y:
-                    return True
-                self.union(parent, x, y)
+    parent[y] = x
+    size[x] += size[y]
 
 
-# Create a graph given in the above diagram
-g = Graph(3)
-g.addEdge(0, 1)
-g.addEdge(1, 2)
-g.addEdge(2, 0)
+# Function to detect a cycle in an undirected graph.
+def detectCycle(adj):
+    V = len(adj)
 
-if g.isCyclic():
-    print("Graph contains cycle")
-else:
-    print("Graph does not contain cycle ")
+    parent = list(range(V))
+    size = [1] * V
 
-# This code is contributed by Neelam Yadav
+    for u in range(V):
+        for v in adj[u]:
+
+            # Process each undirected edge only once.
+            if u > v:
+                continue
+
+            x = findSet(u, parent)
+            y = findSet(v, parent)
+
+            if x == y:
+                return True
+
+            unionn(x, y, parent, size)
+
+    return False
+
+
+if __name__ == "__main__":
+    adj = [
+        [2, 3, 4],
+        [3],
+        [0, 4],
+        [0, 1],
+        [0, 2]
+    ]
+
+    print(str(detectCycle(adj)).lower())
 
 
             C#
 
-    // C# Program for union-find
-// algorithm to detect cycle
-// in a graph
-using System;
-class Graph {
+    using System;
+using System.Collections.Generic;
 
-    // V-> no. of vertices &
-    // E->no.of edges
-    public int V, E;
+class GFG {
 
-    // collection of all edges
-    public Edge[] edge;
+    // Function to find the representative of a set.
+    static int findSet(int v, int[] parent) {
+        if (v != parent[v])
+            parent[v] = findSet(parent[v], parent);
 
-    public class Edge {
-        public int src, dest;
-    };
-
-    // Creates a graph with V
-    // vertices and E edges
-    public Graph(int v, int e)
-    {
-        V = v;
-        E = e;
-        edge = new Edge[E];
-
-        for (int i = 0; i < e; ++i)
-            edge[i] = new Edge();
+        return parent[v];
     }
 
-    // A utility function to find
-    // the subset of an element i
-    int find(int[] parent, int i)
-    {
-        if (parent[i] == i)
-            return i;
-        return find(parent, parent[i]);
-    }
+    // Function to merge two sets using union by size.
+    static void unionn(int x, int y, int[] parent, int[] size) {
+        x = findSet(x, parent);
+        y = findSet(y, parent);
 
-    // A utility function to do
-    // union of two subsets
-    void Union(int[] parent, int x, int y)
-    {
-        parent[x] = y;
-    }
-
-    // The main function to check
-    // whether a given graph
-    // contains cycle or not
-    int isCycle(Graph graph)
-    {
-        // Allocate memory for
-        // creating V subsets
-        int[] parent = new int[graph.V];
-
-        // Initialize all subsets as
-        // single element sets
-        for (int i = 0; i < graph.V; ++i)
-            parent[i] = i;
-
-        // Iterate through all edges of graph,
-        // find subset of both vertices of every
-        // edge, if both subsets are same, then
-        // there is cycle in graph.
-        for (int i = 0; i < graph.E; ++i) {
-            int x = graph.find(parent, graph.edge[i].src);
-            int y = graph.find(parent, graph.edge[i].dest);
-
-            if (x == y)
-                return 1;
-
-            graph.Union(parent, x, y);
+        if (size[x] < size[y]) {
+            int temp = x;
+            x = y;
+            y = temp;
         }
-        return 0;
+
+        parent[y] = x;
+        size[x] += size[y];
     }
 
-    // Driver code
-    public static void Main(String[] args)
-    {
-        /* Let us create the following graph
-              0
-              | \
-              |  \
-              1---2 */
-        int V = 3, E = 3;
-        Graph graph = new Graph(V, E);
+    // Function to detect a cycle in an undirected graph.
+    static bool detectCycle(List<List<int>> adj) {
+        int V = adj.Count;
 
-        // add edge 0-1
-        graph.edge[0].src = 0;
-        graph.edge[0].dest = 1;
+        int[] parent = new int[V];
+        int[] size = new int[V];
 
-        // add edge 1-2
-        graph.edge[1].src = 1;
-        graph.edge[1].dest = 2;
+        for (int i = 0; i < V; i++) {
+            parent[i] = i;
+            size[i] = 1;
+        }
 
-        // add edge 0-2
-        graph.edge[2].src = 0;
-        graph.edge[2].dest = 2;
+        for (int u = 0; u < V; u++) {
+            foreach (int v in adj[u]) {
 
-        if (graph.isCycle(graph) == 1)
-            Console.WriteLine("Graph contains cycle");
-        else
-            Console.WriteLine(
-                "Graph doesn't contain cycle");
+                // Process each undirected edge only once.
+                if (u > v)
+                    continue;
+
+                int x = findSet(u, parent);
+                int y = findSet(v, parent);
+
+                if (x == y)
+                    return true;
+
+                unionn(x, y, parent, size);
+            }
+        }
+
+        return false;
+    }
+
+    static void Main() {
+        List<List<int>> adj = new List<List<int>> {
+            new List<int> { 2, 3, 4 },
+            new List<int> { 3 },
+            new List<int> { 0, 4 },
+            new List<int> { 0, 1 },
+            new List<int> { 0, 2 }
+        };
+
+        Console.WriteLine(detectCycle(adj).ToString().ToLower());
     }
 }
-
-// This code is contributed by Princi Singh
 
 
             JavaScript
 
-    <script>
+    // Function to find the representative of a set.
+function findSet(v, parent) {
+    if (v !== parent[v])
+        parent[v] = findSet(parent[v], parent);
 
-// Javascript program for union-find 
-// algorithm to detect cycle 
-// in a graph
+    return parent[v];
+}
 
-// V-> no. of vertices & 
-// E->no.of edges  
-var V, E;    
+// Function to merge two sets using union by size.
+function unionn(x, y, parent, size) {
+    x = findSet(x, parent);
+    y = findSet(y, parent);
 
-// Collection of all edges
-var edge; 
-
-class Edge
-{
-    constructor()
-    {
-        this.src = 0;
-        this.dest = 0;
+    if (size[x] < size[y]) {
+        [x, y] = [y, x];
     }
-};
 
-// Creates a graph with V 
-// vertices and E edges
-function initialize(v,e)
-{
-    V = v;
-    E = e;
-    edge = Array.from(Array(E), () => Array());
+    parent[y] = x;
+    size[x] += size[y];
 }
 
-// A utility function to find 
-// the subset of an element i
-function find(parent, i)
-{
-    if (parent[i] == i)
-        return i;
-        
-    return find(parent, parent[i]);
-}
+// Function to detect a cycle in an undirected graph.
+function detectCycle(adj) {
+    let V = adj.length;
 
-// A utility function to do 
-// union of two subsets
-function Union(parent, x, y)
-{
-    parent[x] = y;
-}
+    let parent = Array.from({ length: V }, (_, i) => i);
+    let size = Array(V).fill(1);
 
-// The main function to check 
-// whether a given graph
-// contains cycle or not
-function isCycle()
-{
-    
-    // Allocate memory for 
-    // creating V subsets
-    var parent = Array(V).fill(0);
-    
-    // Initialize all subsets as 
-    // single element sets
-    for(var i = 0; i < V; ++i)
-        parent[i] = i;
-    
-    // Iterate through all edges of graph, 
-    // find subset of both vertices of every 
-    // edge, if both subsets are same, then 
-    // there is cycle in graph.
-    for (var i = 0; i < E; ++i)
-    {
-        var x = find(parent, 
-                     edge[i].src);
-        var y = find(parent, 
-                     edge[i].dest);
-        
-        if (x == y)
-            return 1;
-        
-        Union(parent, x, y);
+    for (let u = 0; u < V; u++) {
+        for (let v of adj[u]) {
+
+            // Process each undirected edge only once.
+            if (u > v)
+                continue;
+
+            let x = findSet(u, parent);
+            let y = findSet(v, parent);
+
+            if (x === y)
+                return true;
+
+            unionn(x, y, parent, size);
+        }
     }
-    return 0;
+
+    return false;
 }
 
 // Driver code
-/* Let us create the following graph 
-      0 
-      | \ 
-      |  \ 
-      1---2 */
-var V = 3, E = 3;
-initialize(V, E);
+let adj = [
+    [2, 3, 4],
+    [3],
+    [0, 4],
+    [0, 1],
+    [0, 2]
+];
 
-// Add edge 0-1
-edge[0].src = 0;
-edge[0].dest = 1;
+console.log(detectCycle(adj));
 
-// Add edge 1-2
-edge[1].src = 1;
-edge[1].dest = 2;
-
-// Add edge 0-2
-edge[2].src = 0;
-edge[2].dest = 2;
-
-if (isCycle() == 1)
-    document.write("Graph contains cycle");
-else
-    document.write("Graph doesn't contain cycle");
-    
-// This code is contributed by rutvik_56
-
-</script>
-
-
-OutputGraph contains cycleThe time and space complexity of the given code is as follows:
-
-Time Complexity:
-
-Creating the graph takes O(V + E) time, where V is the number of vertices and E is the number of edges.Finding the subset of an element takes O(log V) time in the worst case, where V is the number of vertices. The worst case occurs when the tree is skewed, and the depth of the tree is V.Union of two subsets takes O(1) time.The loop iterating through all edges takes O(E) time.Therefore, the overall time complexity of the algorithm is O(E log V). However, in practice, it can be much faster than O(E log V) because the worst-case scenario of finding the subset of an element does not happen often.
-
-Space Complexity:
-
-The space complexity of creating the graph is O(E).The space complexity of creating the parent array is O(V).The space complexity of the algorithm is O(max(V,E)) because at any point in time, there can be at most max(V,E) subsets.Therefore, the overall space complexity of the algorithm is O(max(V,E)).
+OutputtrueTime Complexity: O(V + E * \alpha(V)), where V is the number of vertices, E is the number of edges, and \alpha is the inverse Ackermann function. This is achieved using path compression and union by size.Auxiliary Space: O(V), for the parent[] and size[] arrays.

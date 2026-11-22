@@ -19,7 +19,7 @@ int powMod(int x, int n, int M) {
         res = (res * x) % M;
     }
 
-    return res;
+    return (int)res;
 }
 
 int main() {
@@ -32,19 +32,20 @@ int main() {
 
             Java
 
-    public class GfG {
+    class GFG {
 
     public static int powMod(int x, int n, int M) {
-        Long res = 1;
+        // Initialize result as 1 (since anything power 0 is 1)
+        long res = 1;
 
+        // n times to multiply x with itself
         for (int i = 1; i <= n; i++) {
-                    
-            // Multiplying res with x and 
-            // taking modulo to avoid overflow
-            res = (res * x) % M;
+            // Multiplying res with x 
+            // and taking modulo to avoid overflow
+            res = (res * (long) x) % M;
         }
 
-        return res;
+        return (int) res;
     }
 
     public static void main(String[] args) {
@@ -76,9 +77,9 @@ if __name__ == "__main__":
 
     using System;
 
-public class GfG {
+class GFG {
 
-    public static int PowMod(int x, int n, int M) {
+    public static int powMod(int x, int n, int M) {
         long res = 1;
 
         for (int i = 1; i <= n; i++) {
@@ -91,7 +92,7 @@ public class GfG {
 
     public static void Main(string[] args) {
         int x = 3, n = 2, M = 4;
-        Console.WriteLine(PowMod(x, n, M));
+        Console.WriteLine(powMod(x, n, M));
     }
 }
 
@@ -124,26 +125,23 @@ Output1
 using namespace std;
 
 int powMod(int x, int n, int M) {
-    int res = 1;
+     // Initialize result to 1
+        int res = 1;
 
-    // Loop until exponent becomes 0
-    while(n >= 1) {
-        
-        // n is odd, multiply result by current x and take modulo
-        if(n & 1) {
-            res = (res * x) % M;
-            
-            // Reduce exponent by 1 to make it even
-            n--;  
+        // Loop until exponent becomes 0
+        while (n >= 1) {
+            // n is odd, multiply result by current x and take modulo
+            if (n & 1) {
+                res = (res * 1LL * x) % M;
+                n--; // Reduce exponent by 1 to make it even
+            }
+            // n is even, square the base and halve the exponent
+            else {
+                x = (x * 1LL * x) % M;
+                n /= 2;
+            }
         }
-        
-        // n is even, square the base and halve the exponent
-        else {
-            x = (x * x) % M;
-            n /= 2;
-        }
-    }
-    return res;
+        return res;
 }
 
 int main() {
@@ -154,34 +152,32 @@ int main() {
 
             Java
 
-    class GfG {
-    public int powMod(int x, int n, int M) {
-        int res = 1;
+    class GFG {
+
+    public static int powMod(int x, int n, int M) {
+        // Initialize result to 1
+        long res = 1;
+        long base = x % M;
 
         // Loop until exponent becomes 0
         while (n >= 1) {
-            
-            // n is odd, multiply result by current x and take modulo
+            // n is odd, multiply result by current base and take modulo
             if ((n & 1) == 1) {
-                res = (res * x) % M;
-                
-                // Decrease n to make it even
-                n--; 
-            } else {
-            
-                // n is even, square the base and halve the exponent
-                x = (x * x) % M;
+                res = (res * base) % M;
+                n--; // Reduce exponent by 1 to make it even
+            }
+            // n is even, square the base and halve the exponent
+            else {
+                base = (base * base) % M;
                 n /= 2;
             }
         }
-
-        return res;
+        return (int) res;
     }
 
     public static void main(String[] args) {
         int x = 3, n = 2, M = 4;
-        GfG obj = new GfG();
-        System.out.println(obj.powMod(x, n, M));
+        System.out.println(powMod(x, n, M));
     }
 }
 
@@ -217,8 +213,8 @@ if __name__ == "__main__":
 
     using System;
 
-class GfG {
-    public int powMod(int x, int n, int M) {
+class GFG {
+    public static int powMod(int x, int n, int M) {
         int res = 1;
 
         // Loop until exponent becomes 0
@@ -243,8 +239,7 @@ class GfG {
 
     public static void Main() {
         int x = 3, n = 2, M = 4;
-        GfG obj = new GfG();
-        Console.WriteLine(obj.powMod(x, n, M));
+        Console.WriteLine(powMod(x, n, M));
     }
 }
 
@@ -252,28 +247,31 @@ class GfG {
             JavaScript
 
     function powMod(x, n, M) {
-    let res = 1;
+    // Initialize result to 1 using BigInt for safety against overflow
+    let res = 1n;
+    let base = BigInt(x) % BigInt(M);
+    let exp = BigInt(n);
+    const mod = BigInt(M);
 
     // Loop until exponent becomes 0
-    while (n >= 1) {
-        
-        // If n is odd, multiply result by current x and take modulo
-        if (n % 2 === 1) {
-            res = (res * x) % M;
-            n -= 1;
-        } else {
-            
-            // If n is even, square the base and halve the exponent
-            x = (x * x) % M;
-            n /= 2;
+    while (exp >= 1n) {
+        // exp is odd, multiply result by current base and take modulo
+        if (exp & 1n) {
+            res = (res * base) % mod;
+            exp--; // Reduce exponent by 1 to make it even
+        } 
+        // exp is even, square the base and halve the exponent
+        else {
+            base = (base * base) % mod;
+            exp /= 2n;
         }
     }
 
-    return res;
+    return Number(res);
 }
 
 // Driver Code
-let x = 3, n = 2, M = 4;
+const x = 3, n = 2, M = 4;
 console.log(powMod(x, n, M));
 
 Output1

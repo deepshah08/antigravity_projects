@@ -1,12 +1,12 @@
 # Smallest subarray with sum greater than a given value - GeeksforGeeks
 
-Given a number x and an array of integers arr, find the smallest subarray with sum strictly greater than the given value. If such a subarray do not exist return 0 in that case.Examples:Input: x = 51, arr[] = [1, 4, 45, 6, 0, 19]Output: 3Explanation: Minimum length subarray is [4, 45, 6]Input: x = 100, arr[] = [1, 10, 5, 2, 7]Output: 0Explanation: No subarray exists.Try It YourselfTable of Content[Naive Approach] Nested Loops - O(n ^ 2) Time and O(1) Space[Better Approach] Prefix Sum and Binary Search - O(n log n) Time and O(n) Space[Expected Approach] Sliding Window - O(n) Time and O(1) Space[Naive Approach] Nested Loops - O(n ^ 2) Time and O(1) SpacePick each index as a starting point and initialize the current sum to 0.Extend the subarray by adding elements to the current sum.When the sum becomes greater than x, update the minimum length and stop extending that subarray.
+Given an integer x and an array of integers, arr[]. Find the length of the smallest subarray whose sum is strictly greater than x.If no such subarray exists, return 0.Examples:Input: x = 51, arr[] = [1, 4, 45, 6, 0, 19]Output: 3Explanation: The smallest subarray with a sum greater than 51 is [4, 45, 6], whose sum is 55 and length is 3.Input: x = 100, arr[] = [1, 10, 5, 2, 7]Output: 0Explanation: No subarray has a sum greater than 100. Hence, the answer is 0.Try It YourselfTable of Content[Naive Approach] Nested Loops - O(n ^ 2) Time and O(1) Space[Better Approach] Prefix Sum and Binary Search - O(n log n) Time and O(n) Space[Expected Approach] Sliding Window - O(n) Time and O(1) Space[Naive Approach] Nested Loops - O(n ^ 2) Time and O(1) SpacePick each index as a starting point and initialize the current sum to 0.Extend the subarray by adding elements to the current sum.When the sum becomes greater than x, update the minimum length and stop extending that subarray.
             C++
 
     #include <iostream>
 using namespace std;
 
-int smallestSubWithSum(int x, vector<int> &arr)
+int smallestSubWithSum(vector<int> &arr, int x)
 {
     int n = arr.size();
     int res = INT_MAX;
@@ -40,7 +40,7 @@ int main()
     vector<int> arr = {1, 4, 45, 6, 10, 19};
     int x = 51;
 
-    cout << smallestSubWithSum(x, arr);
+    cout << smallestSubWithSum(arr, x);
 
     return 0;
 }
@@ -49,7 +49,7 @@ int main()
             Java
 
     class GFG {
-    static int smallestSubWithSum(int x, int[] arr)
+    static int smallestSubWithSum(int[] arr, int x)
     {
         int n = arr.length;
         int res = Integer.MAX_VALUE;
@@ -79,14 +79,14 @@ int main()
         int[] arr = { 1, 4, 45, 6, 10, 19 };
         int x = 51;
 
-        System.out.println(smallestSubWithSum(x, arr));
+        System.out.println(smallestSubWithSum(arr, x));
     }
 }
 
 
             Python
 
-    def smallestSubWithSum(x, arr):
+    def smallestSubWithSum(arr, x):
     n = len(arr)
     res = float('inf')
 
@@ -111,7 +111,7 @@ if __name__ == "__main__":
     arr = [1, 4, 45, 6, 10, 19]
     x = 51
 
-    print(smallestSubWithSum(x, arr))
+    print(smallestSubWithSum(arr, x))
 
 
             C#
@@ -119,7 +119,7 @@ if __name__ == "__main__":
     using System;
 
 class GFG {
-    static int smallestSubWithSum(int x, int[] arr)
+    static int smallestSubWithSum(int[] arr, int x)
     {
         int n = arr.Length;
         int res = int.MaxValue;
@@ -149,7 +149,7 @@ class GFG {
         int[] arr = { 1, 4, 45, 6, 10, 19 };
         int x = 51;
 
-        Console.WriteLine(smallestSubWithSum(x, arr));
+        Console.WriteLine(smallestSubWithSum(arr, x));
     }
 }
 
@@ -193,7 +193,7 @@ Output3[Better Approach] Prefix Sum and Binary Search - O(n log n) Time and O(n)
     #include <bits/stdc++.h>
 using namespace std;
 
-int smallestSubWithSum(int x, vector<int> &arr)
+int smallestSubWithSum(vector<int> &arr, int x)
 {
     int n = arr.size();
     int res = INT_MAX;
@@ -235,7 +235,7 @@ int main()
     vector<int> arr = {1, 4, 45, 6, 10, 19};
     int x = 51;
 
-    cout << smallestSubWithSum(x, arr);
+    cout << smallestSubWithSum(arr, x);
 
     return 0;
 }
@@ -245,8 +245,8 @@ int main()
 
     import java.util.Arrays;
 
-public class GFG {
-    int smallestSubWithSum(int x, int[] arr)
+class GFG {
+    static int smallestSubWithSum(int[] arr, int x)
     {
         int n = arr.length;
         int res = Integer.MAX_VALUE;
@@ -288,11 +288,10 @@ public class GFG {
 
     public static void main(String[] args)
     {
-        GFG m = new GFG();
         int[] arr = { 1, 4, 45, 6, 10, 19 };
         int x = 51;
 
-        System.out.println(m.smallestSubWithSum(x, arr));
+        System.out.println(smallestSubWithSum(arr, x));
     }
 }
 
@@ -301,7 +300,8 @@ public class GFG {
 
     from bisect import bisect_left, bisect_right
 
-def smallestSubWithSum(x, arr):
+
+def smallestSubWithSum(arr, x):
     n = len(arr)
     res = float('inf')
     preSum = [0] * (n + 1)
@@ -318,11 +318,11 @@ def smallestSubWithSum(x, arr):
         bound = bisect_left(preSum, toFind, i)
 
         # Skip all equal values to get a strictly greater sum
-        if bound!= len(preSum) and preSum[bound] == toFind:
+        if bound != len(preSum) and preSum[bound] == toFind:
             bound = bisect_right(preSum, toFind, bound)
 
         # Update the minimum subarray length
-        if bound!= len(preSum):
+        if bound != len(preSum):
             len_ = bound - (i - 1)
             res = min(res, len_)
 
@@ -332,11 +332,13 @@ def smallestSubWithSum(x, arr):
 
     return res
 
+
+# Driver Code
 if __name__ == '__main__':
     arr = [1, 4, 45, 6, 10, 19]
     x = 51
 
-    print(smallestSubWithSum(x, arr))
+    print(smallestSubWithSum(arr, x))
 
 
             C#
@@ -344,8 +346,8 @@ if __name__ == '__main__':
     using System;
 using System.Collections.Generic;
 
-public class GFG {
-    public int smallestSubWithSum(int x, int[] arr)
+class GFG {
+    static int smallestSubWithSum(int[] arr, int x)
     {
         int n = arr.Length;
         int res = int.MaxValue;
@@ -387,11 +389,10 @@ public class GFG {
 
     public static void Main()
     {
-        GFG p = new GFG();
         int[] arr = { 1, 4, 45, 6, 10, 19 };
         int x = 51;
 
-        Console.WriteLine(p.smallestSubWithSum(x, arr));
+        Console.WriteLine(smallestSubWithSum(arr, x));
     }
 }
 
@@ -448,7 +449,7 @@ Output3[Expected Approach] Sliding Window - O(n) Time and O(1) SpaceThe idea is 
     #include <bits/stdc++.h>
 using namespace std;
 
-int smallestSubWithSum(int x, vector<int> &arr)
+int smallestSubWithSum(vector<int> &arr, int x)
 {
     int n = arr.size();
     int i = 0, sum = 0;
@@ -479,8 +480,7 @@ int main()
 {
     vector<int> arr = {1, 4, 45, 6, 0, 19};
     int x = 51;
-
-    cout << smallestSubWithSum(x, arr);
+    cout << smallestSubWithSum(arr, x);
 
     return 0;
 }
@@ -490,8 +490,8 @@ int main()
 
     import java.util.Arrays;
 
-public class GFG {
-    int smallestSubWithSum(int x, int[] arr)
+class GFG {
+    static int smallestSubWithSum(int[] arr, int x)
     {
         int n = arr.length;
         int i = 0, sum = 0;
@@ -518,18 +518,17 @@ public class GFG {
 
     public static void main(String[] args)
     {
-        GFG obj = new GFG();
         int[] arr = { 1, 4, 45, 6, 0, 19 };
         int x = 51;
 
-        System.out.println(obj.smallestSubWithSum(x, arr));
+        System.out.println(smallestSubWithSum(arr, x));
     }
 }
 
 
             Python
 
-    def smallestSubWithSum(x, arr):
+    def smallestSubWithSum(arr, x):
     n = len(arr)
     i = 0
     sum = 0
@@ -551,19 +550,21 @@ public class GFG {
 
     return ans
 
+
+# Driver Code
 if __name__ == "__main__":
     arr = [1, 4, 45, 6, 10, 19]
     x = 51
 
-    print(smallestSubWithSum(x, arr))
+    print(smallestSubWithSum(arr, x))
 
 
             C#
 
     using System;
 
-public class GFG {
-    public static int smallestSubWithSum(int x, int[] arr)
+class GFG {
+    static int smallestSubWithSum(int[] arr, int x)
     {
         int n = arr.Length;
         int i = 0, sum = 0;
@@ -593,7 +594,7 @@ public class GFG {
         int[] arr = { 1, 4, 45, 6, 0, 19 };
         int x = 51;
 
-        Console.WriteLine(smallestSubWithSum(x, arr));
+        Console.WriteLine(smallestSubWithSum(arr, x));
     }
 }
 
@@ -623,7 +624,7 @@ public class GFG {
 }
 
 // Driver Code
-let arr = [1, 4, 45, 6, 0, 19];
+let arr = [ 1, 4, 45, 6, 0, 19 ];
 let x = 51;
 
 console.log(smallestSubWithSum(arr, x));

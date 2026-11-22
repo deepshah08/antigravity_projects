@@ -1,263 +1,206 @@
 # Structures in C++ - GeeksforGeeks
 
-C++ structures allow you to define custom data types that group related variables—of the same or different data types—under a single name, making complex data easier to organize and manage.To define a structure, we use the struct keyword, which allows grouping data members and member functions into a single user-defined type. Variables can be declared without repeating the struct keyword.Structures are used to build linked lists and trees and to represent real-world objects like students and faculty in software systems.
+A structure is a user-defined data type that groups related variables of the same or different data types under a single name. It helps organize data and represent real-world entities.Structures are declared using the struct keyword.They can contain data members, member functions, and constructors.Structure members are public by default unless another access level is specified.Structures are used to create linked lists, trees, and represent real-world entities like students and faculty.
             C++
 
     #include <iostream>
 using namespace std;
+
+// Define a structure
 struct Point{
     int x, y;
 };
 
 int main(){
-    // Struct keyword is not needed here
-    Point p = {0, 1};
+    
+    // Create and initialize structure variable
+    Point p = {10, 20};
 
-    // Accessing members
-    cout << p.x << " ";
-    cout << p.y << endl;
-
-    // Updating members
-    p.x = 99;
-
-    // Accessing members again
-    cout << p.x << " ";
-    cout << p.y;
+    // Access members
+    cout << "x = " << p.x << endl;
+    cout << "y = " << p.y;
 
     return 0;
 }
 
-Output0 1
-99 1Syntax:struct name{    type1 mem1;    type2 mem2;    ...};where structure name is name and mem1, mem2 and mem3 are the items it groups. They are also called its members or fields.Example:Structure syntax with its members.The above is also called Structure Definition. It does not allocate any memory and cannot be used in the program directly. We have to create its variables to use it.Structure VariableOnce the structure is defined, its variable can be created in a similar way as basic data type variables.struct_name var_name;where struct_name is the name of the structure and var_name is the name of the variable.A variable can also be declared with the definition of the structure:struct name{    type1 mem1;    type2 mem2;    ...} var1, var2;Initialize Structure MembersBefore C++11, structure members could not be initialized during declaration. However, since C++11, default member initialization is allowed.struct Point{    int x = 0;    int y = 0;};Structure members can be initialized to values provided in the curly braces '{}'. 
-            C++
-
-    struct Point{
-    int x, y;
-};
-
-int main(){
-
-    // Initialize data members of structure using curly braces
-    Point p1 = {0, 1};
-    return 0;
-}
-
-The values provided in the curly braces {} are sequentially assigned to the members of the structure. In the above example, 0 is assigned to member x, and 1 is assigned to member y.Since C++ 20, we can also use Designated Initializers to initialize the structure members.Access and Modify MembersStructure members are accessed using dot operator (.) and a new value can also be assigned using assignment operator.Syntax:var_name.member_name;var_name.member_name = new_val;
+Outputx = 10
+y = 20Explanation: The Point structure groups two integer members, x and y. The object p stores their values, which are accessed using the dot (.) operator.Syntax:A structure is declared using the struct keyword, followed by its name and member declarations.struct structure_name {    data_type member1;    data_type member2;};Here:structure_name specifies the name of the structure.data_type represents the type of each member.member1 and member2 represent the data members.A structure definition introduces a type. Memory for its non-static data members is allocated when an object of that type is created.Structure syntax with its members.Creating and Initializing Structure VariablesOnce a structure is defined, variables can be created using its name without repeating the struct keyword.Syntax:structure_name variable_name;Structure members can be initialized using braces {}. Since C++11, default member initializers are also supported.
             C++
 
     #include <iostream>
 using namespace std;
-struct Point{
-    int x, y;
+
+struct Student {
+    int rollNo;
+    
+    // Default member initializer
+    int marks = 0;
 };
 
 int main(){
-    Point p = {0, 1};
+    
+    // Initialize structure members
+    Student s1 = {101, 85};
 
-    // Accessing members
-    cout << p.x << " ";
-    cout << p.y << endl;
+    // Use default value for marks
+    Student s2 = {102};
 
-    // Updating members
-    p.x = 99;
-
-    // Accessing members again
-    cout << p.x << " ";
-    cout << p.y;
+    cout << s1.rollNo << " " << s1.marks << endl;
+    cout << s2.rollNo << " " << s2.marks;
 
     return 0;
 }
 
-Output0 1
-99 1Member FunctionsIn C structures, functions were not allowed inside the structure but in C++, we can declare the function inside the structure. They are called member functions while the variables are called data members. C++ structure is way more similar to C++ classes as compared to C structures.
+Output101 85
+102 0Explanation: The first object initializes both members, while the second uses the default value 0 for marks.Note: Since C++20, designated initializers such as Student s = {.rollNo = 101, .marks = 85}; can also be used with aggregate structures. The designators must follow the declaration order.Accessing and Modifying Structure MembersStructure members are accessed using the dot (.) operator. Their values can be updated using the assignment operator when the members are accessible and modifiable.Syntax:variable_name.member_name;variable_name.member_name = new_value;
             C++
 
     #include <iostream>
 using namespace std;
 
 struct Point{
+    int x, y;
+};
+
+int main(){
+    Point p = {10, 20};
+
+    // Access a member
+    cout << "Before: " << p.x << endl;
+
+    // Update a member
+    p.x = 50;
+
+    cout << "After: " << p.x;
+
+    return 0;
+}
+
+OutputBefore: 10
+After: 50Explanation: The program accesses p.x and changes its value from 10 to 50.Member Functions in StructuresC++ structures can contain member functions that operate on their data members. They also support constructors, destructors, and access specifiers.
+            C++
+
+    #include <iostream>
+using namespace std;
+
+struct Point {
     int x, y;
 
     // Member function
-    int sum(){
+    int sum() const {
         return x + y;
     }
 };
 
-int main(){
-    Point s = {0, 1};
-    // Call member function using (.) operator
-    cout << s.sum();
+int main() {
+    Point p = {2, 3};
+
+    // Call member function
+    cout << p.sum();
+
     return 0;
 }
 
-Output1C++ structures also support other class components such as constructor, destructor, access specifiers, etc.
+Output5Explanation: The sum() member function returns the sum of x and y.Size of StructureThe size of a structure depends on its data members and alignment requirements. The compiler may insert padding between or after members.
             C++
 
     #include <iostream>
 using namespace std;
 
-struct Point{
-  private:
-    int x, y;
-
-  public:
-  
-    // Constructors
-    Point(int a, int b){
-        x = a;
-        y = b;
-    }
-
-    // Member function
-    void show(){
-        cout << x << " " << y << endl;
-    }
-
-    // Destructor
-    ~Point(){
-        cout << "Destroyed Point Variable" << endl;
-    }
-};
-
-int main(){
-    // Creating Point variables using constructors
-    Point s1(1, 1);
-    Point s2(99, 1001);
-
-    s1.show();
-    s2.show();
-    return 0;
-}
-
-Output1 1
-99 1001
-Destroyed Point Variable
-Destroyed Point Variable
-Size of StructureThe size of a structure is determined by the sum of the sizes of its individual data members, with additional padding added by the compiler to ensure proper memory alignment.
-            C++
-
-    #include <iostream>
-using namespace std;
-struct GfG{
+struct GfG {
     char c;
     int x, y;
 };
 
-int main(){
+int main() {
+    // Find structure size
+    cout << "Structure size: "
+         << sizeof(GfG) << " bytes";
 
-    // Finding the size
-    cout << sizeof(GfG);
     return 0;
 }
 
-Output12Explanation: Ideally, the size should be the size of all data members i.e. sizeof(char) + 2 * sizeof(int) = 1 + 8 = 9 bytes. But the size comes out to be 12 bytes. This is due to the mentioned structure padding.Note: Member functions does not contribute to the size of the structure. Also, in C++, size of the structure cannot be 0. Refer to this article to know more - Why empty Structure has size 1 byte in C++ but 0 byte in C?typedefIn C++, typedef is used to create an alias for an existing variable. Similarly, with structures, typedef creates an alias for the original name of the structure.
+OutputStructure size: 12 bytesExplanation: The structure contains one char and two int members. Padding may increase its size to satisfy alignment requirements.Note: The result of sizeof(GfG) is implementation-dependent and may differ across systems.Nested StructuresA nested structure is a structure declared inside another structure. It helps organize related data within a larger type.
             C++
 
     #include <iostream>
 using namespace std;
 
-typedef struct GeeksforGeeks{
-    int x, y;
-
-    // Alias is specified here
-} GfG;
-
-int main()
-{
-
-    // Using alias
-    GfG s = {0, 1};
+struct Student{
     
-    cout << s.x << " " << s.y << endl;
-    return 0;
-}
-
-Output0 1
-Nested StructureNested structure in C++ refers to a structure that is defined inside another structure. Just as structure members are declared within a structure, one structure can be declared as a member inside another structure.
-            C++
-
-    #include <iostream>
-using namespace std;
-
-// Define inner structure
-struct inner{
-    int a, b;
-};
-
-// Define the outer structure that contains the inner structure
-struct outer{
-    inner in;
-    int x, y;
-};
-
-int main(){
-    outer obj = {{1, 2}, 10, 20};
-    cout << "Inner: " << obj.in.a << " " << obj.in.b << endl;
-    cout << "Outer: " << obj.x << " " << obj.y;
-    return 0;
-}
-
-OutputInner: 1 2
-Outer: 10 20The inner structure can also be defined directly inside the outer structure even without naming the structure and just by creating a variable name.
-            C++
-
-    #include <iostream>
-using namespace std;
-
-// Define the outer structure that contains inner structure
-struct outer{
-
     // Nested structure
-    struct inner{
-        int a, b;
-    } in;
-    int x, y;
+    struct Address {
+        int houseNo;
+        int pinCode;
+    };
+
+    int rollNo;
+    Address address;
 };
 
 int main(){
-    outer obj = {{1, 2}, 10, 20};
-    cout << "Inner: " << obj.in.a << " " << obj.in.b << endl;
-    cout << "Outer: " << obj.x << " " << obj.y;
+    
+    Student s = {101, {25, 110001}};
+
+    cout << "Roll No: " << s.rollNo << endl;
+    cout << "House No: " << s.address.houseNo << endl;
+    cout << "PIN Code: " << s.address.pinCode;
 
     return 0;
 }
 
-OutputInner: 1 2
-Outer: 10 20Pointer to StructureA structure pointer stores the address of a structure. Its members can be accessed using the -> operator instead of dereferencing and using the dot operator.
+OutputRoll No: 101
+House No: 25
+PIN Code: 110001Explanation: The Address structure is declared inside Student. Its members are accessed through the address object using the dot operator.Pointer to StructureA pointer to a structure stores the address of a structure object. Members can be accessed through the pointer using the arrow (->) operator.Syntax:structure_name* pointer = &object;pointer->member_name;
             C++
 
     #include <iostream>
 using namespace std;
 
-struct GfG{
-    int count;
-    void showCount(){
-        cout << count << endl;
-    }
+struct Student{
+    
+    int rollNo;
+    int marks;
 };
 
 int main(){
-    GfG gfg = {224};
+    Student s = {101, 90};
 
-    // Creating pointer
-    GfG *sptr = &gfg;
+    // Pointer to structure
+    Student* ptr = &s;
 
-    // Accessing using arrow operator
-    sptr->showCount();
+    // Access members using arrow operator
+    cout << "Roll No: " << ptr->rollNo << endl;
+    cout << "Marks: " << ptr->marks;
+
     return 0;
 }
 
-Output224
-Self-Referential StructuresSelf-referential structures are those structures that contains the pointer to the same type as a member. For example,
+OutputRoll No: 101
+Marks: 90Explanation: The pointer ptr stores the address of s. The -> operator accesses its members and is equivalent to using (*ptr).member_name.Self-Referential StructuresSelf-referential structures are those structures that contains the pointer to the same type as a member. For example,Such kind of structures are used in data structures such as linked list, trees, etc.// Self referential structuresstruct GfG {    int val;   // Pointer to same type    GfG *next;};Note: A structure can only contain pointer to the same type but not variable of same type. It is because it is impossible to derive the size information in the structure before complete definition.Passing Structures to FunctionsStructures can be passed to functions by value, reference, or pointer. Passing large structures by const reference can avoid unnecessary copying when modification is not required.
             C++
 
-    // Self referential structures
-struct GfG {
-    int val;
-    
-    // Pointer to same type
-    GfG *next;
+    #include <iostream>
+using namespace std;
+
+struct Student{
+    int rollNo;
+    int marks;
 };
 
-Try It YourselfSuch kind of structures are used in data structures such as linked list, trees, etc.Note: A structure can only contain pointer to the same type but not variable of same type. It is because it is impossible to derive the size information in the structure before complete definition.Structure with FunctionStructures can be passed to and returned from functions. They can be passed by value or by reference, but passing by reference is preferred for efficiency and for returning multiple values together.Bit FieldsBit fields in structures allows us to define the number of bits that a particular data member will occupy. Basically, it specifies the manual size of the structure member in bits. It is useful in memory critical applications such as embedded systems.
+// Pass structure by const reference
+void display(const Student& s){
+    cout << "Roll No: " << s.rollNo << endl;
+    cout << "Marks: " << s.marks;
+}
+
+int main(){
+    Student s = {101, 95};
+
+    display(s);
+
+    return 0;
+}
+
+Try It YourselfOutputRoll No: 101
+Marks: 95Explanation: The function receives s through a const reference, avoiding a copy and preventing modification through that parameter.Bit Fields in StructuresBit fields allow integral or enumeration members to be declared with a specified bit width. They are useful when representing compact flags and certain hardware-related data.Syntax:struct structure_name {    unsigned int member_name : width;};Example:struct Status {    unsigned int isActive : 1;    unsigned int isVerified : 1;};Each field is declared with a width of one bit. However, the overall structure size and bit-field layout depend on the compiler and platform.

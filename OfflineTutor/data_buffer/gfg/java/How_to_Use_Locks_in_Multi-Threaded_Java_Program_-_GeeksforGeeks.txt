@@ -1,57 +1,58 @@
 # How to Use Locks in Multi-Threaded Java Program - GeeksforGeeks
 
-In Java, a lock is a synchronization mechanism that ensures mutual exclusion for critical sections in a multi-threaded program. It controls access to shared resources, ensuring thread safety. Some locks, likeExclusive Lock(ReentrantLock): Only one thread can acquire the lock at a time.Shared Lock(ReadWriteLock): Multiple threads can hold the lock simultaneously under certain conditions.Basic usage of a Lock:Lock lock = new ReentrantLock();lock.lock();   // Acquire the lock// Critical sectionlock.unlock(); // Release the lockTypes of Locks in Java1. ReentrantLockA ReentrantLock() is an implementation of Lock that allows a thread to reacquire the lock it already holds.
+In Java, a lock is a synchronization mechanism that controls access to shared resources in multithreaded programs. It helps prevent race conditions and ensures thread safety when multiple threads access shared data.Exclusive Lock (ReentrantLock): Allows only one thread to hold the lock at a time.Read-Write Lock (ReadWriteLock): Allows multiple threads to read simultaneously but requires exclusive access for writing.Basic usage of a Lock:Lock lock = new ReentrantLock();lock.lock();   // Acquire the lock// Critical sectionlock.unlock(); // Release the lockTypes of Locks in JavaJava provides different types of locks to control thread access to shared resources and ensure thread safety in concurrent applications.1. ReentrantLockA ReentrantLock allows a thread to acquire the same lock multiple times without releasing it first. This is useful when a method holding a lock calls another method that requires the same lock.Only one thread can own the lock at a time.The owning thread can acquire it again, but must release it the same number of times.
             Java
 
     import java.util.concurrent.locks.ReentrantLock;
 
-class Worker implements Runnable {
+class Task {
 
-    private ReentrantLock lock;
-    private String name;
+    private final ReentrantLock lock = new ReentrantLock();
+    public void firstMethod(){
+        lock.lock();
 
-    Worker(ReentrantLock lock, String name)
-    {
+        try{
+            System.out.println("First lock: "
+                               + lock.getHoldCount());
 
-        this.lock = lock;
-        this.name = name;
+            // Reacquire the same lock in another method
+            secondMethod();
+
+            System.out.println("After second method: "
+                               + lock.getHoldCount());
+        }
+        finally{
+            lock.unlock();
+        }
+
+        System.out.println("After releasing: "
+                           + lock.getHoldCount());
     }
 
-    @Override public void run()
-    {
+    public void secondMethod(){
+        lock.lock();
 
-        lock.lock(); // Acquire lock
-        try {
-            System.out.println(name + " acquired lock");
-            Thread.sleep(1000); // Simulate work
-            System.out.println(name + " finished work");
+        try{
+            System.out.println("Second lock: "
+                               + lock.getHoldCount());
         }
-        catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-        finally {
-            lock.unlock(); // Release lock
+        finally{
+            lock.unlock();
         }
     }
 }
 
 public class GFG{
-    
     public static void main(String[] args){
-        
-        ReentrantLock lock = new ReentrantLock();
-
-        Thread t1
-            = new Thread(new Worker(lock, "Thread-1"));
-        Thread t2
-            = new Thread(new Worker(lock, "Thread-2"));
-
-        t1.start();
-        t2.start();
+        Task task = new Task();
+        task.firstMethod();
     }
 }
 
-Output:Thread-1 acquired lockThread-1 finished workThread-2 acquired lockThread-2 finished workExplanation: Although both threads start together, one acquires the lock first while the other waits. After the lock is released, the waiting thread acquires it and proceeds.2. ReadWriteLockA ReadWriteLock allows multiple threads to read a resource concurrently, but only one thread to write, ensuring no reads happen during writing.
+Output:First lock: 1
+Second lock: 2
+After second method: 1
+After releasing: 0Explanation:firstMethod() acquires the lock, increasing its hold count to 1.It calls secondMethod(), where the same thread acquires the lock again, increasing the count to 2.secondMethod() releases one hold, decreasing the count to 1.firstMethod() releases the remaining hold, making the count 0 and freeing the lock.This is called reentrancy. The same thread can acquire a lock it already owns without blocking itself. The lock becomes available to other threads only after all its holds are released.2. ReadWriteLockA ReadWriteLock allows multiple threads to read a resource concurrently, but only one thread to write, ensuring no reads happen during writing.
             Java
 
     import java.util.ArrayList;
@@ -68,40 +69,37 @@ class SharedData{
     private final Lock writeLock = rwLock.writeLock();
 
     // Writer
-    public void add(String value)
-    {
+    public void add(String value){
         writeLock.lock();
-        try {
+        try{
             list.add(value);
             System.out.println(
                 Thread.currentThread().getName()
                 + " added: " + value);
         }
-        finally {
+        finally{
             writeLock.unlock();
         }
     }
 
     // Reader
-    public void read(int index)
-    {
+    public void read(int index){
         readLock.lock();
-        try {
-            if (index < list.size()) {
+        try{
+            if (index < list.size()){
                 System.out.println(
                     Thread.currentThread().getName()
                     + " read: " + list.get(index));
             }
         }
-        finally {
+        finally{
             readLock.unlock();
         }
     }
 }
 
 public class GFG{
-    public static void main(String[] args)
-    {
+    public static void main(String[] args){
         SharedData data = new SharedData();
 
         // Writers

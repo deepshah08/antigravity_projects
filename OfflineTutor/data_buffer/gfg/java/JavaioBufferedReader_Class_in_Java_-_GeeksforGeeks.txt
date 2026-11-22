@@ -1,6 +1,6 @@
 # Java.io.BufferedReader Class in Java - GeeksforGeeks
 
-The BufferedReader class in Java helps read text efficiently from files or user input. It stores data in a buffer, making reading faster and smoother instead of reading one character at a time.Faster Reading: Reads large chunks of data at once, reducing the number of read operations.Easy to Use: Can read text line by line using the readLine() method.Class Declarationpublic class BufferedReader extends ReaderSample.txtWelcome to GeeksforGeeks.BufferedReader reads text efficiently.Learning Java is easy.The BufferedReader class extends the Reader class, which means it is a subclass specialized for character input with buffering capabilities.
+The BufferedReader class in Java is used to read text from character-based input streams. It buffers characters to make reading text more efficient.It supports reading text line by line using the readLine() method.It can read data from files, console input, and other character streams.Example: Reading Text from a FileThe following program uses BufferedReader with FileReader to read text line by line from sample.txt.sample.txt:Welcome to GeeksforGeeks.BufferedReader reads text efficiently.Learning Java is easy.
             Java
 
     import java.io.BufferedReader;
@@ -8,45 +8,48 @@ import java.io.FileReader;
 import java.io.IOException;
 
 public class GFG {
-
     public static void main(String[] args)
     {
 
+        // Read text from a file
         try (BufferedReader reader = new BufferedReader(
                  new FileReader("sample.txt"))) {
 
             String line;
 
+            // Read each line until the end of the file
             while ((line = reader.readLine()) != null) {
                 System.out.println(line);
             }
         }
         catch (IOException e) {
-            System.out.println(
-                "An error occurred while reading the file: "
-                + e.getMessage());
+            System.out.println("Error: " + e.getMessage());
         }
     }
 }
 
-Output: outputExplanation: The program uses BufferedReader with FileReader to read text line by line from the file sample.txt. The readLine() method continues until it reaches the end of the file (null).Constructor of BufferedReader Class1. BufferedReader(Reader in): Creates a buffered character input stream using the specified reader.BufferedReader br = new BufferedReader(new FileReader("file.txt"));2. BufferedReader(Reader in, int size): Creates a buffered character input stream with a custom buffer size.BufferedReader br = new BufferedReader(new FileReader("file.txt"), 8192);Example: Reading Text from a File
+Output: Explanation:FileReader opens sample.txt for reading.BufferedReader wraps FileReader to provide buffered input.readLine() reads one line at a time and returns null when the end of the file is reached.Try-with-resources automatically closes the reader.Class DeclarationThe BufferedReader class extends the Reader class and provides buffered character input operations.public class BufferedReader extends ReaderConstructor of BufferedReader ClassThe BufferedReader class provides two constructors to create buffered character input streams.BufferedReader(Reader in) //Creates a buffered reader with the default buffer size.BufferedReader(Reader in, int sz) //Creates a buffered reader with the specified buffer size.Reading User Input Using BufferedReaderExample: Program uses BufferedReader with InputStreamReader to read text entered by the user through the console.
             Java
 
-    import java.io.*;
+    import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 
-public class GFG{
-    
+public class GFG {
     public static void main(String[] args)
         throws IOException
     {
+
+        // Read input from the console
         BufferedReader reader = new BufferedReader(
             new InputStreamReader(System.in));
 
         System.out.print("Enter your name: ");
+
         String name = reader.readLine();
 
         System.out.println("Hello, " + name + "!");
     }
 }
 
-Output:outputCommon Methods of BufferedReader ClassMethodActionclose()Closes the stream and releases associated resources.mark(int readAheadLimit)Marks the current position so that the stream can later be reset to this position.markSupported()Checks whether the stream supports the mark() operation. BufferedReader supports marking.read()Reads a single character and returns -1 when the end of the stream is reached.read(char[] cbuf, int off, int len)Reads characters into a portion of the specified character array.readLine()Reads a line of text and returns null when the end of the stream is reached.ready()Returns true if the stream is ready to be read without blocking.reset()Resets the stream to the most recent mark.skip(long n)Skips the specified number of characters.lines()Returns a Stream<String> containing the lines read from the BufferedReader.
+Input:Enter your name: AkshatOutput: Explanation:InputStreamReader converts console input bytes into characters.BufferedReader reads the entered text using readLine().The program displays the entered name using System.out.println().Common Methods of BufferedReader ClassMethodDescriptionread()Reads a single character and returns -1 at the end of the stream.read(char[] cbuf, int off, int len)Reads characters into a portion of the specified array.readLine()Reads a line of text and returns null at the end of the stream.close()Closes the reader and releases associated resources.mark(int readAheadLimit)Marks the current position in the stream.reset()Repositions the stream to the marked position.markSupported()Checks whether marking and resetting are supported.ready()Checks whether the stream is ready to be read without blocking.skip(long n)Skips the specified number of characters.lines()Returns a Stream<String> containing the lines read from the reader.
