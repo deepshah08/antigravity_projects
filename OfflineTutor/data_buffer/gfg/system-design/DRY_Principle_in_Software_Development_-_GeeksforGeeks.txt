@@ -1,21 +1,19 @@
 # DRY Principle in Software Development - GeeksforGeeks
 
-The DRY (Don't Repeat Yourself) principle is a software development principle that encourages developers to avoid unnecessary duplication of knowledge and logic in code. It promotes maintaining a single, authoritative representation of each piece of functionality or business rule, making software easier to maintain, modify, and extend.Avoids repeating the same business logic across multiple parts of an application.Allows changes to shared logic to be made in one place, making maintenance easier.Example: In an e-commerce application, if multiple services calculate discounts using the same business rule, the logic can be moved into a reusable component rather than maintained separately in every location.Importance of DRY Principle Code duplication can make software difficult to maintain, especially as applications grow and requirements change.Shared functionality can be updated in one place without modifying several duplicate implementations.Using the same business rules across the application helps prevent inconsistent behavior.Reusable functions and components make repeated logic easier to organize and understand.Shared logic can be tested independently instead of repeatedly testing equivalent implementations.Common functionality can be extended without duplicating existing code.How the DRY Principle WorksThe DRY principle involves identifying duplicated knowledge, extracting appropriate reusable logic, and using that logic wherever it is needed. Follow these steps to eliminate code duplication.Identify repeated business rules, calculations, or functionality across the codebase.Determine whether the repeated implementations represent the same underlying knowledge.Extract the common logic into a suitable function, class, or shared component.Replace the duplicated implementations with calls to the reusable component.Test the updated code to ensure the original behavior remains correct.Example of DRY PrincipleConsider an e-commerce application that calculates a 10% discount for different product prices.1. Without DRY PrincipleIn this example, the discount calculation is repeated for multiple products.
+The DRY (Don't Repeat Yourself) principle is a software development principle that promotes maintaining a single, authoritative representation of shared knowledge and business logic.Reduces unnecessary duplication and inconsistent behavior.Simplifies maintenance by allowing shared logic to be updated in one place.How the DRY Principle WorksIdentify repeated logic representing the same business rule.Extract it into a reusable function or component.Replace duplicate implementations and verify the behavior through testing. Example of DRY PrincipleConsider an e-commerce application that calculates a 10% discount for different products.1. Without DRY PrincipleThe discount calculation is repeated for each product.
             C++
 
     #include <iostream>
 using namespace std;
 
-int main() {
+int main()
+{
     double price1 = 1000;
     double price2 = 2000;
 
     // Repeated discount calculation
-    double finalPrice1 = price1 - (price1 * 0.10);
-    double finalPrice2 = price2 - (price2 * 0.10);
-
-    cout << "Product 1: " << finalPrice1 << endl;
-    cout << "Product 2: " << finalPrice2 << endl;
+    cout << "Product 1: " << price1 - (price1 * 0.10) << endl;
+    cout << "Product 2: " << price2 - (price2 * 0.10) << endl;
 
     return 0;
 }
@@ -23,32 +21,50 @@ int main() {
 
             Java
 
-    public class Main {
-    public static void main(String[] args) {
+    import java.util.Scanner;
+
+public class GFG {
+    public static void main(String[] args)
+    {
         double price1 = 1000;
         double price2 = 2000;
 
         // Repeated discount calculation
-        double finalPrice1 = price1 - (price1 * 0.10);
-        double finalPrice2 = price2 - (price2 * 0.10);
-
-        System.out.println("Product 1: " + finalPrice1);
-        System.out.println("Product 2: " + finalPrice2);
+        System.out.println("Product 1: "
+                           + (price1 - (price1 * 0.10)));
+        System.out.println("Product 2: "
+                           + (price2 - (price2 * 0.10)));
     }
 }
 
 
             Python
 
-    price1 = 1000
-price2 = 2000
+    price1 = 1000.0
+price2 = 2000.0
 
 # Repeated discount calculation
-final_price1 = price1 - (price1 * 0.10)
-final_price2 = price2 - (price2 * 0.10)
+print("Product 1:", price1 - (price1 * 0.10))
+print("Product 2:", price2 - (price2 * 0.10))
 
-print("Product 1:", final_price1)
-print("Product 2:", final_price2)
+
+            C#
+
+    using System;
+
+public class GFG {
+    public static void Main()
+    {
+        double price1 = 1000;
+        double price2 = 2000;
+
+        // Repeated discount calculation
+        Console.WriteLine("Product 1: "
+                          + (price1 - (price1 * 0.10)));
+        Console.WriteLine("Product 2: "
+                          + (price2 - (price2 * 0.10)));
+    }
+}
 
 
             JavaScript
@@ -57,31 +73,28 @@ print("Product 2:", final_price2)
 let price2 = 2000;
 
 // Repeated discount calculation
-let finalPrice1 = price1 - (price1 * 0.10);
-let finalPrice2 = price2 - (price2 * 0.10);
+console.log(`Product 1: ${price1 - (price1 * 0.10)}`);
+console.log(`Product 2: ${price2 - (price2 * 0.10)}`);
 
-console.log("Product 1:", finalPrice1);
-console.log("Product 2:", finalPrice2);
-
-OutputProduct 1: 900Product 2: 1800Problem: The same discount formula is repeated. If the discount rule changes, every duplicate calculation must be updated.2. With DRY PrincipleThe repeated calculation can be extracted into a reusable function.
+OutputProduct 1: 900
+Product 2: 1800
+Problem: Changing the discount rule requires updating every duplicate calculation.2. With DRY PrincipleThe discount calculation is extracted into a reusable function.
             C++
 
     #include <iostream>
 using namespace std;
 
 // Centralized discount calculation
-double applyDiscount(double price) {
+double applyDiscount(double price)
+{
     const double discountRate = 0.10;
     return price - (price * discountRate);
 }
 
-int main() {
-    double price1 = 1000;
-    double price2 = 2000;
-
-    // Reuse the same function
-    cout << "Product 1: " << applyDiscount(price1) << endl;
-    cout << "Product 2: " << applyDiscount(price2) << endl;
+int main()
+{
+    cout << "Product 1: " << applyDiscount(1000) << endl;
+    cout << "Product 2: " << applyDiscount(2000) << endl;
 
     return 0;
 }
@@ -89,21 +102,22 @@ int main() {
 
             Java
 
-    public class Main {
+    import java.util.Arrays;
 
+public class GFG {
     // Centralized discount calculation
-    static double applyDiscount(double price) {
+    public static double applyDiscount(double price)
+    {
         final double discountRate = 0.10;
         return price - (price * discountRate);
     }
 
-    public static void main(String[] args) {
-        double price1 = 1000;
-        double price2 = 2000;
-
-        // Reuse the same function
-        System.out.println("Product 1: " + applyDiscount(price1));
-        System.out.println("Product 2: " + applyDiscount(price2));
+    public static void main(String[] args)
+    {
+        System.out.println("Product 1: "
+                           + applyDiscount(1000));
+        System.out.println("Product 2: "
+                           + applyDiscount(2000));
     }
 }
 
@@ -111,32 +125,49 @@ int main() {
             Python
 
     # Centralized discount calculation
-def apply_discount(price):
-    discount_rate = 0.10
-    return price - (price * discount_rate)
+def applyDiscount(price):
+    discountRate = 0.10
+    return price - (price * discountRate)
+
+if __name__ == '__main__':
+    print(f'Product 1: {applyDiscount(1000)}')
+    print(f'Product 2: {applyDiscount(2000)}')
 
 
-price1 = 1000
-price2 = 2000
+            C#
 
-# Reuse the same function
-print("Product 1:", apply_discount(price1))
-print("Product 2:", apply_discount(price2))
+    using System;
+
+public class GFG {
+    // Centralized discount calculation
+    public static double applyDiscount(double price)
+    {
+        const double discountRate = 0.10;
+        return price - (price * discountRate);
+    }
+
+    public static void Main()
+    {
+        Console.WriteLine("Product 1: "
+                          + applyDiscount(1000));
+        Console.WriteLine("Product 2: "
+                          + applyDiscount(2000));
+    }
+}
 
 
             JavaScript
 
     // Centralized discount calculation
-function applyDiscount(price) {
+function applyDiscount(price)
+{
     const discountRate = 0.10;
     return price - (price * discountRate);
 }
 
-const price1 = 1000;
-const price2 = 2000;
+console.log(`Product 1: ${applyDiscount(1000)}`);
+console.log(`Product 2: ${applyDiscount(2000)}`);
 
-// Reuse the same function
-console.log("Product 1:", applyDiscount(price1));
-console.log("Product 2:", applyDiscount(price2));
-
-OutputProduct 1: 900Product 2: 1800Explanation: The discount calculation is defined in one function and reused for multiple products. Any change to the common discount rule can be made in a single location.Techniques to Apply the DRY PrincipleSeveral software development techniques help reduce unnecessary duplication.TechniqueDescriptionExampleReusable FunctionsMove repeated calculations or operations into reusable functions.Use a common function to calculate discounts instead of repeating the same formula.Classes and InterfacesOrganize shared responsibilities into classes and use interfaces for common contracts.Different notification implementations can follow a common Notification interface.Reusable Modules and LibrariesPlace commonly used functionality in shared modules or libraries.Use a shared date-formatting library across multiple modules.Configuration ManagementStore shared configuration values in a centralized or authoritative location.Define timeout values centrally instead of hardcoding them in multiple files.Templates and GenericsReuse the same logic for different supported data types.Use a generic sorting function instead of creating separate implementations for each type.Real-World Applications of the DRY PrincipleThe DRY principle is commonly applied in software development to avoid duplicating shared functionality, business rules, and configuration across different parts of an application.Reusable functions handle common operations such as string processing, date formatting, and calculations.Shared validation logic and business rules help maintain consistent behavior across different modules.Common logging utilities, error-handling mechanisms, and centralized configuration reduce duplicated code and inconsistent behavior.Challenges of the DRY PrincipleExtracting every similar code block can create unnecessary abstractions and make the design harder to understand.Shared components can introduce dependencies between modules that would otherwise remain independent.Similar-looking code may represent different business rules that need to evolve separately over time.Changes to commonly reused functionality can affect multiple components that depend on it.Making components overly generic for unrelated requirements can reduce code readability and increase complexity.
+OutputProduct 1: 900
+Product 2: 1800
+Explanation: Both products use applyDiscount(), allowing the discount rule to be updated in one place.Techniques to Apply the DRY PrincipleTechniqueDescriptionExampleReusable FunctionsExtract repeated operations into common functions.Discount calculationShared Modules and LibrariesCentralize functionality used across modules or applications.Common logging libraryConfiguration ManagementMaintain shared settings in an authoritative location.Connection timeoutTemplates and GenericsReuse algorithms across different data types.Generic sorting functionInterfaces define common contracts but do not eliminate duplicated implementation logic by themselves.Real-World Applications of the DRY PrincipleReuse utility functions for tasks like date formatting and calculations.Share validation and business rules across modules.Centralize configuration, logging, and error handling.Challenges of the DRY PrincipleExcessive abstraction can increase complexity and reduce readability.Changes to shared components may affect dependent modules.Similar-looking code may represent different business rules that need to evolve independently.

@@ -1,141 +1,70 @@
 # Map Interface in Java - GeeksforGeeks
 
-In Java, the Map Interface is part of the java.util package and represents a collection of key-value pairs, where Keys should be unique, but values can be duplicated.It provides efficient retrieval, insertion, and deletion operations based on keys.HashMap and LinkedHashMap allow one null key, and TreeMap does NOT allow null keys (if natural ordering is used).Use ConcurrentHashMap for thread-safe operations, or Collections.synchronizedMap() to make an existing map synchronized.
+The Map interface in Java belongs to the  java.util package and stores data as key-value pairs. Each key must be unique, but multiple keys can have the same value.Allows efficient retrieval and modification of values using keys.Ordering, null support and performance depend on the implementation.
             Java
 
     import java.util.HashMap;
 import java.util.Map;
-
-public class Geeks{
-    
+class Geeks{
     public static void main(String[] args){
-        
-        // Create a Map using HashMap
-        Map<String, Integer> m = new HashMap<>();
+        Map<String, Integer> marks = new HashMap<>();
 
-        // Adding key-value pairs to the map
-        m.put("Geek1", 1);
-        m.put("Geek2", 2);
-        m.put("Geek3", 3);
+        // Add key-value pairs
+        marks.put("Java", 90);
+        marks.put("Python", 85);
+        marks.put("C++", 80);
 
-        System.out.println("Map elements: " + m);
+        // Retrieve value using a key
+        System.out.println("Java Marks: " + marks.get("Java"));
+        System.out.println("Total Subjects: " + marks.size());
     }
 }
 
-OutputMap elements: {Geek3=3, Geek2=2, Geek1=1}
-Explanation: This code creates a HashMap to store key-value pairs, where each key is a String and each value is an Integer. The put() method adds three key-value pairs to the map, and System.out.println() displays the stored mappings. Declaration of the Map interfacepublic interface Map<K, V>K -> Type of keys maintained by the mapV -> Type of mapped valuesCreating Map ObjectsSince a Map is an interface, we cannot create its object directly. We must use a class that implements it (e.g., HashMap).Map<String, Integer> hm = new HashMap<>();Hierarchy of MapIt is part of the Java Collections Framework, and its key implementation classes include HashMap, LinkedHashMap, TreeMap, and Hashtable.Hierarchy of MapNote: Map does not extend the Collection interface and is used to efficiently store and retrieve data using keys.Implemented Classes of Map  InterfaceHashMap: Stores key-value pairs using hashing for fast access, insertion, and deletion.LinkedHashMap: Similar to HashMap but maintains the insertion order of key-value pairs.TreeMap: Stores key-value pairs in sorted order using natural ordering or a custom comparator.Hashtable: A synchronized Map implementation that doesn’t allow null keys or values.Operations on Map using HashMapNow, let’s see how to perform a few frequently used operations on a Map using the widely used HashMap class. 1. Adding ElementsUse the put() method to add elements to a Map. In HashMap, insertion order isn’t preserved, each element is stored based on its hash for faster access.
+OutputJava Marks: 90
+Total Subjects: 3
+Explanation: The HashMap stores subject names as keys and marks as values. The get() method retrieves the marks associated with the Java key, while size() returns the total number of mappings.Declaration of the Map interfacepublic interface Map<K, V>K represents the type of keys.V represents the type of values.Since Map is an interface, its objects cannot be created directly. Implementation classes such as HashMap and TreeMap are used to create Map instances.Hierarchy of Map InterfaceIt is part of the Java Collections Framework, and its key implementation classes include HashMap, LinkedHashMap, TreeMap, and Hashtable.Hierarchy of Map InterfaceJava 21 introduced SequencedMap to represent maps with a defined encounter order. SortedMap extends SequencedMap, while NavigableMap extends SortedMap.Implementation Classes of Map InterfaceHashMap sores key-value pairs using hashing for fast access, insertion, and deletion.LinkedHashMap similar to HashMap but maintains the insertion order of key-value pairs.TreeMap stores key-value pairs in sorted order using natural ordering or a custom comparator.Hashtable a synchronized Map implementation that doesn’t allow null keys or values.Operations on Map Using HashMapThe HashMap class provides methods to perform common operations such as adding, updating, removing, and traversing entries.1. Adding, Updating and Removing Entriesput() inserts a new key-value pair or replaces the value of an existing key.remove() removes the mapping associated with a specified key.
             Java
 
-    import java.util.*;
+    import java.util.HashMap;
+import java.util.Map;
+class Geeks{
+    public static void main(String[] args){
+        Map<Integer, String> map = new HashMap<>();
 
-class Geeks {
+        // Add entries
+        map.put(1, "Geeks");
+        map.put(2, "Geeks");
+        map.put(3, "Geeks");
+        System.out.println("Initial Map: " + map);
 
-    public static void main(String[] args) {
+        // Update an existing entry
+        map.put(2, "For");
+        System.out.println("Updated Map: " + map);
 
-        // Default initialization of a Map using generics
-        Map<Integer, String> hm1 = new HashMap<>();
-
-        // Initialization of a Map (redundant type on right side unnecessary)
-        Map<Integer, String> hm2 = new HashMap<>();
-
-        // Inserting elements
-        hm1.put(1, "Geeks");
-        hm1.put(2, "For");
-        hm1.put(3, "Geeks");
-
-        // Inserting elements — no need to use new Integer()
-        hm2.put(1, "Geeks");
-        hm2.put(2, "For");
-        hm2.put(3, "Geeks");
-
-        System.out.println(hm1);
-        System.out.println(hm2);
-    }
-}
-
-Output{1=Geeks, 2=For, 3=Geeks}
-{1=Geeks, 2=For, 3=Geeks}
-Explanation: The put() method adds key-value pairs to the HashMap. Each key is associated with a value, and the map stores these mappings.2. Changing ElementTo update a value, use the put() method with the same key. The new value replaces the old one for that key.
-            Java
-
-    import java.util.*;
-
-class Geeks {
-    public static void main(String args[])
-    {
-
-        // Initialization of a Map using Generics
-        Map<Integer, String> hm1
-            = new HashMap<Integer, String>();
-
-        // Inserting the Elements
-        hm1.put(new Integer(1), "Geeks");
-        hm1.put(new Integer(2), "Geeks");
-        hm1.put(new Integer(3), "Geeks");
-
-        System.out.println("Initial Map: " + hm1);
-
-        hm1.put(new Integer(2), "For");
-
-        System.out.println("Updated Map: " + hm1);
+        // Remove an entry
+        map.remove(3);
+        System.out.println("After Removal: " + map);
     }
 }
 
 OutputInitial Map: {1=Geeks, 2=Geeks, 3=Geeks}
 Updated Map: {1=Geeks, 2=For, 3=Geeks}
-Explanation: The put() method is used with an existing key to update its value. Here, the value of key 2 changes from "Geeks" to "For".3. Removing ElementsTo remove an element from the Map, we can use the remove() method. This method takes the key value and removes the mapping for a key from this map if it is present in the map.
+After Removal: {1=Geeks, 2=For}
+Explanation: The put() method inserts three entries and updates the value associated with key 2. The remove() method then removes the entry with key 3.2. Iterating Through a MapThe entrySet() method returns a set view of the mappings. A for-each loop can be used to access each key and its corresponding value.
             Java
 
-    import java.util.*;
-
+    import java.util.HashMap;
+import java.util.Map;
 class Geeks{
+    public static void main(String[] args){
+        Map<Integer, String> map = new HashMap<>();
+        map.put(1, "Geeks");
+        map.put(2, "For");
+        map.put(3, "Geeks");
 
-    public static void main(String args[]){
-
-        // Initialization of a Map using Generics
-        Map<Integer, String> hm1
-            = new HashMap<Integer, String>();
-
-        // Inserting the Elements
-        hm1.put(new Integer(1), "Geeks");
-        hm1.put(new Integer(2), "For");
-        hm1.put(new Integer(3), "Geeks");
-        hm1.put(new Integer(4), "For");
-
-        System.out.println(hm1);
-
-        hm1.remove(new Integer(4));
-
-        System.out.println(hm1);
-    }
-}
-
-Output{1=Geeks, 2=For, 3=Geeks, 4=For}
-{1=Geeks, 2=For, 3=Geeks}
-Explanation: The remove() method removes the mapping associated with the specified key. Here, the entry with key 4 is removed from the map.4. Iterating through the MapThere are multiple ways to iterate through the Map. The most famous way is to use a for-each loop and get the keys. The value of the key is found by using the getValue() method. 
-            Java
-
-    import java.util.*;
-
-class Geeks{
-    public static void main(String args[]){
-
-        // Initialization of a Map using Generics
-        Map<Integer, String> hm1
-            = new HashMap<Integer, String>();
-
-        // Inserting the Elements
-        hm1.put(new Integer(1), "Geeks");
-        hm1.put(new Integer(2), "For");
-        hm1.put(new Integer(3), "Geeks");
-
-        for (Map.Entry mapElement : hm1.entrySet()) {
-            int key = (int)mapElement.getKey();
-
-            // Finding the value
-            String value = (String)mapElement.getValue();
-
-            System.out.println(key + " : " + value);
+        // Traverse key-value pairs
+        for (Map.Entry<Integer, String> entry : map.entrySet()){
+            System.out.println(entry.getKey() + " : " + entry.getValue());
         }
     }
 }
@@ -143,4 +72,4 @@ class Geeks{
 Output1 : Geeks
 2 : For
 3 : Geeks
-Explanation: The entrySet() method returns all key-value pairs. The for-each loop iterates over these entries, and getKey() and getValue() retrieve the key and value.Methods in Java Map InterfaceMethodsAction Performed clear()This method is used in Java Map Interface to clear and remove all of the elements or mappings from a specified Map collection.containsKey(Object)Checks if a key exists in the map.containsValue(Object)Checks if a value exists in the map.entrySet()Returns a set view of the map’s key-value pairs.equals(Object)Compares two maps for equality.get(Object)Returns the value for the given key, or null if not found.hashCode()This method is used in Map Interface to generate a hashCode for the given map containing keys and values.isEmpty()This method is used to check if a map is having any entry for key and value pairs. If no mapping exists, then this returns true.keySet()Returns a set view of the keys in the map.put(Object, Object)This method is used in Java Map Interface to associate the specified value with the specified key in this map.putAll(Map)This method is used in Map Interface in Java to copy all of the mappings from the specified map to this map.remove(Object)This method is used in Map Interface to remove the mapping for a key from this map if it is present in the map.size()This method is used to return the number of key/value pairs available in the map.values()Returns a collection view of the map’s values.getOrDefault(Object key, V defaultValue)Returns the value to which the specified key is mapped, or defaultValue if this map contains no mapping for the key.merge(K key, V value, BiFunction<? super V,? super V,? extends V> remappingFunction)If the specified key is not already associated with a value or is associated with null, associate it with the given non-null value.putIfAbsent(K key, V value)Adds a mapping only if the key is not already mapped.
+Explanation: The for-each loop traverses the entries returned by entrySet(). The getKey() and getValue() methods retrieve the key and value of each entry without requiring explicit type casting.Note: HashMap does not guarantee iteration order. Therefore, the order of entries in the sample outputs may vary.Methods of the Map InterfaceMethodDescriptioncontainsKey(Object key)Checks whether the specified key exists.containsValue(Object value)Checks whether the specified value exists.keySet()Returns a set view of all keys.values()Returns a collection view of all values.isEmpty()Checks whether the map contains no entries.clear()Removes all mappings.putAll(Map m)Copies mappings from another map.getOrDefault(key, defaultValue)Returns the mapped value or the default value if the key is absent.putIfAbsent(key, value)Associates a value with a key if it is absent or currently mapped to null.merge(key, value, function)Associates or combines a value with an existing mapping. Removes the mapping if the remapping function returns null.

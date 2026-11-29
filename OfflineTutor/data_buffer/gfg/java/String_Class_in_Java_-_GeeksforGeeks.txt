@@ -1,53 +1,41 @@
 # String Class in Java - GeeksforGeeks
 
-The String class in Java is used to represent and work with sequences of characters. It is part of the java.lang package and provides various methods for creating, comparing, searching, and manipulating strings. String objects are immutable, meaning their values cannot be changed after creation.String literals can be stored and reused through the String Pool.Immutability makes String objects safe to share and use across multiple parts of a program.Strings can be created using string literals or the new keyword.Key Features of the String Class1. ImmutableImmutable means that once a String object is created, its value cannot be changed. Example:
+The String class in Java represents a sequence of characters and belongs to the java.lang package. It provides built-in methods for comparing, searching, extracting, and manipulating text.String objects are immutable and safe to share across threads.String literals are stored in the String Pool to enable object reuse.Example: Creating and manipulating a String.
             Java
 
-    public class Main {
-    public static void main(String[] args) {
-        String text = "hello";
-        text.charAt(0) = 'H';  // compile-time error
+    class GFG{
+    public static void main(String[] args){
+        String str = "Geeks";
+
+        System.out.println(str.concat("forGeeks"));
+        System.out.println(str);
     }
 }
 
-Explanation: The line text.charAt(0) = 'H'; causes a compile-time error because charAt(0) returns a read-only char, not a variable. String is immutable in Java, you cannot modify its characters directly.2. Thread-SafeString objects in Java are considered thread-safe because they are immutable. Once a String object is created, its value cannot be modified, so multiple threads can safely read and share the same String object without changing its contents.Multiple threads can access the same String object safely for read operations.No synchronization is required to protect the String object's value from modification.Operations that appear to modify a String actually create a new String object instead of changing the existing one.3. Supports Various Utility MethodsString is a predefined final class in Java present in java.lang package. It provides various methods to create, manipulate, and compare strings, like length(), charAt(), concat(), equals(), etc.
+OutputGeeksforGeeks
+Geeks
+Explanation: The concat() method returns a new String without modifying the original String.Key Features of the String ClassSupports safe sharing of String objects across multiple threads.Declared as a final class, preventing inheritance.Supports lexicographical comparison through Comparable<String>.Implements CharSequence, Serializable, Constable and ConstantDesc.Supports Unicode text representation using UTF-16 semantics.String ConstructorsString constructors allow strings to be created from character arrays, byte arrays, Unicode code points and existing character sequences.Example: Creating strings using different constructors.
             Java
 
-    import java.io.*;
+    import java.nio.charset.StandardCharsets;
 
-class GFG {
-    public static void main (String[] args) {
-        String str = "hello geeks";
-        System.out.println("Length of String-> "+str.length()); 
-        System.out.println("Changed String ->"+str.toUpperCase());
+class GFG{
+    
+    public static void main(String[] args){
+        char[] ch = {'J', 'a', 'v', 'a'};
+        byte[] b = {65, 66, 67};
+
+        String s1 = new String(ch);
+        String s2 = new String(b, StandardCharsets.UTF_8);
+        String s3 = new String(new StringBuilder("Geeks"));
+
+        System.out.println(s1);
+        System.out.println(s2);
+        System.out.println(s3);
     }
 }
 
-OutputLength of String-> 11
-Changed String ->HELLO GEEKS
-4. Implements InterfacesThe String class implements several interfaces that provide features such as character-sequence handling, comparison, serialization, and constant description.CharSequence: Provides methods for accessing a sequence of characters, such as charAt() and length().Comparable<String>: Enables lexicographical comparison of strings using compareTo().Serializable: Allows String objects to be serialized.Modern Java versions also support additional interfaces related to constant descriptions.String Constructors in JavaIn Java, String constructors are used to create new String objects from different sources like character arrays, byte arrays, or another string. Although strings in Java are usually created using string literals, the String class also provides constructors for more control.Let us check these constructors using a example demonstrating the use of them.
-            Java
-
-    public class Geeks {
-    public static void main(String[] args) {
-        
-        // Constructor 1: Creating string using new keyword
-        String str1 = new String("Hello Java");
-        System.out.println("String using new keyword: " + str1);
-
-        // Constructor 2: Creating string from character array
-        char[] charArray = { 'J', 'A', 'V', 'A' };
-        String str2 = new String(charArray);
-        System.out.println("String from char array: " + str2);
-
-        // Constructor 3: Creating string from byte array
-        byte[] byteArray = { 72, 101, 108, 108, 111 };
-        String str3 = new String(byteArray);
-        System.out.println("String from byte array: " + str3);
-    }
-}
-
-OutputString using new keyword: Hello Java
-String from char array: JAVA
-String from byte array: Hello
-String Constructors TableString ConstructorsDescriptionString(byte[] byte_arr) Construct a new String by decoding the byte array. It uses the platform's default character set for decoding. String(byte[] byte_arr, Charset char_set)Construct a new String by decoding the byte array. It uses the char_set for decoding. String(byte[] byte_arr, int start_index, int length)Construct a new string from the bytes array depending on the start_index(Starting location) and length(number of characters from starting location).String(byte[] byte_arr,  int start_index, int length, Charset char_set)Construct a new string from the bytes array depending on the start_index(Starting location) and length(number of characters from starting location).Uses char_set for decoding. String(char[] char_arr)Allocates a new String from the given Character array.String(char[] char_array, int start_index, int count)Allocates a String from a given character array but choose count characters from the start_index.   String(int[] uni_code_points, int offset, int count)Allocates a String from a uni_code_array but choose count characters from the start_index.   String(StringBuffer s_buffer)Allocates a new string from the string in s_buffer.String(StringBuilder s_builder)Allocates a new string from the string in s_builder.
+OutputJava
+ABC
+Geeks
+Explanation: The program creates strings from a character array, a byte array using UTF-8 encoding, and a StringBuilder object.Common String ConstructorsThe String class provides constructors to create strings from character arrays, byte arrays, Unicode code points, and other string-related objects.ConstructorDescriptionString()Creates an empty string.String(String original)Creates a new String with the same character sequence as the specified string.String(char[] value)Creates a string from a character array.String(char[] value, int offset, int count)Creates a string from a specified portion of a character array.String(byte[] bytes)Creates a string by decoding bytes using the default charset.String(byte[] bytes, Charset charset)Creates a string by decoding bytes using the specified charset.String(int[] codePoints, int offset, int count)Creates a string from a specified range of Unicode code points.String(StringBuffer buffer)Creates a string from a StringBuffer object.String(StringBuilder builder)Creates a string from a StringBuilder object.Categories of String MethodsThe String class provides methods for different operations, including comparison, searching, extraction, modification, and conversion.MethodsDescriptionlength(), isEmpty(), isBlank()Returns the string length and checks whether it is empty or contains only whitespace.charAt(), codePointAt()Accesses a character or its Unicode code point at a specified index.equals(), equalsIgnoreCase(), compareTo()Compares strings based on their contents or lexicographical order.indexOf(), lastIndexOf(), contains(), startsWith(), endsWith()Searches for characters or substrings and checks string prefixes and suffixes.substring(), subSequence()Extracts a specified portion of a string.concat(), replace(), replaceAll(), repeat()Creates new strings by joining, replacing, or repeating character sequences.toUpperCase(), toLowerCase()Converts characters into uppercase or lowercase.trim(), strip(), stripLeading(), stripTrailing()Removes whitespace from both ends or a specified side of a string.split(), join()Splits a string into an array or joins multiple character sequences using a delimiter.valueOf(), toCharArray(), getBytes()Converts values or strings into string representations, character arrays, or byte arrays.format(), formatted()Creates formatted strings using format specifiers and supplied arguments.

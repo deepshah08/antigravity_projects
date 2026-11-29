@@ -1,6 +1,6 @@
 # Constructors in C++ - GeeksforGeeks
 
-Constructors in C++ are special member functions that initialize objects when they are created. They have the same name as the class and do not have a return type.Constructors are called automatically during object creation.C++ supports default, parameterized, copy, and move constructors.Multiple constructors can be defined in the same class using constructor overloading.
+Constructors are special member functions used to initialize objects when they are created. They have the same name as the class and do not have a return type.Constructors are invoked automatically during object creation.They can accept parameters and be overloaded to support different initialization methods.
             C++
 
     #include <iostream>
@@ -20,113 +20,7 @@ int main() {
 }
 
 OutputConstructor called
-Explanation: When obj is created, the constructor A() is automatically called.Types of ConstructorsC++ provides different constructors to initialize objects based on the arguments and initialization requirements.Types of Constructors1. Default ConstructorA default constructor can be called without passing any arguments. If a class has no user-declared constructors, the compiler generally declares a default constructor automatically.
-            C++
-
-    #include <iostream>
-using namespace std;
-
-class A {
-public:
-    int val = 10;
-};
-
-int main() {
-    A obj;
-    cout << obj.val;
-    return 0;
-}
-
-Explanation: Since no constructor is explicitly declared, the compiler provides a default constructor. The data member val is initialized to 10 using its default member initializer.Note: A default constructor does not automatically initialize every built-in data member to zero.2. Parameterized ConstructorA parameterized constructor accepts arguments to initialize an object's data members.
-            C++
-
-    #include <iostream>
-using namespace std;
-
-class A {
-public:
-    int val;
-
-    // Parameterized constructor
-    A(int x) {
-        val = x;
-    }
-};
-
-int main() {
-    A obj(10);
-    cout << obj.val;
-    return 0;
-}
-
-Output10Explanation: The argument 10 is passed to the constructor and assigned to val.Note: When a user-declared parameterized constructor exists, the compiler does not implicitly declare a default constructor. You can explicitly declare one if needed.3. Copy ConstructorA copy constructor initializes a new object from an existing object of the same class. It commonly accepts a const reference.
-            C++
-
-    #include <iostream>
-using namespace std;
-
-class A {
-public:
-    int val;
-
-    A(int x) : val(x) {}
-
-    // Copy constructor
-    A(const A& obj) {
-        val = obj.val;
-    }
-};
-
-int main() {
-    A obj1(20);
-
-    // Create a copy of obj1
-    A obj2(obj1);
-
-    cout << obj2.val;
-    return 0;
-}
-
-Output20Explanation: The copy constructor initializes obj2 using the value stored in obj1.Note: The compiler can implicitly declare a copy constructor when one is not explicitly declared, although it may be defined as deleted in certain cases.4. Move ConstructorA move constructor initializes a new object using an rvalue of the same class. It can transfer ownership of resources instead of copying them.
-            C++
-
-    #include <iostream>
-#include <memory>
-#include <utility>
-using namespace std;
-
-class MyClass {
-private:
-    unique_ptr<int> value;
-
-public:
-    // Parameterized constructor
-    MyClass(int x) : value(make_unique<int>(x)) {}
-
-    // Move constructor
-    MyClass(MyClass&& obj) noexcept
-        : value(move(obj.value)) {
-        cout << "Move constructor called!" << endl;
-    }
-
-    void display() const {
-        cout << *value << endl;
-    }
-};
-
-int main() {
-    MyClass obj1(4);
-
-    // Move resources from obj1 to obj2
-    MyClass obj2(move(obj1));
-
-    obj2.display();
-    return 0;
-}
-
-OutputMove constructor called!
-4
-Explanation: The move constructor transfers ownership of the dynamically allocated integer from obj1 to obj2 using std::move. After the move, obj1.val no longer owns that integer.Note: Move constructors are supported from C++11 onward. The compiler generates them implicitly only when the required conditions are satisfied.Delegating ConstructorsA delegating constructor allows one constructor to call another constructor of the same class using the class name in the initializer list. Unlike Java's this(), C++ uses syntax such as Student() : Student(18) {}.
+Explanation: When obj is created, the constructor A() is automatically called.Types of ConstructorsC++ provides different constructors to initialize objects based on the arguments and initialization requirements.Types of Constructors1. Default ConstructorA default constructor can be called without arguments. If a class has no user-declared constructors, the compiler implicitly declares a default constructor, although it may be defined as deleted.Syntax:ClassName() {    // Initialization}Note: A default constructor does not automatically initialize every built-in data member to zero.2. Parameterized ConstructorA parameterized constructor accepts arguments to initialize an object's data members.Syntax:ClassName(data_type value) {    // Initialization}Note: When a user-declared parameterized constructor exists, the compiler does not implicitly declare a default constructor. You can explicitly declare one if needed.3. Copy ConstructorA copy constructor initializes a new object from an existing object of the same class. It commonly accepts a const reference.Syntax:ClassName(const ClassName& obj) {    // Copy members}Note: The compiler can implicitly declare a copy constructor when one is not explicitly declared, although it may be defined as deleted in certain cases.4. Move ConstructorA move constructor initializes a new object using an rvalue of the same class. It can transfer ownership of resources instead of copying them.Syntax:ClassName(ClassName&& obj) {    // Move members or resources}Note: Move constructors are supported from C++11 onward. The compiler generates them implicitly only when the required conditions are satisfied.Delegating ConstructorsA delegating constructor allows one constructor to call another constructor of the same class using the class name in the initializer list. Unlike Java's this(), C++ uses syntax such as Student() : Student(18) {}.Syntax:ClassName() : ClassName(value) {}
             C++
 
     #include <iostream>
@@ -145,8 +39,10 @@ public:
 
 int main() {
     Student s;
-    cout << s.age;
+
+    cout << "Age: " << s.age;
+
     return 0;
 }
 
-Output18Explanation: The constructor Student() delegates initialization to Student(int) by passing the value 18.Note: In C++, this is a pointer to the current object. The syntax this() cannot be used to invoke another constructor.Characteristics of ConstructorsConstructors can have public, private, or protected access.Constructors cannot be declared virtual or static.Member initializer lists can initialize data members and base classes.Constructors can be explicitly declared = default or = delete.
+OutputAge: 18Explanation: The default constructor delegates initialization to Student(int) and passes 18 as the argument.Characteristics of ConstructorsConstructors can have public, private, or protected access.Constructors cannot be declared virtual or static.Member initializer lists can initialize data members and base classes.Constructors can be explicitly declared = default or = delete.

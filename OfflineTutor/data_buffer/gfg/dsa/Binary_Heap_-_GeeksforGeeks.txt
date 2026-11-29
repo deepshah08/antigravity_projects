@@ -7,157 +7,127 @@ A Binary Heap is a special type of complete binary tree, meaning all levels are 
 #include <iostream>
 using namespace std;
 
-// Prototype of a utility function to swap two integers
-void swap(int *x, int *y);
-
-// A class for Min Heap
 class MinHeap
 {
-    int *harr;     // pointer to array of elements in heap
-    int capacity;  // maximum possible size of min heap
-    int heap_size; // Current number of elements in min heap
-  public:
-    // Constructor
-    MinHeap(int capacity);
+private:
+    int *harr;
+    int capacity;
+    int heap_size;
 
-    // to heapify a subtree with the root at given index
-    void MinHeapify(int i);
+public:
+    // Constructor
+    MinHeap(int cap)
+    {
+        heap_size = 0;
+        capacity = cap;
+        harr = new int[cap];
+    }
 
     int parent(int i)
     {
         return (i - 1) / 2;
     }
 
-    // to get index of left child of node at index i
     int left(int i)
     {
-        return (2 * i + 1);
+        return 2 * i + 1;
     }
 
-    // to get index of right child of node at index i
     int right(int i)
     {
-        return (2 * i + 2);
+        return 2 * i + 2;
     }
 
-    // to extract the root which is the minimum element
-    int extractMin();
+    void insertKey(int k)
+    {
+        if (heap_size == capacity)
+            return;
 
-    // Decreases key value of key at index i to new_val
-    void decreaseKey(int i, int new_val);
+        heap_size++;
+        int i = heap_size - 1;
+        harr[i] = k;
 
-    // Returns the minimum key (key at root) from min heap
+        while (i != 0 && harr[parent(i)] > harr[i])
+        {
+            swap(harr[i], harr[parent(i)]);
+            i = parent(i);
+        }
+    }
+
+    int extractMin()
+    {
+        if (heap_size <= 0)
+            return -1;
+
+        if (heap_size == 1)
+        {
+            heap_size--;
+            return harr[0];
+        }
+
+        int root = harr[0];
+
+        harr[0] = harr[heap_size - 1];
+        heap_size--;
+
+        MinHeapify(0);
+
+        return root;
+    }
+
+    void deleteKey(int i)
+    {
+        if (i < 0 || i >= heap_size)
+            return;
+
+        decreaseKey(i, INT_MIN);
+        extractMin();
+    }
+
+    void decreaseKey(int i, int new_val)
+    {
+        harr[i] = new_val;
+
+        while (i != 0 && harr[parent(i)] > harr[i])
+        {
+            swap(harr[i], harr[parent(i)]);
+            i = parent(i);
+        }
+    }
+
+    void MinHeapify(int i)
+    {
+        int l = left(i);
+        int r = right(i);
+        int smallest = i;
+
+        if (l < heap_size && harr[l] < harr[smallest])
+            smallest = l;
+
+        if (r < heap_size && harr[r] < harr[smallest])
+            smallest = r;
+
+        if (smallest != i)
+        {
+            swap(harr[i], harr[smallest]);
+            MinHeapify(smallest);
+        }
+    }
+
     int getMin()
     {
+        if (heap_size == 0)
+            return -1;
+
         return harr[0];
     }
-
-    // Deletes a key stored at index i
-    void deleteKey(int i);
-
-    // Inserts a new key 'k'
-    void insertKey(int k);
 };
 
-// Constructor: Builds a heap from a given array a[] of given size
-MinHeap::MinHeap(int cap)
-{
-    heap_size = 0;
-    capacity = cap;
-    harr = new int[cap];
-}
-
-// Inserts a new key 'k'
-void MinHeap::insertKey(int k)
-{
-    if (heap_size == capacity)
-    {
-        cout << "\nOverflow: Could not insertKey\n";
-        return;
-    }
-
-    // First insert the new key at the end
-    heap_size++;
-    int i = heap_size - 1;
-    harr[i] = k;
-
-    // Fix the min heap property if it is violated
-    while (i != 0 && harr[parent(i)] > harr[i])
-    {
-        swap(&harr[i], &harr[parent(i)]);
-        i = parent(i);
-    }
-}
-
-// Decreases value of key at index 'i' to new_val.  It is assumed that
-// new_val is smaller than harr[i].
-void MinHeap::decreaseKey(int i, int new_val)
-{
-    harr[i] = new_val;
-    while (i != 0 && harr[parent(i)] > harr[i])
-    {
-        swap(&harr[i], &harr[parent(i)]);
-        i = parent(i);
-    }
-}
-
-// Method to remove minimum element (or root) from min heap
-int MinHeap::extractMin()
-{
-    if (heap_size <= 0)
-        return INT_MAX;
-    if (heap_size == 1)
-    {
-        heap_size--;
-        return harr[0];
-    }
-
-    // Store the minimum value, and remove it from heap
-    int root = harr[0];
-    harr[0] = harr[heap_size - 1];
-    heap_size--;
-    MinHeapify(0);
-
-    return root;
-}
-
-// This function deletes key at index i. It first reduced value to minus
-// infinite, then calls extractMin()
-void MinHeap::deleteKey(int i)
-{
-    decreaseKey(i, INT_MIN);
-    extractMin();
-}
-
-// A recursive method to heapify a subtree with the root at given index
-// This method assumes that the subtrees are already heapified
-void MinHeap::MinHeapify(int i)
-{
-    int l = left(i);
-    int r = right(i);
-    int smallest = i;
-    if (l < heap_size && harr[l] < harr[i])
-        smallest = l;
-    if (r < heap_size && harr[r] < harr[smallest])
-        smallest = r;
-    if (smallest != i)
-    {
-        swap(&harr[i], &harr[smallest]);
-        MinHeapify(smallest);
-    }
-}
-
-// A utility function to swap two elements
-void swap(int *x, int *y)
-{
-    int temp = *x;
-    *x = *y;
-    *y = temp;
-}
-
+// Driver code
 int main()
 {
     MinHeap h(11);
+
     h.insertKey(3);
     h.insertKey(2);
     h.deleteKey(1);
@@ -165,10 +135,14 @@ int main()
     h.insertKey(5);
     h.insertKey(4);
     h.insertKey(45);
+
     cout << h.extractMin() << " ";
     cout << h.getMin() << " ";
+
     h.decreaseKey(2, 1);
-    cout << h.getMin();
+
+    cout << h.extractMin();
+
     return 0;
 }
 
@@ -193,14 +167,17 @@ struct MinHeap
 // Function prototypes
 struct MinHeap *createMinHeap(int capacity);
 void MinHeapify(struct MinHeap *h, int i);
+
 int parent(int i)
 {
     return (i - 1) / 2;
 }
+
 int left(int i)
 {
     return (2 * i + 1);
 }
+
 int right(int i)
 {
     return (2 * i + 2);
@@ -208,20 +185,28 @@ int right(int i)
 
 int extractMin(struct MinHeap *h);
 void decreaseKey(struct MinHeap *h, int i, int new_val);
+
 int getMin(struct MinHeap *h)
 {
+    if (h->heap_size == 0)
+        return -1;
+
     return h->harr[0];
 }
+
 void deleteKey(struct MinHeap *h, int i);
 void insertKey(struct MinHeap *h, int k);
 
-// Constructor: Creates a heap of given capacity
+// Creates a heap of given capacity
 struct MinHeap *createMinHeap(int capacity)
 {
-    struct MinHeap *h = (struct MinHeap *)malloc(sizeof(struct MinHeap));
+    struct MinHeap *h =
+        (struct MinHeap *)malloc(sizeof(struct MinHeap));
+
     h->heap_size = 0;
     h->capacity = capacity;
     h->harr = (int *)malloc(capacity * sizeof(int));
+
     return h;
 }
 
@@ -247,10 +232,11 @@ void insertKey(struct MinHeap *h, int k)
     }
 }
 
-// Decreases value of key at index 'i' to new_val.
+// Decreases value of key at index 'i' to new_val
 void decreaseKey(struct MinHeap *h, int i, int new_val)
 {
     h->harr[i] = new_val;
+
     while (i != 0 && h->harr[parent(i)] > h->harr[i])
     {
         swap(&h->harr[i], &h->harr[parent(i)]);
@@ -258,44 +244,52 @@ void decreaseKey(struct MinHeap *h, int i, int new_val)
     }
 }
 
-// Method to remove minimum element (or root) from min heap
+// Removes minimum element (or root) from min heap
 int extractMin(struct MinHeap *h)
 {
     if (h->heap_size <= 0)
-        return INT_MAX;
+        return -1;
+
     if (h->heap_size == 1)
     {
         h->heap_size--;
         return h->harr[0];
     }
 
-    // Store the minimum value, and remove it from heap
+    // Store the minimum value and remove it from heap
     int root = h->harr[0];
+
     h->harr[0] = h->harr[h->heap_size - 1];
     h->heap_size--;
+
     MinHeapify(h, 0);
 
     return root;
 }
 
-// This function deletes key at index i.
+// Deletes key at index i
 void deleteKey(struct MinHeap *h, int i)
 {
+    if (i < 0 || i >= h->heap_size)
+        return;
+
     decreaseKey(h, i, INT_MIN);
     extractMin(h);
 }
 
-// A recursive method to heapify a subtree with root at given index
+// Heapifies a subtree with root at given index
 void MinHeapify(struct MinHeap *h, int i)
 {
     int l = left(i);
     int r = right(i);
     int smallest = i;
 
-    if (l < h->heap_size && h->harr[l] < h->harr[i])
+    if (l < h->heap_size && h->harr[l] < h->harr[smallest])
         smallest = l;
+
     if (r < h->heap_size && h->harr[r] < h->harr[smallest])
         smallest = r;
+
     if (smallest != i)
     {
         swap(&h->harr[i], &h->harr[smallest]);
@@ -303,7 +297,7 @@ void MinHeapify(struct MinHeap *h, int i)
     }
 }
 
-// A utility function to swap two elements
+// Utility function to swap two elements
 void swap(int *x, int *y)
 {
     int temp = *x;
@@ -314,6 +308,7 @@ void swap(int *x, int *y)
 int main()
 {
     struct MinHeap *h = createMinHeap(11);
+
     insertKey(h, 3);
     insertKey(h, 2);
     deleteKey(h, 1);
@@ -321,87 +316,88 @@ int main()
     insertKey(h, 5);
     insertKey(h, 4);
     insertKey(h, 45);
+
     printf("%d ", extractMin(h));
     printf("%d ", getMin(h));
+
     decreaseKey(h, 2, 1);
-    printf("%d", getMin(h));
+
+    printf("%d", extractMin(h));
 
     // Free allocated memory
     free(h->harr);
     free(h);
+
     return 0;
 }
 
 
             Java
 
-    // A class for Min Heap 
+    // A class for Min Heap
 class MinHeap {
-    
+
     // To store array of elements in heap
     private int[] heapArray;
-    
+
     // max size of the heap
     private int capacity;
-    
+
     // Current number of elements in the heap
     private int current_heap_size;
 
-    // Constructor 
+    // Constructor
     public MinHeap(int n) {
         capacity = n;
         heapArray = new int[capacity];
         current_heap_size = 0;
     }
-    
-    // Swapping using reference 
+
+    // Swapping using reference
     private void swap(int[] arr, int a, int b) {
         int temp = arr[a];
         arr[a] = arr[b];
         arr[b] = temp;
     }
-    
-    
+
     // Get the Parent index for the given index
     private int parent(int key) {
         return (key - 1) / 2;
     }
-    
+
     // Get the Left Child index for the given index
     private int left(int key) {
         return 2 * key + 1;
     }
-    
+
     // Get the Right Child index for the given index
     private int right(int key) {
         return 2 * key + 2;
     }
-    
-    
+
     // Inserts a new key
     public boolean insertKey(int key) {
         if (current_heap_size == capacity) {
-            
+
             // heap is full
             return false;
         }
-    
-        // First insert the new key at the end 
+
+        // First insert the new key at the end
         int i = current_heap_size;
         heapArray[i] = key;
         current_heap_size++;
-        
-        // Fix the min heap property if it is violated 
+
+        // Fix the min heap property if it is violated
         while (i != 0 && heapArray[i] < heapArray[parent(i)]) {
             swap(heapArray, i, parent(i));
             i = parent(i);
         }
+
         return true;
     }
-    
-    // Decreases value of given key to new_val. 
-    // It is assumed that new_val is smaller 
-    // than heapArray[key]. 
+
+    // Decreases value of given key to new_val
     public void decreaseKey(int key, int new_val) {
         heapArray[key] = new_val;
 
@@ -410,58 +406,66 @@ class MinHeap {
             key = parent(key);
         }
     }
-    
-    // Returns the minimum key (key at
-    // root) from min heap 
+
+    // Returns the minimum key from min heap
     public int getMin() {
+        if (current_heap_size == 0)
+            return -1;
+
         return heapArray[0];
     }
-    
-    
-    // Method to remove minimum element 
-    // (or root) from min heap 
+
+    // Method to remove minimum element
+    // (or root) from min heap
     public int extractMin() {
         if (current_heap_size <= 0) {
-            return Integer.MAX_VALUE;
+            return -1;
         }
 
         if (current_heap_size == 1) {
             current_heap_size--;
             return heapArray[0];
         }
-        
-        // Store the minimum value, 
-        // and remove it from heap 
+
+        // Store the minimum value,
+        // and remove it from heap
         int root = heapArray[0];
 
         heapArray[0] = heapArray[current_heap_size - 1];
         current_heap_size--;
+
         MinHeapify(0);
 
         return root;
     }
-        
-    // This function deletes key at the 
-    // given index. It first reduced value 
-    // to minus infinite, then calls extractMin()
+
+    // This function deletes key at the
+    // given index
     public void deleteKey(int key) {
+        if (key < 0 || key >= current_heap_size)
+            return;
+
+        // Reduce value to minus infinite,
+        // then call extractMin()
         decreaseKey(key, Integer.MIN_VALUE);
         extractMin();
     }
-    
-    // A recursive method to heapify a subtree 
-    // with the root at given index 
-    // This method assumes that the subtrees
-    // are already heapified
+
+    // A recursive method to heapify a subtree
+    // with the root at given index
     private void MinHeapify(int key) {
         int l = left(key);
         int r = right(key);
 
         int smallest = key;
-        if (l < current_heap_size && heapArray[l] < heapArray[smallest]) {
+
+        if (l < current_heap_size &&
+            heapArray[l] < heapArray[smallest]) {
             smallest = l;
         }
-        if (r < current_heap_size && heapArray[r] < heapArray[smallest]) {
+
+        if (r < current_heap_size &&
+            heapArray[r] < heapArray[smallest]) {
             smallest = r;
         }
 
@@ -470,21 +474,19 @@ class MinHeap {
             MinHeapify(smallest);
         }
     }
-    
-    // Increases value of given key to new_val.
-    // It is assumed that new_val is greater 
-    // than heapArray[key]. 
-    // Heapify from the given key
+
+    // Increases value of given key to new_val
     public void increaseKey(int key, int new_val) {
         heapArray[key] = new_val;
         MinHeapify(key);
     }
-    
+
     // Changes value on a key
     public void changeValueOnAKey(int key, int new_val) {
         if (heapArray[key] == new_val) {
             return;
         }
+
         if (heapArray[key] < new_val) {
             increaseKey(key, new_val);
         } else {
@@ -496,6 +498,7 @@ class MinHeap {
 class MinHeapTest {
     public static void main(String[] args) {
         MinHeap h = new MinHeap(11);
+
         h.insertKey(3);
         h.insertKey(2);
         h.deleteKey(1);
@@ -503,10 +506,12 @@ class MinHeapTest {
         h.insertKey(5);
         h.insertKey(4);
         h.insertKey(45);
+
         System.out.print(h.extractMin() + " ");
         System.out.print(h.getMin() + " ");
-        
+
         h.decreaseKey(2, 1);
+
         System.out.print(h.getMin());
     }
 }
@@ -523,23 +528,26 @@ class MinHeap:
         self.arr = []
 
     # Get the index of the left child
-    def left(self, i): return 2 * i + 1
+    def left(self, i):
+        return 2 * i + 1
 
     # Get the index of the right child
-    def right(self, i): return 2 * i + 2
+    def right(self, i):
+        return 2 * i + 2
 
     # Get the index of the parent
-    def parent(self, i): return (i - 1) // 2
-    
+    def parent(self, i):
+        return (i - 1) // 2
+
     # Return the minimum element without removing it
     def get_min(self):
         return self.arr[0] if self.arr else None
-    
+
     # Insert a new key into the heap
     def insert(self, k):
         self.arr.append(k)
         i = len(self.arr) - 1
-        
+
         # Fix the min heap property by bubbling up
         while i > 0 and self.arr[self.parent(i)] > self.arr[i]:
             p = self.parent(i)
@@ -549,8 +557,8 @@ class MinHeap:
     # Decrease the value of a key at a specific index
     def decrease_key(self, i, new_val):
         self.arr[i] = new_val
-        
-        # Percolate the new smaller value up to maintain heap property
+
+        # Percolate the new smaller value up
         while i != 0 and self.arr[self.parent(i)] > self.arr[i]:
             p = self.parent(i)
             self.arr[i], self.arr[p] = self.arr[p], self.arr[i]
@@ -558,40 +566,59 @@ class MinHeap:
 
     # Remove and return the root (minimum) element
     def extract_min(self):
-        if len(self.arr) <= 0: return None
-        if len(self.arr) == 1: return self.arr.pop()
-        
+        if len(self.arr) <= 0:
+            return None
+
+        if len(self.arr) == 1:
+            return self.arr.pop()
+
         res = self.arr[0]
-        # Replace root with the last element and heapify down
-        self.arr[0] = self.arr.pop() 
+
+        # Replace root with the last element
+        self.arr[0] = self.arr.pop()
+
+        # Restore the min heap property
         self.min_heapify(0)
+
         return res
 
-    # Delete a key at index i by forcing it to root and extracting
+    # Delete a key at index i
     def delete_key(self, i):
-      
-        # Use negative infinity to ensure it becomes the new root
+        if i < 0 or i >= len(self.arr):
+            return
+
+        # Reduce the key to negative infinity
+        # so that it becomes the root
         self.decrease_key(i, -float('inf'))
-        
-        # Remove the forced root
+
+        # Remove the root
         self.extract_min()
 
     # Recursive method to fix the heap property downwards
     def min_heapify(self, i):
-        l, r, n = self.left(i), self.right(i), len(self.arr)
+        l = self.left(i)
+        r = self.right(i)
+        n = len(self.arr)
         smallest = i
-        
+
         # Find the smallest among root, left child, and right child
-        if l < n and self.arr[l] < self.arr[smallest]: smallest = l
-        if r < n and self.arr[r] < self.arr[smallest]: smallest = r
-          
-        # If the root is not the smallest, swap and continue heapifying
+        if l < n and self.arr[l] < self.arr[smallest]:
+            smallest = l
+
+        if r < n and self.arr[r] < self.arr[smallest]:
+            smallest = r
+
+        # If the root is not the smallest, swap and continue
         if smallest != i:
-            self.arr[i], self.arr[smallest] = self.arr[smallest], self.arr[i]
+            self.arr[i], self.arr[smallest] = (
+                self.arr[smallest], self.arr[i]
+            )
             self.min_heapify(smallest)
 
-if __name__== "__main__":
+
+if __name__ == "__main__":
     h = MinHeap()
+
     h.insert(3)
     h.insert(2)
     h.delete_key(1)
@@ -599,12 +626,12 @@ if __name__== "__main__":
     h.insert(5)
     h.insert(4)
     h.insert(45)
-    
-    # Prints values on the same line separated by spaces
-    print(h.extract_min(), end=" ") 
-    print(h.get_min(), end=" ") 
-    
+
+    print(h.extract_min(), end=" ")
+    print(h.get_min(), end=" ")
+
     h.decrease_key(2, 1)
+
     print(h.extract_min())
 
 
@@ -612,316 +639,312 @@ if __name__== "__main__":
 
     using System;
 
-// A class for Min Heap 
-class MinHeap{
-    
-// To store array of elements in heap
-public int[] heapArray{ get; set; }
-
-// max size of the heap
-public int capacity{ get; set; }
-
-// Current number of elements in the heap
-public int current_heap_size{ get; set; }
-
-// Constructor 
-public MinHeap(int n)
+// A class for Min Heap
+class MinHeap
 {
-    capacity = n;
-    heapArray = new int[capacity];
-    current_heap_size = 0;
-}
+    // To store array of elements in heap
+    public int[] heapArray { get; set; }
 
-// Swapping using reference 
-public static void Swap<T>(ref T lhs, ref T rhs)
-{
-    T temp = lhs;
-    lhs = rhs;
-    rhs = temp;
-}
+    // max size of the heap
+    public int capacity { get; set; }
 
-// Get the Parent index for the given index
-public int Parent(int key) 
-{
-    return (key - 1) / 2;
-}
+    // Current number of elements in the heap
+    public int current_heap_size { get; set; }
 
-// Get the Left Child index for the given index
-public int Left(int key)
-{
-    return 2 * key + 1;
-}
-
-// Get the Right Child index for the given index
-public int Right(int key)
-{
-    return 2 * key + 2;
-}
-
-// Inserts a new key
-public bool insertKey(int key)
-{
-    if (current_heap_size == capacity)
+    // Constructor
+    public MinHeap(int n)
     {
-        
-        // heap is full
-        return false;
+        capacity = n;
+        heapArray = new int[capacity];
+        current_heap_size = 0;
     }
 
-    // First insert the new key at the end 
-    int i = current_heap_size;
-    heapArray[i] = key;
-    current_heap_size++;
-
-    // Fix the min heap property if it is violated 
-    while (i != 0 && heapArray[i] < 
-                     heapArray[Parent(i)])
+    // Swapping using reference
+    public static void Swap<T>(ref T lhs, ref T rhs)
     {
-        Swap(ref heapArray[i],
-             ref heapArray[Parent(i)]);
-        i = Parent(i);
-    }
-    return true;
-}
-
-// Decreases value of given key to new_val. 
-// It is assumed that new_val is smaller 
-// than heapArray[key]. 
-public void decreaseKey(int key, int new_val)
-{
-    heapArray[key] = new_val;
-
-    while (key != 0 && heapArray[key] < 
-                       heapArray[Parent(key)])
-    {
-        Swap(ref heapArray[key], 
-             ref heapArray[Parent(key)]);
-        key = Parent(key);
-    }
-}
-
-// Returns the minimum key (key at
-// root) from min heap 
-public int getMin()
-{
-    return heapArray[0];
-}
-
-// Method to remove minimum element 
-// (or root) from min heap 
-public int extractMin()
-{
-    if (current_heap_size <= 0)
-    {
-        return int.MaxValue;
+        T temp = lhs;
+        lhs = rhs;
+        rhs = temp;
     }
 
-    if (current_heap_size == 1)
+    // Get the Parent index for the given index
+    public int Parent(int key)
     {
-        current_heap_size--;
+        return (key - 1) / 2;
+    }
+
+    // Get the Left Child index for the given index
+    public int Left(int key)
+    {
+        return 2 * key + 1;
+    }
+
+    // Get the Right Child index for the given index
+    public int Right(int key)
+    {
+        return 2 * key + 2;
+    }
+
+    // Inserts a new key
+    public bool insertKey(int key)
+    {
+        if (current_heap_size == capacity)
+        {
+            // heap is full
+            return false;
+        }
+
+        // First insert the new key at the end
+        int i = current_heap_size;
+        heapArray[i] = key;
+        current_heap_size++;
+
+        // Fix the min heap property if it is violated
+        while (i != 0 && heapArray[i] < heapArray[Parent(i)])
+        {
+            Swap(ref heapArray[i], ref heapArray[Parent(i)]);
+            i = Parent(i);
+        }
+
+        return true;
+    }
+
+    // Decreases value of given key to new_val
+    public void decreaseKey(int key, int new_val)
+    {
+        heapArray[key] = new_val;
+
+        while (key != 0 && heapArray[key] < heapArray[Parent(key)])
+        {
+            Swap(ref heapArray[key], ref heapArray[Parent(key)]);
+            key = Parent(key);
+        }
+    }
+
+    // Returns the minimum key from min heap
+    public int getMin()
+    {
+        if (current_heap_size == 0)
+            return -1;
+
         return heapArray[0];
     }
 
-    // Store the minimum value, 
-    // and remove it from heap 
-    int root = heapArray[0];
-
-    heapArray[0] = heapArray[current_heap_size - 1];
-    current_heap_size--;
-    MinHeapify(0);
-
-    return root;
-}
-
-// This function deletes key at the 
-// given index. It first reduced value 
-// to minus infinite, then calls extractMin()
-public void deleteKey(int key)
-{
-    decreaseKey(key, int.MinValue);
-    extractMin();
-}
-
-// A recursive method to heapify a subtree 
-// with the root at given index 
-// This method assumes that the subtrees
-// are already heapified
-public void MinHeapify(int key)
-{
-    int l = Left(key);
-    int r = Right(key);
-
-    int smallest = key;
-    if (l < current_heap_size && 
-        heapArray[l] < heapArray[smallest])
+    // Method to remove minimum element
+    // (or root) from min heap
+    public int extractMin()
     {
-        smallest = l;
+        if (current_heap_size <= 0)
+        {
+            return -1;
+        }
+
+        if (current_heap_size == 1)
+        {
+            current_heap_size--;
+            return heapArray[0];
+        }
+
+        // Store the minimum value,
+        // and remove it from heap
+        int root = heapArray[0];
+
+        heapArray[0] = heapArray[current_heap_size - 1];
+        current_heap_size--;
+
+        MinHeapify(0);
+
+        return root;
     }
-    if (r < current_heap_size && 
-        heapArray[r] < heapArray[smallest])
+
+    // This function deletes key at the
+    // given index
+    public void deleteKey(int key)
     {
-        smallest = r;
+        if (key < 0 || key >= current_heap_size)
+            return;
+
+        // Reduce value to minus infinity,
+        // then call extractMin()
+        decreaseKey(key, int.MinValue);
+        extractMin();
     }
-    
-    if (smallest != key)
+
+    // A recursive method to heapify a subtree
+    // with the root at given index
+    public void MinHeapify(int key)
     {
-        Swap(ref heapArray[key], 
-             ref heapArray[smallest]);
-        MinHeapify(smallest);
+        int l = Left(key);
+        int r = Right(key);
+
+        int smallest = key;
+
+        if (l < current_heap_size &&
+            heapArray[l] < heapArray[smallest])
+        {
+            smallest = l;
+        }
+
+        if (r < current_heap_size &&
+            heapArray[r] < heapArray[smallest])
+        {
+            smallest = r;
+        }
+
+        if (smallest != key)
+        {
+            Swap(ref heapArray[key], ref heapArray[smallest]);
+            MinHeapify(smallest);
+        }
+    }
+
+    // Increases value of given key to new_val
+    public void increaseKey(int key, int new_val)
+    {
+        heapArray[key] = new_val;
+        MinHeapify(key);
+    }
+
+    // Changes value on a key
+    public void changeValueOnAKey(int key, int new_val)
+    {
+        if (heapArray[key] == new_val)
+        {
+            return;
+        }
+
+        if (heapArray[key] < new_val)
+        {
+            increaseKey(key, new_val);
+        }
+        else
+        {
+            decreaseKey(key, new_val);
+        }
     }
 }
 
-// Increases value of given key to new_val.
-// It is assumed that new_val is greater 
-// than heapArray[key]. 
-// Heapify from the given key
-public void increaseKey(int key, int new_val)
+static class MinHeapTest
 {
-    heapArray[key] = new_val;
-    MinHeapify(key);
-}
+    public static void Main(string[] args)
+    {
+        MinHeap h = new MinHeap(11);
 
-// Changes value on a key
-public void changeValueOnAKey(int key, int new_val)
-{
-    if (heapArray[key] == new_val)
-    {
-        return;
-    }
-    if (heapArray[key] < new_val)
-    {
-        increaseKey(key, new_val);
-    } else
-    {
-        decreaseKey(key, new_val);
-    }
-}
-}
+        h.insertKey(3);
+        h.insertKey(2);
+        h.deleteKey(1);
+        h.insertKey(15);
+        h.insertKey(5);
+        h.insertKey(4);
+        h.insertKey(45);
 
-static class MinHeapTest{
-    
-public static void Main(string[] args)
-{
-    MinHeap h = new MinHeap(11);
-    h.insertKey(3);
-    h.insertKey(2);
-    h.deleteKey(1);
-    h.insertKey(15);
-    h.insertKey(5);
-    h.insertKey(4);
-    h.insertKey(45);
-    
-    Console.Write(h.extractMin() + " ");
-    Console.Write(h.getMin() + " ");
-    
-    h.decreaseKey(2, 1);
-    Console.Write(h.getMin());
-}
+        Console.Write(h.extractMin() + " ");
+        Console.Write(h.getMin() + " ");
+
+        h.decreaseKey(2, 1);
+
+        Console.Write(h.getMin());
+    }
 }
 
 
             JavaScript
 
     // A class for Min Heap
-class MinHeap
-{
-    // Constructor: Builds a heap from a given array a[] of given size
-    constructor()
-    {
+class MinHeap {
+    constructor() {
         this.arr = [];
     }
 
     left(i) {
-        return 2*i + 1;
+        return 2 * i + 1;
     }
 
     right(i) {
-        return 2*i + 2;
+        return 2 * i + 2;
     }
 
-    parent(i){
-        return Math.floor((i - 1)/2)
+    parent(i) {
+        return Math.floor((i - 1) / 2);
     }
-    
-    getMin()
-    {
-        return this.arr[0]
+
+    getMin() {
+        if (this.arr.length === 0)
+            return -1;
+
+        return this.arr[0];
     }
-    
-    insert(k)
-    {
-        let arr = this.arr;
-        arr.push(k);
-    
-        // Fix the min heap property if it is violated
-        let i = arr.length - 1;
-        while (i > 0 && arr[this.parent(i)] > arr[i])
-        {
+
+    insertKey(k) {
+        this.arr.push(k);
+
+        let i = this.arr.length - 1;
+
+        while (i > 0 && this.arr[this.parent(i)] > this.arr[i]) {
             let p = this.parent(i);
-            [arr[i], arr[p]] = [arr[p], arr[i]];
+
+            [this.arr[i], this.arr[p]] =
+                [this.arr[p], this.arr[i]];
+
             i = p;
         }
     }
 
-    // Decreases value of key at index 'i' to new_val. 
-    // It is assumed that new_val is smaller than arr[i].
-    decreaseKey(i, new_val)
-    {
-        let arr = this.arr;
-        arr[i] = new_val;
-        
-        while (i !== 0 && arr[this.parent(i)] > arr[i])
-        {
-           let p = this.parent(i);
-           [arr[i], arr[p]] = [arr[p], arr[i]];
-           i = p;
+    decreaseKey(i, new_val) {
+        this.arr[i] = new_val;
+
+        while (i > 0 && this.arr[this.parent(i)] > this.arr[i]) {
+            let p = this.parent(i);
+
+            [this.arr[i], this.arr[p]] =
+                [this.arr[p], this.arr[i]];
+
+            i = p;
         }
     }
 
-    // Method to remove minimum element (or root) from min heap
-    extractMin()
-    {
-        let arr = this.arr;
-        if (arr.length == 1) {
-            return arr.pop();
-        }
-        
-        // Store the minimum value, and remove it from heap
-        let res = arr[0];
-        arr[0] = arr[arr.length-1];
-        arr.pop();
+    extractMin() {
+        if (this.arr.length === 0)
+            return -1;
+
+        if (this.arr.length === 1)
+            return this.arr.pop();
+
+        let res = this.arr[0];
+
+        this.arr[0] = this.arr[this.arr.length - 1];
+        this.arr.pop();
+
         this.MinHeapify(0);
+
         return res;
     }
 
+    deleteKey(i) {
+        if (i < 0 || i >= this.arr.length)
+            return;
 
-    // This function deletes key at index i. It first reduced value to minus
-    // infinite, then calls extractMin()
-    deleteKey(i)
-    {
-        this.decreaseKey(i, this.arr[0] - 1);
+        this.decreaseKey(i, -Infinity);
         this.extractMin();
     }
 
-    // A recursive method to heapify a subtree with the root at given index
-    // This method assumes that the subtrees are already heapified
-    MinHeapify(i)
-    {
-        let arr = this.arr;
-        let n = arr.length;
-        if (n === 1) {
-            return;
-        }
+    MinHeapify(i) {
+        let n = this.arr.length;
+
         let l = this.left(i);
         let r = this.right(i);
         let smallest = i;
-        if (l < n && arr[l] < arr[i])
+
+        if (l < n && this.arr[l] < this.arr[smallest])
             smallest = l;
-        if (r < n && arr[r] < arr[smallest])
+
+        if (r < n && this.arr[r] < this.arr[smallest])
             smallest = r;
-        if (smallest !== i)
-        {
-            [arr[i], arr[smallest]] = [arr[smallest], arr[i]]
+
+        if (smallest !== i) {
+            [this.arr[i], this.arr[smallest]] =
+                [this.arr[smallest], this.arr[i]];
+
             this.MinHeapify(smallest);
         }
     }
@@ -929,18 +952,20 @@ class MinHeap
 
 // Driver code
 let h = new MinHeap();
-    h.insert(3); 
-    h.insert(2);
-    h.deleteKey(1);
-    h.insert(15);
-    h.insert(5);
-    h.insert(4);
-    h.insert(45);
-    
-    console.log(h.extractMin() + " ");
-    console.log(h.getMin() + " ");
-    
-    h.decreaseKey(2, 1); 
-    console.log(h.extractMin());
+
+h.insertKey(3);
+h.insertKey(2);
+h.deleteKey(1);
+h.insertKey(15);
+h.insertKey(5);
+h.insertKey(4);
+h.insertKey(45);
+
+process.stdout.write(h.extractMin() + " ");
+process.stdout.write(h.getMin() + " ");
+
+h.decreaseKey(2, 1);
+
+process.stdout.write(h.extractMin().toString());
 
 Output2 4 1Applications of HeapsHeap Sort: Heap Sort uses Binary Heap to sort an array in O(nLogn) time.Priority Queue: Priority queues are efficiently implemented using Binary Heaps, which allow operations like insert, delete, extractMax, and decreaseKey in O(log N) time. Binomial and Fibonacci Heaps are advanced types that also support fast union operations.Graph Algorithms: The priority queues are especially used in Graph Algorithms like Dijkstra's Shortest Path and Prim's Minimum Spanning Tree.Many problems can be efficiently solved using Heaps. See following for example. a) K'th Largest Element in an array. b) Sort an almost sorted array/ c) Merge K Sorted Arrays.Related Links:Coding Practice on Heap All Articles on Heap Quiz on Heap

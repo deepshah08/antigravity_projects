@@ -1,25 +1,25 @@
 # Palindrome Permutation or Anagram - GeeksforGeeks
 
-Given a string s, check if the characters of the given string can be rearranged to form a palindrome.Input: s = "geeksgeeks"Output: TrueExplanation: The string can be converted into a palindrome: kgeesseegkInput: s = "geeksforgeeks "Output: FalseExplanation: More than one character has odd frequency, so it cannot form a palindrome.Try It YourselfTable of Content[Naive Approach] Using Two Loop - O(n^2) Time and O(1)[Better Approach-1] Using Frequency Count - O(n) Time and O(1) Space[Better Approach-2] Using Bit Manipulation (Bitmask) - O(n) Time and O(1) SpaceCommon Idea used in all approaches: A set of characters can form a palindrome if at most one character occurs an odd number of times and all characters occur an even number of times.[Naive Approach] Using Two Loop - O(n^2) Time and O(1)The idea is to count the frequency of each character by comparing it with every other character using nested loops. A string can form a palindrome if at most one character has an odd frequency.For each character in the string, compare it with all other characters to count its frequency.Use two loops (nested) to calculate frequency for every character.While counting, track how many characters have odd frequency.If more than one character has an odd count, the string cannot form a palindrome.If at most one character has an odd count, the string can form a palindrome.
+Given a string s, check if the characters of the given string can be rearranged to form a palindrome.Input: s = "geeksgeeks"Output: TrueExplanation: The string can be converted into a palindrome: kgeesseegkInput: s = "geeksforgeeks "Output: FalseExplanation: More than one character has odd frequency, so it cannot form a palindrome.Try It YourselfTable of Content[Naive Approach] Two Loop - O(n^2) Time and O(1)[Better Approach-1] Frequency Count - O(n) Time and O(1) Space[Better Approach-2] Bit Manipulation (Bitmask) - O(n) Time and O(1) SpaceCommon Idea used in all approaches: A set of characters can form a palindrome if at most one character occurs an odd number of times and all characters occur an even number of times.[Naive Approach] Two Loop - O(n^2) Time and O(1)The idea is to count the frequency of each character by comparing it with every other character using nested loops. A string can form a palindrome if at most one character has an odd frequency.For each character in the string, compare it with all other characters to count its frequency.Use two loops (nested) to calculate frequency for every character.While counting, track how many characters have odd frequency.If more than one character has an odd count, the string cannot form a palindrome.If at most one character has an odd count, the string can form a palindrome.
             C++
 
     #include <iostream>
 #include <string>
+#include <vector>
 using namespace std;
 
 bool canFormPalindrome(string &s)
 {
+    vector<int> freq(256, 0);
+
+    // Count the frequency of each character
+    for (char ch : s)
+        freq[(unsigned char)ch]++;
+
     int odd = 0;
 
-    // Count frequency using two loops
-    for (int i = 0; s[i]; i++) {
-        int count = 0;
-
-        for (int j = 0; s[j]; j++) {
-            if (s[i] == s[j])
-                count++;
-        }
-
+    // Count characters that occur an odd number of times
+    for (int count : freq) {
         if (count % 2 != 0)
             odd++;
 
@@ -34,11 +34,9 @@ int main()
 {
     string s1 = "geeksgeeks";
     string s2 = "geeksforgeeks";
-    
-    cout << (canFormPalindrome(s1) 
-                        ? "True\n" : "False\n");
-    cout << (canFormPalindrome(s2) 
-                        ? "True\n" : "False\n");
+
+    cout << (canFormPalindrome(s1) ? "True\n" : "False\n");
+    cout << (canFormPalindrome(s2) ? "True\n" : "False\n");
 
     return 0;
 }
@@ -46,21 +44,22 @@ int main()
 
             Java
 
-    class GfG {
+    import java.util.HashMap;
+import java.util.Map;
 
-    static boolean canFormPalindrome(String s)
-    {
+class GFG {
+
+    static boolean canFormPalindrome(String s) {
+        HashMap<Character, Integer> freq = new HashMap<>();
+
+        // Count the frequency of each character
+        for (char ch : s.toCharArray())
+            freq.put(ch, freq.getOrDefault(ch, 0) + 1);
+
         int odd = 0;
 
-        // Count frequency using two loops
-        for (int i = 0; i < s.length(); i++) {
-            int count = 0;
-
-            for (int j = 0; j < s.length(); j++) {
-                if (s.charAt(i) == s.charAt(j))
-                    count++;
-            }
-
+        // Count characters with odd frequencies
+        for (int count : freq.values()) {
             if (count % 2 != 0)
                 odd++;
 
@@ -71,12 +70,12 @@ int main()
         return true;
     }
 
-    public static void main(String[] args)
-    {
-        System.out.println(canFormPalindrome("geeksgeeks") 
-                                        ? "True" : "False");
-        System.out.println(canFormPalindrome("geeksforgeeks") 
-                                        ? "True" : "False");
+    public static void main(String[] args) {
+        String s1 = "geeksgeeks";
+        String s2 = "geeksforgeeks";
+
+        System.out.println(canFormPalindrome(s1) ? "True" : "False");
+        System.out.println(canFormPalindrome(s2) ? "True" : "False");
     }
 }
 
@@ -84,16 +83,16 @@ int main()
             Python
 
     def canFormPalindrome(s):
+    freq = {}
+
+    # Count the frequency of each character
+    for ch in s:
+        freq[ch] = freq.get(ch, 0) + 1
+
     odd = 0
 
-    # Count frequency using two loops
-    for i in range(len(s)):
-        count = 0
-
-        for j in range(len(s)):
-            if s[i] == s[j]:
-                count += 1
-
+    # Count characters with odd frequencies
+    for count in freq.values():
         if count % 2 != 0:
             odd += 1
 
@@ -104,29 +103,35 @@ int main()
 
 
 if __name__ == "__main__":
-    print("True" if canFormPalindrome("geeksgeeks") else "False")
-    print("True" if canFormPalindrome("geeksforgeeks") else "False")
+    s1 = "geeksgeeks"
+    s2 = "geeksforgeeks"
+
+    print("True" if canFormPalindrome(s1) else "False")
+    print("True" if canFormPalindrome(s2) else "False")
 
 
             C#
 
     using System;
+using System.Collections.Generic;
 
-class GfG {
+class GFG {
 
-    static bool canFormPalindrome(string s)
-    {
+    static bool canFormPalindrome(string s) {
+        Dictionary<char, int> freq = new Dictionary<char, int>();
+
+        // Count the frequency of each character
+        foreach (char ch in s) {
+            if (!freq.ContainsKey(ch))
+                freq[ch] = 0;
+
+            freq[ch]++;
+        }
+
         int odd = 0;
 
-        // Count frequency using two loops
-        for (int i = 0; i < s.Length; i++) {
-            int count = 0;
-
-            for (int j = 0; j < s.Length; j++) {
-                if (s[i] == s[j])
-                    count++;
-            }
-
+        // Count characters with odd frequencies
+        foreach (int count in freq.Values) {
             if (count % 2 != 0)
                 odd++;
 
@@ -137,12 +142,12 @@ class GfG {
         return true;
     }
 
-    static void Main(string[] args)
-    {
-        Console.WriteLine(CanFormPalindrome("geeksgeeks") 
-                                        ? "True" : "False");
-        Console.WriteLine(CanFormPalindrome("geeksforgeeks") 
-                                        ? "True" : "False");
+    static void Main() {
+        string s1 = "geeksgeeks";
+        string s2 = "geeksforgeeks";
+
+        Console.WriteLine(canFormPalindrome(s1) ? "True" : "False");
+        Console.WriteLine(canFormPalindrome(s2) ? "True" : "False");
     }
 }
 
@@ -150,17 +155,16 @@ class GfG {
             JavaScript
 
     function canFormPalindrome(s) {
+    const freq = new Map();
+
+    // Count the frequency of each character
+    for (const ch of s)
+        freq.set(ch, (freq.get(ch) || 0) + 1);
+
     let odd = 0;
 
-    // Count frequency using two loops
-    for (let i = 0; i < s.length; i++) {
-        let count = 0;
-
-        for (let j = 0; j < s.length; j++) {
-            if (s[i] === s[j])
-                count++;
-        }
-
+    // Count characters with odd frequencies
+    for (const count of freq.values()) {
         if (count % 2 !== 0)
             odd++;
 
@@ -172,14 +176,15 @@ class GfG {
 }
 
 // Driver code
-console.log(canFormPalindrome("geeksgeeks") 
-                            ? "True" : "False");
-console.log(canFormPalindrome("geeksforgeeks") 
-                            ? "True" : "False");
+const s1 = "geeksgeeks";
+const s2 = "geeksforgeeks";
+
+console.log(canFormPalindrome(s1) ? "True" : "False");
+console.log(canFormPalindrome(s2) ? "True" : "False");
 
 OutputTrue
 False
-[Better Approach-1] Using Frequency Count - O(n) Time and O(1) SpaceFirst, traverse the string and store the frequency of each character in a count array. Then, check the count array to see how many characters have odd frequency. If more than one character has an odd count, it is not possible to form a palindrome; otherwise, it is possible.Dry run for s = "geeksgeeks":Traverse "geeksgeeks" and count characters i.e, g:2, e:4, k:2, s:2.Check each count, all characters appear even number of times.Odd frequency count = 0 (no character has odd occurrence).Since at most one odd is allowed and here none exist.So, palindrome rearrangement is possible, return true.
+[Better Approach-1] Frequency Count - O(n) Time and O(1) SpaceFirst, traverse the string and store the frequency of each character in a count array. Then, check the count array to see how many characters have odd frequency. If more than one character has an odd count, it is not possible to form a palindrome; otherwise, it is possible.Dry run for s = "geeksgeeks":Traverse "geeksgeeks" and count characters i.e, g:2, e:4, k:2, s:2.Check each count, all characters appear even number of times.Odd frequency count = 0 (no character has odd occurrence).Since at most one odd is allowed and here none exist.So, palindrome rearrangement is possible, return true.
             C++
 
     #include <iostream>
@@ -288,21 +293,22 @@ if __name__ == "__main__":
 
     using System;
 
-class GfG {
-
-    static bool CanFormPalindrome(string s)
+class GFG
+{
+    static bool canFormPalindrome(string s)
     {
         int[] count = new int[256];
 
-        // frequency count
+        // Count the frequency of each character
         for (int i = 0; i < s.Length; i++)
             count[s[i]]++;
 
         int odd = 0;
 
-        // check odd frequencies
-        for (int i = 0; i < 256; i++) {
-            if (count[i] % 2!= 0)
+        // Check how many characters have odd frequency
+        for (int i = 0; i < 256; i++)
+        {
+            if (count[i] % 2 != 0)
                 odd++;
 
             if (odd > 1)
@@ -312,12 +318,15 @@ class GfG {
         return true;
     }
 
-    static void Main(string[] args)
+    static void Main()
     {
-        Console.WriteLine(CanFormPalindrome("geeksgeeks")
-                                        ? "True" : "False");
-        Console.WriteLine(CanFormPalindrome("geeksforgeeks")
-                                        ? "True" : "False");
+        Console.WriteLine(
+            canFormPalindrome("geeksgeeks") ? "True" : "False"
+        );
+
+        Console.WriteLine(
+            canFormPalindrome("geeksforgeeks") ? "True" : "False"
+        );
     }
 }
 
@@ -355,7 +364,7 @@ console.log(canFormPalindrome("geeksforgeeks")
 
 OutputTrue
 False
-[Better Approach-2] Using Bit Manipulation (Bitmask) - O(n) Time and O(1) SpaceThe idea is to track the frequency of characters using a bitmask instead of counting each one separately. If character set is limited (say only lowercase, i.e., 26 characters), a single integer's bits (total 32 bits typically) can be used to track odd frequencies.For every character in the string, toggle its corresponding bit using XOR.If a character appears an even number of times, its bit becomes 0.If a character appears an odd number of times, its bit becomes 1.After processing all characters, check the final bitmask.If the bitmask has at most one bit set (i.e., at most one character has odd frequency), the string can form a palindrome.Otherwise, the string cannot form a palindrome.
+[Better Approach-2] Bit Manipulation (Bitmask) - O(n) Time and O(1) SpaceThe idea is to track the frequency of characters using a bitmask instead of counting each one separately. If character set is limited (say only lowercase, i.e., 26 characters), a single integer's bits (total 32 bits typically) can be used to track odd frequencies.For every character in the string, toggle its corresponding bit using XOR.If a character appears an even number of times, its bit becomes 0.If a character appears an odd number of times, its bit becomes 1.After processing all characters, check the final bitmask.If the bitmask has at most one bit set (i.e., at most one character has odd frequency), the string can form a palindrome.Otherwise, the string cannot form a palindrome.
             C++
 
     #include <iostream>
@@ -439,26 +448,32 @@ if __name__ == "__main__":
 
     using System;
 
-class GfG {
-
-    public static bool CanFormPalindrome(string s)
+class GFG
+{
+    static bool canFormPalindrome(string s)
     {
         int mask = 0;
 
-        // toggle bits
-        for (int i = 0; i < s.Length; i++) {
+        // Toggle the bit corresponding to each character
+        for (int i = 0; i < s.Length; i++)
+        {
             int bit = s[i] - 'a';
             mask ^= (1 << bit);
         }
 
-        // check at most one bit set
-        return (mask == 0) || ((mask & (mask - 1)) == 0);
+        // At most one character can have an odd frequency
+        return mask == 0 || (mask & (mask - 1)) == 0;
     }
 
-    static void Main(string[] args)
+    static void Main()
     {
-        Console.WriteLine(CanFormPalindrome("geeksgeeks") ? "True" : "False");
-        Console.WriteLine(CanFormPalindrome("geeksforgeeks") ? "True" : "False");
+        Console.WriteLine(
+            canFormPalindrome("geeksgeeks") ? "True" : "False"
+        );
+
+        Console.WriteLine(
+            canFormPalindrome("geeksforgeeks") ? "True" : "False"
+        );
     }
 }
 

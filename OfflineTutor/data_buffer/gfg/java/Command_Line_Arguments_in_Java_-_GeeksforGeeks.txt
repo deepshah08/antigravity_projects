@@ -1,47 +1,50 @@
 # Command Line Arguments in Java - GeeksforGeeks
 
-Command-line arguments in Java are values passed to a program during execution through the command prompt. These arguments are stored as String values in the main() method parameter.Used to provide input without hardcoding values in the program.Helps make programs flexible and reusable for different inputs.Commonly used for file names, configuration values, and user data at runtime.Command-line arguments are passed after the class name while running the Java program.Syntax: java Geeks Hello WorldThe JVM collects these values and passes them to the main(String[] args) method.Hello -> stored in args[0]World -> stored in args[1] Example: In this example, we are going to print a simple argument in the command line.
+Command-line arguments in Java are values passed to a program when it is launched from the command line. These values are received as a String array in the main() method.Allow programs to accept input without hardcoding values.Commonly used to pass file names, configuration values and runtime parameters.Syntax of Command-Line ArgumentsArguments are specified after the class name when running a Java program.java ClassName arg1 arg2 ... argNFor example: java Geeks Hello WorldHere, Geeks is the class name, while Hello and World are command-line arguments.Command-Line Arguments in Javaargs[0] stores "Hello".args[1] stores "World".args.length returns the total number of arguments.Accessing Command-Line ArgumentsExample 1: Program to access the first command-line argument.
             Java
 
-    class GFG {
+    public class Geeks{
+    public static void main(String[] args){
 
-    public static void main(String[] args) {
-      
-        // Printing the first argument
-        System.out.println(args[0]);
-    }
-}
-
-Output: Output of  first argument GeeksForGeeksExplanation:Running java GFG GeeksForGeeks prints GeeksForGeeks because the argument is passed to main(String[] args). If no arguments are given (e.g., java GFG), it throws ArrayIndexOutOfBoundsException since args is empty.Working of Command-Line ArgumentsCommand-line arguments in Java are space-separated values passed to the main(String[] args) method. JVM wraps them into the args[] array, where each value is stored as a string (e.g., args[0], args[1], etc.). The number of arguments can be checked using args.length.Example: Display Command-Line Arguments Passed to a Java ProgramTo compile and run a Java program in the command prompt, follow the steps written below.Save the program as Hello.javaOpen the command prompt window and compile the program- javac Hello.javaAfter a successful compilation of the program, run the following command by writing the arguments- java HelloFor example - java Hello Geeks at GeeksforGeeksPress Enter and you will get the desired output.
-            Java
-
-    class Hello {
-
-    // Main driver method
-    public static void main(String[] args)
-    {
-        // Checking if length of args array is
-        // greater than 0
+        // Print the first argument
         if (args.length > 0) {
-
-            // Print statements
-            System.out.println("The command line"
-                               + " arguments are:");
-
-            // Iterating the args array
-            // using for each loop
-            for (String val : args)
-
-                System.out.println(val);
+            System.out.println(args[0]);
+        } else {
+            System.out.println("No arguments provided.");
         }
-        else
-
-            System.out.println("No command line "
-                               + "arguments found.");
     }
 }
 
-Output:The command line arguments are:
-Geeks
-at
-GeeksforGeeksExplanation: When the program is executed using java Hello Geeks at GeeksforGeeks, the JVM stores the three command-line arguments in the args array as args[0] = "Geeks", args[1] = "at", and args[2] = "GeeksforGeeks". Since args.length is greater than 0, the enhanced for loop iterates through the array and prints each argument on a separate line.
+Compile and Run:javac Geeks.javajava Geeks GeeksforGeeksOutput: GeeksforGeeksExplanation: The program accesses the first argument using args[0]. The args.length condition prevents ArrayIndexOutOfBoundsExceptionwhen no arguments are provided.Accessing Multiple Command-Line ArgumentsAn enhanced for loop can be used to traverse the args array and access all the arguments.Example 2: Program to print multiple command-line arguments.
+            Java
+
+    class Geeks{
+    public static void main(String[] args){
+
+        // Iterate through the arguments
+        for (String val : args) {
+            System.out.println(val);
+        }
+    }
+}
+
+Compile and Run:javac Geeks.javajava Geeks Learn Java ProgrammingOutput:LearnJavaProgrammingExplanation: The enhanced for loop iterates through the args array and prints each argument on a separate line.Passing Numeric ArgumentsCommand-line arguments are received as strings. Numeric values must be converted into the required data type before performing arithmetic operations.Example 3: Program to add two numbers passed as command-line arguments.
+            Java
+
+    class Geeks{
+    public static void main(String[] args){
+
+        if (args.length != 2){
+            System.out.println("Provide two numbers.");
+            return;
+        }
+
+        // Convert strings into integers
+        int a = Integer.parseInt(args[0]);
+        int b = Integer.parseInt(args[1]);
+
+        System.out.println("Sum: " + (a + b));
+    }
+}
+
+Compile and Run:javac Geeks.javajava Geeks 10 20Output:Sum: 30Important Points About Command-Line ArgumentsAll command-line arguments are received as strings.Numeric arguments must be converted using methods such as Integer.parseInt() and Double.parseDouble().Arguments containing spaces can be enclosed in double quotes, such as java Hello "Hello World".Valid array indices range from 0 to args.length - 1.

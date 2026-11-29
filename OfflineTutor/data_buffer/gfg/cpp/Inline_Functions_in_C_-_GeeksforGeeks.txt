@@ -1,48 +1,24 @@
 # Inline Functions in C++ - GeeksforGeeks
 
-An inline function is a function for which the compiler may replace the function call with the function's code to reduce function-call overhead. The inline keyword is only a request to the compiler, and the compiler may choose whether to inline the function.Inline functions are mainly useful for small, frequently called functions where call overhead may matter. They also allow a function definition to appear in multiple translation units, making them useful in header files.
+An inline function is a function explicitly declared with the inline specifier or implicitly made inline by language rules. Inlining is a compiler optimization that replaces a function call with its body to reduce call overhead.The inline keyword does not guarantee function expansion.Small and frequently called functions are common candidates for inlining.
             C++
 
     #include <iostream>
 using namespace std;
 
-inline int getSum(int a, int b){
+// Inline function
+inline int getSum(int a, int b) {
     return a + b;
 }
 
-int main(){
+int main() {
     int num1 = 5, num2 = 10;
 
+    // Calling the inline function
     int result = getSum(num1, num2);
-    cout << "Sum: " << result << endl;
+
+    cout << "Sum: " << result;
     return 0;
 }
 
-OutputSum: 15
-Explanation: The getSum() function is declared using the inline keyword. The compiler may replace the function call with its body during compilation, potentially reducing function-call overhead.Inline expands code at compile time.Inline Function with a Larger FunctionThe inline keyword does not guarantee that a function will be expanded at every call. The compiler considers factors such as function size, optimization settings, recursion, and whether inlining is beneficial.
-            C++
-
-    #include <iostream>
-using namespace std;
-
-// The compiler may choose not to inline this function
-inline void displayMessage()
-{
-    for (int i = 0; i < 5; i++)
-        cout << "Hello " << i << endl;
-}
-
-int main()
-{
-    // Call the function
-    displayMessage();
-
-    return 0;
-}
-
-OutputHello 0
-Hello 1
-Hello 2
-Hello 3
-Hello 4
-Explanation: The function contains a loop and performs multiple operations. Although it is declared inline, the compiler may decide not to inline it. The inline keyword does not force code expansion.Compiler Decisions for Inline FunctionsThe inline keyword does not force the compiler to inline a function.The compiler may inline a function declared with inline.The compiler may also inline a function that is not explicitly declared with inline.The compiler considers factors such as function size, optimization level, call frequency, and available optimization opportunities.Functions containing loops, recursion, or conditional statements are not automatically excluded from inlining.Inline Functions and Multiple DefinitionsThe inline specifier also has an important role in the C++ One Definition Rule (ODR).An inline function can have the same definition in multiple translation units.This makes inline functions suitable for definitions in header files included by multiple source files.The definitions must satisfy the requirements of the C++ ODR.The inline keyword does not necessarily mean that the function will be physically substituted at every call.For example:// math_utils.hinline int square(int n) {    return n * n;}The header can be included in multiple source files without causing a multiple-definition violation, provided the inline definition satisfies the ODR requirements.Inline and Virtual FunctionsA virtual function can be inlined when the compiler can determine the actual function being called, such as through devirtualization. Therefore, it is incorrect to say that virtual functions can never be inlined.Virtual dispatch normally selects the function at runtime. If the compiler can determine the actual object type, it may eliminate the virtual call. After determining the target function, the compiler may inline it. Thus, virtual functions and inlining are not mutually exclusive.Advantages of Inline FunctionsReduces function-call overhead for suitable small functions. Provides type safety and normal C++ scope rules. Gives the compiler an opportunity to perform additional optimizations.DisadvantagesInlining increases the number of variables and registers used at each call.Excessive inlining can enlarge the binary and reduce instruction cache efficiency.Changes in an inline function require recompiling all calling locations.Inline functions may not suit embedded systems where code size is more critical than speed. Inline vs MacrosBoth inline functions and macros can avoid the overhead associated with a traditional function call, but they work differently. Inline functions are type-safe and follow normal C++ language rules, while macros are processed by the preprocessor.AspectInline FunctionsMacrosDefinitionInline functions are functions defined with the inline keyword.Macros are preprocessor directives defined using. #define.ScopeInline functions have scope and type checking, like regular functions.Macros have no scope or type checking. They are replaced by the preprocessor.Evaluation of ArgumentsArguments are evaluated once.Arguments may be evaluated multiple times (e.g., in expressions).HandlingInline functions are handled by the compiler.Macros are handled by the preprocessor.Execution OverheadCompiler may ignore the inline request if the function is too large.Macros are always substituted into code.RecursionInline functions can call themselves recursively.Macros cannot be recursive.
+OutputSum: 15Explanation: The getSum() function is declared using the inline keyword. The compiler may replace the function call with its body during compilation, potentially reducing function-call overhead.Syntax:inline return_type function_name(parameters) {    // Function body}Working of Inline FunctionsDuring compilation, the compiler determines whether replacing a function call with its body is beneficial. The compiler considers the following factors:Function size and optimization settings.Frequency of function calls.Potential performance improvements.The compiler can also inline ordinary functions without the inline keyword. Loops, recursion, and conditional statements do not automatically prevent inliningInline Functions and Multiple DefinitionsThe inline specifier allows a function with external linkage to have definitions in multiple translation units, provided they satisfy the ODR requirements.Example:// math_utils.inline int square(int n) {    return n * n;}This header can be included in multiple source files without causing a multiple-definition error, provided the definitions satisfy the ODR.Advantages of InliningReduces function-call overhead when inlining is performed.Enables additional compiler optimizations, such as constant folding.Can improve performance for small and frequently called functions.Disadvantages of InliningExcessive inlining can increase binary size.Larger code size may reduce instruction cache efficiency.Changes to inline functions defined in headers may require recompiling dependent source files.Inline Functions Vs MacrosInline functions follow normal C++ function rules, while macros perform token substitution during preprocessing.AspectInline FunctionsMacrosDefinitionUses the inline specifier or implicit inline rules.Uses the #define directive.Type CheckingSupports type checking.No type checking during macro expansion.ScopeFollows C++ scope rules.Does not follow C++ scope rules.Argument EvaluationEach argument expression is evaluated once per call.Arguments may be evaluated multiple times.ProcessingHandled by the compiler.Handled by the preprocessor.RecursionSupports recursive function calls.Recursive macro expansion is restricted.

@@ -1,0 +1,830 @@
+# Design Twitter Coding Question - GeeksforGeeks
+
+Implement a class Twitter that supports the following operations:postTweet(userId, tweetId): Post a new tweet with ID tweetId by user userId.getNewsFeed(userId): Return the 10 most recent tweet IDs posted by user userId and all users they currently follow, arranged from most recent to least recent. If fewer than 10 tweets are available, return all available tweets.follow(followerId, followeeId): Make user followerId follow user followeeId. Following is a one-way relationship.unfollow(followerId, followeeId): Make user followerId unfollow user followeeId. After unfollowing, tweets posted by followeeId, including previously posted tweets, should no longer appear in the news feed of followerId.There will be a sequence of q queries represented in numeric form:Type 1: [1, userId, tweetId] - Call postTweet(userId, tweetId).Type 2: [2, userId] - Call getNewsFeed(userId).Type 3: [3, followerId, followeeId] - Call follow(followerId, followeeId).Type 4: [4, followerId, followeeId] - Call unfollow(followerId, followeeId).Implement the constructor and the functions postTweet(), getNewsFeed(), follow(), and unfollow() in the Twitter class. Examples:Input: queries[][] = [[1, 1, 5], [2, 1], [3, 1, 2], [1, 2, 6], [2, 1], [4, 1, 2], [2, 1]]Output: [[5], [6, 5], [5]]Explanation: postTweet(1, 5): User 1 posts a tweet with ID 5.getNewsFeed(1): Returns [5] because user 1 has posted one tweet.follow(1, 2): User 1 starts following user 2.postTweet(2, 6): User 2 posts a tweet with ID 6.getNewsFeed(1): Returns [6, 5] because the feed contains tweets posted by user 1 and user 2, arranged from most recent to least recent.unfollow(1, 2): User 1 unfollows user 2.getNewsFeed(1): Returns [5] because user 2's previously posted tweets are no longer visible in user 1's feed.Input: queries[][] = [[3, 1, 2], [1, 1, 3], [2, 2]]Output: [[]]Explanation:follow(1, 2): User 1 starts following user 2.postTweet(1, 3): User 1 posts a tweet with ID 3.getNewsFeed(2): Returns an empty list because user 2 has not posted any tweets and does not follow user 1. Following is a one-way relationship.Try It Yourself[Approach] Hash Map and Max HeapA feed only needs the 10 newest tweets from the user and the people they follow. Each user's tweets are already stored in posting order, so every list is already sorted.The newest tweet overall must be the latest tweet of one of these lists, so we only need to compare the latest tweet of each list.A Max Heap always gives the tweet with the largest time, so it is a good fit.Put the latest tweet of each user into the heap.Take out the newest tweet, then put in the next older tweet from the same user.Repeat until 10 tweets are collected.The feed is built fresh on every call, so unfollow only needs to remove the user from the Set.Create a tweets HashMap. The key is userId, and the value is that user's list of tweets, each stored as [time, tweetId].Create a following HashMap. The key is userId, and the value is a Set of the users they follow. A Set prevents duplicate follows.Keep a global time variable and increase it by 1 for every new tweet. A bigger time means a newer tweet.postTweet():  Add [time, tweetId] to the user's tweet list, then increase time.follow() and unfollow(): In follow(), add the followee to the follower's Set.In unfollow(), remove the followee from the follower's Set.getNewsFeed(): Create a Max Heap. Each entry stores [time, tweetId, userId, index].Insert only the latest tweet of the current user and of each user they follow. This way we compare just the newest tweets instead of adding every tweet at once.Remove the tweet with the largest time and add its tweetId to the result.If that user has an older tweet, insert it into the heap so it can compete with the others.Repeat until 10 tweets are collected or the heap is empty.Return the result. It is already in newest-to-oldest order.
+            C++
+
+    #include <bits/stdc++.h>
+using namespace std;
+
+class Twitter {
+    int time;
+    unordered_map<int, vector<vector<int>>> tweets;
+    unordered_map<int, unordered_set<int>> following;
+
+    using MaxHeap =
+        priority_queue<vector<int>, vector<vector<int>>,
+                       function<bool(const vector<int>&, const vector<int>&)>>;
+
+  public:
+
+    // Initialize the data structure.
+    Twitter() { time = 0; }
+
+    // Post a new tweet.
+    void postTweet(int userId, int tweetId) {
+
+        // Store the tweet as [time, tweetId].
+        tweets[userId].push_back({time++, tweetId});
+    }
+
+    // Add the latest tweet of a user to the max heap.
+    void addLatestTweet(int userId, MaxHeap& pq) {
+
+        // Check whether the user has posted any tweets.
+        if (tweets.count(userId)) {
+            vector<vector<int>>& list = tweets[userId];
+
+            if (!list.empty()) {
+                // Get the index of the latest tweet.
+                int index = list.size() - 1;
+                vector<int>& tweet = list[index];
+
+                // Store [time, tweetId, userId, index] in the max heap.
+                pq.push({tweet[0], tweet[1], userId, index});
+            }
+        }
+    }
+
+    // Return the 10 most recent tweets in the news feed.
+    vector<int> getNewsFeed(int userId) {
+
+        // Create a max heap based on tweet timestamps.
+        MaxHeap pq(
+            [](const vector<int>& a, const vector<int>& b) { return a[0] < b[0]; });
+
+        // Add the user's latest tweet to the max heap.
+        addLatestTweet(userId, pq);
+
+        // Add the latest tweet of each user followed by this user.
+        if (following.count(userId)) {
+            for (int followeeId : following[userId]) {
+                addLatestTweet(followeeId, pq);
+            }
+        }
+
+        vector<int> feed;
+
+        // Extract the most recent tweets until 10 tweets are collected.
+        while (!pq.empty() && feed.size() < 10) {
+
+            // Remove the tweet with the largest timestamp.
+            vector<int> top = pq.top();
+            pq.pop();
+
+            int tweetId = top[1];
+            int user = top[2];
+            int index = top[3];
+
+            // Add the tweet ID to the news feed.
+            feed.push_back(tweetId);
+
+            // Check whether the user has an older tweet.
+            if (index > 0) {
+
+                // Get the next older tweet from the same user's list.
+                vector<int>& tweet = tweets[user][index - 1];
+
+                // Add the older tweet to the max heap.
+                pq.push({tweet[0], tweet[1], user, index - 1});
+            }
+        }
+
+        return feed;
+    }
+
+    // Follow another user.
+    void follow(int followerId, int followeeId) {
+
+        // A user cannot follow themselves.
+        if (followerId == followeeId) {
+            return;
+        }
+
+        // Add the followee to the follower's following list.
+        following[followerId].insert(followeeId);
+    }
+
+    // Unfollow another user.
+    void unfollow(int followerId, int followeeId) {
+
+        // Remove the followee if the follower exists in the map.
+        if (following.count(followerId)) {
+            following[followerId].erase(followeeId);
+        }
+    }
+};
+
+int main() {
+    Twitter twitter;
+
+    // Hardcoded queries: [operation, userId, tweetId/followeeId]
+    vector<vector<int>> queries = {
+        {1, 1, 5},
+        {2, 1},
+        {3, 1, 2},
+        {1, 2, 6},
+        {2, 1},
+        {4, 1, 2},
+        {2, 1}
+    };
+
+    vector<vector<int>> result;
+
+    // Process all queries.
+    for (auto& q : queries) {
+        int type = q[0];
+
+        if (type == 1) {
+            twitter.postTweet(q[1], q[2]);
+        }
+        else if (type == 2) {
+            result.push_back(twitter.getNewsFeed(q[1]));
+        }
+        else if (type == 3) {
+            twitter.follow(q[1], q[2]);
+        }
+        else if (type == 4) {
+            twitter.unfollow(q[1], q[2]);
+        }
+    }
+
+    // Print the result.
+    cout << "[";
+    for (int i = 0; i < result.size(); i++) {
+        cout << "[";
+        for (int j = 0; j < result[i].size(); j++) {
+            cout << result[i][j];
+            if (j + 1 < result[i].size()) {
+                cout << ", ";
+            }
+        }
+        cout << "]";
+
+        if (i + 1 < result.size()) {
+            cout << ", ";
+        }
+    }
+    cout << "]" << endl;
+
+    return 0;
+}
+
+
+            Java
+
+    import java.util.*;
+
+class Twitter {
+    int time;
+    HashMap<Integer, ArrayList<ArrayList<Integer>>> tweets;
+    HashMap<Integer, HashSet<Integer>> following;
+
+    // Initialize the data structure.
+    Twitter() {
+        time = 0;
+        tweets = new HashMap<>();
+        following = new HashMap<>();
+    }
+
+    // Post a new tweet.
+    void postTweet(int userId, int tweetId) {
+        tweets.putIfAbsent(userId, new ArrayList<>());
+
+        // Store the tweet as [time, tweetId].
+        ArrayList<Integer> tweet = new ArrayList<>();
+        tweet.add(time++);
+        tweet.add(tweetId);
+
+        tweets.get(userId).add(tweet);
+    }
+
+    // Add the latest tweet of a user to the max heap.
+    void addLatestTweet(int userId, PriorityQueue<ArrayList<Integer>> pq) {
+        if (tweets.containsKey(userId)) {
+            ArrayList<ArrayList<Integer>> list = tweets.get(userId);
+
+            if (!list.isEmpty()) {
+                int index = list.size() - 1;
+                ArrayList<Integer> tweet = list.get(index);
+
+                // Store [time, tweetId, userId, index] in the max heap.
+                ArrayList<Integer> entry = new ArrayList<>();
+                entry.add(tweet.get(0));
+                entry.add(tweet.get(1));
+                entry.add(userId);
+                entry.add(index);
+
+                pq.add(entry);
+            }
+        }
+    }
+
+    // Return the 10 most recent tweets in the news feed.
+    ArrayList<Integer> getNewsFeed(int userId) {
+        PriorityQueue<ArrayList<Integer>> pq =
+            new PriorityQueue<>((a, b) -> Integer.compare(b.get(0), a.get(0)));
+
+        // Add the user's latest tweet to the max heap.
+        addLatestTweet(userId, pq);
+
+        // Add the latest tweet of each user followed by this user.
+        if (following.containsKey(userId)) {
+            for (int followeeId : following.get(userId)) {
+                addLatestTweet(followeeId, pq);
+            }
+        }
+
+        ArrayList<Integer> feed = new ArrayList<>();
+
+        // Extract the most recent tweets until 10 tweets are collected.
+        while (!pq.isEmpty() && feed.size() < 10) {
+            ArrayList<Integer> top = pq.poll();
+
+            int tweetId = top.get(1);
+            int user = top.get(2);
+            int index = top.get(3);
+
+            feed.add(tweetId);
+
+            // Add the next older tweet from the same user's list.
+            if (index > 0) {
+                ArrayList<Integer> tweet = tweets.get(user).get(index - 1);
+
+                ArrayList<Integer> entry = new ArrayList<>();
+                entry.add(tweet.get(0));
+                entry.add(tweet.get(1));
+                entry.add(user);
+                entry.add(index - 1);
+
+                pq.add(entry);
+            }
+        }
+
+        return feed;
+    }
+
+    // Follow another user.
+    void follow(int followerId, int followeeId) {
+        if (followerId == followeeId) {
+            return;
+        }
+
+        following.putIfAbsent(followerId, new HashSet<>());
+        following.get(followerId).add(followeeId);
+    }
+
+    // Unfollow another user.
+    void unfollow(int followerId, int followeeId) {
+        if (following.containsKey(followerId)) {
+            following.get(followerId).remove(followeeId);
+        }
+    }
+}
+
+public class GFG {
+    public static void main(String[] args) {
+        Twitter twitter = new Twitter();
+
+        // Hardcoded queries.
+        int[][] queries = {
+            {1, 1, 5},
+            {2, 1},
+            {3, 1, 2},
+            {1, 2, 6},
+            {2, 1},
+            {4, 1, 2},
+            {2, 1}
+        };
+
+        ArrayList<ArrayList<Integer>> result = new ArrayList<>();
+
+        // Process all queries.
+        for (int[] q : queries) {
+            int type = q[0];
+
+            if (type == 1) {
+                twitter.postTweet(q[1], q[2]);
+            } else if (type == 2) {
+                result.add(twitter.getNewsFeed(q[1]));
+            } else if (type == 3) {
+                twitter.follow(q[1], q[2]);
+            } else if (type == 4) {
+                twitter.unfollow(q[1], q[2]);
+            }
+        }
+
+        // Print the result.
+        System.out.println(result);
+    }
+}
+
+
+            Python
+
+    import heapq
+
+class Twitter:
+    def __init__(self):
+        self.time = 0
+        self.tweets = {}
+        self.following = {}
+
+    # Post a new tweet.
+    def postTweet(self, userId, tweetId):
+        if userId not in self.tweets:
+            self.tweets[userId] = []
+
+        # Store the tweet as [time, tweetId].
+        self.tweets[userId].append([self.time, tweetId])
+        self.time += 1
+
+    # Add the latest tweet of a user to the max heap.
+    def addLatestTweet(self, userId, pq):
+        if userId in self.tweets:
+            tweetList = self.tweets[userId]
+
+            if tweetList:
+                index = len(tweetList) - 1
+                tweet = tweetList[index]
+
+                # Store [-time, tweetId, userId, index] in the heap.
+                heapq.heappush(pq, [-tweet[0], tweet[1], userId, index])
+
+    # Return the 10 most recent tweets in the news feed.
+    def getNewsFeed(self, userId):
+        pq = []
+
+        # Add the user's latest tweet to the max heap.
+        self.addLatestTweet(userId, pq)
+
+        # Add the latest tweet of each user followed by this user.
+        if userId in self.following:
+            for followeeId in self.following[userId]:
+                self.addLatestTweet(followeeId, pq)
+
+        feed = []
+
+        # Extract the most recent tweets until 10 tweets are collected.
+        while pq and len(feed) < 10:
+            top = heapq.heappop(pq)
+
+            tweetId = top[1]
+            user = top[2]
+            index = top[3]
+
+            feed.append(tweetId)
+
+            # Add the next older tweet from the same user's list.
+            if index > 0:
+                tweet = self.tweets[user][index - 1]
+                heapq.heappush(
+                    pq, [-tweet[0], tweet[1], user, index - 1]
+                )
+
+        return feed
+
+    # Follow another user.
+    def follow(self, followerId, followeeId):
+        if followerId == followeeId:
+            return
+
+        if followerId not in self.following:
+            self.following[followerId] = set()
+
+        self.following[followerId].add(followeeId)
+
+    # Unfollow another user.
+    def unfollow(self, followerId, followeeId):
+        if followerId in self.following:
+            self.following[followerId].discard(followeeId)
+
+
+if __name__ == "__main__":
+    twitter = Twitter()
+
+    # Hardcoded queries.
+    queries = [
+        [1, 1, 5],
+        [2, 1],
+        [3, 1, 2],
+        [1, 2, 6],
+        [2, 1],
+        [4, 1, 2],
+        [2, 1]
+    ]
+
+    result = []
+
+    # Process all queries.
+    for q in queries:
+        type = q[0]
+
+        if type == 1:
+            twitter.postTweet(q[1], q[2])
+        elif type == 2:
+            result.append(twitter.getNewsFeed(q[1]))
+        elif type == 3:
+            twitter.follow(q[1], q[2])
+        elif type == 4:
+            twitter.unfollow(q[1], q[2])
+
+    # Print the result.
+    print(result)
+
+
+            C#
+
+    using System;
+using System.Collections.Generic;
+
+class Twitter {
+    int time;
+    Dictionary<int, List<List<int>>> tweets;
+    Dictionary<int, HashSet<int>> following;
+
+    // Initialize the data structure.
+    public Twitter() {
+        time = 0;
+        tweets = new Dictionary<int, List<List<int>>>();
+        following = new Dictionary<int, HashSet<int>>();
+    }
+
+    // Post a new tweet.
+    public void postTweet(int userId, int tweetId) {
+
+        // Create a tweet list for the user if it does not exist.
+        if (!tweets.ContainsKey(userId)) {
+            tweets[userId] = new List<List<int>>();
+        }
+
+        // Store the tweet as [time, tweetId].
+        List<int> tweet = new List<int>();
+        tweet.Add(time++);
+        tweet.Add(tweetId);
+
+        // Add the tweet to the user's tweet list.
+        tweets[userId].Add(tweet);
+    }
+
+    // Add the latest tweet of a user to the max heap.
+    void addLatestTweet(int userId, PriorityQueue<List<int>, int> pq) {
+
+        // Check whether the user has posted any tweets.
+        if (tweets.ContainsKey(userId)) {
+            List<List<int>> list = tweets[userId];
+
+            if (list.Count > 0) {
+
+                // Get the index of the latest tweet.
+                int index = list.Count - 1;
+                List<int> tweet = list[index];
+
+                // Store [time, tweetId, userId, index] in the max heap.
+                List<int> entry = new List<int>();
+                entry.Add(tweet[0]);
+                entry.Add(tweet[1]);
+                entry.Add(userId);
+                entry.Add(index);
+
+                pq.Enqueue(entry, -tweet[0]);
+            }
+        }
+    }
+
+    // Return the 10 most recent tweets in the news feed.
+    public List<int> getNewsFeed(int userId) {
+
+        // Create a max heap based on tweet timestamps.
+        PriorityQueue<List<int>, int> pq = new PriorityQueue<List<int>, int>();
+
+        // Add the user's latest tweet to the max heap.
+        addLatestTweet(userId, pq);
+
+        // Add the latest tweet of each user followed by this user.
+        if (following.ContainsKey(userId)) {
+            foreach (int followeeId in following[userId]) {
+                addLatestTweet(followeeId, pq);
+            }
+        }
+
+        List<int> feed = new List<int>();
+
+        // Extract the most recent tweets until 10 tweets are collected.
+        while (pq.Count > 0 && feed.Count < 10) {
+
+            // Remove the tweet with the largest timestamp.
+            List<int> top = pq.Dequeue();
+
+            int tweetId = top[1];
+            int user = top[2];
+            int index = top[3];
+
+            // Add the tweet ID to the news feed.
+            feed.Add(tweetId);
+
+            // Check whether the user has an older tweet.
+            if (index > 0) {
+
+                // Get the next older tweet from the same user's list.
+                List<int> tweet = tweets[user][index - 1];
+
+                // Add the older tweet to the max heap.
+                List<int> entry = new List<int>();
+                entry.Add(tweet[0]);
+                entry.Add(tweet[1]);
+                entry.Add(user);
+                entry.Add(index - 1);
+
+                pq.Enqueue(entry, -tweet[0]);
+            }
+        }
+
+        return feed;
+    }
+
+    // Follow another user.
+    public void follow(int followerId, int followeeId) {
+
+        // A user cannot follow themselves.
+        if (followerId == followeeId) {
+            return;
+        }
+
+        // Create a followee set for the follower if it does not exist.
+        if (!following.ContainsKey(followerId)) {
+            following[followerId] = new HashSet<int>();
+        }
+
+        // Add the followee to the follower's following list.
+        following[followerId].Add(followeeId);
+    }
+
+    // Unfollow another user.
+    public void unfollow(int followerId, int followeeId) {
+
+        // Remove the followee if the follower exists in the map.
+        if (following.ContainsKey(followerId)) {
+            following[followerId].Remove(followeeId);
+        }
+    }
+}
+class GFG {
+    static void Main() {
+        Twitter twitter = new Twitter();
+
+        // Hardcoded queries.
+        int[][] queries = {
+            new int[] {1, 1, 5},
+            new int[] {2, 1},
+            new int[] {3, 1, 2},
+            new int[] {1, 2, 6},
+            new int[] {2, 1},
+            new int[] {4, 1, 2},
+            new int[] {2, 1}
+        };
+
+        List<List<int>> result = new List<List<int>>();
+
+        // Process all queries.
+        foreach (int[] q in queries) {
+            int type = q[0];
+
+            if (type == 1) {
+                twitter.postTweet(q[1], q[2]);
+            }
+            else if (type == 2) {
+                result.Add(twitter.getNewsFeed(q[1]));
+            }
+            else if (type == 3) {
+                twitter.follow(q[1], q[2]);
+            }
+            else if (type == 4) {
+                twitter.unfollow(q[1], q[2]);
+            }
+        }
+
+        // Print the result.
+        Console.Write("[");
+        for (int i = 0; i < result.Count; i++) {
+            Console.Write("[" + string.Join(", ", result[i]) + "]");
+
+            if (i + 1 < result.Count) {
+                Console.Write(", ");
+            }
+        }
+        Console.WriteLine("]");
+    }
+}
+
+
+            JavaScript
+
+    class MaxHeap {
+    constructor() {
+        this.heap = [];
+    }
+
+    // Insert an element into the max heap.
+    push(value) {
+        this.heap.push(value);
+        let i = this.heap.length - 1;
+
+        while (i > 0) {
+            let parent = Math.floor((i - 1) / 2);
+
+            if (this.heap[parent][0] >= this.heap[i][0]) {
+                break;
+            }
+
+            [this.heap[parent], this.heap[i]] =
+                [this.heap[i], this.heap[parent]];
+
+            i = parent;
+        }
+    }
+
+    // Remove and return the element with the largest timestamp.
+    pop() {
+        if (this.heap.length === 0) {
+            return null;
+        }
+
+        let top = this.heap[0];
+        let last = this.heap.pop();
+
+        if (this.heap.length > 0) {
+            this.heap[0] = last;
+            let i = 0;
+
+            while (true) {
+                let left = 2 * i + 1;
+                let right = 2 * i + 2;
+                let largest = i;
+
+                if (left < this.heap.length &&
+                    this.heap[left][0] > this.heap[largest][0]) {
+                    largest = left;
+                }
+
+                if (right < this.heap.length &&
+                    this.heap[right][0] > this.heap[largest][0]) {
+                    largest = right;
+                }
+
+                if (largest === i) {
+                    break;
+                }
+
+                [this.heap[i], this.heap[largest]] =
+                    [this.heap[largest], this.heap[i]];
+
+                i = largest;
+            }
+        }
+
+        return top;
+    }
+
+    // Check whether the max heap is empty.
+    isEmpty() {
+        return this.heap.length === 0;
+    }
+}
+
+class Twitter {
+    constructor() {
+        this.time = 0;
+        this.tweets = new Map();
+        this.following = new Map();
+    }
+
+    // Post a new tweet.
+    postTweet(userId, tweetId) {
+        if (!this.tweets.has(userId)) {
+            this.tweets.set(userId, []);
+        }
+
+        // Store the tweet as [time, tweetId].
+        this.tweets.get(userId).push([this.time++, tweetId]);
+    }
+
+    // Add the latest tweet of a user to the max heap.
+    addLatestTweet(userId, pq) {
+        if (this.tweets.has(userId)) {
+            let list = this.tweets.get(userId);
+
+            if (list.length > 0) {
+                let index = list.length - 1;
+                let tweet = list[index];
+
+                // Store [time, tweetId, userId, index] in the max heap.
+                pq.push([tweet[0], tweet[1], userId, index]);
+            }
+        }
+    }
+
+    // Return the 10 most recent tweets in the news feed.
+    getNewsFeed(userId) {
+        // Create a max heap based on tweet timestamps.
+        let pq = new MaxHeap();
+
+        // Add the user's latest tweet to the max heap.
+        this.addLatestTweet(userId, pq);
+
+        // Add the latest tweet of each user followed by this user.
+        if (this.following.has(userId)) {
+            for (let followeeId of this.following.get(userId)) {
+                this.addLatestTweet(followeeId, pq);
+            }
+        }
+
+        let feed = [];
+
+        // Extract the most recent tweets until 10 tweets are collected.
+        while (!pq.isEmpty() && feed.length < 10) {
+            let top = pq.pop();
+
+            let tweetId = top[1];
+            let user = top[2];
+            let index = top[3];
+
+            // Add the tweet ID to the news feed.
+            feed.push(tweetId);
+
+            // Check whether the user has an older tweet.
+            if (index > 0) {
+                // Get the next older tweet from the same user's list.
+                let tweet = this.tweets.get(user)[index - 1];
+
+                // Add the older tweet to the max heap.
+                pq.push([tweet[0], tweet[1], user, index - 1]);
+            }
+        }
+
+        return feed;
+    }
+
+    // Follow another user.
+    follow(followerId, followeeId) {
+        if (followerId === followeeId) {
+            return;
+        }
+
+        if (!this.following.has(followerId)) {
+            this.following.set(followerId, new Set());
+        }
+
+        this.following.get(followerId).add(followeeId);
+    }
+
+    // Unfollow another user.
+    unfollow(followerId, followeeId) {
+        if (this.following.has(followerId)) {
+            this.following.get(followerId).delete(followeeId);
+        }
+    }
+}
+
+// Main function.
+function main() {
+    let twitter = new Twitter();
+
+    // Hardcoded queries.
+    let queries = [
+        [1, 1, 5],
+        [2, 1],
+        [3, 1, 2],
+        [1, 2, 6],
+        [2, 1],
+        [4, 1, 2],
+        [2, 1]
+    ];
+
+    let result = [];
+
+    // Process all queries.
+    for (let q of queries) {
+        let type = q[0];
+
+        if (type === 1) {
+            twitter.postTweet(q[1], q[2]);
+        }
+        else if (type === 2) {
+            result.push(twitter.getNewsFeed(q[1]));
+        }
+        else if (type === 3) {
+            twitter.follow(q[1], q[2]);
+        }
+        else if (type === 4) {
+            twitter.unfollow(q[1], q[2]);
+        }
+    }
+
+    // Print the result.
+    console.log(JSON.stringify(result));
+}
+
+main();
+
+Output[[5], [6, 5], [5]]
+Time Complexity:Let F be the number of users considered (the current user and all users they follow), and K be the number of tweets returned (at most 10).postTweet(): O(1) average time to add a tweet to the user's list.addLatestTweet(): O(log F) time to insert a tweet into the heap.getNewsFeed(): O((F + K )log F) time to insert the latest tweet of each user and retrieve up to K tweets from the Max Heap.follow(): O(1) average time to add a follow relationship.unfollow(): O(1) average time to remove a follow relationship.Auxiliary Space: O(K + F), for the Max Heap and the result list, where K<=10.

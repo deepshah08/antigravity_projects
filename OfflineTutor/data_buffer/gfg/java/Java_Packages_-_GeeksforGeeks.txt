@@ -1,74 +1,43 @@
 # Java Packages - GeeksforGeeks
 
-A package in Java is used to group related classes, interfaces, enums, and sub-packages. Packages help organize code, avoid naming conflicts, control access, and make large applications easier to maintain.A package can contain classes, interfaces, enums, and sub-packages.The package statement defines the package of a source file.They make code easier to maintain and reuse. Types of Java PackagesJava packages are mainly divided into two types:Types of Package1. Built-in PackagesBuilt-in Packages are packages provided by the Java API. They contain classes and interfaces for common programming tasks. Some of the commonly used built-in packages are: java.lang: Contains fundamental classes and interfaces that support core Java functionality, such as Object, String, Math, System, and wrapper classes like Integer, Double, and Boolean. This package is automatically imported.java.io: Contains classes for supporting input/output operations. java.util: Contains utility classes that implement data structures such as Linked Lists and Dictionaries, as well as support for date and time operations. java.awt: Contains classes for implementing the components for graphical user interfaces (like buttons, menus, etc). 6) Example: Using java.util.Random (Built-in Package)
+A package in Java is a namespace used to group related classes, interfaces, enums, and other types. It helps prevent naming conflicts and provides a structured way to manage application components.Java provides built-in packages and allows programmers to create their own packages.Packages support access control and reuse of related code.Types of Java PackagesTypes of PackagesJava packages are mainly classified into two types:Types of Packages in Java1. Built-in PackagesBuilt-in packages are provided by the Java API. They contain predefined classes and interfaces for common programming tasks.java.lang contains core classes such as String, Math, and System.java.io provides classes for input/output operations and file handling. java.util provides utility classes such as ArrayList, HashMap, and Random.java.awt provides components for graphical user interfaces.Note: The java.lang package is automatically imported into every Java source file.
             Java
 
-    import java.util.Random;   // built-in package
+    import java.util.Random;
+public class Geeks{
+    public static void main(String[] args){
 
-public class GFG{
-    
-    public static void main(String[] args) {
-        
-        // using Random class
-        Random rand = new Random();   
+        // Create Random object
+        Random rand = new Random();
 
-        // generates a number between 0–99
-        int number = rand.nextInt(100);  
-
+        // Generate a number from 0 to 99
+        int number = rand.nextInt(100);
         System.out.println("Random number: " + number);
     }
 }
 
 OutputRandom number: 59
-Explanation: The program imports the Random class from the java.util package. The nextInt(100) method generates a random integer from 0 to 99.2. User-defined PackagesUser-defined Packages are packages created by programmers to organize application-specific classes and interfaces.
+Explanation: The program imports the Random class and uses nextInt(100) to generate a random integer between 0 and 99. The output may vary with each execution.2. User-defined PackagesUser-defined packages are created by programmers to organize application-specific classes and interfaces.Example: Java program demonstrating the creation and use of a user-defined package.Step 1: Create Helper.javaCreate a file named Helper.java inside the com/myapp directory.package com.myapp;public class Helper{    public static void show(){        System.out.println("Hello from Helper!");    }}Step 2: Create Test.javaCreate Test.java in the project root directory.import com.myapp.Helper;public class Test{    public static void main(String[] args){        // Call method from another package        Helper.show();    }}Step 3: Compile and RunOpen the terminal in the project root directory and execute:javac -d out com/myapp/Helper.java Test.javajava -cp out TestOutputHello from Helper!Explanation: The Helper class belongs to the com.myapp package. The Test class imports it and calls its public static show() method.Package Declaration and Folder StructureThe package statement specifies the package to which a Java type belongs. It must appear before import statements and type declarations, except for comments and blank lines.Syntax:package packageName;The directory structure conventionally follows the package name, with dots separating directory levels.For the previous example, the source files are arranged as follows: Folder Structure of a User-Defined Package in JavaAccessing Classes Inside a PackageClasses from another package can be accessed using import statements or fully qualified class names.1. Import a Single Classimport java.util.ArrayList;2. Import All Accessible Types from a Packageimport java.util.*;The wildcard imports accessible types from java.util, but not from its subpackages.
             Java
 
-    package com.myapp;
+    import java.util.ArrayList;
+public class Geeks{
+    public static void main(String[] args){
 
-public class Helper {
-    public static void show() {
-        System.out.println("Hello from Helper!");
+        // Using imported class
+        ArrayList<Integer> list = new ArrayList<>();
+        list.add(10);
+        list.add(20);
+
+        // Using fully qualified class name
+        java.util.HashMap<String, Integer> map =
+                new java.util.HashMap<>();
+        map.put("Age", 25);
+        System.out.println(list);
+        System.out.println(map);
     }
 }
 
-To use it in another class:
-            Java
-
-    import com.myapp.Helper;
-
-public class Test {
-    public static void main(String[] args) {
-        Helper.show();
-    }
-}
-
-Explanation: The Helper class belongs to the com.myapp package. The Test class imports it using the import statement and calls its static show() method. Package DeclarationThe package statement is used to specify the package to which a class belongs. Syntax:package packageName; Folder Structure The directory structure normally follows the package name.Forder StructureAccessing Classes Inside a PackageIn Java, we can import classes from a package using either of the following methods:1 Import a Single Classimport java.util.Vector; This imports only the Vector class from the java.util package.2. Import all classes from a package:import java.util.*; This imports all classes and interfaces from the java.util package but does not include sub-packages.Example: Import the Vector class
-            Java
-
-    import java.util.Vector;
-
-public class Geeks {
-  
-    public Geeks() {
-      
-        // java.util.Vector is imported, We are able to access it directly in our code.
-        Vector v = new Vector();
-
-       
-        java.util.ArrayList l = new java.util.ArrayList();
-        l.add(3);
-        l.add(5);
-        l.add(7);
-        
-        System.out.println(l);
-    }
-
-    public static void main(String[] args) {
-      
-       
-        new Geeks();
-    }
-}
-
-Output[3, 5, 7]
-Explanation: Vector is accessed directly because it is imported. ArrayList is accessed using its fully qualified name, java.util.ArrayList.Access Modifiers and PackagesPackages directly influence Java access levels:Access Modifiers and Packages Advantages of PackagesOrganize related classes and interfaces. Avoid naming conflicts. Provide access control. Improve code maintainability. Promote code reuse. Make large applications easier to manage. Support modular application design.
+Output[10, 20]
+{Age=25}
+Explanation: ArrayList is accessed using an import statement, while HashMap is accessed using its fully qualified class name. Both collections use generics for type safety.Access Modifiers and PackagesPackages work with Java access modifiers to control the visibility of classes and their members.public members are accessible from other packages when their declaring types are accessible.protected members are accessible within the same package and to subclasses in other packages, subject to Java's access rules.Members with no access modifier have package-private access.private members are accessible only within their enclosing class or permitted nested classes.

@@ -1,85 +1,126 @@
 # Long Polling and Short Polling - GeeksforGeeks
 
-Polling is a communication technique in which a client repeatedly contacts a server to check whether new data is available. It is commonly used when applications need periodic or near real-time updates without maintaining a persistent bidirectional connection such as WebSocket.Short Polling: Sends requests periodically and receives an immediate response.Long Polling: Sends a request that the server may keep open until new data is available or a timeout occurs.Example: A news app refreshing every 10 seconds to fetch the latest headlines from the server.Short PollingShort polling is a technique where the client continuously sends requests to the server at fixed intervals. The server immediately responds—either with data if available or an empty response if not. This cycle keeps repeating, allowing the client to check for updates regularly.Simple to implement using standard HTTP/AJAX requests without complex setup.Can cause unnecessary requests and increase server load due to frequent polling even when no new data is available.Example:  A chat application that sends a request to the server every 5 seconds to check for new messages, even if no new messages have arrived. Implementation ExampleIn this example, we took the server file as data.json which contains some data.
+Polling is a communication technique in which a client repeatedly sends requests to a server to check for new data. It is used to receive periodic or near real-time updates over HTTP.Short polling sends requests at fixed intervals and receives immediate responses.Long polling allows the server to hold a request until new data becomes available or a timeout occurs.Project SetupCreate a Node.js project and install Express using the following commands:npm init -ynpm install expressCreate the following directory structure:polling-demo/├── server.js├── package.json└── public/              └── short.html or long.htmlStart the server using:node server.jsRun each example separately using its corresponding server implementation.Short Polling: http://localhost:3000/short.htmlLong Polling: http://localhost:3000/long.htmlShort PollingIn short polling, the client sends requests to the server at regular intervals. The server responds immediately, regardless of whether new data is available.Short PollingExample: A dashboard sends a request every five seconds to retrieve the latest statistics.Implementation ExampleThe following example uses JavaScript and a Node.js server to fetch updated information every five seconds. Start and Stop buttons control the polling process.Client: public/short.html
             HTML
 
     <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" 
-          content="width=device-width, 
-                         initial-scale=1.0">
-    <title>Short Polling using AJAX</title>
-    <style>
-        h1, h3 {
-            text-align: center;
-            color: green;
-        }
+    <title>Short Polling</title>
+</head>
+<body>
+    <h2>Short Polling</h2>
 
-        button {
-            margin-left: 34.5rem;
-        }
-    </style>
+    <button onclick="startPolling()">Start</button>
+    <button onclick="stopPolling()">Stop</button>
+
+    <p id="output">Waiting for updates...</p>
 
     <script>
-        function loadInformation() {
-            setInterval(function () {
+        let timer = null;
+        let activeRequest = null;
 
-                // Request
-                var request = new XMLHttpRequest();
-                request.open("GET", "./data.json");
-                request.send();
+        async function loadInformation() {
 
-                // Response
-                request.onreadystatechange = function () {
-                    if (this.readyState == 4 && this.status == 200) {
+            // Prevent overlapping requests
+            if (activeRequest) return;
 
-                        // Also checked status==200 to 
-                        // verify its status is OK or not
-                        console.log(this.responseText);
-                    }
+            const controller = new AbortController();
+            activeRequest = controller;
+
+            try {
+                const response = await fetch("/status", {
+                    signal: controller.signal,
+                    cache: "no-store"
+                });
+
+                if (!response.ok)
+                    throw new Error("Request failed");
+
+                const data = await response.json();
+
+                if (!controller.signal.aborted) {
+                    document.getElementById("output").textContent =
+                        data.message;
                 }
-            }, 1000);
+            } catch (error) {
+                if (error.name !== "AbortError") {
+                    console.error(error);
+                }
+            } finally {
+                if (activeRequest === controller)
+                    activeRequest = null;
+            }
+        }
+
+        function startPolling() {
+
+            // Prevent duplicate timers
+            if (timer !== null) return;
+
+            loadInformation();
+            timer = setInterval(loadInformation, 5000);
+        }
+
+        function stopPolling() {
+            clearInterval(timer);
+            timer = null;
+
+            // Cancel the pending request
+            if (activeRequest) {
+                activeRequest.abort();
+                activeRequest = null;
+            }
         }
     </script>
-</head>
-
-<body>
-    <h1>Geeks for Geeks</h1>
-    <h3>Short Polling using AJAX</h3>
-    <button onClick="loadInformation()">
-        Click to Load
-    </button>
 </body>
-
 </html>
 
-data.json:{    "name":"Manish",    "age":"22",    "city":"Kolkata"}Output:Use casesShort polling works best in scenarios where updates are not critical and can tolerate some delay. Common use cases:News feeds and blogs that refresh periodically (e.g., every few seconds or minutes)Weather updates and stock market tickers with fixed refresh intervalsSocial media feeds or dashboards that do not require immediate updatesAdvantagesThese highlight why short polling is easy to use but may not be efficient.Simple to implement and widely supportedWorks well for systems with less frequent updatesEasy to debug and maintainLimitationsThese show the limitations mainly related to performance and resource usage.Sends many unnecessary requests when no data is availableIncreases server load and network trafficNot truly real-time (depends on interval delay)Long PollingLong polling is a technique where the client sends a request and the server holds it until new data is available instead of responding immediately. Once data is sent, the client quickly makes another request, enabling near real-time communication.Reduces unnecessary empty responses and provides near real-time updates without constant repeated requests.Keeps the connection open for updates, which can increase server resource usage.Example: A messaging application where the client sends a request and waits until a new message arrives; once received, it instantly sends another request to keep listening for further messages. Implementation ExampleWe will understand long polling, where we will use AJAX for understanding long polling, although, we can use normal HTTP requests as well. The steps are described below:The basic creation of XMLHttpRequest to send requests is the same as in the case of short polling.But here since the response is returned by the server only when it is available. So, the request can't be made at fixed intervals.That's why we will send the next request only after getting the response to the previous request.Client:
+Output: Server: server.js
+            JavaScript
+
+    const express = require("express");
+const app = express();
+
+app.use(express.static("public"));
+
+let count = 0;
+
+// Simulate changing server data
+setInterval(() => { count++; }, 3000);
+
+app.get("/status", (req, res) => {
+    res.set("Cache-Control", "no-store");
+
+    res.json({message : `Current count: ${count}`});
+});
+
+app.listen(
+    3000,
+    () => { console.log("Server running on port 3000"); });
+
+Output:Server running on port 3000Explanation:The server updates the count every three seconds.The client attempts to fetch the latest count every five seconds, skipping requests if a previous request is still pending.Repeated clicks on Start do not create additional timers.Stop clears the timer and cancels the active request.Use CasesPeriodically refreshing weather information.Updating website analytics dashboards.Checking product availability at regular intervals.Long PollingIn long polling, the client sends a request that the server holds until new data becomes available or a timeout occurs. The client sends another request after receiving the response.Long PollingExample: A messaging application holds a request until a new message arrives, allowing the client to receive updates with minimal delay.Implementation ExampleThe server holds each request for up to 30 seconds while waiting for new data. The client sends another request after receiving an update and uses a retry delay for errors or empty responses.Client: public/long.html
             HTML
 
     <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <title>Long Polling using AJAX</title>
+    <title>Long Polling</title>
 </head>
 <body>
+    <h2>Long Polling</h2>
 
-    <h1>GeeksforGeeks</h1>
-    <h3>Long Polling using AJAX</h3>
-
-    <button onclick="startPolling()">Start Polling</button>
-    <button onclick="stopPolling()">Stop Polling</button>
+    <button onclick="startPolling()">Start</button>
+    <button onclick="stopPolling()">Stop</button>
 
     <p id="output">Waiting for updates...</p>
 
     <script>
         let isPolling = false;
         let activeRequest = null;
+        let retryTimer = null;
 
         function startPolling() {
             if (isPolling) return;
@@ -91,14 +132,31 @@ data.json:{    "name":"Manish",    "age":"22",    "city":"Kolkata"}Output:Use ca
         function stopPolling() {
             isPolling = false;
 
+            // Clear pending retry timer
+            clearTimeout(retryTimer);
+            retryTimer = null;
+
+            // Cancel the active request
             if (activeRequest) {
-                activeRequest.abort();
+                const request = activeRequest;
                 activeRequest = null;
+                request.abort();
             }
         }
 
-        function loadInformation() {
+        function retryPolling(delay) {
             if (!isPolling) return;
+
+            clearTimeout(retryTimer);
+
+            retryTimer = setTimeout(() => {
+                retryTimer = null;
+                loadInformation();
+            }, delay);
+        }
+
+        function loadInformation() {
+            if (!isPolling || activeRequest) return;
 
             const request = new XMLHttpRequest();
             activeRequest = request;
@@ -107,96 +165,92 @@ data.json:{    "name":"Manish",    "age":"22",    "city":"Kolkata"}Output:Use ca
             request.timeout = 35000;
 
             request.onload = function () {
+                if (activeRequest !== request) return;
+
                 activeRequest = null;
 
-                if (this.status === 200) {
-                    const data = JSON.parse(this.responseText);
+                if (request.status === 200) {
+                    try {
+                        const data = JSON.parse(request.responseText);
 
-                    document.getElementById("output").textContent =
-                        data.message;
-                }
+                        document.getElementById("output").textContent =
+                            data.message;
 
-                // Immediately start the next long-poll request
-                if (isPolling) {
-                    loadInformation();
+                        retryPolling(0);
+                    } catch (error) {
+                        retryPolling(2000);
+                    }
+                } else {
+                    // Delay retries after timeout or HTTP error
+                    retryPolling(2000);
                 }
             };
 
-            request.onerror = function () {
-                retryPolling();
-            };
+            request.onerror = request.ontimeout = function () {
+                if (activeRequest !== request) return;
 
-            request.ontimeout = function () {
-                retryPolling();
+                activeRequest = null;
+                retryPolling(2000);
             };
 
             request.send();
         }
-
-        function retryPolling() {
-            activeRequest = null;
-
-            if (isPolling) {
-                setTimeout(loadInformation, 1000);
-            }
-        }
     </script>
-
 </body>
 </html>
 
-Server:
-            Node
+Output: Server: server.js
+            JavaScript
 
     const express = require("express");
 const app = express();
 
 app.use(express.static("public"));
 
-let clients = [];
+const clients = new Set();
 
 app.get("/updates", (req, res) => {
-    const client = { res, timer: null };
-    clients.push(client);
+    res.set("Cache-Control", "no-store");
 
-    // End the long-poll request after 30 seconds
-    // if no new data becomes available.
+    const client = {res, timer : null};
+    clients.add(client);
+
+    // Return no content if no update arrives
     client.timer = setTimeout(() => {
-        clients = clients.filter(c => c !== client);
+        clients.delete(client);
 
-        if (!res.headersSent) {
-            res.json({ message: "No new updates" });
+        if (!res.writableEnded) {
+            res.status(204).end();
         }
     }, 30000);
 
-    // Remove disconnected clients.
+    // Clean up disconnected clients
     res.on("close", () => {
         clearTimeout(client.timer);
-        clients = clients.filter(c => c !== client);
+        clients.delete(client);
     });
 });
 
-// Simulate new data every 10 seconds.
+// Generate new updates every 10 seconds
 setInterval(() => {
-    const message = {
-        message: "New update at " +
-                 new Date().toLocaleTimeString()
+    const data = {
+        message : "New update at "
+                      + new Date().toLocaleTimeString()
     };
 
-    const pending = clients;
-    clients = [];
-
-    pending.forEach(client => {
+    for (const client of clients) {
         clearTimeout(client.timer);
+        clients.delete(client);
 
-        if (!client.res.headersSent) {
-            client.res.json(message);
+        if (!client.res.writableEnded
+            && !client.res.destroyed) {
+            client.res.json(data);
         }
-    });
+    }
 }, 10000);
 
-app.listen(3000, () => {
-    console.log("Server running on http://localhost:3000");
-});
+app.listen(
+    3000,
+    () => { console.log("Server running on port 3000"); });
 
-Output: Use CaseLong polling is useful when applications need low-latency updates over HTTP without using a persistent bidirectional connection.Chat or messaging updates where moderate real-time behavior is sufficient.Notification systems such as alerts, reminders, and activity updates.Job-status or task-progress monitoring.Live dashboards where updates should appear quickly.Applications where WebSockets or Server-Sent Events are unavailable or unsuitable.AdvantagesThese make long polling more efficient for real-time-like applications.Provides near real-time updates with lower latency than fixed-interval short polling.Reduces repeated empty responses when updates are infrequent.Works over standard HTTP infrastructure.Can be useful when persistent WebSocket connections are not available.LimitationsThese drawbacks are mostly related to complexity and server resource handling.Keeps HTTP requests open for longer periods.Requires the server to manage many waiting connections efficiently.More complex to implement than short polling.Requests may time out or disconnect.Requires retry and reconnection logic.Short Polling Vs Long PollingBoth techniques are used to fetch updated data from the server, but they differ in how frequently requests are made and how the server responds.FeatureShort PollingLong PollingRequest TimingClient sends requests at fixed intervalsClient sends a new request after the previous request completesServer ResponseResponds immediatelyMay wait until new data is available or a timeout occursEmpty ResponsesCommon when no new data existsReduced, but may still occur on timeoutUpdate LatencyDepends on polling intervalUsually lower because the server can respond when data becomes availableNetwork TrafficCan generate many unnecessary requestsUsually reduces unnecessary polling trafficConnection DurationShort-lived requestsRequests may stay open for longer periodsServer Resource UsageRepeated request processingRequires management of waiting connectionsImplementationSimplerMore complexSuitable ForPeriodic updates where some delay is acceptableNear real-time updates over HTTP
+Output:Server running on port 3000Explanation:The server generates new updates every 10 seconds.Each client request remains pending until an update arrives or a timeout occurs.The client sends another request after receiving new data.Empty responses and request failures trigger a two-second retry delay.Clicking Stop cancels the active request and clears pending retry timers.Note: The server generates updates every 10 seconds. To observe the 30-second request timeout, increase the update generation interval beyond 30 seconds.Use CasesReceiving chat messages and notifications.Monitoring background job completion.Tracking order status changes.Short Polling Vs Long PollingFeatureShort PollingLong PollingRequest timingFixed intervalsAfter the previous request completesServer responseImmediateWaits for data or timeoutUpdate latencyDepends on polling intervalGenerally lowerNetwork trafficGenerates repeated requests even without updatesReduces unnecessary requests when updates are infrequentServer resourcesRepeated request processingManagement of pending requestsImplementationSimplerRequires timeout and retry handlingSuitabilityPeriodic updatesNear real-time updates

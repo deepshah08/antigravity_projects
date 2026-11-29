@@ -1,93 +1,37 @@
 # Java Comparable Interface - GeeksforGeeks
 
-The Comparable interface in Java is used to define the natural ordering of objects of a class. It enables objects to be compared and sorted automatically without using an external Comparator.It contains the compareTo() method, which compares the current object with another object.It is commonly used with Collections.sort() and Arrays.sort() for sorting custom objects.Example: Sorting By Id 
+The Comparable interface in Java is used to define the natural ordering of objects of a class. It provides the compareTo() method, which specifies how two objects should be compared.It is implemented by a class whose objects need to be compared.It works with sorting utilities such as Collections.sort() and Arrays.sort().Example: Sorting Students by ID
             Java
 
     import java.util.*;
-
-class Student implements Comparable<Student> {
+class Student implements Comparable<Student>{
     int id;
     String name;
-
-    Student(int id, String name) {
+    Student(int id, String name){
         this.id = id;
         this.name = name;
     }
-
     @Override
-    public int compareTo(Student other) {
-
-        // Null safety check
-        if (other == null) {
-            throw new NullPointerException("Cannot compare with null");
-        }
-
-        // Safe comparison (avoids integer overflow)
+    public int compareTo(Student other){
+        
+        // Sort students by ID in ascending order
         return Integer.compare(this.id, other.id);
     }
-
     @Override
-    public String toString() {
+    public String toString(){
         return id + "-" + name;
     }
 }
-
-public class ComparableExample {
-    public static void main(String[] args) {
-
+public class ComparableExample{
+    public static void main(String[] args){
         List<Student> students = new ArrayList<>();
         students.add(new Student(3, "Alice"));
         students.add(new Student(1, "Bob"));
         students.add(new Student(2, "Charlie"));
-
         Collections.sort(students);
-
         System.out.println(students);
     }
 }
 
 Output[1-Bob, 2-Charlie, 3-Alice]
-Explanation:Student implements Comparable<Student> and overrides compareTo() to define the sorting logic.compareTo() returns a negative, zero, or positive value to indicate order.Collections.sort(students) sorts the list automatically using the natural order defined in compareTo().Output shows the students sorted by ID in ascending order.Syntaxclass MyClass implements Comparable<MyClass> {@Override  public int compareTo(MyClass obj) {      // comparison logic   return 0;  }}compareTo() Return ValuesReturns a negative value if the current object is smaller than the specified object. Returns 0 if both objects are equal. Returns a positive value if the current object is greater than the specified object.Example: Sorting by Marks
-            Java
-
-    import java.util.*;
-
-class Student implements Comparable<Student> {
-    String name;
-    int marks;
-
-    Student(String name, int marks) {
-        this.name = name;
-        this.marks = marks;
-    }
-
-    @Override
-    public int compareTo(Student other) {
-          return Integer.compare(this.marks, other.marks);// ascending order by marks
-    }
-
-    @Override
-    public String toString() {
-        return name + ": " + marks;
-    }
-}
-
-public class ComparableExample {
-    public static void main(String[] args) {
-        List<Student> students = new ArrayList<>();
-        students.add(new Student("Alice", 85));
-        students.add(new Student("Bob", 92));
-        students.add(new Student("Charlie", 78));
-
-        Collections.sort(students);
-
-        for (Student s : students) {
-            System.out.println(s);
-        }
-    }
-}
-
-OutputCharlie: 78
-Alice: 85
-Bob: 92
-Explanation:Defines natural order by marks using compareTo().Collections.sort() automatically arranges elements in ascending order.The toString() method is used to print objects in a readable format.Advantages of Comparable InterfaceNatural Ordering: Defines the default ordering of objects using the compareTo() method.Easy Sorting: Allows custom objects to be sorted directly using utilities such as Collections.sort() and Arrays.sort().Works with Sorted Collections: Helps maintain ordering when objects are used in collections such as TreeSet and as keys in TreeMap.Encapsulated Comparison Logic: Keeps the natural comparison logic within the class itself, avoiding a separate Comparator for the default ordering.
+Explanation:Student implements Comparable<Student> and overrides the compareTo() method.Integer.compare() compares the IDs of two students without risking integer overflow.Collections.sort() sorts the list using the natural ordering defined by compareTo().The toString() method provides a readable representation of each student object.Syntax of Comparable InterfaceThe Comparable interface is declared in the java.lang package.public interface Comparable<T>{    int compareTo(T obj);}compareTo() Return ValuesThe compareTo() method returns an integer that indicates the relative ordering of two objects.Negative value: The current object is smaller than the specified object.Zero: Both objects are equal in sorting order.Positive value: The current object is greater than the specified object.Note: Returning 0 means that two objects are equal according to their natural ordering. It does not necessarily mean that their equals() method returns true.Advantages of Comparable InterfaceDefines a consistent natural ordering for objects of a class.Allows objects to work directly with sorted collections such as TreeSet and TreeMap.Keeps the default comparison logic within the class instead of requiring a separate comparator.Note: A class can implement only one natural ordering through Comparable. When multiple sorting criteria are required, the Comparator interface can be used.

@@ -1,30 +1,21 @@
 # Jagged Array in Java - GeeksforGeeks
 
-A Jagged Array in Java is a multidimensional array in which each row can have a different number of elements. Unlike a regular 2D array, where rows usually have the same number of columns, a jagged array allows each row to have its own length.Each row is stored as a separate array.Different rows can contain different numbers of elements.It is useful when the amount of data varies from one row to another.For example:Row 0 → 10 20 30Row 1 → 40 50Row 2 → 60 70 80 90Here, the rows contain 3, 2, and 4 elements respectively, making it a jagged array.Jagged Array Representation in JavaCreating a Jagged ArrayFirst, create the outer array by specifying only the number of rows. Then, allocate a different size to each row.
+A jagged array in Java is a multidimensional array in which rows can have different lengths. Unlike a rectangular array, it does not require the same number of columns in every row.Each row is an independent array that can be allocated separately.Useful for storing irregular data without allocating unnecessary array elements.Jagged Array Representation in JavaCreating a Jagged ArrayA jagged array is created by specifying the number of rows while leaving the column size unspecified. Each row is then allocated independently.Example: Creating a jagged array with different row sizes.
             Java
 
-    class Geeks {
-    public static void main(String[] args) {
+    class Geeks{
+    public static void main(String[] args){
 
-        // Declare a jagged array with 2 rows
+        // Create an array with two rows
         int[][] arr = new int[2][];
 
-        // Allocate different sizes to each row
-        arr[0] = new int[3];
-        arr[1] = new int[2];
+        // Initialize rows with different lengths
+        arr[0] = new int[]{10, 20, 30};
+        arr[1] = new int[]{40, 50};
 
-        // Initialize the array
-        int count = 0;
-
+        // Traverse the jagged array
         for (int i = 0; i < arr.length; i++) {
-            for (int j = 0; j < arr[i].length; j++) {
-                arr[i][j] = count++;
-            }
-        }
-
-        // Display the jagged array
-        for (int i = 0; i < arr.length; i++) {
-            for (int j = 0; j < arr[i].length; j++) {
+            for (int j = 0; j < arr[i].length; j++){
                 System.out.print(arr[i][j] + " ");
             }
             System.out.println();
@@ -32,104 +23,99 @@ A Jagged Array in Java is a multidimensional array in which each row can have a 
     }
 }
 
-Output0 1 2 
-3 4 
-Explanation: In this example, arr[0] contains 3 elements, whereas arr[1] contains only 2 elements.Declaration and Initialization of Jagged ArrayA jagged array can be declared by specifying the number of rows while leaving the column size unspecified.SyntaxdataType[][] arrayName = new dataType[numberOfRows][];Different Ways to Initialize a Jagged ArrayMethod 1: Using new for Each RowIn this method, both the outer array and each inner array are explicitly created using the new keyword.int[][] arr = new int[][] {    new int[] {10, 20, 30, 40},    new int[] {50, 60, 70, 80, 90, 100},    new int[] {110, 120}};Method 2: Omitting new int[][]Here, Java automatically determines the outer array structure from the provided inner arrays, so new int[][] can be omitted.int[][] arr = {    new int[] {10, 20, 30, 40},    new int[] {50, 60, 70, 80, 90, 100},    new int[] {110, 120}};Method 3: Using Array Initializer SyntaxThis is the simplest and most concise approach, where both the outer and inner arrays are initialized directly using values.int[][] arr = {    {10, 20, 30, 40},    {50, 60, 70, 80, 90, 100},    {110, 120}};Note: All three approaches create a jagged array containing rows of different lengths.Example 1: Jagged Array with Increasing Row SizeIn this example, row i contains i + 1 elements.
+Output10 20 30 
+40 50 
+Explanation:arr[0] contains three elements, while arr[1] contains two elements.arr.length returns the number of rows.arr[i].length returns the number of elements in the corresponding row.Syntax:dataType[][] arrayName = new dataType[numberOfRows][];The inner array references are initially null and must be initialized before accessing their elements.Different Ways to Initialize a Jagged Array1. Using the new KeywordBoth the outer array and its inner arrays are explicitly created using the new keyword.
             Java
 
-    class Geeks {
-    public static void main(String[] args)
-    {
+    int[][] arr = new int[][] {
+    new int[]{10, 20, 30},
+    new int[]{40, 50},
+    new int[]{60, 70, 80, 90}
+};
 
-        int rows = 5;
+2. Omitting the Outer new KeywordThe outer array is initialized directly, while each inner array is created explicitly.
+            Java
 
-        // Declare a jagged array
-        int[][] arr = new int[rows][];
+    int[][] arr = {
+    new int[]{10, 20, 30},
+    new int[]{40, 50},
+    new int[]{60, 70, 80, 90}
+};
 
-        // Allocate different sizes to rows
-        for (int i = 0; i < arr.length; i++) {
-            arr[i] = new int[i + 1];
-        }
+3. Using Array Initializer SyntaxBoth the outer and inner arrays are initialized directly using values.
+            Java
 
-        // Initialize the array
+    int[][] arr = {
+    {10, 20, 30},
+    {40, 50},
+    {60, 70, 80, 90}
+};
+
+All three methods create equivalent jagged arrays with row lengths of 3, 2, and 4.Examples of Jagged Arrays1. Jagged Array with Increasing Row SizeThe following program creates a jagged array where each row contains one more element than the previous row.
+            Java
+
+    class Geeks{
+    public static void main(String[] args){
+
+        int[][] arr = new int[5][];
         int count = 0;
 
-        for (int i = 0; i < arr.length; i++) {
-            for (int j = 0; j < arr[i].length; j++) {
+        for (int i = 0; i < arr.length; i++){
+
+            // Allocate each row
+            arr[i] = new int[i + 1];
+
+            // Initialize and display element
+            for (int j = 0; j < arr[i].length; j++){
                 arr[i][j] = count++;
-            }
-        }
-
-        // Display the array
-        System.out.println("Contents of 2D Jagged Array:");
-
-        for (int i = 0; i < arr.length; i++) {
-            for (int j = 0; j < arr[i].length; j++) {
                 System.out.print(arr[i][j] + " ");
             }
+
             System.out.println();
         }
     }
 }
 
-OutputContents of 2D Jagged Array:
-0 
+Output0 
 1 2 
 3 4 5 
 6 7 8 9 
 10 11 12 13 14 
-Explanation: The first row contains one element, the second row contains two elements, and so on. Each row is allocated independently using new int[i + 1].Example 2: Jagged Array Using User InputThe size and elements of each row can also be provided at runtime.
+Explanation: Each row is allocated using new int[i + 1]. The row lengths increase from one to five, and the elements are initialized with consecutive integers.2. Jagged Array Using User InputThe number of rows, their lengths, and their elements can be specified at runtime using the Scanner class.
             Java
 
     import java.util.Scanner;
 
-class Geeks {
-    public static void main(String[] args)
-    {
+class Geeks{
+    public static void main(String[] args){
 
-        Scanner scan = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
-        System.out.print(
-            "Enter the number of sub-arrays: ");
-        int numberOfArrays = scan.nextInt();
+        // Read the number of rows
+        int rows = sc.nextInt();
+        int[][] arr = new int[rows][];
 
-        // Declare the jagged array
-        int[][] jaggedArray = new int[numberOfArrays][];
+        // Read row sizes and elements
+        for (int i = 0; i < rows; i++){
+            int size = sc.nextInt();
+            arr[i] = new int[size];
 
-        // Allocate memory for each row
-        for (int i = 0; i < numberOfArrays; i++) {
-            System.out.print("Enter the size of sub-array "
-                             + (i + 1) + ": ");
-
-            int size = scan.nextInt();
-            jaggedArray[i] = new int[size];
-        }
-
-        // Read elements
-        for (int i = 0; i < numberOfArrays; i++) {
-            System.out.println(
-                "Enter the elements of sub-array " + (i + 1)
-                + ":");
-
-            for (int j = 0; j < jaggedArray[i].length;
-                 j++) {
-                jaggedArray[i][j] = scan.nextInt();
+            for (int j = 0; j < size; j++){
+                arr[i][j] = sc.nextInt();
             }
         }
 
         // Display the jagged array
-        System.out.println("The jagged array is:");
-
-        for (int i = 0; i < jaggedArray.length; i++) {
-            for (int j = 0; j < jaggedArray[i].length;
-                 j++) {
-                System.out.print(jaggedArray[i][j] + " ");
+        for (int[] row : arr){
+            for (int value : row) {
+                System.out.print(value + " ");
             }
             System.out.println();
         }
 
-        scan.close();
+        sc.close();
     }
 }
 
-Output: The jagged array is:1 2 35 6 7 86 71 2 3 4Explanation: The number of rows and the size of every row are entered at runtime. Since each row is allocated separately, different rows can contain different numbers of elements.Advantages of Jagged ArraysFlexible row sizes: Each row can contain a different number of elements.Efficient memory usage: Memory is allocated according to the number of elements required in each row.Runtime allocation: The size of individual rows can be determined dynamically.Suitable for irregular data: Useful when data naturally contains groups of different sizes.Limitations of Jagged ArraysCode can be slightly more complex than with a regular rectangular array.Developers must use the length of each individual row while traversing the array.Assuming every row has the same length can cause ArrayIndexOutOfBoundsException.Note: Jagged arrays are useful when rows naturally require different sizes. They should not be described as inherently faster than regular 2D arrays; their primary benefits are flexibility and potentially more efficient memory usage.
+Input:3310 20 30240 50460 70 80 90Output:10 20 3040 5060 70 80 90Explanation: The first input specifies the number of rows. For each row, the program reads its size followed by its elements. Each inner array is allocated according to the specified size.Advantages of Jagged ArraysReduce unnecessary element allocation when rows require different lengths.Allow individual row sizes to be determined at runtime.Suitable for irregular data such as student marks, grouped records, and triangular matrices.Limitations of Jagged ArraysAssuming identical row lengths can cause ArrayIndexOutOfBoundsException.Accessing an uninitialized row can cause NullPointerException.Individual array lengths remain fixed after allocation; resizing requires replacing the corresponding row.Note: Jagged arrays are not inherently faster than rectangular arrays. Their primary benefits are flexible row sizes and potentially more efficient memory usage.

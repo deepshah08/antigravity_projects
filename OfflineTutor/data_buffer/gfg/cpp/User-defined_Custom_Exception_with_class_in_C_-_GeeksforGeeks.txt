@@ -1,123 +1,81 @@
 # User-defined Custom Exception with class in C++ - GeeksforGeeks
 
-In C++, exceptions are not limited to built-in data types. We can also define our own exception types using classes and throw objects of those classes. This allows developers to represent application-specific error conditions in a structured and type-safe way.A user-defined exception is thrown using:throw ClassName();Example 1: Exception Handling with a Single Class
+User-defined exceptions  are custom exception types created using classes to represent application-specific errors. Objects of these classes can be thrown and handled using throw and catch statements.Allow different error conditions to be handled based on their types.Can inherit from std::exception to provide standardized error messages.Example: Program to demonstrate a user-defined exception.
             CPP14
 
     #include <iostream>
 using namespace std;
 
-class demo {
+class InvalidAge {};
+
+int main() {
+    int age = 15;
+
+    try {
+        if (age < 18)
+            throw InvalidAge();
+    }
+    catch (const InvalidAge& e) {
+        cout << "Invalid age";
+    }
+
+    return 0;
+}
+
+OutputInvalid ageExplanation: The InvalidAge class defines a custom exception type. When the age is less than 18, an exception object is thrown and handled by the matching catch block.Creating a User-Defined ExceptionA custom exception can be created by defining a class and throwing its object when an error occurs.Syntaxthrow ClassName();Creating Custom Exceptions Using std::exceptionThe std::exception class, defined in <exception>, can serve as a base class for custom exceptions. Its what() function can be overridden to return an error message.Example: Program to demonstrate a custom exception using inheritance.
+            C++
+
+    #include <iostream>
+#include <exception>
+using namespace std;
+
+class InsufficientBalance : public exception{
+public:
+    const char* what() const noexcept override{
+        return "Insufficient balance";
+    }
 };
+
+int main(){
+    int balance = 1000;
+    int amount = 1500;
+
+    try{
+        if (amount > balance)
+            throw InsufficientBalance();
+    }
+    catch (const InsufficientBalance& e){
+        cout << e.what();
+    }
+    catch (const exception& e){
+        cout << "Other error: " << e.what();
+    }
+
+    return 0;
+}
+
+OutputInsufficient balanceExplanation: InsufficientBalance inherits from std::exception and overrides what() to return a custom error message. The derived-class catch block handles the exception.Exception handling with inheritanceWhen exception classes are related through inheritance, the order of catch blocks becomes important. 
+            CPP14
+
+    #include <iostream>
+using namespace std;
+
+class BaseException {};
+
+class DerivedException : public BaseException {};
 
 int main() {
     try {
-        throw demo();
+        throw DerivedException();
     }
-    catch (demo d) {
-        cout << "Caught exception of demo class\n";
+    catch (const DerivedException& e) {
+        cout << "Derived exception caught";
     }
+    catch (const BaseException& e) {
+        cout << "Base exception caught";
+    }
+
+    return 0;
 }
 
-OutputCaught exception of demo class
-Explanation:demo is an empty user-defined class.An object of demo is thrown using throw demo().The corresponding catch block catches the exception based on its type.The exception is handled successfully without program termination.Example 2: Exception Handling with Multiple Classes
-            CPP14
-
-    #include <iostream>
-using namespace std;
-
-class demo1 {
-};
-
-class demo2 {
-};
-
-int main() {
-    for (int i = 1; i <= 2; i++) {
-        try {
-            if (i == 1)
-                throw demo1();
-            else
-                throw demo2();
-        }
-        catch (demo1 d1) {
-            cout << "Caught exception of demo1 class\n";
-        }
-        catch (demo2 d2) {
-            cout << "Caught exception of demo2 class\n";
-        }
-    }
-}
-
-OutputCaught exception of demo1 class
-Caught exception of demo2 class
-Exception handling with inheritanceWhen exception classes are related through inheritance, the order of catch blocks becomes important. 
-            CPP14
-
-    #include <iostream>
-using namespace std;
-
-class demo1 {
-};
-
-class demo2 : public demo1 {
-};
-
-int main() {
-    for (int i = 1; i <= 2; i++) {
-        try {
-            if (i == 1)
-                throw demo1();
-            else
-                throw demo2();
-        }
-        catch (demo1 d1) {
-            cout << "Caught exception of demo1 class\n";
-        }
-        catch (demo2 d2) {
-            cout << "Caught exception of demo2 class\n";
-        }
-    }
-}
-
-OutputCaught exception of demo1 class
-Caught exception of demo1 class
-Explanation:demo2 is derived from demo1.The catch (demo1) block appears before catch (demo2).Since base-class handlers match derived objects, the demo2 exception is caught by demo1.Best practice: Always place derived-class catch blocks before base-class handlers.Exception handling with constructorExceptions can also be thrown and handled inside constructors.
-            CPP14
-
-    #include <iostream>
-using namespace std;
-
-class demo {
-    int num;
-
-public:
-    demo(int x) {
-        try {
-            if (x == 0)
-                throw "Zero not allowed";
-
-            num = x;
-            show();
-        }
-        catch (const char* exp) {
-            cout << "Exception caught\n";
-            cout << exp << endl;
-        }
-    }
-
-    void show() {
-        cout << "Num = " << num << endl;
-    }
-};
-
-int main() {
-    demo(0);
-    cout << "Again creating object\n";
-    demo(1);
-}
-
-OutputException caught
-Zero not allowed
-Again creating object
-Num = 1
-Explanation:The constructor validates input before initializing the object.When x == 0, an exception is thrown and caught inside the constructor.Object creation continues normally for valid input (x = 1).Constructors cannot return values, but exceptions allow error signaling during object creation.Key Points to RememberC++ allows throwing objects of user-defined classes as exceptions.Exception handling is type-based, enabling fine-grained control.In inheritance-based exceptions, catch order matters.Constructors can throw and handle exceptions for input validation.User-defined exceptions improve clarity, maintainability, and robustness.
+OutputDerived exception caughtExplanation: The derived-class handler appears first, ensuring that the DerivedException object is handled by its corresponding catch block.Note: Always catch derived exception types before their matching base exception types.

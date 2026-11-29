@@ -1,58 +1,47 @@
 # Chained Exceptions in Java - GeeksforGeeks
 
-Chained exceptions in Java allow one exception to be associated with another exception that caused it. This helps preserve the original cause of an error while providing additional context at a higher level of the application. Exception chaining is particularly useful when an exception is caught and rethrown as a different exception.Preserves Root Cause: Maintains information about the original exception for debugging.Provides Context: Allows low-level exceptions to be wrapped in application-specific exceptions.Supports Debugging: Makes it easier to trace related exceptions using getCause() and stack traces.Example: The following example demonstrates how to use chained exceptions in Java.
+Chained exceptions in Java allow one exception to retain another exception as its underlying cause. They are useful when an application catches an exception and throws a different exception with additional information.Preserve the original cause of an exception for debugging.Provide meaningful error messages while maintaining the original exception details.Example: Creating chained exceptions using initCause().
             Java
 
-    public class Geeks {
-    public static void main(String[] args) {
-        try {
-          
-            // Creating an exception
-            NumberFormatException ex = new NumberFormatException("Primary Exception");
+    class Geeks{
+    public static void main(String[] args){
+        IllegalStateException ex =
+            new IllegalStateException("Unable to process request");
 
-            // Setting the cause of the exception
-            ex.initCause(new NullPointerException("Root cause of the exception"));
+        // Setting the original cause
+        ex.initCause(new NullPointerException("Input is null"));
 
-            // Throwing the exception with a cause
+        try{
             throw ex;
-        } 
-        catch (NumberFormatException ex) {
-          
-            // Displaying the primary exception
-            System.out.println("Caught Exception: " + ex);
-
-            // Displaying the root cause of the exception
-            System.out.println("Cause of Exception: " + ex.getCause());
+        }
+        catch (IllegalStateException e) {
+            System.out.println("Exception: " + e);
+            System.out.println("Cause: " + e.getCause());
         }
     }
 }
 
-OutputCaught Exception: java.lang.NumberFormatException: Primary Exception
-Cause of Exception: java.lang.NullPointerException: Root cause of the exception
-Explanation:Creates a NumberFormatException as the primary exception.Sets a NullPointerException as its cause using initCause(). Throws and catches the NumberFormatException. getCause() retrieves the original NullPointerException. Demonstrates how one exception can be linked to another as its cause.Note: Chained exceptions, also known as nested exceptions, allow us to associate a cause with an exception in Java. This is useful when we want to propagate information about the original cause of an exception.ConstructorsThrowable(Throwable cause): Where cause is the exception that causes the current exception.Throwable(String msg, Throwable cause): Where msg is the exception message and cause is the exception that causes the current exception.Methods of Throwable Supporting Chained ExceptionsgetCause(): This method returns actual cause of an exception.initCause(Throwable cause): This method sets the cause for the calling exception.Example: Using a Custom Message with Chained Exceptions In Java, we can chain exceptions using the constructor of the Throwable class.
+OutputException: java.lang.IllegalStateException: Unable to process request
+Cause: java.lang.NullPointerException: Input is null
+Explanation: The program creates an IllegalStateException and associates a NullPointerException with it using initCause(). The getCause() method retrieves the original exception.Ways to Create Chained ExceptionsJava supports exception chaining through constructors and the initCause() method.1. Using ConstructorsThe Throwable class provides constructors that accept an exception cause. These constructors allow developers to wrap an existing exception with additional information.Throwable(Throwable cause): Creates an exception with the specified cause.Throwable(String message, Throwable cause): Creates an exception with a custom message and the specified cause.2. Using initCause()The initCause() method associates an existing exception with another exception as its cause. It is useful when the exception object has already been created without specifying a cause.Methods of Throwable Supporting Chained ExceptionsThe Throwable class provides methods to associate and retrieve exception causes.MethodDescriptiongetCause()Returns the original cause of an exception or null if no cause exists.initCause(Throwable cause)Initializes the cause of an exception and returns the current exception object.Example: Chaining exceptions using a constructor.
             Java
 
-    public class Geeks {
-    public static void main(String[] args) {
+    class Geeks{
+    public static void main(String[] args){
         try {
-          
-            // Code that might throw an exception
-            int[] n = new int[5];
-            int divisor = 0;
+            int result = 10 / 0;
+        }
+        catch (ArithmeticException e){
+            // Wrapping the original exception
+            RuntimeException ex =
+                new RuntimeException("Calculation failed", e);
 
-            for (int i = 0; i < n.length; i++) {
-                int res = n[i] / divisor;
-                System.out.println(res);
-            }
-        } 
-        catch (ArithmeticException e) {
-          
-            // Creating a new exception with 
-            // the original as the cause
-            throw new RuntimeException
-              ("Error: Division by zero occurred", e);
+            System.out.println(ex);
+            System.out.println("Cause: " + ex.getCause());
         }
     }
 }
 
-Output: Explanation: In this example, an array of integers and sets the divisor to 0. Inside the try block, it try to divide each element of the array by 0, which throws an ArithmeticException. This ArithmeticException is caught in the catch block, where a new RuntimeException is created with the original exception i.e. ArithmeticException as its cause. The RuntimeException is not caught, so the JVM prints its stack trace. The stack trace shows the RuntimeException first, followed by the original ArithmeticException as the Caused by exception.Advantages of Chained ExceptionsThis exception helps in debugging by providing details about both primary and root causes.It simplifies error handling by enabling propagation of complete exception context.This improves traceability of errors in complex applications.Limitations of Chained ExceptionsChained exceptions can make stack traces longer and more difficult to understand.Unnecessary chaining may lead to confusing or redundant error messages.Incorrectly linking the cause of an exception can make debugging more difficult.Developers need to provide meaningful exception causes to maintain clear error context.
+Outputjava.lang.RuntimeException: Calculation failed
+Cause: java.lang.ArithmeticException: / by zero
+Explanation: The division operation throws an ArithmeticException because the divisor is zero. The catch block wraps this exception inside a RuntimeException using its message-and-cause constructor. The getCause() method retrieves the original ArithmeticException.Advantages of Chained ExceptionsPreserves the original exception for easier debugging.Allows applications to provide meaningful error messages through custom exceptions.Maintains relationships between exceptions across different application layers.Limitations of Chained ExceptionsLong exception chains can make stack traces difficult to understand.Unnecessary exception wrapping can introduce redundant error messages.Incorrectly assigning causes can make debugging more difficult.Note: Use chained exceptions when translating low-level exceptions into application-specific exceptions. Always preserve the original cause to maintain useful debugging information.

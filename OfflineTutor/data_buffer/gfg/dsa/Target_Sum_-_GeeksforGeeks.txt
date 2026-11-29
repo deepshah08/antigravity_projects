@@ -1,40 +1,37 @@
 # Target Sum - GeeksforGeeks
 
-Given an array arr[] and an integer target. We want to build an expression out of arr[] by adding one of the symbols '+' and '-' before each integer in arr[] and then concatenate all the integers. Determine the number of different expressions that can be built, which evaluates to target.Example: Input : arr[] = [1, 1, 1, 1, 1], target = 3Output: 5Explanation: There are 5 ways for target 3.-1 + 1 + 1 + 1 + 1 = 3+1 - 1 + 1 + 1 + 1 = 3+1 + 1 - 1 + 1 + 1 = 3+1 + 1 + 1 - 1 + 1 = 3+1 + 1 + 1 + 1 - 1 = 3Input: arr[] = [1], target = 1Output: 1Input : arr[] = [1, 2, 2, 1], target = 2Output: 2Explanation: There are 2 ways for 21 -  2  +  2  + 11  +  2  -  2  + 1Try It Yourself[Naive Approach] Using Recursion - O(2^n) Time and O(n) Auxiliary Space The idea is to explore all possible expressions by assigning either a '+' or '-' sign to each element of the array. For every element, there are two choices: add it to the current sum or subtract it from the current sum.At each step, the current index and the cumulative sum together define the state of the recursion.When all elements have been processed, the current sum is compared with the target. If they are equal, one valid expression is found; otherwise, it is discarded.
+Given an array arr[] and an integer target. We want to build an expression out of arr[] by adding one of the symbols '+' and '-' before each integer in arr[] and then concatenate all the integers. Determine the number of different expressions that can be built, which evaluates to target.Example: Input : arr[] = [1, 1, 1, 1, 1], target = 3Output: 5Explanation: There are 5 ways for target 3.-1 + 1 + 1 + 1 + 1 = 3+1 - 1 + 1 + 1 + 1 = 3+1 + 1 - 1 + 1 + 1 = 3+1 + 1 + 1 - 1 + 1 = 3+1 + 1 + 1 + 1 - 1 = 3Input: arr[] = [1], target = 1Output: 1Input : arr[] = [1, 2, 2, 1], target = 2Output: 2Explanation: There are 2 ways for 21 -  2  +  2  + 11  +  2  -  2  + 1Try It YourselfTable of Content[Naive Approach] Recursion - O(2^n) Time and O(n) Auxiliary Space [Better Approach-1] Top Down DP (Memoization) - O(n*Sum) and O(n*Sum) Space[Better Approach-2] Bottom Up DP (Tabulation) - O(n*Sum) Time and O(n*Sum) Space[Expected Approach] Space Optimization - O(n*Sum) Time and O(Sum) Space[Naive Approach] Recursion - O(2^n) Time and O(n) Auxiliary Space The idea is to explore all possible expressions by assigning either a '+' or '-' sign to each element of the array. For every element, there are two choices: add it to the current sum or subtract it from the current sum.At each step, the current index and the cumulative sum together define the state of the recursion.When all elements have been processed, the current sum is compared with the target. If they are equal, one valid expression is found; otherwise, it is discarded.
             C++
 
     #include <iostream>
 #include <vector>
 using namespace std;
 
-int findPossibleWays(vector<int>& arr, int i, int s, int& target)
-{
+int findPossibleWays(vector<int>& arr, int i, int s, int& target) {
 
     // If target is reached, return 1
     if (s == target && i == arr.size())
         return 1;
 
-    // If all elements are processed and
-    // target is not reached, return 0
+    // If all elements are processed and target is not reached, return 0
     if (i >= arr.size())
         return 0;
 
-    // Return total count of two cases
-    // 1. Add current element
-    // 2. Subtract current element
+    // Add or subtract the current element
     return findPossibleWays(arr, i + 1, s + arr[i], target)
-           + findPossibleWays(arr, i + 1, s - arr[i], target);
+         + findPossibleWays(arr, i + 1, s - arr[i], target);
 }
 
-int findTotalWays(vector<int>& arr , int target){
-    return findPossibleWays(arr , 0 , 0 , target);
+int totalWays(vector<int>& arr, int target) {
+    return findPossibleWays(arr, 0, 0, target);
 }
 
-int main()
-{
-    vector<int> arr = { 1, 1, 1, 1, 1 };
+int main() {
+    vector<int> arr = {1, 1, 1, 1, 1};
     int target = 3;
-    cout << findTotalWays(arr , target) << endl;
+
+    // Print the total number of ways
+    cout << totalWays(arr, target) << endl;
 
     return 0;
 }
@@ -42,7 +39,7 @@ int main()
 
             Java
 
-    public class GFG {
+    class GFG {
 
     static int findPossibleWays(int[] arr, int i, int s, int target) {
 
@@ -50,61 +47,56 @@ int main()
         if (s == target && i == arr.length)
             return 1;
 
-        // If all elements are processed and
-        // target is not reached, return 0
+        // If all elements are processed and target is not reached, return 0
         if (i >= arr.length)
             return 0;
 
-        // Return total count of two cases
-        // 1. Add current element
-        // 2. Subtract current element
+        // Add or subtract the current element
         return findPossibleWays(arr, i + 1, s + arr[i], target)
              + findPossibleWays(arr, i + 1, s - arr[i], target);
     }
 
-    static int findTotalWays(int[] arr, int target) {
+    static int totalWays(int[] arr, int target) {
         return findPossibleWays(arr, 0, 0, target);
     }
 
     public static void main(String[] args) {
-
-        int[] arr = {1, 1, 1, 1, 1};  
-
+        int[] arr = {1, 1, 1, 1, 1};
         int target = 3;
 
-        System.out.println(findTotalWays(arr, target));
+        // Print the total number of ways
+        System.out.println(totalWays(arr, target));
     }
 }
 
 
             Python
 
-    # Function to find the number of ways to calculate
-def findPossibleWays(arr, i, s, target):
+    def findPossibleWays(arr, i, s, target):
 
     # If target is reached, return 1
     if s == target and i == len(arr):
         return 1
 
-    # If all elements are processed and
-    # target is not reached, return 0
+    # If all elements are processed and target is not reached, return 0
     if i >= len(arr):
         return 0
 
-    # Return total count of two cases
-    # 1. Add current element
-    # 2. Subtract current element
-    return (findPossibleWays(arr, i + 1, s + arr[i], target) +
-            findPossibleWays(arr, i + 1, s - arr[i], target))
+    # Add or subtract the current element
+    return (findPossibleWays(arr, i + 1, s + arr[i], target)
+            + findPossibleWays(arr, i + 1, s - arr[i], target))
 
 
-def findTotalWays(arr, target):
+def totalWays(arr, target):
     return findPossibleWays(arr, 0, 0, target)
+
 
 if __name__ == "__main__":
     arr = [1, 1, 1, 1, 1]
     target = 3
-    print(findTotalWays(arr, target))
+
+    # Print the total number of ways
+    print(totalWays(arr, target))
 
 
             C#
@@ -113,29 +105,33 @@ if __name__ == "__main__":
 
 class GFG
 {
-    static int FindTotalWays(int[] arr, int i, int s, int target)
+    static int findPossibleWays(int[] arr, int i, int s, int target)
     {
-
         // If target is reached, return 1
         if (s == target && i == arr.Length)
             return 1;
 
-        // If all elements are processed and
-        // target is not reached, return 0
+        // If all elements are processed and target is not reached, return 0
         if (i >= arr.Length)
             return 0;
 
-        // Return total count of two cases
-        // 1. Add current element
-        // 2. Subtract current element
-        return FindTotalWays(arr, i + 1, s + arr[i], target)
-             + FindTotalWays(arr, i + 1, s - arr[i], target);
+        // Add or subtract the current element
+        return findPossibleWays(arr, i + 1, s + arr[i], target)
+             + findPossibleWays(arr, i + 1, s - arr[i], target);
     }
+
+    static int totalWays(int[] arr, int target)
+    {
+        return findPossibleWays(arr, 0, 0, target);
+    }
+
     static void Main()
     {
         int[] arr = { 1, 1, 1, 1, 1 };
         int target = 3;
-        Console.WriteLine(FindTotalWays(arr, 0, 0, target));
+
+        // Print the total number of ways
+        Console.WriteLine(totalWays(arr, target));
     }
 }
 
@@ -148,533 +144,75 @@ class GFG
     if (s === target && i === arr.length)
         return 1;
 
-    // If all elements are processed and
-    // target is not reached, return 0
+    // If all elements are processed and target is not reached, return 0
     if (i >= arr.length)
         return 0;
 
-    // Return total count of two cases
-    // 1. Add current element
-    // 2. Subtract current element
+    // Add or subtract the current element
     return findPossibleWays(arr, i + 1, s + arr[i], target)
          + findPossibleWays(arr, i + 1, s - arr[i], target);
 }
 
-function findTotalWays(arr, target) {
+function totalWays(arr, target) {
     return findPossibleWays(arr, 0, 0, target);
 }
 
-// driver code
+// Driver code
 let arr = [1, 1, 1, 1, 1];
 let target = 3;
 
-console.log(findTotalWays(arr, target));
+// Print the total number of ways
+console.log(totalWays(arr, target));
 
-Output5[Better Approach-1] Using Top Down DP (Memoization) - O(n*Sum) and O(n*Sum) SpaceThis approach optimizes the recursive solution by storing results of overlapping subproblems. Here, dp[i][s] stores the number of ways to achieve a cumulative sum s using elements from index i onward. Since the cumulative sum can become negative, an offset equal to the total sum of all elements is  used to map sums to valid indices.
+Output5[Better Approach-1] Top Down DP (Memoization) - O(n*Sum) and O(n*Sum) SpaceThis approach optimizes the recursive solution by storing results of overlapping subproblems. Here, dp[i][s] stores the number of ways to achieve a cumulative sum s using elements from index i onward. Since the cumulative sum can become negative, an offset equal to the total sum of all elements is  used to map sums to valid indices.
             C++
 
     #include <iostream>
 #include <vector>
+#include <cstring>
 using namespace std;
 
-int findPossibleWays(vector<int>& arr, vector<vector<int> >& dp, 
-                     int i, int s, int &target, int &total_sum)
-{
+int findPossibleWays(vector<int>& arr, int i, int s, int target,
+                     int offset, vector<vector<int>>& dp) {
+    int n = arr.size();
 
-    // If target is reached, return 1
-    if (s == target && i == arr.size())
-        return 1;
+    // If all elements are processed, check the target sum
+    if (i == n)
+        return s == target ? 1 : 0;
 
-    // If all elements are processed and
-    // target is not reached, return 0
-    if (i >= arr.size())
+    // Return the stored result if the state is already computed
+    if (dp[i][s + offset] != -1)
+        return dp[i][s + offset];
+
+    // Add or subtract the current element
+    int add = findPossibleWays(arr, i + 1, s + arr[i], target, offset, dp);
+    int subtract = findPossibleWays(arr, i + 1, s - arr[i], target, offset, dp);
+
+    return dp[i][s + offset] = add + subtract;
+}
+
+int totalWays(vector<int>& arr, int target) {
+    int n = arr.size();
+    int sum = 0;
+
+    // Calculate the offset for negative sums
+    for (int x : arr)
+        sum += x;
+
+    if (target > sum || target < -sum)
         return 0;
 
-    // s + total_sum to avoid negative values
-    if (dp[i][s + total_sum] != -1)
-        return dp[i][s + total_sum];
+    vector<vector<int>> dp(n, vector<int>(2 * sum + 1, -1));
 
-    // Return total count of two cases
-    // 1. Add current element
-    // 2. Subtract current element
-    return dp[i][s + total_sum]
-           = findPossibleWays(arr, dp, i + 1, s + arr[i],
-                           target, total_sum)
-             + findPossibleWays(arr, dp, i + 1, s - arr[i],
-                             target, total_sum);
-}
-int findTotalWays(vector<int>& arr , int target){
-    int n = arr.size();
-    int totalSum = 0;
-    for(int i = 0; i < n; i++){
-        totalSum += arr[i];
-    }
-    vector<vector<int>> dp(n , vector<int>(2*totalSum + 1, -1));
-    return findPossibleWays(arr , dp , 0 , 0 , target , totalSum);
-}
-
-int main(){
-    vector<int> arr = {1 , 1 , 1 , 1 , 1};
-    int target = 3;
-    cout << findTotalWays(arr , target) << endl;
-
-    return 0;
-}
-
-
-            Java
-
-    import java.util.Arrays;
-
-public class GFG {
-
-    static int findPossibleWays(int[] arr, int[][] dp,
-                                int i, int s, int target, int total_sum) {
-
-        // If target is reached, return 1
-        if (s == target && i == arr.length)
-            return 1;
-
-        // If all elements are processed and target is not reached, return 0
-        if (i >= arr.length)
-            return 0;
-
-        // s + total_sum to avoid negative values
-        if (dp[i][s + total_sum] != -1)
-            return dp[i][s + total_sum];
-
-        // Return total count of two cases
-        // 1. Add current element
-        // 2. Subtract current element
-        dp[i][s + total_sum] =
-                findPossibleWays(arr, dp, i + 1, s + arr[i], target, total_sum)
-              + findPossibleWays(arr, dp, i + 1, s - arr[i], target, total_sum);
-
-        return dp[i][s + total_sum];
-    }
-
-    static int findTotalWays(int[] arr, int target) {
-        int n = arr.length;
-        int totalSum = 0;
-
-        for (int x : arr)
-            totalSum += x;
-
-        int[][] dp = new int[n][2 * totalSum + 1];
-
-        // Fill dp with -1
-        for (int i = 0; i < n; i++)
-            Arrays.fill(dp[i], -1);
-
-        return findPossibleWays(arr, dp, 0, 0, target, totalSum);
-    }
-
-    public static void main(String[] args) {
-
-        int[] arr = {1, 1, 1, 1, 1};
-        int target = 3;
-
-        System.out.println(findTotalWays(arr, target));
-    }
-}
-
-
-            Python
-
-    def findPossibleWays(arr, dp, i, s, target, totalSum):
-
-    # If target is reached, return 1
-    if s == target and i == len(arr):
-        return 1
-
-    # If all elements are processed and
-    # target is not reached, return 0
-    if i >= len(arr):
-        return 0
-
-    # s + total_sum to avoid negative values
-    if dp[i][s + totalSum] != -1:
-        return dp[i][s + totalSum]
-
-    # Return total count of two cases
-    # 1. Add current element
-    # 2. Subtract current element
-    dp[i][s + totalSum] = (
-        findPossibleWays(arr, dp, i + 1, s + arr[i], target, totalSum)
-        + findPossibleWays(arr, dp, i + 1, s - arr[i], target, totalSum)
-    )
-
-    return dp[i][s + totalSum]
-
-
-def findTotalWays(arr, target):
-    n = len(arr)
-    totalSum = sum(arr)
-
-    dp = [[-1] * (2 * totalSum + 1) for _ in range(n)]
-
-    return findPossibleWays(arr, dp, 0, 0, target, totalSum)
-
-
-if __name__ == "__main__":
-    arr = [1, 1, 1, 1, 1]
-    target = 3
-    print(findTotalWays(arr, target))
-
-
-            C#
-
-    using System;
-using System.Collections.Generic;
-
-class GFG
-{
-    static int findPossibleWays(List<int> arr, int[,] dp,
-                                int i, int s, int target, int totalSum)
-    {
-        // If target is reached, return 1
-        if (s == target && i == arr.Count)
-            return 1;
-
-        // If all elements are processed and
-        // target is not reached, return 0
-        if (i >= arr.Count)
-            return 0;
-
-        // s + total_sum to avoid negative values
-        if (dp[i, s + totalSum] != -1)
-            return dp[i, s + totalSum];
-
-        // Return total count of two cases
-        // 1. Add current element
-        // 2. Subtract current element
-        dp[i, s + totalSum] =
-            findPossibleWays(arr, dp, i + 1, s + arr[i], target, totalSum)
-            + findPossibleWays(arr, dp, i + 1, s - arr[i], target, totalSum);
-
-        return dp[i, s + totalSum];
-    }
-
-    static int findTotalWays(List<int> arr, int target)
-    {
-        int totalSum = 0;
-        foreach (int x in arr)
-            totalSum += x;
-
-        int[,] dp = new int[arr.Count, 2 * totalSum + 1];
-
-        for (int i = 0; i < arr.Count; i++)
-            for (int j = 0; j < 2 * totalSum + 1; j++)
-                dp[i, j] = -1;
-
-        return findPossibleWays(arr, dp, 0, 0, target, totalSum);
-    }
-
-    static void Main()
-    {
-        List<int> arr = new List<int> { 1, 1, 1, 1, 1 };
-        int target = 3;
-
-        Console.WriteLine(findTotalWays(arr, target));
-    }
-}
-
-
-            JavaScript
-
-    function findPossibleWays(arr, dp, i, s, target, totalSum) {
-
-    // If target is reached, return 1
-    if (s === target && i === arr.length)
-        return 1;
-
-    // If all elements are processed and
-    // target is not reached, return 0
-    if (i >= arr.length)
-        return 0;
-    
-    // s + total_sum to avoid negative values
-    if (dp[i][s + totalSum] !== -1)
-        return dp[i][s + totalSum];
-
-    // Return total count of two cases
-    // 1. Add current element
-    // 2. Subtract current element
-    dp[i][s + totalSum] =
-        findPossibleWays(arr, dp, i + 1, s + arr[i], target, totalSum) +
-        findPossibleWays(arr, dp, i + 1, s - arr[i], target, totalSum);
-
-    return dp[i][s + totalSum];
-}
-
-function findTotalWays(arr, target) {
-    let totalSum = arr.reduce((a, b) => a + b, 0);
-
-    let dp = Array(arr.length)
-        .fill(0)
-        .map(() => Array(2 * totalSum + 1).fill(-1));
-
-    return findPossibleWays(arr, dp, 0, 0, target, totalSum);
-}
-
-// driver code
-let arr = [1, 1, 1, 1, 1];
-let target = 3;
-
-console.log(findTotalWays(arr, target));
-
-Output5[Better Approach-2] Using Bottom Up DP (Tabulation) - O(n*Sum) Time and O(n*Sum) SpaceIn this approach, a DP table is built iteratively. Here, dp[i][j] represents the number of ways to form a sum j using the first i elements of the array. The table is initialized to represent zero elements forming a sum of zero. For each element, the table is updated by propagating counts for both adding and subtracting the current value. Each state depends on results from the previous row, ensuring that all valid expressions are counted efficiently.
-            C++
-
-    #include <iostream>
-#include <vector>
-using namespace std;
-
-int findTotalWays(vector<int>& arr , int& target){
-    int n = arr.size();
-    int totalSum = 0;
-    
-    for(int i = 0; i < n; i++){
-        totalSum += arr[i];
-    }
-    
-    vector<vector<int>> dp(n + 1, vector<int> (2*totalSum + 1 , 0));
-    
-    dp[0][totalSum] = 1;
-    
-    for(int i = 1 ; i <= n ; i++){
-        for(int j = 0; j <= 2*totalSum; j++){
-            
-            // add current element
-            if(j + arr[i-1] <= 2*totalSum)
-            dp[i][j + arr[i-1]] += dp[i - 1][j];
-            
-            // subtract current element
-            if(j - arr[i-1] >= 0)
-            dp[i][j - arr[i-1]] += dp[i - 1][j];
-            
-        }
-    }
-    return dp[n][target + totalSum];
+    return findPossibleWays(arr, 0, 0, target, sum, dp);
 }
 
 int main() {
-
-    vector<int> arr = {1 , 1 , 1 , 1 , 1};
+    vector<int> arr = {1, 1, 1, 1, 1};
     int target = 3;
-    cout << findTotalWays(arr , target) << endl;
 
-    return 0;
-}
-
-
-            Java
-
-    public class GFG {
-
-    static int findTotalWays(int[] arr, int target) {
-
-        int n = arr.length;
-        int totalSum = 0;
-
-        for (int x : arr) totalSum += x;
-
-        int[][] dp = new int[n + 1][2 * totalSum + 1];
-
-        dp[0][totalSum] = 1;
-
-        for (int i = 1; i <= n; i++) {
-
-            int val = arr[i - 1];
-
-            for (int j = 0; j <= 2 * totalSum; j++) {
-                
-                // add current element
-                if (j + val <= 2 * totalSum)
-                    dp[i][j + val] += dp[i - 1][j];
-
-                // subtract current element
-                if (j - val >= 0)
-                    dp[i][j - val] += dp[i - 1][j];
-                
-            }
-        }
-
-        return dp[n][target + totalSum];
-    }
-
-    public static void main(String[] args) {
-
-        int[] arr = {1, 1, 1, 1, 1};  
-        int target = 3;
-
-        System.out.println(findTotalWays(arr, target));
-    }
-}
-
-
-            Python
-
-    def find_total_ways(arr, target):
-    n = len(arr)
-    totalSum = sum(arr)
-
-    dp = [[0] * (2 * totalSum + 1) for _ in range(n + 1)]
-    dp[0][totalSum] = 1
-
-    for i in range(1, n + 1):
-        val = arr[i - 1]
-
-        for j in range(2 * totalSum + 1):
-            if dp[i - 1][j] != 0:
-                
-                # Add current element
-                if j + val <= 2 * totalSum:
-                    dp[i][j + val] += dp[i - 1][j]
-                    
-                # Subtract current element
-                if j - val >= 0:
-                    dp[i][j - val] += dp[i - 1][j]
-
-    return dp[n][target + totalSum]
-
-
-if __name__ == "__main__":
-    arr = [1, 1, 1, 1, 1]
-    target = 3
-    print(find_total_ways(arr, target))
-
-
-            C#
-
-    using System;
-using System.Collections.Generic;
-
-class GFG
-{
-    static int findTotalWays(List<int> arr, int target)
-    {
-        int n = arr.Count;
-        int totalSum = 0;
-
-        foreach (int x in arr)
-            totalSum += x;
-
-        int[,] dp = new int[n + 1, 2 * totalSum + 1];
-        dp[0, totalSum] = 1;
-
-        for (int i = 1; i <= n; i++)
-        {
-            int val = arr[i - 1];
-
-            for (int j = 0; j <= 2 * totalSum; j++)
-            {
-                if (dp[i - 1, j] != 0)
-                {
-                    // Add current element
-                    if (j + val <= 2 * totalSum)
-                        dp[i, j + val] += dp[i - 1, j];
-                        
-                    // Subtract current element
-                    if (j - val >= 0)
-                        dp[i, j - val] += dp[i - 1, j];
-                }
-            }
-        }
-
-        return dp[n, target + totalSum];
-    }
-
-    static void Main()
-    {
-        List<int> arr = new List<int> { 1, 1, 1, 1, 1 };
-        int target = 3;
-
-        Console.WriteLine(findTotalWays(arr, target));
-    }
-}
-
-
-            JavaScript
-
-    function findTotalWays(arr, target) {
-    const n = arr.length;
-    const totalSum = arr.reduce((a, b) => a + b, 0);
-
-    const dp = Array.from({ length: n + 1 }, () =>
-        Array(2 * totalSum + 1).fill(0)
-    );
-
-    dp[0][totalSum] = 1;
-
-    for (let i = 1; i <= n; i++) {
-        let val = arr[i - 1];
-
-        for (let j = 0; j <= 2 * totalSum; j++) {
-            if (dp[i - 1][j] !== 0) {
-                
-                // Add current element
-                if (j + val <= 2 * totalSum)
-                    dp[i][j + val] += dp[i - 1][j];
-                    
-                // Subtract current element
-                if (j - val >= 0)
-                    dp[i][j - val] += dp[i - 1][j];
-            }
-        }
-    }
-
-    return dp[n][target + totalSum];
-}
-
-// driver code
-let arr = [1, 1, 1, 1, 1];
-let target = 3;
-
-console.log(findTotalWays(arr, target));
-
-Output5
-[Expected Approach] Using Space Optimization - O(n*Sum) Time and O(Sum) SpaceThis approach reduces space usage by observing that each DP row depends only on the previous row. Instead of maintaining a full 2D table, two 1D arrays are used to represent the previous and current states.Here, each index in the array stores the number of ways to achieve the corresponding sum after processing a certain number of elements. After computing one row, the current array replaces the previous one. This optimization preserves correctness while significantly reducing memory usage.
-            C++
-
-    #include <iostream>
-#include <vector>
-using namespace std;
-
-int findTotalWays(vector<int>& arr , int target){
-    int n = arr.size();
-    int totalSum = 0;
-    for(int i = 0; i < n; i++){
-        totalSum += arr[i];
-    }
-    
-    // only two 1D arrays curr and prev
-    vector<int> prev(2*totalSum + 1 , 0);
-    vector<int> curr;
-    prev[totalSum] = 1;
-    for(int i = 1 ; i <= n ; i++){
-        curr.assign(2*totalSum + 1 , 0);
-        for(int sum = 0; sum <= 2*totalSum; sum++){
-            
-            // add current element
-            if(sum + arr[i - 1] <= 2*totalSum)
-            curr[sum + arr[i - 1]] += prev[sum];
-            
-            // subtract current element
-            if(sum - arr[i - 1] >= 0)
-            curr[sum - arr[i - 1]] += prev[sum];
-            
-        }
-        prev = curr;
-        
-    }
-    return prev[target + totalSum];
-}
-
-int main(){
-    vector<int> arr = {1 , 1 , 1 , 1 , 1};
-    int target = 3;
-    cout << findTotalWays(arr , target) << endl;
+    // Print the total number of ways
+    cout << totalWays(arr, target) << endl;
 
     return 0;
 }
@@ -684,193 +222,777 @@ int main(){
 
     import java.util.Arrays;
 
-public class GFG {
+class GFG {
 
-    static int findTotalWays(int[] arr, int target) {
-
+    static int findPossibleWays(int[] arr, int i, int s, int target,
+                                int offset, int[][] dp) {
         int n = arr.length;
-        int totalSum = 0;
 
+        // If all elements are processed, check the target sum
+        if (i == n)
+            return s == target ? 1 : 0;
+
+        // Return the stored result if already computed
+        if (dp[i][s + offset] != -1)
+            return dp[i][s + offset];
+
+        // Add or subtract the current element
+        int add = findPossibleWays(arr, i + 1, s + arr[i],
+                                   target, offset, dp);
+        int subtract = findPossibleWays(arr, i + 1, s - arr[i],
+                                        target, offset, dp);
+
+        return dp[i][s + offset] = add + subtract;
+    }
+
+    static int totalWays(int[] arr, int target) {
+        int n = arr.length;
+        int sum = 0;
+
+        // Calculate the offset for negative sums
         for (int x : arr)
-            totalSum += x;
+            sum += x;
 
-        int size = 2 * totalSum + 1;
-        
-        // only two 1D arrays curr and prev
-        int[] prev = new int[size];
-        int[] curr = new int[size];
+        if (target > sum || target < -sum)
+            return 0;
 
-        prev[totalSum] = 1;
+        int[][] dp = new int[n][2 * sum + 1];
 
-        for (int i = 1; i <= n; i++) {
+        for (int[] row : dp)
+            Arrays.fill(row, -1);
 
-            Arrays.fill(curr, 0);
-            int val = arr[i - 1];
-
-            for (int sum = 0; sum < size; sum++) {
-
-                // add current element
-                if (sum + val < size)
-                    curr[sum + val] += prev[sum];
-
-                // subtract current element
-                if (sum - val >= 0)
-                    curr[sum - val] += prev[sum];
-            }
-
-            prev = curr.clone();
-        }
-
-        return prev[target + totalSum];
+        return findPossibleWays(arr, 0, 0, target, sum, dp);
     }
 
     public static void main(String[] args) {
-
         int[] arr = {1, 1, 1, 1, 1};
-
         int target = 3;
 
-        System.out.println(findTotalWays(arr, target));
+        // Print the total number of ways
+        System.out.println(totalWays(arr, target));
     }
 }
 
 
             Python
 
-    def find_total_ways(arr, target):
+    def findPossibleWays(arr, i, s, target, offset, dp):
+
+    # If all elements are processed, check the target sum
+    if i == len(arr):
+        return 1 if s == target else 0
+
+    # Return the stored result if already computed
+    if dp[i][s + offset] != -1:
+        return dp[i][s + offset]
+
+    # Add or subtract the current element
+    add = findPossibleWays(arr, i + 1, s + arr[i],
+                           target, offset, dp)
+    subtract = findPossibleWays(arr, i + 1, s - arr[i],
+                                target, offset, dp)
+
+    dp[i][s + offset] = add + subtract
+    return dp[i][s + offset]
+
+
+def totalWays(arr, target):
     n = len(arr)
     total_sum = sum(arr)
 
-    size = 2 * total_sum + 1
-    
-    # only two 1D arrays curr and prev
-    prev = [0] * size
-    curr = [0] * size
+    # Check whether the target is achievable
+    if target > total_sum or target < -total_sum:
+        return 0
 
-    prev[total_sum] = 1
+    # Offset maps negative sums to valid indices
+    dp = [[-1] * (2 * total_sum + 1) for _ in range(n)]
 
-    for i in range(1, n + 1):
-        curr = [0] * size
-        val = arr[i - 1]
-
-        for s in range(size):
-            
-            # add current element
-            if s + val < size:
-                curr[s + val] += prev[s]
-            
-            # subtract current element
-            if s - val >= 0:
-                curr[s - val] += prev[s]
-
-        prev = curr[:]
-
-    return prev[target + total_sum]
+    return findPossibleWays(arr, 0, 0, target, total_sum, dp)
 
 
 if __name__ == "__main__":
     arr = [1, 1, 1, 1, 1]
     target = 3
-    print(find_total_ways(arr, target))
+
+    # Print the total number of ways
+    print(totalWays(arr, target))
 
 
             C#
 
     using System;
-using System.Collections.Generic;
 
 class GFG
 {
-    static int findTotalWays(List<int> arr, int target)
+    static int findPossibleWays(int[] arr, int i, int s, int target,
+                                int offset, int[,] dp)
     {
-        int n = arr.Count;
-        int totalSum = 0;
+        int n = arr.Length;
 
+        // If all elements are processed, check the target sum
+        if (i == n)
+            return s == target ? 1 : 0;
+
+        // Return the stored result if already computed
+        if (dp[i, s + offset] != -1)
+            return dp[i, s + offset];
+
+        // Add or subtract the current element
+        int add = findPossibleWays(arr, i + 1, s + arr[i],
+                                   target, offset, dp);
+        int subtract = findPossibleWays(arr, i + 1, s - arr[i],
+                                        target, offset, dp);
+
+        return dp[i, s + offset] = add + subtract;
+    }
+
+    static int totalWays(int[] arr, int target)
+    {
+        int n = arr.Length;
+        int sum = 0;
+
+        // Calculate the offset for negative sums
         foreach (int x in arr)
-            totalSum += x;
+            sum += x;
 
-        int size = 2 * totalSum + 1;
-        
-        // only two 1D arrays curr and prev
-        int[] prev = new int[size];
-        int[] curr = new int[size];
+        if (target > sum || target < -sum)
+            return 0;
 
-        prev[totalSum] = 1;
+        int[,] dp = new int[n, 2 * sum + 1];
 
-        for (int i = 1; i <= n; i++)
+        for (int i = 0; i < n; i++)
         {
-            Array.Clear(curr, 0, size);
-            int val = arr[i - 1];
-
-            for (int sum = 0; sum < size; sum++)
-            {
-                
-                // add current element
-                if (sum + val < size)
-                    curr[sum + val] += prev[sum];
-                    
-                // subtract current element
-                if (sum - val >= 0)
-                    curr[sum - val] += prev[sum];
-                
-            }
-
-            Array.Copy(curr, prev, size);
+            for (int j = 0; j < 2 * sum + 1; j++)
+                dp[i, j] = -1;
         }
 
-        return prev[target + totalSum];
+        return findPossibleWays(arr, 0, 0, target, sum, dp);
     }
 
     static void Main()
     {
-        List<int> arr = new List<int> { 1, 1, 1, 1, 1 };
+        int[] arr = { 1, 1, 1, 1, 1 };
         int target = 3;
 
-        Console.WriteLine(findTotalWays(arr, target));
+        // Print the total number of ways
+        Console.WriteLine(totalWays(arr, target));
     }
 }
 
 
             JavaScript
 
-    function findTotalWays(arr, target) {
-    const n = arr.length;
-    const totalSum = arr.reduce((a, b) => a + b, 0);
+    function findPossibleWays(arr, i, s, target, offset, dp) {
+    let n = arr.length;
 
-    const size = 2 * totalSum + 1;
+    // If all elements are processed, check the target sum
+    if (i === n)
+        return s === target ? 1 : 0;
 
-    // only two 1D arrays curr and prev
-    let prev = new Array(size).fill(0);
-    let curr = new Array(size).fill(0);
+    // Return the stored result if already computed
+    if (dp[i][s + offset] !== -1)
+        return dp[i][s + offset];
 
-    prev[totalSum] = 1;
+    // Add or subtract the current element
+    let add = findPossibleWays(arr, i + 1, s + arr[i],
+                               target, offset, dp);
+    let subtract = findPossibleWays(arr, i + 1, s - arr[i],
+                                    target, offset, dp);
 
-    for (let i = 1; i <= n; i++) {
-        curr.fill(0);
-        let val = arr[i - 1];
-
-        for (let s = 0; s < size; s++) {
-            
-            // add current element
-            if (s + val < size)
-                curr[s + val] += prev[s];
-                
-            // subtract current element
-            if (s - val >= 0)
-                curr[s - val] += prev[s];
-            
-        }
-
-        prev = [...curr];
-    }
-
-    return prev[target + totalSum];
+    dp[i][s + offset] = add + subtract;
+    return dp[i][s + offset];
 }
 
-// driver code
+function totalWays(arr, target) {
+    let n = arr.length;
+    let sum = arr.reduce((total, x) => total + x, 0);
+
+    // Check whether the target is achievable
+    if (target > sum || target < -sum)
+        return 0;
+
+    // Offset maps negative sums to valid indices
+    let dp = Array.from(
+        { length: n },
+        () => Array(2 * sum + 1).fill(-1)
+    );
+
+    return findPossibleWays(arr, 0, 0, target, sum, dp);
+}
+
+// Driver code
 let arr = [1, 1, 1, 1, 1];
 let target = 3;
 
-console.log(findTotalWays(arr, target));
+// Print the total number of ways
+console.log(totalWays(arr, target));
+
+Output5[Better Approach-2] Bottom Up DP (Tabulation) - O(n*Sum) Time and O(n*Sum) SpaceIn this approach, a DP table is built iteratively. Here, dp[i][j] represents the number of ways to form a sum j using the first i elements of the array. The table is initialized to represent zero elements forming a sum of zero. For each element, the table is updated by propagating counts for both adding and subtracting the current value. Each state depends on results from the previous row, ensuring that all valid expressions are counted efficiently.
+            C++
+
+    #include <iostream>
+#include <vector>
+using namespace std;
+
+int totalWays(vector<int>& arr, int target) {
+    int n = arr.size();
+    int sum = 0;
+
+    // Calculate the sum of all elements
+    for (int x : arr)
+        sum += x;
+
+    // Check whether the target is achievable
+    if (target > sum || target < -sum)
+        return 0;
+
+    int offset = sum;
+
+    // dp[i][s + offset] stores ways using the first i elements
+    vector<vector<int>> dp(n + 1, vector<int>(2 * sum + 1, 0));
+
+    // Zero elements can form a sum of zero in one way
+    dp[0][offset] = 1;
+
+    // Build the DP table iteratively
+    for (int i = 1; i <= n; i++) {
+        for (int s = -sum; s <= sum; s++) {
+            if (dp[i - 1][s + offset] == 0)
+                continue;
+
+            int ways = dp[i - 1][s + offset];
+
+            // Add the current element
+            dp[i][s + arr[i - 1] + offset] += ways;
+
+            // Subtract the current element
+            dp[i][s - arr[i - 1] + offset] += ways;
+        }
+    }
+
+    // Return the number of ways to reach the target
+    return dp[n][target + offset];
+}
+
+int main() {
+    vector<int> arr = {1, 1, 1, 1, 1};
+    int target = 3;
+
+    // Print the total number of ways
+    cout << totalWays(arr, target) << endl;
+
+    return 0;
+}
+
+
+            Java
+
+    class GFG {
+
+    static int totalWays(int[] arr, int target) {
+        int n = arr.length;
+        int sum = 0;
+
+        // Calculate the sum of all elements
+        for (int x : arr)
+            sum += x;
+
+        // Check whether the target is achievable
+        if (target > sum || target < -sum)
+            return 0;
+
+        int offset = sum;
+
+        // dp[i][s + offset] stores ways using the first i elements
+        int[][] dp = new int[n + 1][2 * sum + 1];
+
+        // Zero elements can form a sum of zero in one way
+        dp[0][offset] = 1;
+
+        // Build the DP table iteratively
+        for (int i = 1; i <= n; i++) {
+            for (int s = -sum; s <= sum; s++) {
+                if (dp[i - 1][s + offset] == 0)
+                    continue;
+
+                int ways = dp[i - 1][s + offset];
+
+                // Add the current element
+                dp[i][s + arr[i - 1] + offset] += ways;
+
+                // Subtract the current element
+                dp[i][s - arr[i - 1] + offset] += ways;
+            }
+        }
+
+        // Return the number of ways to reach the target
+        return dp[n][target + offset];
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {1, 1, 1, 1, 1};
+        int target = 3;
+
+        // Print the total number of ways
+        System.out.println(totalWays(arr, target));
+    }
+}
+
+
+            Python
+
+    def totalWays(arr, target):
+    n = len(arr)
+
+    # Calculate the sum of all elements
+    total_sum = sum(arr)
+
+    # Check whether the target is achievable
+    if target > total_sum or target < -total_sum:
+        return 0
+
+    offset = total_sum
+
+    # dp[i][s + offset] stores ways using the first i elements
+    dp = [[0] * (2 * total_sum + 1) for _ in range(n + 1)]
+
+    # Zero elements can form a sum of zero in one way
+    dp[0][offset] = 1
+
+    # Build the DP table iteratively
+    for i in range(1, n + 1):
+        for s in range(-total_sum, total_sum + 1):
+            if dp[i - 1][s + offset] == 0:
+                continue
+
+            ways = dp[i - 1][s + offset]
+
+            # Add the current element
+            dp[i][s + arr[i - 1] + offset] += ways
+
+            # Subtract the current element
+            dp[i][s - arr[i - 1] + offset] += ways
+
+    # Return the number of ways to reach the target
+    return dp[n][target + offset]
+
+
+if __name__ == "__main__":
+    arr = [1, 1, 1, 1, 1]
+    target = 3
+
+    # Print the total number of ways
+    print(totalWays(arr, target))
+
+
+            C#
+
+    using System;
+
+class GFG
+{
+    static int totalWays(int[] arr, int target)
+    {
+        int n = arr.Length;
+        int sum = 0;
+
+        // Calculate the sum of all elements
+        foreach (int x in arr)
+            sum += x;
+
+        // Check whether the target is achievable
+        if (target > sum || target < -sum)
+            return 0;
+
+        int offset = sum;
+
+        // dp[i, s + offset] stores ways using the first i elements
+        int[,] dp = new int[n + 1, 2 * sum + 1];
+
+        // Zero elements can form a sum of zero in one way
+        dp[0, offset] = 1;
+
+        // Build the DP table iteratively
+        for (int i = 1; i <= n; i++)
+        {
+            for (int s = -sum; s <= sum; s++)
+            {
+                if (dp[i - 1, s + offset] == 0)
+                    continue;
+
+                int ways = dp[i - 1, s + offset];
+
+                // Add the current element
+                dp[i, s + arr[i - 1] + offset] += ways;
+
+                // Subtract the current element
+                dp[i, s - arr[i - 1] + offset] += ways;
+            }
+        }
+
+        // Return the number of ways to reach the target
+        return dp[n, target + offset];
+    }
+
+    static void Main()
+    {
+        int[] arr = { 1, 1, 1, 1, 1 };
+        int target = 3;
+
+        // Print the total number of ways
+        Console.WriteLine(totalWays(arr, target));
+    }
+}
+
+
+            JavaScript
+
+    function totalWays(arr, target) {
+    let n = arr.length;
+
+    // Calculate the sum of all elements
+    let sum = arr.reduce((total, x) => total + x, 0);
+
+    // Check whether the target is achievable
+    if (target > sum || target < -sum)
+        return 0;
+
+    let offset = sum;
+
+    // dp[i][s + offset] stores ways using the first i elements
+    let dp = Array.from(
+        { length: n + 1 },
+        () => Array(2 * sum + 1).fill(0)
+    );
+
+    // Zero elements can form a sum of zero in one way
+    dp[0][offset] = 1;
+
+    // Build the DP table iteratively
+    for (let i = 1; i <= n; i++) {
+        for (let s = -sum; s <= sum; s++) {
+            if (dp[i - 1][s + offset] === 0)
+                continue;
+
+            let ways = dp[i - 1][s + offset];
+
+            // Add the current element
+            dp[i][s + arr[i - 1] + offset] += ways;
+
+            // Subtract the current element
+            dp[i][s - arr[i - 1] + offset] += ways;
+        }
+    }
+
+    // Return the number of ways to reach the target
+    return dp[n][target + offset];
+}
+
+// Driver code
+let arr = [1, 1, 1, 1, 1];
+let target = 3;
+
+// Print the total number of ways
+console.log(totalWays(arr, target));
+
+Output5
+[Expected Approach] Space Optimization - O(n*Sum) Time and O(Sum) SpaceThis approach reduces space usage by observing that each DP row depends only on the previous row. Instead of maintaining a full 2D table, two 1D arrays are used to represent the previous and current states.Here, each index in the array stores the number of ways to achieve the corresponding sum after processing a certain number of elements. After computing one row, the current array replaces the previous one. This optimization preserves correctness while significantly reducing memory usage.
+            C++
+
+    #include <iostream>
+#include <vector>
+using namespace std;
+
+int totalWays(vector<int>& arr, int target) {
+    int n = arr.size();
+    int sum = 0;
+
+    // Calculate the sum of all elements
+    for (int x : arr)
+        sum += x;
+
+    // Check whether the target is achievable
+    if (target > sum || target < -sum)
+        return 0;
+
+    int offset = sum;
+    int size = 2 * sum + 1;
+
+    vector<int> prev(size, 0), curr(size, 0);
+
+    // Zero elements can form sum zero in one way
+    prev[offset] = 1;
+
+    // Process each element using previous and current states
+    for (int i = 0; i < n; i++) {
+        fill(curr.begin(), curr.end(), 0);
+
+        for (int s = -sum; s <= sum; s++) {
+            if (prev[s + offset] == 0)
+                continue;
+
+            int ways = prev[s + offset];
+
+            // Add the current element
+            if (s + arr[i] <= sum)
+                curr[s + arr[i] + offset] += ways;
+
+            // Subtract the current element
+            if (s - arr[i] >= -sum)
+                curr[s - arr[i] + offset] += ways;
+        }
+
+        // Current state becomes the previous state
+        prev = curr;
+    }
+
+    return prev[target + offset];
+}
+
+int main() {
+    vector<int> arr = {1, 1, 1, 1, 1};
+    int target = 3;
+
+    // Print the total number of ways
+    cout << totalWays(arr, target) << endl;
+
+    return 0;
+}
+
+
+            Java
+
+    import java.util.Arrays;
+
+class GFG {
+
+    static int totalWays(int[] arr, int target) {
+        int n = arr.length;
+        int sum = 0;
+
+        // Calculate the sum of all elements
+        for (int x : arr)
+            sum += x;
+
+        // Check whether the target is achievable
+        if (target > sum || target < -sum)
+            return 0;
+
+        int offset = sum;
+        int size = 2 * sum + 1;
+
+        int[] prev = new int[size];
+        int[] curr = new int[size];
+
+        // Zero elements can form sum zero in one way
+        prev[offset] = 1;
+
+        // Process each element using previous and current states
+        for (int i = 0; i < n; i++) {
+            Arrays.fill(curr, 0);
+
+            for (int s = -sum; s <= sum; s++) {
+                if (prev[s + offset] == 0)
+                    continue;
+
+                int ways = prev[s + offset];
+
+                // Add the current element
+                if (s + arr[i] <= sum)
+                    curr[s + arr[i] + offset] += ways;
+
+                // Subtract the current element
+                if (s - arr[i] >= -sum)
+                    curr[s - arr[i] + offset] += ways;
+            }
+
+            // Current state becomes the previous state
+            int[] temp = prev;
+            prev = curr;
+            curr = temp;
+        }
+
+        return prev[target + offset];
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {1, 1, 1, 1, 1};
+        int target = 3;
+
+        // Print the total number of ways
+        System.out.println(totalWays(arr, target));
+    }
+}
+
+
+            Python
+
+    def totalWays(arr, target):
+    n = len(arr)
+    total_sum = sum(arr)
+
+    # Check whether the target is achievable
+    if target > total_sum or target < -total_sum:
+        return 0
+
+    offset = total_sum
+    size = 2 * total_sum + 1
+
+    prev = [0] * size
+
+    # Zero elements can form sum zero in one way
+    prev[offset] = 1
+
+    # Process each element using previous and current states
+    for i in range(n):
+        curr = [0] * size
+
+        for s in range(-total_sum, total_sum + 1):
+            if prev[s + offset] == 0:
+                continue
+
+            ways = prev[s + offset]
+
+            # Add the current element
+            if s + arr[i] <= total_sum:
+                curr[s + arr[i] + offset] += ways
+
+            # Subtract the current element
+            if s - arr[i] >= -total_sum:
+                curr[s - arr[i] + offset] += ways
+
+        # Current state becomes the previous state
+        prev = curr
+
+    return prev[target + offset]
+
+
+if __name__ == "__main__":
+    arr = [1, 1, 1, 1, 1]
+    target = 3
+
+    # Print the total number of ways
+    print(totalWays(arr, target))
+
+
+            C#
+
+    using System;
+
+class GFG
+{
+    static int totalWays(int[] arr, int target)
+    {
+        int n = arr.Length;
+        int sum = 0;
+
+        // Calculate the sum of all elements
+        foreach (int x in arr)
+            sum += x;
+
+        // Check whether the target is achievable
+        if (target > sum || target < -sum)
+            return 0;
+
+        int offset = sum;
+        int size = 2 * sum + 1;
+
+        int[] prev = new int[size];
+        int[] curr = new int[size];
+
+        // Zero elements can form sum zero in one way
+        prev[offset] = 1;
+
+        // Process each element using previous and current states
+        for (int i = 0; i < n; i++)
+        {
+            Array.Clear(curr, 0, curr.Length);
+
+            for (int s = -sum; s <= sum; s++)
+            {
+                if (prev[s + offset] == 0)
+                    continue;
+
+                int ways = prev[s + offset];
+
+                // Add the current element
+                if (s + arr[i] <= sum)
+                    curr[s + arr[i] + offset] += ways;
+
+                // Subtract the current element
+                if (s - arr[i] >= -sum)
+                    curr[s - arr[i] + offset] += ways;
+            }
+
+            // Current state becomes the previous state
+            int[] temp = prev;
+            prev = curr;
+            curr = temp;
+        }
+
+        return prev[target + offset];
+    }
+
+    static void Main()
+    {
+        int[] arr = { 1, 1, 1, 1, 1 };
+        int target = 3;
+
+        // Print the total number of ways
+        Console.WriteLine(totalWays(arr, target));
+    }
+}
+
+
+            JavaScript
+
+    function totalWays(arr, target) {
+    let n = arr.length;
+    let sum = arr.reduce((total, x) => total + x, 0);
+
+    // Check whether the target is achievable
+    if (target > sum || target < -sum)
+        return 0;
+
+    let offset = sum;
+    let size = 2 * sum + 1;
+
+    let prev = new Array(size).fill(0);
+
+    // Zero elements can form sum zero in one way
+    prev[offset] = 1;
+
+    // Process each element using previous and current states
+    for (let i = 0; i < n; i++) {
+        let curr = new Array(size).fill(0);
+
+        for (let s = -sum; s <= sum; s++) {
+            if (prev[s + offset] === 0)
+                continue;
+
+            let ways = prev[s + offset];
+
+            // Add the current element
+            if (s + arr[i] <= sum)
+                curr[s + arr[i] + offset] += ways;
+
+            // Subtract the current element
+            if (s - arr[i] >= -sum)
+                curr[s - arr[i] + offset] += ways;
+        }
+
+        // Current state becomes the previous state
+        prev = curr;
+    }
+
+    return prev[target + offset];
+}
+
+// Driver code
+let arr = [1, 1, 1, 1, 1];
+let target = 3;
+
+// Print the total number of ways
+console.log(totalWays(arr, target));
 
 Output5

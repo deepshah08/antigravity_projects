@@ -1,20 +1,21 @@
 # Longest Subarray With Sum Divisible By K - GeeksforGeeks
 
-Given an arr[] of integers and a positive integer k, find the longest subarray's length with the sum of the elements divisible by k.Examples:Input: arr[] = [2, 7, 6, 1, 4, 5], k = 3Output: 4Explanation: The subarray [7, 6, 1, 4] has sum = 18, which is divisible by 3.Input: arr[] = [-2, 2, -5, 12, -11, -1, 7], k = 3Output: 5Explanation: The subarray [2, -5, 12, -11, -1], has sum = -3, which is divisible by 3.Input: arr[] = [1, 2, -2], k = 5Output: 2Explanation: The subarray is [2, -2] with sum = 0, which is divisible by 5.Try It YourselfTable of Content[Naive Approach] Iterating over all subarrays - O(n^2) Time and O(1) Space[Expected Approach] Prefix Sum modulo k -  O(n) Time and O(min(n, k)) Space[Naive Approach] Iterating over all subarrays - O(n^2) Time and O(1) SpaceConsider all the subarray sums using two nested for loops and return the length of the longest subarray with a sum divisible by k. To avoid overflow while computing the sum of the subarray, we can keep track of (subarray sum % k) and if (subarray sum % k) results to 0, we can use its length to find the longest subarray divisible by k.
+Given an array arr[] and a positive integer k, find the length of the longest subarray whose sum is divisible by k.Note: If there is no subarray with sum divisible by k, then return 0.Examples:Input: arr[] = [2, 7, 6, 1, 4, 5], k = 3Output: 4Explanation: The subarray [7, 6, 1, 4] has sum = 18, which is divisible by 3.Input: arr[] = [-2, 2, -5, 12, -11, -1, 7], k = 3Output: 5Explanation: The subarray [2, -5, 12, -11, -1] has sum = -3, which is divisible by 3.Input: arr[] = [1, 2, -2], k = 2Output: 2Explanation: The subarray is [2, -2] has sum = 0, which is divisible by 2.Try It YourselfTable of Content[Naive Approach] Iterating over all subarrays - O(n^2) Time and O(1) Space[Expected Approach] Prefix Sum modulo k -  O(n) Time and O(min(n, k)) Space[Naive Approach] Iterating over all subarrays - O(n^2) Time and O(1) SpaceConsider all subarray sums using two nested for loops and return the length of the longest subarray with a sum divisible by k. To avoid overflow while computing the sum of the subarray, we can keep track of (subarray sum % k) and if (subarray sum % k) results to 0, we can use its length to find the longest subarray divisible by k.
             C++
 
     #include <iostream>
 #include <vector>
 using namespace std;
 
-int longestSubarrayDivK(vector<int> &arr, int k) {
+int longestSubarrayDivK(vector<int> &arr, int k)
+{
     int res = 0;
-    for (int i = 0; i < arr.size(); i++) {
-
+    for (int i = 0; i < arr.size(); i++)
+    {
         // Initialize sum for the current subarray
         int sum = 0;
-        for (int j = i; j < arr.size(); j++) {
-          
+        for (int j = i; j < arr.size(); j++)
+        {
             // Add the current element to the subarray sum
             sum = (sum + arr[j]) % k;
 
@@ -26,11 +27,12 @@ int longestSubarrayDivK(vector<int> &arr, int k) {
     return res;
 }
 
-int main() {
+int main()
+{
     vector<int> arr = {2, 7, 6, 1, 4, 5};
     int k = 3;
 
-    cout << longestSubarrayDivK(arr, k);
+    cout << longestSubarrayDivK(arr, k) << endl;
     return 0;
 }
 
@@ -38,14 +40,15 @@ int main() {
             C
 
     #include <stdio.h>
-int longestSubarrayDivK(int arr[], int n, int k) {
+int longestSubarrayDivK(int arr[], int n, int k)
+{
     int res = 0;
-    for (int i = 0; i < n; i++) {
-      
+    for (int i = 0; i < n; i++)
+    {
         // Initialize sum for the current subarray
         int sum = 0;
-        for (int j = i; j < n; j++) {
-          
+        for (int j = i; j < n; j++)
+        {
             // Add the current element to the subarray sum
             sum = (sum + arr[j]) % k;
 
@@ -57,7 +60,8 @@ int longestSubarrayDivK(int arr[], int n, int k) {
     return res;
 }
 
-int main() {
+int main()
+{
     int arr[] = {2, 7, 6, 1, 4, 5};
     int k = 3;
     int n = sizeof(arr) / sizeof(arr[0]);
@@ -70,19 +74,22 @@ int main() {
             Java
 
     import java.util.*;
-class GfG {
+
+class GFG {
     static int longestSubarrayDivK(int[] arr, int k) {
         int res = 0;
         for (int i = 0; i < arr.length; i++) {
-            
+
             // Initialize sum for the current subarray
             int sum = 0;
             for (int j = i; j < arr.length; j++) {
-                
-                // Add the current element to the subarray sum
-                sum = (sum + arr[j]) % k; 
 
-                // Update max length if sum is divisible by k
+                // Add the current element to the subarray
+                // sum
+                sum = (sum + arr[j]) % k;
+
+                // Update max length if sum is divisible by
+                // k
                 if (sum == 0)
                     res = Math.max(res, j - i + 1);
             }
@@ -90,8 +97,9 @@ class GfG {
         return res;
     }
 
-    public static void main(String[] args) {
-        int[] arr = {2, 7, 6, 1, 4, 5};
+    public static void main(String[] args)
+    {
+        int[] arr = { 2, 7, 6, 1, 4, 5 };
         int k = 3;
 
         System.out.println(longestSubarrayDivK(arr, k));
@@ -101,22 +109,24 @@ class GfG {
 
             Python
 
-     def longestSubarrayDivK(self, arr, k):
+    def longestSubarrayDivK(arr, k):
     res = 0
     for i in range(len(arr)):
-        
+
         # Initialize sum for the current subarray
         sum = 0
         for j in range(i, len(arr)):
-            
+
             # Add the current element to the subarray sum
-            sum = (sum + arr[j]) % k; 
+            sum = (sum + arr[j]) % k
 
             # Update max length if sum is divisible by k
             if sum == 0:
                 res = max(res, j - i + 1)
     return res
 
+
+# Driver Code
 if __name__ == "__main__":
     arr = [2, 7, 6, 1, 4, 5]
     k = 3
@@ -130,7 +140,7 @@ if __name__ == "__main__":
 
 class GFG {
     static int longestSubarrayDivK(int[] arr, int k) {
-         int n = arr.Length;
+        int n = arr.Length;
         int res = 0;
 
         for (int i = 0; i < n; i++) {
@@ -140,10 +150,12 @@ class GFG {
 
             for (int j = i; j < n; j++) {
 
-                // Add the current element to the subarray sum
+                // Add the current element to the subarray
+                // sum
                 sum = (sum + arr[j]) % k;
 
-                // Update maximum length if sum is divisible by k
+                // Update maximum length if sum is divisible
+                // by k
                 if (sum == 0)
                     res = Math.Max(res, j - i + 1);
             }
@@ -152,10 +164,11 @@ class GFG {
         return res;
     }
 
-    static void Main() {
+    static void Main()
+    {
         int[] arr = { 2, 7, 6, 1, 4, 5 };
         int k = 3;
-       
+
         Console.WriteLine(longestSubarrayDivK(arr, k));
     }
 }
@@ -163,16 +176,17 @@ class GFG {
 
             JavaScript
 
-     function longestSubarrayDivK(arr, k) {
+    function longestSubarrayDivK(arr, k)
+{
     let res = 0;
     for (let i = 0; i < arr.length; i++) {
-        
+
         // Initialize sum for the current subarray
         let sum = 0;
         for (let j = i; j < arr.length; j++) {
-            
+
             // Add the current element to the subarray sum
-            sum = (sum + arr[j]) % k; 
+            sum = (sum + arr[j]) % k;
 
             // Update max length if sum is divisible by k
             if (sum === 0)
@@ -183,12 +197,13 @@ class GFG {
 }
 
 // Driver Code
-const arr = [2, 7, 6, 1, 4, 5];
+const arr = [ 2, 7, 6, 1, 4, 5 ];
 const k = 3;
 
 console.log(longestSubarrayDivK(arr, k));
 
-Output4[Expected Approach] Prefix Sum modulo k -  O(n) Time and O(min(n, k)) SpaceThe idea is to use Prefix Sum Technique along with Hashing. On observing carefully, we can say that if a subarray arr[i…j] has sum divisible by k, then (prefix sum[i] % k) will be equal to the (prefix sum[j] % k). So, we can iterate over arr[] while maintaining a hash map or dictionary to keep track of the first occurrence of of (prefix sum % k) at each index. For each index i, the longest subarray ending at i and having sum divisible by k will be equal to i - first occurrence of (prefix sum[i] % k).
+Output4
+[Expected Approach] Prefix Sum modulo k -  O(n) Time and O(min(n, k)) SpaceThe idea is to use Prefix Sum Technique along with Hashing. If a subarray arr[i…j] has sum divisible by k, then (prefix sum[i] % k) will be equal to the (prefix sum[j] % k). So, we iterate over arr[] while maintaining a hash map or dictionary to keep track of the first occurrence of (prefix sum % k) at each index. For each index i, the longest subarray ending at i and having sum divisible by k will be equal to i - first occurrence of (prefix sum[i] % k).
             C++
 
     #include <iostream>
@@ -196,14 +211,15 @@ Output4[Expected Approach] Prefix Sum modulo k -  O(n) Time and O(min(n, k)) Spa
 #include <vector>
 using namespace std;
 
-int longestSubarrayDivK(vector<int> &arr, int k) {
+int longestSubarrayDivK(vector<int> &arr, int k)
+{
     int n = arr.size(), res = 0;
     unordered_map<int, int> prefIdx;
     int sum = 0;
 
     // Iterate over all ending points
-    for (int i = 0; i < n; i++) {
-
+    for (int i = 0; i < n; i++)
+    {
         // prefix sum mod k (handling negative prefix sum)
         sum = ((sum + arr[i]) % k + k) % k;
 
@@ -213,23 +229,26 @@ int longestSubarrayDivK(vector<int> &arr, int k) {
             res = i + 1;
 
         // Update max length for repeating sum
-        else if (prefIdx.find(sum) != prefIdx.end()) {
+        else if (prefIdx.find(sum) != prefIdx.end())
+        {
             res = max(res, i - prefIdx[sum]);
         }
 
         // Store the first occurrence of sum
-        else {
+        else
+        {
             prefIdx[sum] = i;
         }
     }
     return res;
 }
 
-int main() {
+int main()
+{
     vector<int> arr = {2, 7, 6, 1, 4, 5};
     int k = 3;
 
-    cout << longestSubarrayDivK(arr, k);
+    cout << longestSubarrayDivK(arr, k) << endl;
 }
 
 
@@ -238,7 +257,7 @@ int main() {
     import java.util.HashMap;
 import java.util.Map;
 
-class GfG {
+class GFG {
     static int longestSubarrayDivK(int[] arr, int k) {
         int n = arr.length, res = 0;
         Map<Integer, Integer> prefIdx = new HashMap<>();
@@ -247,7 +266,8 @@ class GfG {
         // Iterate over all ending points
         for (int i = 0; i < n; i++) {
 
-            // prefix sum mod k (handling negative prefix sum)
+            // prefix sum mod k (handling negative prefix
+            // sum)
             sum = ((sum + arr[i]) % k + k) % k;
 
             // If sum == 0, then update result with the
@@ -268,8 +288,9 @@ class GfG {
         return res;
     }
 
-    public static void main(String[] args) {
-        int[] arr = {2, 7, 6, 1, 4, 5};
+    public static void main(String[] args)
+    {
+        int[] arr = { 2, 7, 6, 1, 4, 5 };
         int k = 3;
 
         System.out.println(longestSubarrayDivK(arr, k));
@@ -288,7 +309,7 @@ class GfG {
     # Iterate over all ending points
     for i in range(n):
 
-        # prefix sum mod k 
+        # prefix sum mod k
         sum = (sum + arr[i]) % k
 
         # If sum == 0, then update result with the
@@ -306,11 +327,13 @@ class GfG {
 
     return res
 
-if __name__ == "__main__":
-	arr = [2, 7, 6, 1, 4, 5]
-	k = 3
 
-	print(longestSubarrayDivK(arr, k))
+# Driver Code
+if __name__ == "__main__":
+    arr = [2, 7, 6, 1, 4, 5]
+    k = 3
+
+    print(longestSubarrayDivK(arr, k))
 
 
             C#
@@ -327,7 +350,8 @@ class GFG {
         // Iterate over all ending points
         for (int i = 0; i < n; i++) {
 
-            // Prefix sum modulo k (handling negative values)
+            // Prefix sum modulo k (handling negative
+            // values)
             sum = ((sum + arr[i]) % k + k) % k;
 
             // If sum is 0, update the length of arr[0...i]
@@ -348,7 +372,8 @@ class GFG {
         return res;
     }
 
-    static void Main() {
+    static void Main()
+    {
         int[] arr = { 2, 7, 6, 1, 4, 5 };
         int k = 3;
 
@@ -359,7 +384,8 @@ class GFG {
 
             JavaScript
 
-    function longestSubarrayDivK(arr, k) {
+    function longestSubarrayDivK(arr, k)
+{
     let n = arr.length, res = 0;
     let prefIdx = new Map();
     let sum = 0;
@@ -389,7 +415,7 @@ class GFG {
 }
 
 // Driver Code
-let arr = [2, 7, 6, 1, 4, 5];
+let arr = [ 2, 7, 6, 1, 4, 5 ];
 let k = 3;
 
 console.log(longestSubarrayDivK(arr, k));

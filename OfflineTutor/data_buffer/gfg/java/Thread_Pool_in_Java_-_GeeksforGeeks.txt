@@ -1,117 +1,43 @@
 # Thread Pool in Java - GeeksforGeeks
 
-A Thread Pool is a collection of reusable worker threads managed by an Executor Service. Depending on the implementation, a thread pool may maintain a fixed number of threads, dynamically create threads as needed, use a single worker thread, or schedule tasks for future execution. When a task is submittedIf a thread is free, it immediately picks up the task and runs it.If all threads are busy, the task waits in a queue until a thread becomes available.After finishing a task, the thread does not die. It goes back to the pool and waits for the next task.Real World AnalogyThink of a call center:A company has 10 operators (thread pool size = 10).When customers call, available operators handle them.If all operators are busy, new customers wait in a queue until someone is free.Operators don’t leave after one call, they stay and handle more calls.Common Types of Thread PoolsThread Pool TypeDescriptionFixed Thread PoolUses a fixed number of worker threads.Cached Thread PoolCreates threads as needed and reuses idle threads.Single Thread ExecutorUses only one worker thread.Scheduled Thread PoolExecutes tasks after a delay or periodically.Work-Stealing PoolUses multiple queues to improve parallel task execution.Thread Pool InitializationWhen we initialize a thread pool:A fixed number of worker threads are created (e.g., 3).These threads are kept idle, waiting for tasks.A task queue is set up to hold submitted tasks until a worker is free.Thread Pool WorkingHere is the step by step working of thread pool.Step 1: Idle StateTasks are submitted and placed in the Task Queue.Worker threads exist but are idle until work arrives.Thread Pool Initialization with size = 3 threads. Task Queue = 5Step 2: Task AssignmentEach idle thread picks a task from the queue.Example: Thread 1 -> Task 1, Thread 2 -> Task 2, Thread 3 -> Task 3Remaining tasks (Task 4, Task 5) wait in the queue.Thread Pool executing first three tasksStep 3: Thread ReuseOnce a thread completes its current task, it becomes idle again.It immediately takes the next waiting task from the queue.Example: Thread 1 -> Task 4, Thread 2 -> Task 5, Thread 3 -> Idle (no tasks left)Thread Pool executing task 4 and 5Code Example: Simple Thread Pool
+A thread pool in Java is a collection of reusable worker threads that execute submitted tasks. It reduces the overhead of repeatedly creating and destroying threads.Available worker threads execute submitted tasks.Tasks that cannot execute immediately may wait in a task queue.Worker threads can be reused after completing their assigned tasks.Thread Pool InitializationA fixed thread pool can be created using the newFixedThreadPool() method.Syntax:ExecutorService pool = Executors.newFixedThreadPool(3);Worker threads are created as needed, up to the configured pool size.An unbounded task queue holds tasks waiting for execution.Available workers execute submitted tasks.Working of a Thread PoolConsider a thread pool with three worker threads and five tasks. The following steps illustrate task assignment and thread reuse using an already initialized pool.Step 1: Idle StateThree worker threads are idle and ready to execute tasks.Five tasks are available in the task queue for execution.Thread Pool with Idle WorkersStep 2: Task AssignmentThread 1 executes Task 1.Thread 2 executes Task 2.Thread 3 executes Task 3.Task 4 and Task 5 wait in the task queue.Thread Pool executing first three tasksStep 3: Thread ReuseAfter completing their tasks, Thread 1 and Thread 2 pick up Task 4 and Task 5.Thread 3 remains idle because no additional tasks are waiting.The task queue becomes empty.Thread Pool executing task 4 and 5Note: These images illustrate one possible task execution sequence. Actual task assignment and completion order may vary.Example: Creating a Thread Pool Using ExecutorServiceThe following program creates a fixed thread pool with three worker threads and submits five tasks.
             Java
 
-    import java.util.concurrent.BlockingQueue;
-import java.util.concurrent.LinkedBlockingQueue;
+    import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
-// Worker thread that executes tasks
-class Worker extends Thread {
-    private final BlockingQueue<Runnable> taskQueue;
-    private static final Runnable POISON_PILL = () -> {};
+public class ThreadPoolDemo{
+    public static void main(String[] args)
+        throws InterruptedException{
 
-    public Worker(BlockingQueue<Runnable> queue, String name) {
-        super(name);
-        this.taskQueue = queue;
-    }
+        // Create a fixed thread pool
+        
+        ExecutorService pool = Executors.newFixedThreadPool(3);
 
-    public void run() {
-        try {
-            while (true) {
-                Runnable task = taskQueue.take();
+        // Submit five tasks
+        
+        for (int i = 1; i <= 5; i++){
+            int taskId = i;
 
-                if (task == POISON_PILL) {
-                    break; // stop worker
-                }
-
-                try {
-                    task.run();
-                } catch (Exception e) {
-                    System.out.println("Task error: " + e.getMessage());
-                }
-            }
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-    }
-}
-
-// Thread Pool Implementation
-class SimpleThreadPool {
-    private final BlockingQueue<Runnable> taskQueue;
-    private final Worker[] workers;
-    private volatile boolean isShutdown = false;
-    private static final Runnable POISON_PILL = () -> {};
-
-    public SimpleThreadPool(int poolSize) {
-        taskQueue = new LinkedBlockingQueue<>();
-        workers = new Worker[poolSize];
-
-        for (int i = 0; i < poolSize; i++) {
-            workers[i] = new Worker(taskQueue, "Worker-" + (i + 1));
-            workers[i].start();
-        }
-    }
-
-    // Submit task
-    public void submit(Runnable task) throws InterruptedException {
-        if (!isShutdown) {
-            taskQueue.put(task); // safer than offer()
-        } else {
-            throw new IllegalStateException("ThreadPool is shutdown");
-        }
-    }
-
-    // Shutdown pool gracefully
-    public void shutdown() {
-        isShutdown = true;
-
-        // Send stop signal to all workers
-        for (int i = 0; i < workers.length; i++) {
-            try {
-                taskQueue.put(POISON_PILL);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
+            pool.submit(() ->{
+                System.out.println("Executing Task " + taskId
+                    + " by " + Thread.currentThread().getName());
+            });
         }
 
-        // Wait for workers to finish
-        for (Worker worker : workers) {
-            try {
-                worker.join();
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-        }
-    }
-}
-
-// Test Program
-public class ThreadPoolDemo {
-    public static void main(String[] args) {
-        SimpleThreadPool pool = new SimpleThreadPool(3);
-
-        try {
-            for (int i = 1; i <= 5; i++) {
-                int taskId = i;
-
-                pool.submit(() -> {
-                    System.out.println("Executing Task " + taskId + " by " + Thread.currentThread().getName());
-                    try {
-                        Thread.sleep(1000);
-                    } catch (InterruptedException e) {
-                        Thread.currentThread().interrupt();
-                    }
-                });
-            }
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-
+        // Stop accepting new tasks
+        
         pool.shutdown();
-        System.out.println("All tasks completed.");
+
+        // Wait for submitted tasks to finish
+        
+        if (pool.awaitTermination(10, TimeUnit.SECONDS)) {
+            System.out.println("All tasks completed.");
+        } else {
+            pool.shutdownNow();
+        }
     }
 }
 
-Output:OutputBenefits of Thread PoolBetter Performance: Threads are reused instead of being created and destroyed repeatedly.Faster Response Time: Tasks don’t need to wait for a new thread to be created.Reusability: Threads remain alive after finishing tasks and are reused for future tasks.Resource Management: Limits the number of concurrent threads, preventing OutOfMemoryError or CPU overload.Common ExecutorService MethodsIn Java, thread pools are commonly managed through the ExecutorService API. Some commonly used methods are:MethodDescriptionexecute(Runnable command)Executes a Runnable task without returning a result.submit(Runnable task)Submits a task for execution and returns a Future.submit(Callable<T> task)Submits a task that can return a result and returns a Future<T>.shutdown()Stops accepting new tasks while allowing already submitted tasks to complete.shutdownNow()Attempts to stop actively executing tasks and returns tasks that were waiting to execute.isShutdown()Checks whether shutdown has been initiated.isTerminated()Checks whether all tasks have completed after shutdown.awaitTermination(long timeout, TimeUnit unit)Waits for termination after a shutdown request, up to the specified timeout.
+Output: Explanation:newFixedThreadPool(3) creates a pool with up to three worker threads.submit() submits tasks for execution.Worker threads execute and reuse their capacity for subsequent tasks.shutdown() stops accepting new tasks while allowing submitted tasks to finish.awaitTermination() waits for the executor to terminate within the specified timeout.The execution order and thread assignment may vary.Common Types of Thread PoolsThe Executors class provides factory methods for creating different thread pools.Thread Pool TypeFactory MethodDescriptionFixed Thread PoolnewFixedThreadPool()Uses a fixed maximum number of worker threads.Cached Thread PoolnewCachedThreadPool()Creates threads as needed and reuses idle threads.Single Thread ExecutornewSingleThreadExecutor()Executes tasks sequentially using one worker thread.Scheduled Thread PoolnewScheduledThreadPool()Executes tasks after a delay or periodically.Work-Stealing PoolnewWorkStealingPool()Distributes tasks among workers using work stealing.Benefits of Thread PoolReduces thread creation and destruction overhead through thread reuse.Controls concurrent thread execution based on the pool configuration.Simplifies task scheduling and thread lifecycle management.Supports concurrent execution of independent tasks.Thread pools help manage resources but do not guarantee protection against resource exhaustion.Common ExecutorService MethodsMethodDescriptionexecute(Runnable command)Executes a task without returning a Future.submit(Runnable task)Submits a task and returns a Future.submit(Callable<T> task)Submits a task that returns a result through a Future<T>.shutdown()Stops accepting new tasks while allowing submitted tasks to complete.shutdownNow()Attempts to interrupt running tasks and returns waiting tasks.isShutdown()Checks whether shutdown has been initiated.isTerminated()Checks whether all tasks have completed following shutdown.awaitTermination(long timeout, TimeUnit unit)Waits for executor termination up to the specified timeout.

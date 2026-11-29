@@ -1,31 +1,42 @@
 # Encapsulation in Java - GeeksforGeeks
 
-Encapsulation in Java is an object-oriented programming concept that bundles data and the methods that operate on that data into a single unit, such as a class. It also helps control access to the object's internal state by restricting direct access and providing controlled ways to read or modify it.Usually uses private fields to restrict direct access. Provides controlled access through methods such as getters and setters when required. Allows validation and other rules to be applied before changing data.EncapsulationHow Encapsulation is Achieved in JavaEncapsulation is commonly implemented by:Declaring fields as private. Providing public or appropriately accessible methods to read or modify the fields. Adding validation inside methods when necessary. Keeping the internal implementation hidden from code outside the class. Rules:Declare data as private: Hide the class data so it cannot be accessed directly from outside the class. Use getters and setters: Keep variables private and provide public getter and setter methods for controlled access and safe modification, often with validation.Apply proper access modifiers: Use private for data hiding and public for methods that provide access.               
+Encapsulation in Java is an Object-Oriented Programming concept that combines data and related methods into a single class. It helps control how an object's internal state is accessed and modified.Prevents unwanted direct access to internal data.Allows data to be accessed or updated through defined methods.EncapsulationHow Encapsulation is AchievedEncapsulation is commonly implemented using the following steps:Declare instance variables as private to restrict direct access from outside the class.Provide getter and setter methods when external access or modification is required.Add validation inside methods to ensure that only acceptable values are assigned.
             Java
 
-    class Programmer {
+    class Student{
 
-    private String name;
+    // Private variable
+    private int age;
 
-    // Getter method used to get the data
-    public String getName() { return name; }
+    // Getter method
+    public int getAge(){
+        return age;
+    }
 
-    // Setter method is used to set or modify the data
-    public void setName(String name) {
-        
-        this.name = name;
+    // Setter method with validation
+    public void setAge(int age){
+        if (age > 0) {
+            this.age = age;
+        }else{
+            System.out.println("Invalid age");
+        }
     }
 }
-
-public class Geeks {
-
+public class Geeks{
     public static void main(String[] args){
-        
-        Programmer p = new Programmer();
-        p.setName("Geek");
-        System.out.println("Name=> " + p.getName());
+        Student s = new Student();
+
+        // Set valid age
+        s.setAge(20);
+        System.out.println("Age: " + s.getAge());
+
+        // Attempt to set invalid age
+        s.setAge(-5);
+        System.out.println("Age: " + s.getAge());
     }
 }
 
-OutputName=> Geek
-Explanation: In the above example, we use the encapsulation and use getter (getName) and setter (setName) method which are used to show and modify the private data. This encapsulation mechanism protects the internal state of the Programmer object and allows for better control and flexibility in how the name attribute is accessed and modified.Advantages of EncapsulationProtects an object's internal data from direct access. Allows validation before data is modified. Makes code easier to maintain and modify. Keeps related data and methods together in one class. Reduces dependency on the internal implementation of a class. Provides better control over how an object's state can be accessed or changed. Limitations of EncapsulationCan increase the amount of code when many accessor methods are required. May add unnecessary complexity for very simple classes. Requires careful design to decide which data and operations should be exposed. Excessive use of getters and setters can expose more of a class's internal state than necessary.Data Hiding vs EncapsulationAspectData HidingEncapsulationMeaningRestricts direct access to internal dataBundles data and related methods into a classMain focusControlling access to dataOrganizing data and behavior togetherPurposeProtects internal state from unwanted direct accessProvides a controlled and well-defined interfaceCommonly achieved usingAccess modifiers such as privateClasses, access control, and methodsScopeMainly concerned with restricting accessBroader concept that includes bundling and access controlExampleprivate int balance;class Account { private int balance; void deposit() {...} }
+OutputAge: 20
+Invalid age
+Age: 20
+Explanation: The age variable is private and can be accessed through the getter and setter methods. The setter validates the input and prevents negative values from changing the existing age.Advantages of EncapsulationReduces dependencies on the internal implementation of a class.Allows internal changes without affecting code that uses the class's public interface.Makes debugging and maintenance easier by keeping data-related operations within the class.Limitations of EncapsulationAdditional methods may increase code length.Poorly designed getters and setters can expose internal state unnecessarily.Requires careful design to determine which operations should be accessible.Data Hiding Vs EncapsulationData hiding supports encapsulation by restricting access to internal data, while encapsulation provides a structured way to organize and manage that data.AspectData HidingEncapsulationMeaningRestricts direct access to internal data.Combines data and related methods into a class.ImplementationPrimarily uses access modifiers such as private.Uses classes, methods, and access control.Exampleprivate int age;A Student class with private fields and controlled methods.

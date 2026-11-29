@@ -1,158 +1,94 @@
 # Bounded Types with Generics in Java - GeeksforGeeks
 
-Bounded type parameters in Java Generics restrict the types that can be used as arguments for a type parameter. They are useful when generic code needs to operate only on a specific type or its subtypes.Bounds are specified using the extends keyword.A type parameter can have a single bound or multiple bounds.Declaration of Bounded Type ParameterList the type parameter's name,Along with the extends keywordAnd by its upper bound. (which in the below example c is A.)Syntax<T extends superClassName>Note: In generics, extends means that T can be any subclass of the specified type or the type itself. It sets an inclusive upper bound for the type parameter.Example: Let’s take understand how to implement bounded types (extend superclass) with generics.
+Bounded type parameters in Java generics restrict the types that can be used as type arguments. They are useful when generic code needs to operate on a specific type or its subtypes.Allow access to methods defined by the upper bound without explicit type casting.Prevent incompatible type arguments at compile time.Example: Program to demonstrates how a bounded type parameter restricts type arguments to a class and its subclasses.
             Java
 
-    class Bound<T extends A>
-{
-    private T objRef;
-    
-    public Bound(T obj){
-        this.objRef = obj;
-    }
-    
-    public void doRunTest(){
-        this.objRef.displayClass();
+    class A{
+    void displayClass(){
+        System.out.println("Class A");
     }
 }
 
-class A
-{
-    public void displayClass()
-    {
-        System.out.println("Inside super class A");
+class B extends A{
+    @Override
+    void displayClass(){
+        System.out.println("Class B");
     }
 }
 
-class B extends A
-{
-    public void displayClass()
-    {
-        System.out.println("Inside sub class B");
+class C extends A{
+    @Override
+    void displayClass(){
+        System.out.println("Class C");
     }
 }
 
-class C extends A
-{
-    public void displayClass()
-    {
-        System.out.println("Inside sub class C");
+// Generic class with an upper bound
+class Bound<T extends A>{
+    private T obj;
+
+    Bound(T obj) {
+        this.obj = obj;
+    }
+
+    void display() {
+        obj.displayClass();
     }
 }
 
-public class BoundedClass
-{
-    public static void main(String[] args)
-    {
-        // Creating object of sub class C and passing it to Bound as a type parameter.
-        Bound<C> bec = new Bound<C>(new C());
-        bec.doRunTest();
-        
-        // Creating object of sub class B and passing it to Bound as a type parameter.
-        Bound<B> beb = new Bound<B>(new B());
-        beb.doRunTest();
-        
-        // similarly passing super class A
-        Bound<A> bea = new Bound<A>(new A());
-        bea.doRunTest();
+public class GFG{
+    public static void main(String[] args){
+        Bound<A> a = new Bound<>(new A());
+        Bound<B> b = new Bound<>(new B());
+        Bound<C> c = new Bound<>(new C());
+
+        a.display();
+        b.display();
+        c.display();
     }
 }
 
-OutputInside sub class C
-Inside sub class B
-Inside super class ANow, we are restricted to only type A and its subclasses, So it will throw an error for any other type of subclasses.Example: Bounded Type Parameters in Generics (T extends A) . Only classes that extend class A can be used as type arguments
+OutputClass A
+Class B
+Class C
+Explanation:T extends A specifies A as the upper bound.Bound<A>, Bound<B>, and Bound<C> are valid because the bound accepts A and its subclasses.The display() method can access displayClass() because it is defined in the upper bound A.Declaration of Bounded Type ParameterA bounded type parameter is declared using the extends keyword, followed by a class or interface that specifies its upper bound.Syntax:<T extends Type>Here:T represents the type parameter.extends specifies the upper bound, whether it is a class or an interface.Type represents the permitted type and its subtypes.Using an Invalid Type ArgumentIf a type argument does not satisfy the specified bound, the compiler reports an error.Consider the following statement using the previously defined Bound class:Bound<String> obj = new Bound<>("Java");Compilation Error:error: type argument String is not within bounds of type-variable TThe error occurs because String is neither A nor a subclass of A.Multiple BoundsMultiple bounds allow a type parameter to satisfy more than one type constraint. The bounds are separated using the & symbol.A type parameter can have at most one class bound, which must appear first.A class bound is optional; multiple bounds can consist entirely of interfaces.The type argument must satisfy all specified bounds.Syntax:// Using a class and interfaces<T extends ClassName & Interface1 & Interface2>// Using only interfaces<T extends Interface1 & Interface2>
             Java
 
-    class Bound<T extends A>
-{
-    private T objRef;
-    
-    public Bound(T obj){
-        this.objRef = obj;
+    class A{
+    public void display(){
+        System.out.println("Method of class A");
     }
-    
-    public void doRunTest(){
-        this.objRef.displayClass();
+}
+interface B{
+    void show();
+}
+
+// Satisfies both bounds
+class C extends A implements B{
+    @Override
+    public void show(){
+        System.out.println("Method of interface B");
     }
 }
 
-class A
-{
-    public void displayClass()
-    {
-        System.out.println("Inside super class A");
+// Generic class with multiple bounds
+class Bound<T extends A & B>{
+    private T obj;
+    Bound(T obj){
+        this.obj = obj;
+    }
+    public void execute(){
+        obj.display();
+        obj.show();
+    }
+}
+public class Geeks{
+    public static void main(String[] args){
+        Bound<C> obj = new Bound<>(new C());
+        obj.execute();
     }
 }
 
-class B extends A
-{
-    public void displayClass()
-    {
-        System.out.println("Inside sub class B");
-    }
-}
-
-class C extends A
-{
-    public void displayClass()
-    {
-        System.out.println("Inside sub class C");
-    }
-}
-
-public class BoundedClass
-{
-    public static void main(String a[])
-    {
-        Bound<C> bec = new Bound<C>(new C());
-        bec.doRunTest();
-        
-        Bound<B> beb = new Bound<B>(new B());
-        beb.doRunTest();
-
-        Bound<A> bea = new Bound<A>(new A());
-        bea.doRunTest();
-        
-        Bound<String> bes = new Bound<String>(new String());
-        bes.doRunTest();
-    }
-}
-
-Output :error: type argument String is not within bounds of type-variable TMultiple BoundsMultiple bounds restrict a type parameter to a class and one or more interfaces. The bounds are separated using the & operator.Syntax:<T extends ClassName & Interface1 & Interface2>Note: Only one class can be specified in multiple bounds, and it must appear before any interface bounds.Example:  Bound Type Parameters using multiple bounds in Generics (T extends A & B)
-            Java
-
-    class Bound<T extends A & B>
-{
-    private T objRef;
-    
-    public Bound(T obj){
-        this.objRef = obj;
-    }
-    
-    public void doRunTest(){
-        this.objRef.displayClass();
-    }
-}
-interface B
-{
-    public void displayClass();
-}
-
-class A implements B
-{
-    public void displayClass()
-    {
-        System.out.println("Inside super class A");
-    }
-}
-public class BoundedClass
-{
-    public static void main(String a[])
-    {
-        Bound<A> bea = new Bound<A>(new A());
-        bea.doRunTest();
-        
-    }
-}
-
-OutputInside super class A
+OutputMethod of class A
+Method of interface B
+Explanation:T extends A & B requires the type argument to satisfy both bounds.Class C extends A and implements interface B, making it a valid type argument.The execute() method can access methods from both bounds.

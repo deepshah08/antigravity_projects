@@ -1,303 +1,61 @@
 # Message Queues - System Design - GeeksforGeeks
 
-Message queues enable asynchronous communication between system components by temporarily storing messages between producers and consumers. They help decouple services so producers and consumers can operate independently and process workloads at different rates.Improves scalability by allowing multiple consumers to process queued work.Helps absorb traffic spikes by buffering messages between services.Example: In an e-commerce system, after an order is placed, the Order Service can publish work to a message queue. Payment, inventory, or notification processing can then happen asynchronously without making the user wait for all downstream tasks to complete. Message StructureA message commonly contains two logical parts:Headers/Metadata: Information such as message ID, timestamp, content type, routing information, correlation ID, or other broker-specific metadata.Body/Payload: The actual data or instruction being transmitted, such as JSON, text, binary data, or serialized objects.Components of a Message QueueA message queue system consists of components that work together to enable asynchronous communication between applications or services.Message Producer: An application or service that creates and sends messages to a queue for processing.Message Queue: Stores messages temporarily and acts as a buffer between producers and consumers until messages are processed or removed according to the configured policy.Message Consumer: An application or service that retrieves and processes messages from the queue. Multiple consumers can process different messages concurrently.Message Broker (Optional): An intermediary that manages message routing, storage, and delivery between producers and consumers. Some brokers also support filtering and message transformation.Working of Message QueueA message queue enables asynchronous communication between producers and consumers. The working process involves the following steps:Step 1: Sending Messages: The producer creates a message containing data or instructions and sends it to the message queue.Step 2: Queuing Messages: The queue temporarily stores messages until they are delivered to consumers. Message ordering depends on the queue implementation and configuration.Step 3: Consuming Messages: Consumers retrieve and process messages independently of producers. Multiple consumers can process messages concurrently.Step 4: Acknowledgment: In systems that support acknowledgments, consumers confirm successful processing. Unacknowledged messages may be retried or redelivered, depending on the configuration.Example: A simple example of a message queue is an email inbox. When you send an email, it is placed in the recipient's inbox. The recipient can then read the email at their convenience. This email inbox acts as a buffer between the sender and the recipient, decoupling them from each other.Message OrderingMessage queues do not always guarantee strict First-In-First-Out (FIFO) ordering. Message order depends on the messaging system, configuration, and processing behavior.Ordering Factors: Broker implementation, partitioning, multiple consumers, message priority, retries, and parallel processing can affect message order.Ordering Guarantees: Some systems support FIFO ordering under specific conditions, while others maintain order only within a partition, session, or message group.Importance of Message QueuesMessage queues help address several challenges in distributed systems by enabling asynchronous communication, improving scalability, and reducing dependencies between services.Asynchronous Communication: Allows producers to send messages without waiting for consumers to complete processing, improving responsiveness.Decoupling: Enables applications and services to operate independently, improving flexibility and maintainability.Scalability: Handles increasing workloads by distributing messages across multiple consumers and scaling messaging infrastructure where supported.Reliability: Supports features such as message persistence, retries, acknowledgments, and dead-letter queues to reduce message loss and improve fault tolerance.Workflow Management: Enables asynchronous workflows such as order processing, payment processing, and notification delivery.Messaging Models Two common messaging models are Point-to-Point and Publish-Subscribe.1. Point-to-Point MessagingIn a point-to-point model, producers send messages to a queue and consumers compete to process them.A message is generally processed by one consumer from the consumer group or queue, depending on the broker's delivery semantics. The consumers compete for messages rather than all receiving the same message.Example: Consider an image-processing queue containing three images. Multiple workers can process different messages concurrentlyWorker A: Processes Image 1.Worker B: Processes Image 2.Worker C: Processes Image 3.Common Use CasesBackground jobs, order processing, image or video processing, and email delivery.Acknowledgment BehaviorIn acknowledgment-based systems, consumers confirm successful message processing before the broker marks the message as completed.Successful Processing: The consumer acknowledges the message, allowing the broker to remove or mark it as processed.Failed Processing: If acknowledgment is not received, the message may be retried or redelivered, depending on the queue configuration.2. Publish-Subscribe MessagingPublish-Subscribe uses topics or channels, not simply one queue delivering a message to every consumer. A publisher sends an event to a topic, and independent subscribers or subscriptions receive copies according to the messaging system's semantics. Each subscription can often maintain its own delivery state.Example: When an OrderCreated event is published to a topic, multiple subscribers can independently receive and process itInventory Service: Updates stock availability.Notification Service: Sends order confirmation.Analytics Service: Records order data for reporting.Common Use CasesEvent-driven architectures, notifications, analytics pipelines, audit logging, real-time updates, and event streaming.Message RoutingMessaging systems use different routing mechanisms to deliver messages to appropriate queues or subscribers. Common types include:Direct Routing: Sends messages to a specific queue using a queue name, address, or routing key.Topic-Based Routing: Publishes messages to a topic and delivers them to matching subscriptions.Content-Based Routing: Routes messages based on message attributes or payload content, depending on broker support.ScalabilityMessaging systems can scale to handle increasing message volumes and processing workloads. Common techniques include:Consumer Scaling: Adds multiple consumers to process messages concurrently, with the broker or queue distributing messages without typically requiring an external load balancer.Partitioning: Divides messages across partitions to increase parallel processing and distribute workloads.Broker Scaling: Adds broker nodes to increase storage capacity, throughput, and availability, depending on the platform.Reliability and Failure HandlingMessage queue systems use mechanisms to manage processing failures, support reliable message delivery, and prevent failed messages from disrupting normal operations.Acknowledgments: Consumers confirm successful processing, while unacknowledged messages may be retried or redelivered depending on broker configuration.Dead Letter Queue (DLQ): Stores messages that fail processing after configured retry attempts, allowing investigation and possible reprocessing.Message Prioritization: Allows higher-priority messages to be processed before lower-priority ones, potentially affecting FIFO ordering.Message Queue ImplementationMessage Queues can be implemented in a variety of ways, but they typically follow a simple pattern:Producer: An application that sends messages to a queue.Message Broker: A server that stores and forwards messages between producers and consumers.Consumer: An application that receives messages from a queue.Problem Statement: In a real-world scenario, you might want to consider using a dedicated message queue service like RabbitMQ or Apace Kafka for distributed systems.Here's a step-by-step guide to implement a basic message queue in C++:Step 1: Define the Message Structure:Start by defining a structure for your messages. This structure should contain the necessary information for communication between different parts of your system.
+Message queues enable asynchronous communication between system components by temporarily storing messages between producers and consumers. They allow services to operate independently and process workloads at different rates.Improve scalability by allowing multiple consumers to process queued work.Help handle traffic spikes by buffering messages until consumers can process them.Example: In an e-commerce application, when a customer places an order, the Order Service can send a message to a queue. Other services can process payment, inventory updates, or notifications asynchronously without making the customer wait for every operation to finish. Message StructureA message typically contains two logical parts:Headers/Metadata: Information such as message ID, timestamp, content type, routing information, and correlation ID.Body/Payload: The actual data or instructions being transmitted, such as JSON, text, or binary data.For example, an order-processing message may contain the following data:{  "orderId": 101,  "customerId": 25,  "amount": 1500,  "status": "PLACED"}The consumer reads this information and performs the required operation.Components of a Message QueueA message queue system consists of several components that support communication between services.Message Producer: An application or service that creates and sends messages.Message Queue: Temporarily stores messages until consumers retrieve them or the messaging system removes them according to its delivery policy.Message Consumer: An application or service that receives and processes messages.Message Broker: Manages message routing, storage, and delivery. Many messaging platforms provide queues through a broker.Working of Message QueueA message queue allows a producer to send messages without waiting for the consumer to finish processing them.Sending Messages: The producer creates a message containing data or instructions and sends it to the queue.Queuing Messages: The queue stores the message until it becomes available for delivery.Consuming Messages: A consumer retrieves the message and performs the required processing.Completing Processing: After successful processing, the messaging system records completion or removes the message according to its configuration. Acknowledgment-based systems use consumer acknowledgments for this purpose.Example: An online shopping application places an email notification request into a message queue after an order is confirmed. An email service processes the request independently and sends the confirmation email.Message OrderingMessage queues do not always guarantee strict First-In-First-Out (FIFO) ordering. Message order depends on the messaging system and its configuration.FIFO Ordering: Some queues deliver messages in the order they were added under specific conditions.Multiple Consumers: Concurrent processing can cause messages to finish in a different order.Partitioning: Some systems preserve ordering only within an individual partition or message group.Retries and Priorities: Retried or prioritized messages may change the observed processing order.For example, if messages A, B, and C are sent in sequence, separate consumers may finish processing B before A.Messaging ModelsMessaging systems commonly use two communication models: Point-to-Point and Publish-Subscribe. Point-to-Point typically distributes messages through a queue, while Publish-Subscribe distributes events through topics or channels to independent subscribers.1. Point-to-Point MessagingIn the Point-to-Point model, producers send messages to a queue where multiple consumers can compete to process them.Each message is generally processed by one consumer from the queue or consumer group.Multiple consumers can process different messages concurrently. Example: Consider an image-processing queue containing three image-processing requests.Worker A processes Image 1.Worker B processes Image 2.Worker C processes Image 3.Each image-processing task is assigned to one worker rather than being processed by every worker.Common Use Cases: Background jobs, order processing, image processing, and email delivery.2. Publish-Subscribe MessagingPublish-Subscribe (Pub/Sub) is a messaging model where publishers send events to a topic or channel, and multiple independent subscribers can receive them.It is a broader messaging model and does not necessarily involve a single message queue. Depending on the system, topics, subscriptions, or separate queues may be used. Example: When an e-commerce system publishes an OrderCreated event, different subscribers can process it independently.Inventory Service updates the available stock.Notification Service sends an order confirmation.Analytics Service records information for reporting.Common Use Cases: Event-driven systems, notifications, analytics pipelines, audit logging, and real-time updates.Message RoutingMessage routing determines how messages reach their intended queues or subscribers.Direct Routing: Sends messages to a specific destination using a queue name, address, or routing key.Topic-Based Routing: Delivers published messages to subscriptions matching a topic or routing pattern.Content-Based Routing: Routes messages based on attributes or payload content, where supported by the messaging platform.ScalabilityMessaging systems can handle increasing workloads by distributing messages and processing tasks across available resources.Consumer Scaling: Additional consumers process different messages concurrently.Partitioning: Messages are distributed across partitions to increase parallel processing.Broker Scaling: Additional broker nodes can increase throughput, storage capacity, or availability, depending on the platform.For example, an image-processing service can increase the number of worker instances when the queue contains a large number of pending tasks.Reliability and Failure HandlingMessage queue systems provide mechanisms to handle processing failures and reduce the risk of message loss. The supported features and guarantees depend on the messaging platform and its configuration.Acknowledgments: Consumers confirm successful processing, allowing the messaging system to mark messages as completed.Retries and Redelivery: Failed or unacknowledged messages may be delivered again according to the retry policy.Dead Letter Queue (DLQ): Stores messages that cannot be processed successfully after configured attempts.Message Persistence: Stores messages durably to help protect against certain broker or application failures.Delivery Guarantees: Systems may support at-most-once, at-least-once, or exactly-once delivery or processing semantics under specific conditions.For example, if an email notification fails, the messaging system may retry delivery. After repeated failures, the message can be moved to a dead letter queue for investigation.Message Queue ImplementationA message queue can be implemented using different programming languages, such as C++, Java, Python, and JavaScript. The producer sends messages to the queue, while the consumer retrieves and processes them asynchronously.Program to Demonstrate Message Queue Implementation
             C++
 
-    struct Message {
-    int messageType;
-    std::string payload;
-    // Add any other fields as needed
-};
-
-
-            Java
-
-    public class Message {
-    public int messageType;
-    public String payload;
-    // Add any other fields as needed
-}
-
-
-            Python
-
-    class Message:
-    def __init__(self, messageType, payload):
-        self.messageType = messageType
-        self.payload = payload
-    # Add any other fields as needed
-
-
-            JavaScript
-
-    class Message {
-    constructor(messageType, payload) {
-        this.messageType = messageType;
-        this.payload = payload;
-    }
-    // Add any other fields as needed
-}
-
-Step 2: Implement the Message Queue:Create a class for your message queue. This class should handle the operations like enqueue and dequeue.
-            C++
-
-    #include <queue>
+    #include <condition_variable>
+#include <iostream>
 #include <mutex>
-#include <condition_variable>
-
-class MessageQueue {
-public:
-    // Enqueue a message
-    void enqueue(const Message& message) {
-        std::unique_lock<std::mutex> lock(mutex_);
-        queue_.push(message);
-        lock.unlock();
-        condition_.notify_one();
-    }
-
-    // Dequeue a message
-    Message dequeue() {
-        std::unique_lock<std::mutex> lock(mutex_);
-        // Wait until a message is available
-        condition_.wait(lock, [this] { return !queue_.empty(); });
-
-        Message message = queue_.front();
-        queue_.pop();
-        return message;
-    }
-
-private:
-    std::queue<Message> queue_;
-    std::mutex mutex_;
-    std::condition_variable condition_;
-};
-
-
-            Java
-
-    import java.util.LinkedList;
-import java.util.Queue;
-import java.util.concurrent.locks.Condition;
-import java.util.concurrent.locks.Lock;
-import java.util.concurrent.locks.ReentrantLock;
-
-class MessageQueue {
-    private Queue<Message> queue = new LinkedList<>();
-    private Lock lock = new ReentrantLock();
-    private Condition condition = lock.newCondition();
-
-    // Enqueue a message
-    public void enqueue(Message message) {
-        lock.lock();
-        try {
-            queue.add(message);
-            condition.signal();
-        } finally {
-            lock.unlock();
-        }
-    }
-
-    // Dequeue a message
-    public Message dequeue() throws InterruptedException {
-        lock.lock();
-        try {
-            while (queue.isEmpty()) {
-                condition.await();
-            }
-            return queue.poll();
-        } finally {
-            lock.unlock();
-        }
-    }
-}
-
-
-            Python
-
-    import queue
-import threading
-
-class MessageQueue:
-    def __init__(self):
-        self.queue = queue.Queue()
-        self.lock = threading.Lock()
-        self.condition = threading.Condition(self.lock)
-
-    # Enqueue a message
-    def enqueue(self, message):
-        with self.lock:
-            self.queue.put(message)
-            self.condition.notify_one()
-
-    # Dequeue a message
-    def dequeue(self):
-        with self.lock:
-            while self.queue.empty():
-                self.condition.wait()
-            return self.queue.get()
-
-
-            JavaScript
-
-    class MessageQueue {
-    constructor() {
-        this.queue = [];
-        this.mutex = new Promise(resolve => this.resolveMutex = resolve);
-    }
-
-    // Enqueue a message
-    async enqueue(message) {
-        await this.mutex;
-        try {
-            this.queue.push(message);
-        } finally {
-            this.resolveMutex();
-        }
-    }
-
-    // Dequeue a message
-    async dequeue() {
-        await this.mutex;
-        try {
-            while (this.queue.length === 0) {
-                await new Promise(resolve => this.resolveWait = resolve);
-            }
-            return this.queue.shift();
-        } finally {
-            this.resolveMutex();
-        }
-    }
-}
-
-Step 3: Create Producers and ConsumersImplement functions or classes that act as producers and consumers. Producers enqueue messages, and consumers dequeue messages.
-            C++
-
-    // Producer function
-void producer(MessageQueue& messageQueue, int messageType, const std::string& payload) {
-    Message message;
-    message.messageType = messageType;
-    message.payload = payload;
-
-    messageQueue.enqueue(message);
-}
-
-// Consumer function
-void consumer(MessageQueue& messageQueue) {
-    while (true) {
-        Message message = messageQueue.dequeue();
-        // Process the message
-        // ...
-    }
-}
-
-
-            Java
-
-    // Producer function
-public void producer(MessageQueue messageQueue, int messageType, String payload) {
-    Message message = new Message();
-    message.setMessageType(messageType);
-    message.setPayload(payload);
-
-    messageQueue.enqueue(message);
-}
-
-// Consumer function
-public void consumer(MessageQueue messageQueue) {
-    while (true) {
-        Message message = messageQueue.dequeue();
-        // Process the message
-        // ...
-    }
-}
-
-
-            Python
-
-    # Producer function
-def producer(message_queue, message_type, payload):
-    message = Message()
-    message.message_type = message_type
-    message.payload = payload
-
-    message_queue.enqueue(message)
-
-# Consumer function
-def consumer(message_queue):
-    while True:
-        message = message_queue.dequeue()
-        # Process the message
-        # ...
-
-
-            JavaScript
-
-    // Producer function
-function producer(messageQueue, messageType, payload) {
-    let message = { messageType: messageType, payload: payload };
-
-    messageQueue.enqueue(message);
-}
-
-// Consumer function
-function consumer(messageQueue) {
-    while (true) {
-        let message = messageQueue.dequeue();
-        // Process the message
-        // ...
-    }
-}
-
-Step 4: Use the Message QueueCreate instances of the message queue, producers, and consumers, and use them in your program.
-            C++
-
-    #include <iostream>
 #include <queue>
-#include <mutex>
-#include <condition_variable>
-#include <thread>
 #include <string>
+#include <thread>
+using namespace std;
 
-class MessageQueue {
-private:
-    std::queue<std::string> messages;
-    std::mutex mtx;
-    std::condition_variable cv;
+class MessageQueue
+{
+  private:
+    queue<string> messages;
+    mutex mtx;
+    condition_variable cv;
 
-public:
-    void send(const std::string& message) {
+  public:
+    // Add a message to the queue
+    void send(const string &message)
+    {
         {
-            std::lock_guard<std::mutex> lock(mtx);
+            lock_guard<mutex> lock(mtx);
             messages.push(message);
         }
         cv.notify_one();
     }
 
-    std::string receive() {
-        std::unique_lock<std::mutex> lock(mtx);
+    // Retrieve a message from the queue
+    string receive()
+    {
+        unique_lock<mutex> lock(mtx);
 
-        cv.wait(lock, [this]() {
-            return !messages.empty();
-        });
+        // Wait until a message is available
+        cv.wait(lock, [this]() { return !messages.empty(); });
 
-        std::string message = messages.front();
+        string message = messages.front();
         messages.pop();
 
         return message;
     }
 };
 
-int main() {
+int main()
+{
     MessageQueue mq;
 
-    std::thread consumer([&mq]() {
-        std::string message = mq.receive();
-        std::cout << "Consumer received: "
-                  << message << std::endl;
-    });
+    // Producer sends a message
+    thread producer([&mq]() { mq.send("Hello, World!"); });
 
-    std::thread producer([&mq]() {
-        mq.send("Hello, World!");
+    // Consumer receives the message
+    thread consumer([&mq]() {
+        string message = mq.receive();
+
+        cout << "Consumer received: " << message << endl;
     });
 
     producer.join();
@@ -309,40 +67,79 @@ int main() {
 
             Java
 
-    import java.util.concurrent.BlockingQueue;
-import java.util.concurrent.LinkedBlockingQueue;
+    import java.util.LinkedList;
+import java.util.Queue;
+import java.util.concurrent.locks.Condition;
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
+
+class GFG {
+    private Queue<String> messages = new LinkedList<>();
+    private Lock mtx = new ReentrantLock();
+    private Condition cv = mtx.newCondition();
+
+    // Add a message to the queue
+    public void send(String message)
+    {
+        mtx.lock();
+        try {
+            messages.add(message);
+        }
+        finally {
+            mtx.unlock();
+        }
+        cv.signal();
+    }
+
+    // Retrieve a message from the queue
+    public String receive()
+    {
+        mtx.lock();
+        String message = null;
+        try {
+            while (messages.isEmpty()) {
+                try {
+                    cv.await();
+                }
+                catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+            message = messages.poll();
+        }
+        finally {
+            mtx.unlock();
+        }
+        return message;
+    }
+}
 
 public class Main {
     public static void main(String[] args)
-            throws InterruptedException {
+    {
+        final MessageQueue mq = new MessageQueue();
 
-        BlockingQueue<String> queue =
-                new LinkedBlockingQueue<>();
+        // Producer sends a message
+        Thread producer
+            = new Thread(() -> mq.send("Hello, World!"));
 
-        Thread producer = new Thread(() -> {
-            try {
-                queue.put("Hello, World!");
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-        });
-
+        // Consumer receives the message
         Thread consumer = new Thread(() -> {
-            try {
-                String message = queue.take();
-                System.out.println(
-                    "Consumer received: " + message
-                );
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
+            String message = mq.receive();
+            System.out.println("Consumer received: "
+                               + message);
         });
 
-        consumer.start();
         producer.start();
+        consumer.start();
 
-        producer.join();
-        consumer.join();
+        try {
+            producer.join();
+            consumer.join();
+        }
+        catch (InterruptedException e) {
+            e.printStackTrace();
+        }
     }
 }
 
@@ -352,67 +149,179 @@ public class Main {
     import queue
 import threading
 
-message_queue = queue.Queue()
+class MessageQueue:
+  def __init__(self):
+    self.messages = queue.Queue()
+    self.mtx = threading.Lock()
+    self.cv = threading.Condition(self.mtx)
 
-def producer():
-    message_queue.put("Hello, World!")
+  # Add a message to the queue
+  def send(self, message):
+    with self.mtx:
+      self.messages.put(message)
+      self.cv.notify()
 
-def consumer():
-    message = message_queue.get()
-    print("Consumer received:", message)
-    message_queue.task_done()
+  # Retrieve a message from the queue
+  def receive(self):
+    with self.cv:
+      while self.messages.empty():
+        self.cv.wait()
+      message = self.messages.get()
+      return message
 
-producer_thread = threading.Thread(target=producer)
-consumer_thread = threading.Thread(target=consumer)
+if __name__ == '__main__':
+  mq = MessageQueue()
 
-consumer_thread.start()
-producer_thread.start()
+  # Producer sends a message
+  producer = threading.Thread(target=mq.send, args=('Hello, World!',))
 
-producer_thread.join()
-consumer_thread.join()
+  # Consumer receives the message
+  consumer = threading.Thread(target=lambda: print('Consumer received:', mq.receive()))
+
+  producer.start()
+  consumer.start()
+
+  producer.join()
+  consumer.join()
+
+
+            C#
+
+    using System;
+using System.Collections.Generic;
+using System.Threading;
+
+class MessageQueue {
+    private Queue<string> messages = new Queue<string>();
+    private Mutex mtx = new Mutex();
+    private AutoResetEvent cv = new AutoResetEvent(false);
+
+    // Add a message to the queue
+    public void send(string message)
+    {
+        mtx.WaitOne();
+        messages.Enqueue(message);
+        mtx.ReleaseMutex();
+        cv.Set();
+    }
+
+    // Retrieve a message from the queue
+    public string receive()
+    {
+        cv.WaitOne();
+        mtx.WaitOne();
+        string message = messages.Dequeue();
+        mtx.ReleaseMutex();
+        return message;
+    }
+}
+
+class GFG {
+    static void Main()
+    {
+        MessageQueue mq = new MessageQueue();
+
+        // Producer sends a message
+        Thread producer
+            = new Thread(() => mq.send("Hello, World!"));
+
+        // Consumer receives the message
+        Thread consumer = new Thread(
+            () => Console.WriteLine("Consumer received: "
+                                     + mq.receive()));
+
+        producer.Start();
+        consumer.Start();
+
+        producer.Join();
+        consumer.Join();
+    }
+}
 
 
             JavaScript
 
-    class MessageQueue {
-    constructor() {
+    const {Worker, isMainThread, parentPort, workerData}
+= require("node:worker_threads");
+
+class MessageQueue {
+    constructor()
+    {
         this.messages = [];
         this.waitingConsumers = [];
     }
 
-    send(message) {
+    // Add a message to the queue
+    send(message)
+    {
         if (this.waitingConsumers.length > 0) {
-            const resolve = this.waitingConsumers.shift();
-            resolve(message);
-        } else {
+            const consumer = this.waitingConsumers.shift();
+            consumer(message);
+        }
+        else {
             this.messages.push(message);
         }
     }
 
-    receive() {
+    // Retrieve a message from the queue
+    receive()
+    {
         if (this.messages.length > 0) {
             return Promise.resolve(this.messages.shift());
         }
 
-        return new Promise((resolve) => {
+        return new Promise(resolve => {
             this.waitingConsumers.push(resolve);
         });
     }
 }
 
-async function main() {
+if (isMainThread) {
     const mq = new MessageQueue();
 
-    const consumer = mq.receive().then((message) => {
-        console.log("Consumer received:", message);
+    // Create producer and consumer workers
+    const producer
+        = new Worker(__filename, {workerData : "producer"});
+
+    const consumer
+        = new Worker(__filename, {workerData : "consumer"});
+
+    // Receive message from producer
+    producer.on("message",
+                message => { mq.send(message); });
+
+    // Handle consumer request
+    consumer.on("message", async request => {
+        if (request === "receive") {
+            const message = await mq.receive();
+            consumer.postMessage(message);
+        }
     });
 
-    mq.send("Hello, World!");
+    // Start producer
+    producer.postMessage("Hello, World!");
 
-    await consumer;
+    // Stop workers after processing
+    consumer.on("exit", () => { producer.terminate(); });
+}
+else if (workerData === "producer") {
+
+    // Producer sends message
+    parentPort.once("message", message => {
+        parentPort.postMessage(message);
+        parentPort.close();
+    });
+}
+else if (workerData === "consumer") {
+
+    // Consumer requests a message
+    parentPort.postMessage("receive");
+
+    parentPort.once("message", message => {
+        console.log("Consumer received: " + message);
+        parentPort.close();
+    });
 }
 
-main();
-
-OutputProducer 1 sending: Hello, World!
-Consumer received: Hello, World!
+OutputConsumer received: Hello, World!
+ExplanationThe MessageQueue class uses queue<string> to store messages.The producer thread adds "Hello, World!" to the queue using send().The consumer thread retrieves the message using receive().The mutex protects shared queue operations, while the condition variable makes the consumer wait until a message is available.Note: This example demonstrates an in-memory message queue using C++ threads. It does not provide persistent storage, retries, or distributed message delivery.

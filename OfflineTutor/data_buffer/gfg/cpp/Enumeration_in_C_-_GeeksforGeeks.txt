@@ -1,22 +1,20 @@
 # Enumeration in C++ - GeeksforGeeks
 
-In C++, enumeration is a user-defined data type that consists of a set of named integer constants. It helps in assigning meaningful names to integer values to improve code readability and maintainability.It is mainly useful when we have a small set of possible values for an item like directions, days of week, etc.
+An enumeration (enum)  is a user-defined data type consisting of named integral constants. It is useful for representing a fixed set of related values, such as directions, days, or states.Unscoped enums allow enumerator names to be used directly.Scoped enums (enum class) provide stronger type safety and prevent name conflicts.
             C++
 
     #include <iostream>
 using namespace std;
 
 // Defining enum
-enum direction
-{
+enum direction{
     EAST,
     NORTH,
     WEST,
     SOUTH
 };
 
-int main()
-{
+int main(){
 
     // Creating enum variable
     direction dir = NORTH;
@@ -25,62 +23,41 @@ int main()
     return 0;
 }
 
-Output1Create EnumAn enum needs to be defined before we can create its variables.
-            C++
-
-    enum enum_name { 
-    name1, name2, name3, ... 
-};
-
-where name1, name2, .... are the names for the constant. They should be unique identifiers. By default, the first name in an enum is assigned the integer value 0, and the subsequent ones are incremented by 1.After that, we can create a variable of this enum and assign it some name constant that was defined in it.
-            C++
-
-    enum_name var;
-
-Changing Values of Named ConstantWe can manually assign values to enum members if needed.
-            C++
-
-    enum enum_name { 
-    name1 = val1, name2 = val2, name3, ... 
-};
-
-val1, val2 ... values should be integer. It is also not compulsory to define the value of all constant names. If the current constant name value is x, then subsequent values will keep incrementing by one.
+Output1Explanation: By default, EAST has the value 0 and NORTH has the value 1. The program prints the integer value associated with NORTH.Creating an EnumAn enumeration is defined using the enum keyword, followed by its name and enumerators.Syntax:enum enum_name {    name1, name2, name3};Assigning Custom Values to Enum ConstantsC++ allows integer values to be assigned explicitly to enumerators during their declaration. Enumerators without explicit values continue incrementing from the previous enumerator's value.
             C++
 
     #include <iostream>
 using namespace std;
 
-// Defining enum
-enum fruit
-{
+// Define enum with a custom value
+enum Fruit {
     APPLE,
     BANANA = 5,
     ORANGE
 };
 
-int main()
-{
+int main() {
+    Fruit f = BANANA;
 
-    // Creating enum variable
-    fruit f = BANANA;
     cout << f << endl;
 
-    // Changing the value
+    // Assign another enumerator to the variable
     f = ORANGE;
+
     cout << f;
+
     return 0;
 }
 
 Output5
-6Enum ClassesC++11 introduced enum class, which provides better type safety. It helps in resolving name conflicts by providing scope to the constant names. It also requires explicit typecasting to convert enum values to integers.Create enum ClassEnum class can be created just by adding the class keyword in the enum declaration.
+6Explanation: BANANA is assigned the value 5, so ORANGE automatically receives 6. Assigning ORANGE to f changes the enum variable, not the enumerator constants.Enum ClassesC++11 introduced enum class, also called a scoped enumeration. It provides stronger type safety by keeping enumerator names within the enumeration's scope.Unlike unscoped enums, scoped enum values do not implicitly convert to integers. An explicit conversion is required when an integer value is needed.Syntax:enum class enum_name {    name1, name2, name3};
             C++
 
     #include <iostream>
 using namespace std;
 
-// Define the enum class
-enum class Day
-{
+// Define a scoped enumeration
+enum class Day {
     Sunday = 1,
     Monday,
     Tuesday,
@@ -90,46 +67,14 @@ enum class Day
     Saturday
 };
 
-int main()
-{
-
-    // initializing
+int main() {
+    // Access enumerator using scope resolution
     Day today = Day::Thursday;
 
-    // Print the enum
+    // Explicit conversion to integer
     cout << static_cast<int>(today);
-    
+
     return 0;
 }
 
-Output5If we try to just assign the name of the constant to the enum variable, compiler gives an error.
-            C++
-
-    #include <iostream>
-using namespace std;
-
-// Define the enum class
-enum class Day
-{
-    Sunday = 1,
-    Monday,
-    Tuesday,
-    Wednesday,
-    Thursday,
-    Friday,
-    Saturday
-};
-
-int main()
-{
-
-    // initializing
-    Day today = Thursday;
-
-    // Print the enum
-    cout << static_cast<int>(today);
-    
-    return 0;
-}
-
-Outputmain.cpp: In function ‘int main()’:main.cpp:12:17: error: ‘Thursday’ was not declared in this scope; did you mean ‘Day::Thursday’?   12 |     Day today = Thursday;      |                 ^~~~~~~~      |                 Day::Thursdaymain.cpp:6:28: note: ‘Day::Thursday’ declared here    6 |                 Wednesday, Thursday, Friday,      |                            ^~~~~~~~
+Output5Explanation: Day::Thursday accesses the enumerator within the Day scope. The static_cast<int>() expression converts its value to an integer for printing.The following assignment is invalid:Day today = Thursday;  // Error: Thursday is not in this scopeIt must be written as:Day today = Day::Thursday;enum Vs enum classAspectenumenum classScopeEnumerators are available in the enclosing scope.Enumerators remain within the enum's scope.Member AccessNORTHDirection::NORTHInteger ConversionAllows implicit conversion to integral types.Requires explicit conversion to integral types.Type SafetyLess strict.Stronger type safety.IntroducedAvailable before C++11.Introduced in C++11.

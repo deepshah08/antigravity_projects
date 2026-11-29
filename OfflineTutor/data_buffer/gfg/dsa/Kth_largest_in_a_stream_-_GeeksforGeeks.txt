@@ -1,6 +1,6 @@
 # Kth largest in a stream - GeeksforGeeks
 
-Given an input stream of n integers, represented as an array arr[], and an integer k. After each insertion of an element into the stream, you need to determine the kth largest element so far (considering all elements including duplicates). If k elements have not yet been inserted, return -1 for that insertion. Return an array of size n containing the kth largest element after each insertion step.Examples: Input: arr[] = [1, 2, 3, 4, 5, 6], k = 4Output: -1 -1 -1 1 2 3Explanation: The first three insertions have fewer than 4 elements, so output is -1. From the fourth insertion onward, the kth largest elements are 1, 2, and 3 respectively.Input: arr[] = [10, 20, 5, 15], k = 2Output: -1 10 10 15Explanation: First insertion gives -1 as fewer than 2 elements. After second, 2nd largest is 10. Then still 10. After inserting 15, elements are [10, 20, 5, 15]; 2nd largest is now 15.Input: arr[] = [3, 4], k = 1Output: 3 4Explanation: After each insertion, there is at least 1 element, so the 1st largest elements are 3 and then 4.Try It YourselfTable of Content[Naive Approach] Using Repeated Sorting - O(n*n*log(n)) Time and O(n) Space[Expected Approach] Using Min Heap - O(n*log(k)) Time and O(k) Space[Naive Approach] Using Repeated Sorting - O(n*n*log(n)) Time and O(n) SpaceThe idea is to maintain a sorted array of all elements seen so far to easily access the kth smallest. We sort the array repeatedly after each insertion so that the elements are always in increasing order. This ensures that we can directly pick the kth smallest from a fixed index when we have at least k elements. If fewer than k elements are present, we return -1 since the kth smallest doesn't exist yet.Dry run for arr[] = [1, 2, 3, 4, 5, 6], k = 4 : i=0,  topK = [1],   size < k so res = [-1]i=1,   topK = [1,2],   size < k so res = [-1,-1]i=2,  topK = [1,2,3],   size < k so res = [-1,-1,-1]i=3,   topK = [1,2,3,4],   pick topK[0] = 1 so res = [-1,-1,-1,1]i=4,   topK = [1,2,3,4,5],   pick topK[1] = 2 so res = [-1,-1,-1,1,2]i=5,   topK = [1,2,3,4,5,6],   pick topK[2] = 3 so res = [-1,-1,-1,1,2,3]Final Output: [-1, -1, -1, 1, 2, 3]
+Given an input stream of n integers, represented as an array arr[], and an integer k. After each insertion of an element into the stream, you need to determine the kth largest element so far (considering all elements including duplicates). If k elements have not yet been inserted, return -1 for that insertion. Return an array of size n containing the kth largest element after each insertion step.Examples: Input: arr[] = [1, 2, 3, 4, 5, 6], k = 4Output: -1 -1 -1 1 2 3Explanation: The first three insertions have fewer than 4 elements, so output is -1. From the fourth insertion onward, the kth largest elements are 1, 2, and 3 respectively.Input: arr[] = [10, 20, 5, 15], k = 2Output: -1 10 10 15Explanation: First insertion gives -1 as fewer than 2 elements. After second, 2nd largest is 10. Then still 10. After inserting 15, elements are [10, 20, 5, 15]; 2nd largest is now 15.Input: arr[] = [3, 4], k = 1Output: 3 4Explanation: After each insertion, there is at least 1 element, so the 1st largest elements are 3 and then 4.Try It YourselfTable of Content[Naive Approach] Repeated Sorting - O(n*n*log(n)) Time and O(n) Space[Expected Approach] Min Heap - O(n*log(k)) Time and O(k) Space[Naive Approach] Repeated Sorting - O(n*n*log(n)) Time and O(n) SpaceThe idea is to maintain a sorted array of all elements seen so to easily access the kth smallest. We sort the array repeatedly after each insertion so that the elements are always in increasing order. Repeated sorting ensures that we can directly pick the kth smallest from a fixed index when we have at least k elements. If fewer than k elements are present, we return -1 since the kth smallest doesn't exist yetDry run for arr[] = [1, 2, 3, 4, 5, 6], k = 4 : i=0,  topK = [1],   size < k so res = [-1]i=1,   topK = [1,2],   size < k so res = [-1,-1]i=2,  topK = [1,2,3],   size < k so res = [-1,-1,-1]i=3,   topK = [1,2,3,4],   pick topK[0] = 1 so res = [-1,-1,-1,1]i=4,   topK = [1,2,3,4,5],   pick topK[1] = 2 so res = [-1,-1,-1,1,2]i=5,   topK = [1,2,3,4,5,6],   pick topK[2] = 3 so res = [-1,-1,-1,1,2,3]Final Output: [-1, -1, -1, 1, 2, 3]
             C++
 
     #include <algorithm>
@@ -224,7 +224,7 @@ for (let x of res) {
 }
 console.log(ans.trim());
 
-Output-1 -1 -1 1 2 3 [Expected Approach] Using Min Heap - O(n*log(k)) Time and O(k) SpaceThe idea is to use Min Heap to maintain the k largest elements seen so far in the heap. Since the smallest among these k is the kth largest overall, it is always at the top of the heap. For each new element, if it's larger than the smallest in the heap, we replace the top element to keep only the largest k elements.Dry run for arr[] = [1, 2, 3, 4, 5, 6], k = 4 : i=0,  heap = [1],   size < k so res = [-1]i=1,   heap = [1,2],   size < k so res = [-1,-1]i=2,  heap = [1,2,3],   size < k so res = [-1,-1,-1]i=3,  heap = [1,2,3,4],   kth = 1  so res = [-1,-1,-1,1]i=4,  pop(1), push(5),   heap = [2,3,4,5],   kth = 2 so res = [-1,-1,-1,1,2]i=5,  pop(2), push(6),   heap = [3,4,5,6],   kth = 3 so res = [-1,-1,-1,1,2,3]Final Output: [-1, -1, -1, 1, 2, 3]
+Output-1 -1 -1 1 2 3 [Expected Approach] Min Heap - O(n*log(k)) Time and O(k) SpaceThe idea is to use Min Heap to maintain the k largest elements. Since the smallest among these k is the kth largest overall, it is always at the top of the heap. For each new element, If it's larger than the smallest in the heap, we remove the top element and insert the new element.Else we ignore it.Dry run for arr[] = [1, 2, 3, 4, 5, 6], k = 4 : i=0,  heap = [1],   size < k so res = [-1]i=1,   heap = [1,2],   size < k so res = [-1,-1]i=2,  heap = [1,2,3],   size < k so res = [-1,-1,-1]i=3,  heap = [1,2,3,4],   kth = 1  so res = [-1,-1,-1,1]i=4,  pop(1), push(5),   heap = [2,3,4,5],   kth = 2 so res = [-1,-1,-1,1,2]i=5,  pop(2), push(6),   heap = [3,4,5,6],   kth = 3 so res = [-1,-1,-1,1,2,3]Final Output: [-1, -1, -1, 1, 2, 3]
             C++
 
     #include <iostream>
@@ -410,45 +410,29 @@ if __name__ == "__main__":
     using System;
 using System.Collections.Generic;
 
-class GfG {
-
+class GfG
+{
     public static List<int> kthLargest(int[] arr, int k)
     {
-
         List<int> res = new List<int>();
+        PriorityQueue<int, int> minHeap = new PriorityQueue<int, int>();
 
-        // List to simulate the Min Heap
-        List<int> minHeap = new List<int>();
-
-        for (int i = 0; i < arr.Length; i++) {
-
-            // If heap has less than k elements,
-            // insert directly
-            if (minHeap.Count < k) {
-                minHeap.Add(arr[i]);
-                minHeap.Sort();
+        foreach (int x in arr)
+        {
+            if (minHeap.Count < k)
+            {
+                minHeap.Enqueue(x, x);
+            }
+            else if (x > minHeap.Peek())
+            {
+                minHeap.Dequeue();
+                minHeap.Enqueue(x, x);
             }
 
-            // If current element is larger
-            // than the smallest in heap,
-            // replace the smallest
-            else if (arr[i] > minHeap[0]) {
-                minHeap.RemoveAt(0);
-                minHeap.Add(arr[i]);
-                minHeap.Sort();
-            }
-
-            // If heap has at least k elements,
-            // top of heap is the kth largest so far
-            if (minHeap.Count == k) {
-                res.Add(minHeap[0]);
-            }
-
-            // Else, not enough elements
-            // to determine kth largest
-            else {
+            if (minHeap.Count == k)
+                res.Add(minHeap.Peek());
+            else
                 res.Add(-1);
-            }
         }
 
         return res;
@@ -461,7 +445,8 @@ class GfG {
 
         List<int> res = kthLargest(arr, k);
 
-        foreach(int x in res) { Console.Write(x + " "); }
+        foreach (int x in res)
+            Console.Write(x + " ");
     }
 }
 
@@ -491,50 +476,37 @@ class GfG {
     }
 }
 
-function kthLargest(arr, k) {
+class GFG {
+    kthLargest(arr, k) {
+        let res = [];
+        let minHeap = new MinHeap();
 
-    let res = [];
+        for (let i = 0; i < arr.length; i++) {
 
-    // Min Heap to store the k largest elements
-    let minHeap = new MinHeap();
+            if (minHeap.size() < k) {
+                minHeap.push(arr[i]);
+            }
+            else if (arr[i] > minHeap.peek()) {
+                minHeap.pop();
+                minHeap.push(arr[i]);
+            }
 
-    for (let i = 0; i < arr.length; i++) {
-
-        // If heap has less than k elements,
-        // insert directly
-        if (minHeap.size() < k) {
-            minHeap.push(arr[i]);
-        } 
-
-        // If current element is larger 
-        // than the smallest in heap,
-        // replace the smallest
-        else if (arr[i] > minHeap.peek()) {
-            minHeap.pop();
-            minHeap.push(arr[i]);
+            if (minHeap.size() == k)
+                res.push(minHeap.peek());
+            else
+                res.push(-1);
         }
 
-        // If heap has at least k elements,
-        // top of heap is the kth largest so far
-        if (minHeap.size() == k) {
-            res.push(minHeap.peek());
-        } 
-
-        // Else, not enough elements 
-        // to determine kth largest
-        else {
-            res.push(-1);  
-        }
+        return res;
     }
-
-    return res;
 }
 
-// Driver Code
+// Driver code
 let arr = [1, 2, 3, 4, 5, 6];
 let k = 4;
 
-let res = kthLargest(arr, k);
+let obj = new GFG();
+let res = obj.kthLargest(arr, k);
 
 console.log(res.join(" "));
 

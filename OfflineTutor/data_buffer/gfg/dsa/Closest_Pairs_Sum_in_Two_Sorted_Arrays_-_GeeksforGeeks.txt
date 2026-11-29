@@ -1,6 +1,6 @@
 # Closest Pairs Sum in Two Sorted Arrays - GeeksforGeeks
 
-Given two arrays a[] and b[], and a positive integer x, find a pair (a[i], b[j]) such that the sum of a[i] and b[j] is closest to x, in other words the absolute difference |a[i] + b[j] - x| is minimized.Example: Input:  a[] = [1, 4, 5, 7], b[] = [10, 20, 30, 40], x = 32Output:  [1, 30]Explanation: The pair (1, 30) gives sum 31, which is closest to 32 (minimum difference = 1).Input:  a[] = [1, 4, 5, 7], b[] = [10, 20, 30, 40], x = 50      Output:  [7, 40]Explanation: The pair (7, 40) gives sum 47, which is closest to 50 (minimum difference = 3).Try It YourselfTable of Content[Naive Approach] Nested Loops - O(n × m) Time and O(1) Space[Expected Approach] - Two Pointers - O(n + m) Time and O(1) Space[Naive Approach] Nested Loops - O(n × m) Time and O(1) SpaceA naive approach is to check all possible pairs formed by taking one element from a[] and one from b[]. For each pair we  compute the value |a[i] + b[j] − x| and keep track of the pair that gives the minimum difference.
+Given two arrays a[] and b[], and a positive integer x, find a pair (a[i], b[j]) such that the sum of a[i] and b[j] is closest to x, in other words the absolute difference |a[i] + b[j] - x| is minimized.Example: Input:  a[] = [1, 4, 5, 7], b[] = [10, 20, 30, 40], x = 32Output:  [1, 30]Explanation: The pair (1, 30) gives sum 31, which is closest to 32 (minimum difference = 1).Input:  a[] = [1, 4, 5, 7], b[] = [10, 20, 30, 40], x = 50      Output:  [7, 40]Explanation: The pair (7, 40) gives sum 47, which is closest to 50 (minimum difference = 3).Try It YourselfTable of Content[Naive Approach] Nested Loops - O(n × m) Time and O(1) Space[Expected Approach] Two Pointers - O(n + m) Time and O(1) Space[Naive Approach] Nested Loops - O(n × m) Time and O(1) SpaceA naive approach is to check all possible pairs formed by taking one element from a[] and one from b[]. For each pair we  compute the value |a[i] + b[j] − x| and keep track of the pair that gives the minimum difference.
             C++
 
     #include <iostream>
@@ -9,20 +9,35 @@ Given two arrays a[] and b[], and a positive integer x, find a pair (a[i], b[j])
 #include <cmath>
 using namespace std;
 
-// Function to find the closest pair
-pair<int, int> closestPair(vector<int>& a, vector<int>& b, int x) {
+vector<int> findClosestPair(vector<int> &arr1, vector<int> &arr2, int x) {
+    int n = arr1.size();
+    int m = arr2.size();
+    
+    // Start from beginning of arr1
+    int left = 0; 
+    
+    // Start from end of arr2
+    int right = m - 1;      
+
     int minDiff = INT_MAX;
-    pair<int, int> res;
+    vector<int> res(2);
 
-    // Traverse all pairs
-    for (int i = 0; i < a.size(); i++) {
-        for (int j = 0; j < b.size(); j++) {
-            int diff = abs(a[i] + b[j] - x);
+    while (left < n && right >= 0) {
+        int sum = arr1[left] + arr2[right];
+        int diff = abs(sum - x);
 
-            if (diff < minDiff) {
-                minDiff = diff;
-                res = {a[i], b[j]};
-            }
+        // Update answer if closer difference is found
+        if (diff < minDiff) {
+            minDiff = diff;
+            res[0] = arr1[left];
+            res[1] = arr2[right];
+        }
+
+        // Adjust pointers based on current sum vs target
+        if (sum > x) {
+            right--;
+        } else {
+            left++;
         }
     }
 
@@ -34,8 +49,9 @@ int main() {
     vector<int> b = {10, 20, 30, 40};
     int x = 50;
 
-    pair<int, int> ans = closestPair(a, b, x);
-    cout << "[" << ans.first << ", " << ans.second << "]";
+    vector<int> ans = findClosestPair(a, b, x);
+
+    cout << "[" << ans[0] << ", " << ans[1] << "]" << endl;
 
     return 0;
 }
@@ -46,40 +62,48 @@ int main() {
     #include <stdio.h>
 #include <stdlib.h>
 #include <limits.h>
-#include <math.h>
 
-// Function to find the closest pair
-typedef struct { int first; int second; } pair;
+void findClosestPair(int arr1[], int n, int arr2[], int m, int x, int res[2]) {
+    
+    // Start from beginning of arr1
+    int left = 0;  
+    
+    // Start from end of arr2
+    int right = m - 1;     // Start from end of arr2
 
-pair closestPair(int* a, int* b, int aSize, int bSize, int x) {
     int minDiff = INT_MAX;
-    pair res;
 
-    // Traverse all pairs
-    for (int i = 0; i < aSize; i++) {
-        for (int j = 0; j < bSize; j++) {
-            int diff = abs(a[i] + b[j] - x);
+    while (left < n && right >= 0) {
+        int sum = arr1[left] + arr2[right];
+        int diff = abs(sum - x);
 
-            if (diff < minDiff) {
-                minDiff = diff;
-                res.first = a[i];
-                res.second = b[j];
-            }
+        // Update answer if closer difference is found
+        if (diff < minDiff) {
+            minDiff = diff;
+            res[0] = arr1[left];
+            res[1] = arr2[right];
+        }
+
+        // Adjust pointers based on current sum vs target
+        if (sum > x) {
+            right--;
+        } else {
+            left++;
         }
     }
-
-    return res;
 }
 
 int main() {
     int a[] = {1, 4, 5, 7};
     int b[] = {10, 20, 30, 40};
+    int n = sizeof(a) / sizeof(a[0]);
+    int m = sizeof(b) / sizeof(b[0]);
     int x = 50;
-    int aSize = sizeof(a) / sizeof(a[0]);
-    int bSize = sizeof(b) / sizeof(b[0]);
 
-    pair ans = closestPair(a, b, aSize, bSize, x);
-    printf("[%d, %d]", ans.first, ans.second);
+    int ans[2];
+    findClosestPair(a, n, b, m, x, ans);
+
+    printf("[%d, %d]\n", ans[0], ans[1]);
 
     return 0;
 }
@@ -87,31 +111,41 @@ int main() {
 
             Java
 
-    import java.util.Arrays;
+    import java.util.ArrayList;
 
-// Function to find the closest pair
-class Pair {
-    int first, second;
-    Pair(int first, int second) {
-        this.first = first;
-        this.second = second;
-    }
-}
+class GFG {
 
-public class Main {
-    public static Pair closestPair(int[] a, int[] b, int x) {
+    public static ArrayList<Integer> findClosestPair(int[] arr1, int[] arr2, int x) {
+        int n = arr1.length;
+        int m = arr2.length;
+
+        // Start from beginning of arr1
+        int left = 0;   
+        
+        // Start from end of arr2
+        int right = m - 1;     
+
         int minDiff = Integer.MAX_VALUE;
-        Pair res = new Pair(0, 0);
+        ArrayList<Integer> res = new ArrayList<>();
+        res.add(0);
+        res.add(0);
 
-        // Traverse all pairs
-        for (int i = 0; i < a.length; i++) {
-            for (int j = 0; j < b.length; j++) {
-                int diff = Math.abs(a[i] + b[j] - x);
+        while (left < n && right >= 0) {
+            int sum = arr1[left] + arr2[right];
+            int diff = Math.abs(sum - x);
 
-                if (diff < minDiff) {
-                    minDiff = diff;
-                    res = new Pair(a[i], b[j]);
-                }
+            // Update answer if closer difference is found
+            if (diff < minDiff) {
+                minDiff = diff;
+                res.set(0, arr1[left]);
+                res.set(1, arr2[right]);
+            }
+
+            // Adjust pointers based on current sum vs target
+            if (sum > x) {
+                right--;
+            } else {
+                left++;
             }
         }
 
@@ -123,117 +157,167 @@ public class Main {
         int[] b = {10, 20, 30, 40};
         int x = 50;
 
-        Pair ans = closestPair(a, b, x);
-        System.out.println("[" + ans.first + ", " + ans.second + "]");
+        ArrayList<Integer> ans = findClosestPair(a, b, x);
+
+        System.out.println("[" + ans.get(0) + ", " + ans.get(1) + "]");
     }
 }
 
 
             Python
 
-    import sys
-from typing import Tuple
+    def findClosestPair(arr1, arr2, x):
+    n = len(arr1)
+    m = len(arr2)
+    
+    # Start from beginning of arr1
+    left = 0     
+    
+    # Start from end of arr2
+    right = m - 1     
 
-# Function to find the closest pair
-def closestPair(a: list, b: list, x: int) -> Tuple[int, int]:
-    minDiff = sys.maxsize
-    res = (0, 0)
+    min_diff = float("inf")
+    res = [0, 0]
 
-    # Traverse all pairs
-    for i in range(len(a)):
-        for j in range(len(b)):
-            diff = abs(a[i] + b[j] - x)
+    while left < n and right >= 0:
+        curr_sum = arr1[left] + arr2[right]
+        diff = abs(curr_sum - x)
 
-            if diff < minDiff:
-                minDiff = diff
-                res = (a[i], b[j])
+        # Update answer if closer difference is found
+        if diff < min_diff:
+            min_diff = diff
+            res[0] = arr1[left]
+            res[1] = arr2[right]
+
+        # Adjust pointers based on current sum vs target
+        if curr_sum > x:
+            right -= 1
+        else:
+            left += 1
 
     return res
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     a = [1, 4, 5, 7]
     b = [10, 20, 30, 40]
     x = 50
 
-    ans = closestPair(a, b, x)
-    print(f'[{ans[0]}, {ans[1]}]')
+    ans = findClosestPair(a, b, x)
+    print(f"[{ans[0]}, {ans[1]}]")
 
 
             C#
 
     using System;
 
-// Function to find the closest pair
-public class Pair {
-    public int First { get; set; }
-    public int Second { get; set; }
-    public Pair(int first, int second) {
-        First = first;
-        Second = second;
-    }
-}
+class GFG
+{
+    public static int[] findClosestPair(int[] arr1, int[] arr2, int x)
+    {
+        int n = arr1.Length;
+        int m = arr2.Length;
+        
+        // Start from beginning of arr1
+        int left = 0;   
+        
+        // Start from end of arr2
+        int right = m - 1;     
 
-public class Program {
-    public static Pair ClosestPair(int[] a, int[] b, int x) {
         int minDiff = int.MaxValue;
-        Pair res = new Pair(0, 0);
+        int[] res = new int[2];
 
-        // Traverse all pairs
-        for (int i = 0; i < a.Length; i++) {
-            for (int j = 0; j < b.Length; j++) {
-                int diff = Math.Abs(a[i] + b[j] - x);
+        while (left < n && right >= 0)
+        {
+            int sum = arr1[left] + arr2[right];
+            int diff = Math.Abs(sum - x);
 
-                if (diff < minDiff) {
-                    minDiff = diff;
-                    res = new Pair(a[i], b[j]);
-                }
+            // Update answer if closer difference is found
+            if (diff < minDiff)
+            {
+                minDiff = diff;
+                res[0] = arr1[left];
+                res[1] = arr2[right];
+            }
+
+            // Adjust pointers based on current sum vs target
+            if (sum > x)
+            {
+                right--;
+            }
+            else
+            {
+                left++;
             }
         }
 
         return res;
     }
 
-    public static void Main(string[] args) {
-        int[] a = {1, 4, 5, 7};
-        int[] b = {10, 20, 30, 40};
+    public static void Main(string[] args)
+    {
+        int[] a = { 1, 4, 5, 7 };
+        int[] b = { 10, 20, 30, 40 };
         int x = 50;
 
-        Pair ans = ClosestPair(a, b, x);
-        Console.WriteLine("[" + ans.First + ", " + ans.Second + "]");
+        int[] ans = findClosestPair(a, b, x);
+
+        Console.WriteLine($"[{ans[0]}, {ans[1]}]");
     }
 }
 
 
             JavaScript
 
-    function closestPair(a, b, x) {
-    let minDiff = Number.MAX_SAFE_INTEGER;
-    let res = { first: 0, second: 0 };
+    function findClosestPair(arr1, arr2, x) {
+    const n = arr1.length;
+    const m = arr2.length;
+    
+    // Start from beginning of arr1
+    let left = 0;    
+    
+     // Start from end of arr2
+    let right = m - 1;    
 
-    // Traverse all pairs
-    for (let i = 0; i < a.length; i++) {
-        for (let j = 0; j < b.length; j++) {
-            let diff = Math.abs(a[i] + b[j] - x);
+    let minDiff = Infinity;
+    const res = [0, 0];
 
-            if (diff < minDiff) {
-                minDiff = diff;
-                res.first = a[i];
-                res.second = b[j];
-            }
+    while (left < n && right >= 0) {
+        const sum = arr1[left] + arr2[right];
+        const diff = Math.abs(sum - x);
+
+        // Update answer if closer difference is found
+        if (diff < minDiff) {
+            minDiff = diff;
+            res[0] = arr1[left];
+            res[1] = arr2[right];
+        }
+
+        // Adjust pointers based on current sum vs target
+        if (sum > x) {
+            right--;
+        } else {
+            left++;
         }
     }
 
     return res;
 }
 
-let a = [1, 4, 5, 7];
-let b = [10, 20, 30, 40];
-let x = 50;
+// Driver code
+function main() {
+    const a = [1, 4, 5, 7];
+    const b = [10, 20, 30, 40];
+    const x = 50;
 
-let ans = closestPair(a, b, x);
-console.log(`[${ans.first}, ${ans.second}]`);
+    const ans = findClosestPair(a, b, x);
+    console.log(`[${ans[0]}, ${ans[1]}]`);
+}
 
-Output[7, 40][Expected Approach] - Two Pointers - O(n + m) Time and O(1) SpaceThe idea is to use the two-pointer technique, taking advantage of the fact that both arrays are sorted. We place one pointer at the beginning of the first array And other at the end of the second array.At each step, we compare the sum of the two elements with x and move the pointers in the direction that brings the sum closer to x, while updating the minimum difference found so far.Algorithm:Initialize two pointers (l = 0, r = m-1) and keep updating the pair with minimum | a[l] + b[r] - x | while traversing.  If sum > x move r--, else move l++, until pointers go out of bounds.
+main();
+
+Output[7, 40]
+[Expected Approach] Two Pointers - O(n + m) Time and O(1) SpaceThe idea is to use the two-pointer technique, taking advantage of the fact that both arrays are sorted. We place one pointer at the beginning of the first array And other at the end of the second array.At each step, we compare the sum of the two elements with x and move the pointers in the direction that brings the sum closer to x, while updating the minimum difference found so far.Algorithm:Initialize two pointers (l = 0, r = m-1) and keep updating the pair with minimum | a[l] + b[r] - x | while traversing.  If sum > x move r--, else move l++, until pointers go out of bounds.
             C++
 
     #include <iostream>
@@ -276,7 +360,7 @@ int main()
 {
     vector<int> a = {1, 4, 5, 7};
     vector<int> b = {10, 20, 30, 40};
-    int x = 38;
+    int x = 50;
 
     vector<int> closest = findClosestPair(a, b, x);
 
@@ -291,7 +375,6 @@ int main()
 #include <stdlib.h>
 #include <limits.h>
 
-// Function to find the closest pair
 void findClosestPair(int a[], int n, int b[], int m, int x) {
     int l = 0, r = m - 1;
     int diff = INT_MAX;
@@ -322,7 +405,7 @@ void findClosestPair(int a[], int n, int b[], int m, int x) {
 int main() {
     int a[] = {1, 4, 5, 7};
     int b[] = {10, 20, 30, 40};
-    int x = 38;
+    int x = 50;
 
     int n = sizeof(a)/sizeof(a[0]);
     int m = sizeof(b)/sizeof(b[0]);
@@ -334,13 +417,16 @@ int main() {
 
             Java
 
-    class GfG {
+    import java.util.ArrayList;
 
-    // Function to find the closest pair
-    static int[] findClosestPair(int[] a, int[] b, int x) {
+class GFG {
+
+    public static ArrayList<Integer> findClosestPair(int[] a, int[] b, int x) {
         int l = 0, r = b.length - 1;
         int diff = Integer.MAX_VALUE;
-        int[] result = new int[2];
+        ArrayList<Integer> result = new ArrayList<>();
+        result.add(0);
+        result.add(0);
 
         // Two pointer traversal
         while (l < a.length && r >= 0) {
@@ -350,15 +436,16 @@ int main() {
             // Update result if better pair found
             if (currDiff < diff) {
                 diff = currDiff;
-                result[0] = a[l];
-                result[1] = b[r];
+                result.set(0, a[l]);
+                result.set(1, b[r]);
             }
 
             // Move pointers
-            if (sum > x)
+            if (sum > x) {
                 r--;
-            else
+            } else {
                 l++;
+            }
         }
 
         return result;
@@ -367,18 +454,18 @@ int main() {
     public static void main(String[] args) {
         int[] a = {1, 4, 5, 7};
         int[] b = {10, 20, 30, 40};
-        int x = 38;
+        int x = 50;
 
-        int[] ans = findClosestPair(a, b, x);
-        System.out.println("[" + ans[0] + ", " + ans[1] + "]");
+        ArrayList<Integer> closest = findClosestPair(a, b, x);
+
+        System.out.println("[" + closest.get(0) + ", " + closest.get(1) + "]");
     }
 }
 
 
             Python
 
-    # Function to find the closest pair
-def findClosestPair(a, b, x):
+    def findClosestPair(a, b, x):
     l, r = 0, len(b) - 1
     diff = float('inf')
     result = [0, 0]
@@ -405,7 +492,7 @@ def findClosestPair(a, b, x):
 
 a = [1, 4, 5, 7]
 b = [10, 20, 30, 40]
-x = 38
+x = 50
 
 ans = findClosestPair(a, b, x)
 print(ans)
@@ -415,9 +502,7 @@ print(ans)
 
     using System;
 
-class GfG {
-
-    // Function to find the closest pair
+class GFG {
     static int[] findClosestPair(int[] a, int[] b, int x) {
         int l = 0, r = b.Length - 1;
         int diff = int.MaxValue;
@@ -448,7 +533,7 @@ class GfG {
     static void Main() {
         int[] a = {1, 4, 5, 7};
         int[] b = {10, 20, 30, 40};
-        int x = 38;
+        int x = 50;
 
         int[] ans = findClosestPair(a, b, x);
         Console.WriteLine("[" + ans[0] + ", " + ans[1] + "]");
@@ -458,8 +543,7 @@ class GfG {
 
             JavaScript
 
-    // Function to find the closest pair
-function findClosestPair(a, b, x) {
+    function findClosestPair(a, b, x) {
     let l = 0, r = b.length - 1;
     let diff = Number.MAX_VALUE;
     let result = [0, 0];
@@ -488,9 +572,9 @@ function findClosestPair(a, b, x) {
 
 let a = [1, 4, 5, 7];
 let b = [10, 20, 30, 40];
-let x = 38;
+let x = 50;
 
 let ans = findClosestPair(a, b, x);
 console.log(ans);
 
-Output[7, 30]
+Output[7, 40]

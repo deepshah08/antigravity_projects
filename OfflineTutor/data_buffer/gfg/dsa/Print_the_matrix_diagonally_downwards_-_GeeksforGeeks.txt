@@ -1,29 +1,48 @@
 # Print the matrix diagonally downwards - GeeksforGeeks
 
-Given a 2D mat of size n*n, print the matrix in the following pattern.Examples: Input: n = 2, mat[][] = [[1, 2],                        [3, 4]]Output: [1, 2, 3, 4]Explanation: Input: n = 3, mat[][] = [[1, 2, 3],                       [4, 5, 6],                       [7, 8, 9]]Output: [1, 2, 4, 3, 5, 7, 6, 8, 9]Explanation: Try It YourselfTable of Content[Naive Approach] Using Brute Force - O(n*n) Time and O(n*n) Space [Expected Approach] Using Direct Diagonal Traversal - O(n*n) Time and O(1) Space[Naive Approach] Using Brute Force - O(n*n) Time and O(n*n) Space The idea is to use the value of i + j, since elements with the same value lie on the same diagonal. We create a temporary array of arrays and store same diagonal elements at one place using (i+j) as index. Finally iterate over the temporary array to print the items diagonally.
+Given a 2D mat[][] of size n * n, print the matrix in the following pattern.Examples: Input: mat[][] = [[1, 2], [3, 4]]Output: [1, 2, 3, 4]Explanation: Input: mat[][] = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]                                        Output: [1, 2, 4, 3, 5, 7, 6, 8, 9]Explanation: Try It YourselfTable of Content[Naive Approach] Brute Force - O(n * n) Time and O(n * n) Space [Expected Approach] Direct Diagonal Traversal - O(n * n) Time and O(1) Space[Naive Approach] Brute Force - O(n * n) Time and O(n * n) Space The idea is to use the value of i + j, since elements with the same value lie on the same diagonal. We create a temporary array of arrays and store same diagonal elements at one place using (i+j) as index. Finally iterate over the temporary array to print the items diagonally.
             C++
 
     #include <iostream>
 #include <vector>
+
 using namespace std;
 
-void diagonalTraversal(vector<vector<int>> &mat) {
+vector<int> diagView(vector<vector<int>> &mat) {
     int n = mat.size();
-    vector<vector<int>> diag(2 * n - 1);
+    vector<int> result;
 
-    // Store diagonals
-    for (int i = 0; i < n; i++) {
-        for (int j = 0; j < n; j++) {
-            diag[i + j].push_back(mat[i][j]);
+    if (n == 0) return result;
+
+    // Phase 1: Traverse anti-diagonals starting from the top row (row = 0)
+    // Starting points: (0, 0), (0, 1), ..., (0, n - 1)
+    for (int col = 0; col < n; col++) {
+        int r = 0;
+        int c = col;
+
+        // Move down-left: row increases, col decreases
+        while (r < n && c >= 0) {
+            result.push_back(mat[r][c]);
+            r++;
+            c--;
         }
     }
 
-    // Print result
-    for (int d = 0; d < 2 * n - 1; d++) {
-        for (int val : diag[d]) {
-            cout << val << " ";
+    // Phase 2: Traverse anti-diagonals starting from the rightmost column (col = n - 1)
+    // Starting points: (1, n - 1), (2, n - 1), ..., (n - 1, n - 1)
+    for (int row = 1; row < n; row++) {
+        int r = row;
+        int c = n - 1;
+
+        // Move down-left: row increases, col decreases
+        while (r < n && c >= 0) {
+            result.push_back(mat[r][c]);
+            r++;
+            c--;
         }
     }
+
+    return result;
 }
 
 int main() {
@@ -32,8 +51,10 @@ int main() {
         {4, 5, 6},
         {7, 8, 9}
     };
+    vector<int> res = diagView(mat);
+    for (int val : res) cout << val << " ";
+    cout << "\n"; 
 
-    diagonalTraversal(mat);
     return 0;
 }
 
@@ -41,44 +62,79 @@ int main() {
             C
 
     #include <stdio.h>
+#include <stdlib.h>
 
-void diagonalTraversal(int n, int mat[n][n]) {
-    int total = 2 * n - 1;
-    int diag[total][n];
-    int size[total];
+int* diagView(int** mat, int n, int* returnSize) {
+    *returnSize = n * n;
+    if (n == 0) return NULL;
 
-    // Initialize sizes
-    for (int i = 0; i < total; i++) {
-        size[i] = 0;
-    }
+    int* result = (int*)malloc((*returnSize) * sizeof(int));
+    int idx = 0;
 
-    // Store diagonals
-    for (int i = 0; i < n; i++) {
-        for (int j = 0; j < n; j++) {
-            int d = i + j;
-            diag[d][size[d]] = mat[i][j];
-            size[d]++;
+    // Phase 1: Traverse anti-diagonals starting from the top row (row = 0)
+    // Starting points: (0, 0), (0, 1), ..., (0, n - 1)
+    for (int col = 0; col < n; col++) {
+        int r = 0;
+        int c = col;
+
+        // Move down-left: row increases, col decreases
+        while (r < n && c >= 0) {
+            result[idx++] = mat[r][c];
+            r++;
+            c--;
         }
     }
 
-    // Print result
-    for (int i = 0; i < total; i++) {
-        for (int j = 0; j < size[i]; j++) {
-            printf("%d ", diag[i][j]);
+    // Phase 2: Traverse anti-diagonals starting from the rightmost column (col = n - 1)
+    // Starting points: (1, n - 1), (2, n - 1), ..., (n - 1, n - 1)
+    for (int row = 1; row < n; row++) {
+        int r = row;
+        int c = n - 1;
+
+        // Move down-left: row increases, col decreases
+        while (r < n && c >= 0) {
+            result[idx++] = mat[r][c];
+            r++;
+            c--;
         }
     }
+
+    return result;
 }
 
 int main() {
     int n = 3;
 
-    int mat[3][3] = {
+    // Allocate memory for 2D array (pointer-to-pointer style typical of online judges)
+    int** mat = (int**)malloc(n * sizeof(int*));
+    int values[3][3] = {
         {1, 2, 3},
         {4, 5, 6},
         {7, 8, 9}
     };
 
-    diagonalTraversal(n, mat);
+    for (int i = 0; i < n; i++) {
+        mat[i] = (int*)malloc(n * sizeof(int));
+        for (int j = 0; j < n; j++) {
+            mat[i][j] = values[i][j];
+        }
+    }
+
+    int returnSize = 0;
+    int* res = diagView(mat, n, &returnSize);
+
+    for (int i = 0; i < returnSize; i++) {
+        printf("%d ", res[i]);
+    }
+    printf("\n");
+
+    // Clean up memory
+    free(res);
+    for (int i = 0; i < n; i++) {
+        free(mat[i]);
+    }
+    free(mat);
+
     return 0;
 }
 
@@ -87,30 +143,43 @@ int main() {
 
     import java.util.ArrayList;
 
-public class GFG {
+class GFG {
 
-    static void diagonalTraversal(int[][] mat) {
+    public static ArrayList<Integer> diagView(int[][] mat) {
         int n = mat.length;
-        ArrayList<ArrayList<Integer>> diag = new ArrayList<>();
+        ArrayList<Integer> result = new ArrayList<>();
 
-        // Initialize lists
-        for (int i = 0; i < 2 * n - 1; i++) {
-            diag.add(new ArrayList<>());
-        }
+        if (n == 0) return result;
 
-        // Store diagonals
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                diag.get(i + j).add(mat[i][j]);
+        // Phase 1: Traverse anti-diagonals starting from the top row (row = 0)
+        // Starting points: (0, 0), (0, 1), ..., (0, n - 1)
+        for (int col = 0; col < n; col++) {
+            int r = 0;
+            int c = col;
+
+            // Move down-left: row increases, col decreases
+            while (r < n && c >= 0) {
+                result.add(mat[r][c]);
+                r++;
+                c--;
             }
         }
 
-        // Print result
-        for (int d = 0; d < 2 * n - 1; d++) {
-            for (int val : diag.get(d)) {
-                System.out.print(val + " ");
+        // Phase 2: Traverse anti-diagonals starting from the rightmost column (col = n - 1)
+        // Starting points: (1, n - 1), (2, n - 1), ..., (n - 1, n - 1)
+        for (int row = 1; row < n; row++) {
+            int r = row;
+            int c = n - 1;
+
+            // Move down-left: row increases, col decreases
+            while (r < n && c >= 0) {
+                result.add(mat[r][c]);
+                r++;
+                c--;
             }
         }
+
+        return result;
     }
 
     public static void main(String[] args) {
@@ -120,26 +189,50 @@ public class GFG {
             {7, 8, 9}
         };
 
-        diagonalTraversal(mat);
+        ArrayList<Integer> res = diagView(mat);
+        for (int val : res) {
+            System.out.print(val + " ");
+        }
+        System.out.println();
     }
 }
 
 
             Python
 
-    def diagonalTraversal(mat):
+    def diagView(mat: list[list[int]]) -> list[int]:
     n = len(mat)
-    diag = [[] for _ in range(2 * n - 1)]
+    result = []
 
-    # Store diagonals
-    for i in range(n):
-        for j in range(n):
-            diag[i + j].append(mat[i][j])
+    if n == 0:
+        return result
 
-    # Print result
-    for d in range(2 * n - 1):
-        for val in diag[d]:
-            print(val, end=" ")
+    # Phase 1: Traverse anti-diagonals starting from the top row (row = 0)
+    # Starting points: (0, 0), (0, 1), ..., (0, n - 1)
+    for col in range(n):
+        r = 0
+        c = col
+
+        # Move down-left: row increases, col decreases
+        while r < n and c >= 0:
+            result.append(mat[r][c])
+            r += 1
+            c -= 1
+
+    # Phase 2: Traverse anti-diagonals starting from the rightmost column (col = n - 1)
+    # Starting points: (1, n - 1), (2, n - 1), ..., (n - 1, n - 1)
+    for row in range(1, n):
+        r = row
+        c = n - 1
+
+        # Move down-left: row increases, col decreases
+        while r < n and c >= 0:
+            result.append(mat[r][c])
+            r += 1
+            c -= 1
+
+    return result
+
 
 if __name__ == "__main__":
     mat = [
@@ -148,7 +241,8 @@ if __name__ == "__main__":
         [7, 8, 9]
     ]
 
-diagonalTraversal(mat)
+    res = diagView(mat)
+    print(" ".join(map(str, res)))
 
 
             C#
@@ -156,100 +250,148 @@ diagonalTraversal(mat)
     using System;
 using System.Collections.Generic;
 
-class GFG {
+class GFG
+{
+    static List<int> diagView(int[][] mat)
+    {
+        int n = mat.Length;
+        List<int> result = new List<int>();
 
-    static void DiagonalTraversal(int[,] mat, int n) {
-        List<List<int>> diag = new List<List<int>>();
+        if (n == 0) return result;
 
-        // Initialize lists
-        for (int i = 0; i < 2 * n - 1; i++) {
-            diag.Add(new List<int>());
-        }
+        // Phase 1: Traverse anti-diagonals starting from the top row (row = 0)
+        // Starting points: (0, 0), (0, 1), ..., (0, n - 1)
+        for (int col = 0; col < n; col++)
+        {
+            int r = 0;
+            int c = col;
 
-        // Store diagonals
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                diag[i + j].Add(mat[i, j]);
+            // Move down-left: row increases, col decreases
+            while (r < n && c >= 0)
+            {
+                result.Add(mat[r][c]);
+                r++;
+                c--;
             }
         }
 
-        // Print result
-        for (int d = 0; d < 2 * n - 1; d++) {
-            foreach (int val in diag[d]) {
-                Console.Write(val + " ");
+        // Phase 2: Traverse anti-diagonals starting from the rightmost column (col = n - 1)
+        // Starting points: (1, n - 1), (2, n - 1), ..., (n - 1, n - 1)
+        for (int row = 1; row < n; row++)
+        {
+            int r = row;
+            int c = n - 1;
+
+            // Move down-left: row increases, col decreases
+            while (r < n && c >= 0)
+            {
+                result.Add(mat[r][c]);
+                r++;
+                c--;
             }
         }
+
+        return result;
     }
 
-    static void Main() {
-        int[,] mat = {
-            {1, 2, 3},
-            {4, 5, 6},
-            {7, 8, 9}
+    static void Main()
+    {
+        int[][] mat = new int[][]
+        {
+            new int[] { 1, 2, 3 },
+            new int[] { 4, 5, 6 },
+            new int[] { 7, 8, 9 }
         };
 
-        DiagonalTraversal(mat, 3);
+        List<int> res = diagView(mat);
+        Console.WriteLine(string.Join(" ", res));
     }
 }
 
 
             JavaScript
 
-    function diagonalTraversal(mat) {
-    let n = mat.length;
-    let diag = Array.from({ length: 2 * n - 1 }, () => []);
+    function diagView(mat) {
+    const n = mat.length;
+    const result = [];
 
-    // Store diagonals
-    for (let i = 0; i < n; i++) {
-        for (let j = 0; j < n; j++) {
-            diag[i + j].push(mat[i][j]);
+    if (n === 0) return result;
+
+    // Phase 1: Traverse anti-diagonals starting from the top row (row = 0)
+    // Starting points: (0, 0), (0, 1), ..., (0, n - 1)
+    for (let col = 0; col < n; col++) {
+        let r = 0;
+        let c = col;
+
+        // Move down-left: row increases, col decreases
+        while (r < n && c >= 0) {
+            result.push(mat[r][c]);
+            r++;
+            c--;
         }
     }
 
-    // Print result
-    for (let d = 0; d < 2 * n - 1; d++) {
-        for (let val of diag[d]) {
-            process.stdout.write(val + " ");
+    // Phase 2: Traverse anti-diagonals starting from the rightmost column (col = n - 1)
+    // Starting points: (1, n - 1), (2, n - 1), ..., (n - 1, n - 1)
+    for (let row = 1; row < n; row++) {
+        let r = row;
+        let c = n - 1;
+
+        // Move down-left: row increases, col decreases
+        while (r < n && c >= 0) {
+            result.push(mat[r][c]);
+            r++;
+            c--;
         }
     }
+
+    return result;
 }
 
 // Driver code
-let mat = [
+const mat = [
     [1, 2, 3],
     [4, 5, 6],
     [7, 8, 9]
 ];
 
-diagonalTraversal(mat);
+const res = diagView(mat);
+console.log(res.join(" "));
 
-Output1 2 4 3 5 7 6 8 9 [Expected Approach] Using Direct Diagonal Traversal - O(n*n) Time and O(1) SpaceTraverse each diagonal directly by starting from every element in the first row and then from every element in the last column (Except the first element of the last column). From each starting point, move diagonally (down-left) and print elements until going out of bounds.We first print diagonals beginning with first row elements (1, 2, 3 & 4)Then we print diagonals with the last column elements starting from 2nd (8, 12 & 16)
+Output1 2 4 3 5 7 6 8 9 
+[Expected Approach] Direct Diagonal Traversal - O(n * n) Time and O(1) SpaceTraverse each diagonal directly by starting from every element in the first row and then from every element in the last column (Except the first element of the last column). From each starting point, move diagonally (down-left) and print elements until going out of bounds.We first print diagonals beginning with first row elements (1, 2, 3 & 4)Then we print diagonals with the last column elements starting from 2nd (8, 12 & 16)
             C++
 
     #include <iostream>
 #include <vector>
+#include <algorithm>
+
 using namespace std;
 
-void diagonalTraversal(vector<vector<int>> &mat) {
+vector<int> diagView(vector<vector<int>> &mat) {
     int n = mat.size();
+    vector<int> result;
+    if (n == 0) return result;
 
-    // Start from first row
-    for (int col = 0; col < n; col++) {
-        int i = 0, j = col;
-        while (i < n && j >= 0) {
-            cout << mat[i][j] << " ";
-            i++; j--;
+    result.reserve(n * n);
+
+    // Total number of anti-diagonals is 2 * n - 1
+    for (int d = 0; d < 2 * n - 1; d++) {
+        
+        // Find valid row bounds for the current diagonal 'd':
+        // r + c = d  =>  c = d - r
+        // 0 <= c < n =>  0 <= d - r < n =>  d - n + 1 <= r <= d
+        // Also: 0 <= r < n
+        int startRow = max(0, d - n + 1);
+        int endRow = min(d, n - 1);
+
+        for (int r = startRow; r <= endRow; r++) {
+            int c = d - r;
+            result.push_back(mat[r][c]);
         }
     }
 
-    // Start from last column (excluding first row)
-    for (int row = 1; row < n; row++) {
-        int i = row, j = n - 1;
-        while (i < n && j >= 0) {
-            cout << mat[i][j] << " ";
-            i++; j--;
-        }
-    }
+    return result;
 }
 
 int main() {
@@ -259,7 +401,12 @@ int main() {
         {7, 8, 9}
     };
 
-    diagonalTraversal(mat);
+    vector<int> res = diagView(mat);
+    for (int val : res) {
+        cout << val << " ";
+    }
+    cout << "\n"; 
+
     return 0;
 }
 
@@ -267,66 +414,100 @@ int main() {
             C
 
     #include <stdio.h>
+#include <stdlib.h>
 
-void diagonalTraversal(int n, int mat[n][n]) {
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
 
-    // Start from first row
-    for (int col = 0; col < n; col++) {
-        int i = 0, j = col;
-        while (i < n && j >= 0) {
-            printf("%d ", mat[i][j]);
-            i++; j--;
+int* diagView(int** mat, int n, int* returnSize) {
+    *returnSize = n * n;
+    if (n == 0) return NULL;
+
+    int* result = (int*)malloc((*returnSize) * sizeof(int));
+    int idx = 0;
+
+    // Total number of anti-diagonals is 2 * n - 1
+    for (int d = 0; d < 2 * n - 1; d++) {
+        
+        // Find valid row bounds for the current diagonal 'd':
+        // r + c = d  =>  c = d - r
+        // 0 <= c < n =>  0 <= d - r < n =>  d - n + 1 <= r <= d
+        // Also: 0 <= r < n
+        int startRow = MAX(0, d - n + 1);
+        int endRow = MIN(d, n - 1);
+
+        for (int r = startRow; r <= endRow; r++) {
+            int c = d - r;
+            result[idx++] = mat[r][c];
         }
     }
 
-    // Start from last column (excluding first row)
-    for (int row = 1; row < n; row++) {
-        int i = row, j = n - 1;
-        while (i < n && j >= 0) {
-            printf("%d ", mat[i][j]);
-            i++; j--;
-        }
-    }
+    return result;
 }
 
 int main() {
     int n = 3;
 
-    int mat[3][3] = {
+    int** mat = (int**)malloc(n * sizeof(int*));
+    int values[3][3] = {
         {1, 2, 3},
         {4, 5, 6},
         {7, 8, 9}
     };
 
-    diagonalTraversal(n, mat);
+    for (int i = 0; i < n; i++) {
+        mat[i] = (int*)malloc(n * sizeof(int));
+        for (int j = 0; j < n; j++) {
+            mat[i][j] = values[i][j];
+        }
+    }
+
+    int returnSize = 0;
+    int* res = diagView(mat, n, &returnSize);
+
+    for (int i = 0; i < returnSize; i++) {
+        printf("%d ", res[i]);
+    }
+    printf("\n"); 
+
+    // Cleanup
+    free(res);
+    for (int i = 0; i < n; i++) {
+        free(mat[i]);
+    }
+    free(mat);
+
     return 0;
 }
 
 
             Java
 
-    public class GFG {
+    import java.util.ArrayList;
 
-    static void diagonalTraversal(int[][] mat) {
+class GFG {
+    public static ArrayList<Integer> diagView(int[][] mat) {
         int n = mat.length;
+        ArrayList<Integer> result = new ArrayList<>(n * n);
+        if (n == 0) return result;
 
-        // Start from first row
-        for (int col = 0; col < n; col++) {
-            int i = 0, j = col;
-            while (i < n && j >= 0) {
-                System.out.print(mat[i][j] + " ");
-                i++; j--;
+        // Total number of anti-diagonals is 2 * n - 1
+        for (int d = 0; d < 2 * n - 1; d++) {
+            
+            // Find valid row bounds for the current diagonal 'd':
+            // r + c = d  =>  c = d - r
+            // 0 <= c < n =>  0 <= d - r < n =>  d - n + 1 <= r <= d
+            // Also: 0 <= r < n
+            int startRow = Math.max(0, d - n + 1);
+            int endRow = Math.min(d, n - 1);
+
+            for (int r = startRow; r <= endRow; r++) {
+                int c = d - r;
+                result.add(mat[r][c]);
             }
         }
 
-        // Start from last column (excluding first row)
-        for (int row = 1; row < n; row++) {
-            int i = row, j = n - 1;
-            while (i < n && j >= 0) {
-                System.out.print(mat[i][j] + " ");
-                i++; j--;
-            }
-        }
+        return result;
     }
 
     public static void main(String[] args) {
@@ -336,31 +517,38 @@ int main() {
             {7, 8, 9}
         };
 
-        diagonalTraversal(mat);
+        ArrayList<Integer> res = diagView(mat);
+        for (int val : res) {
+            System.out.print(val + " ");
+        }
+        System.out.println(); 
     }
 }
 
 
             Python
 
-    def diagonalTraversal(mat):
+    def diagView(mat: list[list[int]]) -> list[int]:
     n = len(mat)
+    result = []
+    if n == 0:
+        return result
 
-    # Start from first row
-    for col in range(n):
-        i, j = 0, col
-        while i < n and j >= 0:
-            print(mat[i][j], end=" ")
-            i += 1
-            j -= 1
+    # Total number of anti-diagonals is 2 * n - 1
+    for d in range(2 * n - 1):
+        
+        # Find valid row bounds for the current diagonal 'd':
+        # r + c = d  =>  c = d - r
+        # 0 <= c < n =>  0 <= d - r < n =>  d - n + 1 <= r <= d
+        # Also: 0 <= r < n
+        start_row = max(0, d - n + 1)
+        end_row = min(d, n - 1)
 
-    # Start from last column (excluding first row)
-    for row in range(1, n):
-        i, j = row, n - 1
-        while i < n and j >= 0:
-            print(mat[i][j], end=" ")
-            i += 1
-            j -= 1
+        for r in range(start_row, end_row + 1):
+            c = d - r
+            result.append(mat[r][c])
+
+    return result
 
 
 if __name__ == "__main__":
@@ -370,81 +558,93 @@ if __name__ == "__main__":
         [7, 8, 9]
     ]
 
-diagonalTraversal(mat)
+    res = diagView(mat)
+    print(" ".join(map(str, res)))  
 
 
             C#
 
     using System;
+using System.Collections.Generic;
 
-class GFG {
+class GFG
+{
+    static List<int> diagView(int[][] mat)
+    {
+        int n = mat.Length;
+        List<int> result = new List<int>(n * n);
+        if (n == 0) return result;
 
-    static void DiagonalTraversal(int[,] mat, int n) {
+        // Total number of anti-diagonals is 2 * n - 1
+        for (int d = 0; d < 2 * n - 1; d++)
+        {
+            
+            // Find valid row bounds for the current diagonal 'd':
+            // r + c = d  =>  c = d - r
+            // 0 <= c < n =>  0 <= d - r < n =>  d - n + 1 <= r <= d
+            // Also: 0 <= r < n
+            int startRow = Math.Max(0, d - n + 1);
+            int endRow = Math.Min(d, n - 1);
 
-        // Start from first row
-        for (int col = 0; col < n; col++) {
-            int i = 0, j = col;
-            while (i < n && j >= 0) {
-                Console.Write(mat[i, j] + " ");
-                i++; j--;
+            for (int r = startRow; r <= endRow; r++)
+            {
+                int c = d - r;
+                result.Add(mat[r][c]);
             }
         }
 
-        // Start from last column (excluding first row)
-        for (int row = 1; row < n; row++) {
-            int i = row, j = n - 1;
-            while (i < n && j >= 0) {
-                Console.Write(mat[i, j] + " ");
-                i++; j--;
-            }
-        }
+        return result;
     }
 
-    static void Main() {
-        int[,] mat = {
-            {1, 2, 3},
-            {4, 5, 6},
-            {7, 8, 9}
+    static void Main()
+    {
+        int[][] mat = new int[][]
+        {
+            new int[] { 1, 2, 3 },
+            new int[] { 4, 5, 6 },
+            new int[] { 7, 8, 9 }
         };
 
-        DiagonalTraversal(mat, 3);
+        List<int> res = diagView(mat);
+        Console.WriteLine(string.Join(" ", res)); 
     }
 }
 
 
             JavaScript
 
-    function diagonalTraversal(mat) {
-    let n = mat.length;
+    function diagView(mat) {
+    const n = mat.length;
+    const result = [];
+    if (n === 0) return result;
 
-    // Start from first row
-    for (let col = 0; col < n; col++) {
-        let i = 0, j = col;
-        while (i < n && j >= 0) {
-            process.stdout.write(mat[i][j] + " ");
-            i++;
-            j--;
+    // Total number of anti-diagonals is 2 * n - 1
+    for (let d = 0; d < 2 * n - 1; d++) {
+        
+        // Find valid row bounds for the current diagonal 'd':
+        // r + c = d  =>  c = d - r
+        // 0 <= c < n =>  0 <= d - r < n =>  d - n + 1 <= r <= d
+        // Also: 0 <= r < n
+        const startRow = Math.max(0, d - n + 1);
+        const endRow = Math.min(d, n - 1);
+
+        for (let r = startRow; r <= endRow; r++) {
+            const c = d - r;
+            result.push(mat[r][c]);
         }
     }
 
-    // Start from last column (excluding first row)
-    for (let row = 1; row < n; row++) {
-        let i = row, j = n - 1;
-        while (i < n && j >= 0) {
-            process.stdout.write(mat[i][j] + " ");
-            i++;
-            j--;
-        }
-    }
+    return result;
 }
 
 // Driver code
-let mat = [
+const mat = [
     [1, 2, 3],
     [4, 5, 6],
     [7, 8, 9]
 ];
 
-diagonalTraversal(mat);
+const res = diagView(mat);
+console.log(res.join(" ")); 
 
 Output1 2 4 3 5 7 6 8 9

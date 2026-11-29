@@ -1,61 +1,41 @@
 # Java Class vs Interfaces - GeeksforGeeks
 
-In Java, classes and interfaces are fundamental components used to design and organize programs. A class represents objects by defining their data and operations, whereas an interface specifies a contract for implementing common behavior. Choosing between them depends on how the functionality needs to be defined and shared.Classes support object creation, constructors, and state management.Interfaces promote abstraction and allow a class to implement multiple behavioral contracts.class-vs-InterfaceA class can extend another class and implement an interface, while an interface can only extend another interface, not implement a class.ClassA class is a blueprint for creating objects. It encapsulates fields (state) and methods (behavior) that are common to all objects of that type.
+Classes and interfaces are fundamental components of Java used to define object structure and behavior. A class encapsulates data and methods, while an interface defines a contract that implementing classes must follow.A class can extend only one class but implement multiple interfaces.An interface can extend multiple interfaces but cannot extend a class.class-vs-InterfaceA class can extend another class and implement an interface, while an interface can only extend another interface, not implement a class.ClassA class is a blueprint for creating objects. It defines fields to store data, methods to perform operations, and constructors to initialize objects.
             Java
 
     class Student{
-    
-    //data member (also instance variable) 
-    int id; 
-    
-    //data member (also instance variable)  
+    int id;
     String name;
-
-    public static void main(String args[]){
-        
-        //creating an object of Student
-        Student s1=new Student();  
-        System.out.println(s1.id);  
-        System.out.println(s1.name);  
-    }  
+    public static void main(String[] args){
+        Student s = new Student();
+        System.out.println(s.id);
+        System.out.println(s.name);
+    }
 }
 
 Output0
 null
-Explanation: Above code defines a Student class with two instance variables, id and name, and creates an object to demonstrate default values. It shows that objects of a class can hold state and access its fields.InterfaceAn interface in Java defines a contract that classes can implement to provide specific behavior. Interface variables are implicitly public, static, and final, while abstract methods are implicitly public and abstract. Since Java 8, interfaces can also contain default and static methods, and since Java 9, they can contain private methods.
+Explanation: The Student class contains two instance variables, id and name. Since they are not explicitly initialized, Java assigns their default values, 0 and null, respectively.InterfaceAn interface defines a contract that implementing classes must follow. It specifies behavior without maintaining individual object state.Fields are implicitly public, static, and final.Abstract methods are implicitly public and abstract.Default and static methods are supported since Java 8, and private methods since Java 9.
             Java
 
-    import java.io.*;
-
-// Interface Declared
-interface testInterface{
-  
-    // public, static and final
-    final int a = 10;
-
-    // public and abstract
+    interface TestInterface{
+    int VALUE = 10;
     void display();
 }
-
-// Class implementing interface
-class TestClass implements testInterface{
-  
-    // Implementing the capabilities of Interface
-    public void display(){ 
-      System.out.println("Geek"); 
+class TestClass implements TestInterface{
+    @Override
+    public void display(){
+        System.out.println("Geek");
     }
 }
-
 class Geeks{
-    
     public static void main(String[] args){
-        
         TestClass t = new TestClass();
         t.display();
-        System.out.println(t.a);
+        System.out.println(TestInterface.VALUE);
     }
 }
 
 OutputGeek
 10
-Explanation: Above code defines an interface with a constant and an abstract method, then implements it in a class providing method behavior. It demonstrates how a class can adopt an interface and use its constants and methods.Class vs InterfaceThe following table lists all the major differences between an interface and a class in Java.FeaturesClassInterfaceKeywordThe keyword used to create a class is "class".The keyword used to create an interface is "interface".InstantiationA class can be instantiated, i.e., objects of a class can be created.An interface cannot be instantiated directly, instead, it is implemented by a class or a struct.InheritanceClasses do not support multiple inheritance.Interface supports multiple inheritance.Inheritance MechanismA class can inherit another class using the keyword extends.A class uses implements to adopt an interface, while an interface uses extends to inherit another interface.ConstructorsIt can contain constructors.It cannot contain constructors.MethodsMethods in a class can be abstract, concrete, or both.An interface contains abstract methods by default (before Java 8) or default/static methods (from Java 8 onward).Access SpecifiersVariables and methods in a class can be declared using any access specifier(public, private, default, protected).Interface variables are public static final, and methods are public by default.VariablesVariables in a class can be static, final, or neither.All variables are static and final.PurposeA class is a blueprint for creating objects and encapsulates data and behaviour.An interface specifies a contract for classes to implement by focusing on capabilities rather than implementation.
+Explanation: The TestClass implements TestInterface and provides an implementation of the display() method. The interface constant value is accessed directly using the interface name.When to Use a Class or Interface?Use a class whenObjects need to maintain individual state.Constructors are required to initialize objects.Related functionality and data need to be encapsulated.Use an interface whenUnrelated classes need to follow a common behavioral contract.A class needs to support multiple behavioral contracts.Implementation details need to be separated from the contract.Class Vs InterfaceFeatureClassInterfaceKeywordDeclared using class.Declared using interface.InstantiationConcrete classes can be instantiated.Cannot be instantiated directly.InheritanceCan extend only one class.Can extend multiple interfaces.ImplementationCan implement multiple interfaces using implements.Cannot implement classes or interfaces.ConstructorsCan contain constructors.Cannot contain constructors.MethodsCan contain concrete and abstract methods. Abstract methods require an abstract class.Can contain abstract, default, static, and private methods.Access ModifiersMembers can be public, protected, private, or package-private.Fields are public. Methods can be public or private, depending on their type.VariablesCan contain instance and static variables.All fields are implicitly public, static, and final.State ManagementCan maintain individual object state.Cannot declare instance fields.PurposeDefines object structure, state, and behavior.Defines a common behavioral contract.

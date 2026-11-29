@@ -1,6 +1,6 @@
 # Smallest window containing 0, 1 and 2 - GeeksforGeeks
 
-Given a string s consisting of the characters 0, 1 and 2, find the length of the smallest substring of string s that contains all the three characters 0, 1 and 2. If no such substring exists, then return -1.Examples:Input: s = "01212"Output: 3Explanation: The substring 012 is the smallest substring that contains the characters 0, 1 and 2.Input: s = "12121"Output: -1Explanation:  As the character 0 is not present in the string s, therefore no substring containing all the three characters 0, 1 and 2 exists. Hence, the answer is -1 in this case.Try It YourselfTable of ContentUsing Index Tracking - O(n) Time and O(1) SpaceUsing a sliding window - O(n) Time and O(1) SpaceUsing Index Tracking - O(n) Time and O(1) SpaceThe idea is to keep track of the last seen indices of '0', '1', and '2' while iterating through the string. Once all three characters are found, compute the substring length as the difference between the maximum and minimum of the three indices. Update the minimum length found and print the result.
+Given a string s consisting of the characters 0, 1 and 2, find the length of the smallest substring of string s that contains all the three characters 0, 1 and 2. If no such substring exists, then return -1.Examples:Input: s = "01212"Output: 3Explanation: The substring 012 is the smallest substring that contains the characters 0, 1 and 2.Input: s = "12121"Output: -1Explanation:  As the character 0 is not present in the string s, therefore no substring containing all the three characters 0, 1 and 2 exists. Hence, the answer is -1 in this case.Try It YourselfTable of ContentIndex Tracking - O(n) Time and O(1) SpaceSliding window - O(n) Time and O(1) SpaceIndex Tracking - O(n) Time and O(1) SpaceThe idea is to keep track of the last seen indices of '0', '1', and '2' while iterating through the string. Once all three characters are found, compute the substring length as the difference between the maximum and minimum of the three indices. Update the minimum length found and print the result.
             C++
 
     #include <algorithm>
@@ -291,7 +291,7 @@ public class GfG {
         return res + 1;
     }
 
-    static public void Main()
+   public static  void Main()
     {
         string s = "01212";
         Console.Write(smallestSubstring(s));
@@ -344,7 +344,7 @@ public class GfG {
 let s = "01212";
 console.log(smallestSubstring(s));
 
-Output3Using a sliding window - O(n) Time and O(1) SpaceThe idea is to use two pointers (i and j) and a frequency array to track the count of '0', '1', and '2'. Expand the window by moving j, and when all three characters are present, shrink it from the left (i) to maintain the smallest valid substring. Print the minimum length found.Dry run for string s = "01212":Initialize i = 0, j = 0, cnt = 0, min_len = INT_MAX and freq = {0, 0, 0}For j = 0, add '0': freq = {1, 0, 0}, cnt = 1 and cnt != 3 no update, expand window.For j = 1, add '1': freq = {1, 1, 0}, cnt = 2 and cnt != 3 no update, expand window.For j = 2, add '2': freq = {1, 1, 1}, cnt = 3. Now all digits are present hence, update min_len = min(INT_MAX, 2 - 0 + 1) = 3 and remove s[i] = '0': freq = {0, 1, 1}, increment i to 1, cnt = 2For j = 3, add '1': freq = {0, 2, 1}, cnt = 2 and cnt != 3 no update, expand window.For j = 4, add '2': freq = {0, 2, 2}, cnt = 2 and cnt != 3 no update, expand window.So, final answer is min_len = 3.
+Output3Sliding window - O(n) Time and O(1) SpaceThe idea is to use two pointers (i and j) and a frequency array to track the count of '0', '1', and '2'. Expand the window by moving j, and when all three characters are present, shrink it from the left (i) to maintain the smallest valid substring. Print the minimum length found.Dry run for string s = "01212":Initialize i = 0, j = 0, cnt = 0, min_len = INT_MAX and freq = {0, 0, 0}For j = 0, add '0': freq = {1, 0, 0}, cnt = 1 and cnt != 3 no update, expand window.For j = 1, add '1': freq = {1, 1, 0}, cnt = 2 and cnt != 3 no update, expand window.For j = 2, add '2': freq = {1, 1, 1}, cnt = 3. Now all digits are present hence, update min_len = min(INT_MAX, 2 - 0 + 1) = 3 and remove s[i] = '0': freq = {0, 1, 1}, increment i to 1, cnt = 2For j = 3, add '1': freq = {0, 2, 1}, cnt = 2 and cnt != 3 no update, expand window.For j = 4, add '2': freq = {0, 2, 2}, cnt = 2 and cnt != 3 no update, expand window.So, final answer is min_len = 3.
             C++
 
     #include <algorithm>

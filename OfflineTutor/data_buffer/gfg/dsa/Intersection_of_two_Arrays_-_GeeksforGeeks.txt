@@ -1,6 +1,6 @@
 # Intersection of two Arrays - GeeksforGeeks
 
-Given two arrays a[] and b[], find their intersection — the unique elements that appear in both. Ignore duplicates, and the result can be in any order.Input: a[] = [1, 2, 1, 3, 1], b[] = [3, 1, 3, 4, 1]Output: [1, 3]Explanation: 1 and 3 are the only common elements and we need to print only one occurrence of common elementsInput: a[] = [1, 1, 1], b[] = [1, 1, 1, 1, 1]Output: [1]Explanation: 1 is the only common element present in both the arrays.Input: a[] = [1, 2, 3], b[] = [4, 5, 6]Output: []Explanation: No common element in both the arrays.Try It YourselfTable of Content[Naive Approach] Using Triple Nested Loops - O(n × n × m) Time and O(1) Space[Better Approach] Using Nested Loops and Hash Set - O(n × m) Time and O(n) Space[Expected Approach 1] Using Two Hash Sets - O(n+m) Time and O(n) Space[Expected Approach 2] Using One Hash Set - O(n+m) Time and O(n) Space[Naive Approach] Using Triple Nested Loops - O(n × n × m) Time and O(1) SpaceThe idea is to find all unique elements that appear in both arrays by checking each element of one array against the other and ensuring no duplicates are added to the result.Step By Step Implementation:Initialize an empty array for result.Traverse through a[] and for every element check if it is in b[], then check if it is already in result or not. If in b[] and not in result, then add it to the result.Return result.
+Given two arrays a[] and b[], find their intersection — the unique elements that appear in both. Ignore duplicates, and the result can be in any order.Input: a[] = [1, 2, 1, 3, 1], b[] = [3, 1, 3, 4, 1]Output: [1, 3]Explanation: 1 and 3 are the only common elements and we need to print only one occurrence of common elementsInput: a[] = [1, 1, 1], b[] = [1, 1, 1, 1, 1]Output: [1]Explanation: 1 is the only common element present in both the arrays.Input: a[] = [1, 2, 3], b[] = [4, 5, 6]Output: []Explanation: No common element in both the arrays.Try It YourselfTable of Content[Naive Approach] Triple Nested Loops - O(n × n × m) Time and O(1) Space[Better Approach] Nested Loops and Hash Set - O(n × m) Time and O(n) Space[Expected Approach 1] Two Hash Sets - O(n + m) Time and O(n) Space[Expected Approach 2] One Hash Set - O(n + m) Time and O(n) Space[Naive Approach] Triple Nested Loops - O(n × n × m) Time and O(1) SpaceThe idea is to find all unique elements that appear in both arrays by checking each element of one array against the other and ensuring no duplicates are added to the result.Step By Step Implementation:Initialize an empty array for result.Traverse through a[] and for every element check if it is in b[], then check if it is already in result or not. If in b[] and not in result, then add it to the result.Return result.
             C++
 
     #include <iostream>
@@ -226,7 +226,7 @@ let res = intersect(a, b);
 
 console.log(res.join(' '));
 
-Output2 3 [Better Approach] Using Nested Loops and Hash Set - O(n × m) Time and O(n) SpaceThe idea is to find common elements between two arrays without duplicates by:|– Using a hash set to track already added elements,– Checking each element of a[] against b[], and only adding it to the result if it's present in b[] and not already recorded.Step By Step Implementation:Initialize an empty hash set for storing result array elementsTraverse through a[] and for every element check if it is in b[], then check if it is already in result or not. If in b[] and not in the hash set, then add it to the hash set.Create a result array and copy items of the hash set to the result array and return the result array.
+Output2 3 [Better Approach] Nested Loops and Hash Set - O(n × m) Time and O(n) SpaceThe idea is to find common elements between two arrays without duplicates by:Using a hash set to track already added elements,Checking each element of a[] against b[], and only adding it to the result if it's present in b[] and not already recorded.Step By Step Implementation:Initialize an empty hash set for storing result array elementsTraverse through a[] and for every element check if it is in b[], then check if it is already in result or not. If in b[] and not in the hash set, then add it to the hash set.Create a result array and copy items of the hash set to the result array and return the result array.
             C++
 
     #include <iostream>
@@ -408,7 +408,7 @@ let res = intersect(a, b);
 for (let i = 0; i < res.length; i++)
     console.log(res[i]);
 
-Output2 3 [Expected Approach 1] Using Two Hash Sets - O(n+m) Time and O(n) SpaceThe idea is to use hash sets to efficiently find the unique elements that are common to both arrays. One set (as) stores elements from the first array, and the other (rs) ensures each common element is added only once to the result.Step By Step Implementations:Initialize an empty array for resultCreate a hash set as (Set of a[] elements) and put all distinct items of a[] into it. For example, if array is [1, 2, 1, 3, 1],  as is going to store [1, 2, 3]Create an empty hash set for result rs (Set of result elements)Create an empty array res[] to store resultTraverse through all items of b[]. If an item is in as and not in rs, then add it to res[] and rsReturn res[]
+Output2 3 [Expected Approach 1] Two Hash Sets - O(n + m) Time and O(n) SpaceThe idea is to use hash sets to efficiently find the unique elements that are common to both arrays. One set  stores elements from the first array, and the other ensures each common element is added only once to the result.Step By Step Implementations:Initialize an empty array for resultCreate a hash set 'as' (Set of a[] elements) and put all distinct items of a[] into it. For example, if array is [1, 2, 1, 3, 1],  as is going to store [1, 2, 3]Create an empty hash set for result 'rs' (Set of result elements)Create an empty array res[] to store resultTraverse through all items of b[]. If an item is in as and not in rs, then add it to res[] and rsReturn res[]
             C++
 
     #include <iostream>
@@ -456,30 +456,29 @@ int main() {
             Java
 
     import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashSet;
-import java.util.Set;
 
-class GfG {
-    static ArrayList<Integer> intersect(ArrayList<Integer> a, 
-                                        ArrayList<Integer> b) {
-      
-        // Put all elements of a[] in as
-        Set<Integer> as = new HashSet<>(a);  
-      
-        Set<Integer> rs = new HashSet<>();                    
-        ArrayList<Integer> res = new ArrayList<>();                            
+class Solution {
+
+    static ArrayList<Integer> intersect(int[] a, int[] b) {
+
+        // Store all elements of a[] in a set
+        HashSet<Integer> as = new HashSet<>();
+
+        for (int x : a)
+            as.add(x);
+
+        HashSet<Integer> rs = new HashSet<>();
+        ArrayList<Integer> res = new ArrayList<>();
 
         // Traverse through b[]
-        for (int i = 0; i < b.size(); i++) {
-          
-            // If the element is in as and not yet in rs
-            // a) Add it to the result set
-            // b) Add it to the result array
-            if (as.contains(b.get(i)) && 
-                !rs.contains(b.get(i))) {
-                rs.add(b.get(i)); 
-                res.add(b.get(i)); 
+        for (int x : b) {
+
+            // Add the element if it is present in a[]
+            // and has not been added to the result
+            if (as.contains(x) && !rs.contains(x)) {
+                rs.add(x);
+                res.add(x);
             }
         }
 
@@ -487,13 +486,14 @@ class GfG {
     }
 
     public static void main(String[] args) {
-        ArrayList<Integer> a = new ArrayList<>(Arrays.asList(1, 2, 3, 2, 1));
-        ArrayList<Integer> b = new ArrayList<>(Arrays.asList(3, 2, 2, 3, 3, 2));
 
-        ArrayList<Integer> res = intersect(a, b);
-      
-        for (int i = 0; i < res.size(); i++) 
-            System.out.print(res.get(i) + " ");
+        int[] a = {1, 2, 3, 2, 1};
+        int[] b = {3, 2, 2, 3, 3, 2};
+
+        ArrayList<Integer> result = intersect(a, b);
+
+        for (int x : result)
+            System.out.print(x + " ");
     }
 }
 
@@ -599,7 +599,7 @@ let b = [3, 2, 2, 3, 3, 2];
 let res = intersect(a, b);
 console.log(res.join(" "));
 
-Output3 2 [Expected Approach 2] Using One Hash Set - O(n+m) Time and O(n) SpaceWe can optimize the above approach by avoiding creation of rs hash set. To make sure that duplicates are not added, we simply delete items from as (Set of a[] elements) rather than checking with rs.
+Output3 2 [Expected Approach 2] One Hash Set - O(n + m) Time and O(n) SpaceWe can optimize the above approach by avoiding creation of rs hash set. To make sure that duplicates are not added, we simply delete items from as (Set of a[] elements) rather than checking with rs.
             C++
 
     #include <iostream>

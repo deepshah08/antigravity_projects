@@ -1,6 +1,6 @@
 # Maximum sum of a subarray of size k - GeeksforGeeks
 
-Given an array of integers arr[] and an integer k, find the maximum possible sum among all contiguous subarrays of size exactly k.A subarray is a sequence of consecutive elements from the original array. Return the maximum sum that can be obtained from any such subarray of length k.Examples: Input  : arr[] = [100, 200, 300, 400],  k = 2Output : 700Explanation: We get maximum sum by adding subarray [300,400] of size 2Input  : arr[] = [1, 4, 2, 10, 23, 3, 1, 0, 20], k = 4 Output : 39Explanation: We get maximum sum by adding subarray [4, 2, 10, 23] of size 4.Input  : arr[] = [2, 3], k = 1Output : 3Explanation: The subarrays of size 1 are [2] and [3]. The maximum sum is 3.Try It YourselfTable of Content[Naive Approach] Fixed-Size Window Brute Force - O(n × k) time and O(1) space[Better Approach - 1] Using Prefix Sum - O(n) Time and O(n) space[Better Approach - 2] Sliding Window using Queue - O(n) Time and O(k) Space[Expected Approach] Optimized Sliding Window - O(n) Time and O(1) Space[Naive Approach] Fixed-Size Window Brute Force - O(n × k) time and O(1) spaceThe idea is to iterate over all possible subarrays of size k and calculate their sums one by one. For each subarray, compare its sum with the current maximum and update accordingly.
+Given an array of integers arr[] and an integer k, find the maximum possible sum among all contiguous subarrays of size k.Examples: Input  : arr[] = [100, 200, 300, 400],  k = 2Output : 700Explanation: We get maximum sum by adding subarray [300,400] of size 2Input  : arr[] = [1, 4, 2, 10, 23, 3, 1, 0, 20], k = 4 Output : 39Explanation: We get maximum sum by adding subarray [4, 2, 10, 23] of size 4.Input  : arr[] = [2, 3], k = 1Output : 3Explanation: The subarrays of size 1 are [2] and [3]. The maximum sum is 3.Try It YourselfTable of Content[Naive Approach] Check All Subarrays - O(n × k) time and O(1) space[Better Approach] Prefix Sum - O(n) Time and O(n) Space[Expected Approach] Optimized Sliding Window - O(n) Time and O(1) Space[Naive Approach] Check All Subarrays - O(n × k) time and O(1) spaceThe idea is to iterate over all possible subarrays of size k and calculate their sums one by one.  We mainly use two nested loops to traverse all.Outer loop fixes the starting point.Inner loop considers every ending point for the picked starting point.For each subarray, compare its sum with the current maximum and update accordingly.
             C++
 
     #include <iostream>
@@ -154,7 +154,7 @@ let k = 3;
 console.log(maxSubarraySum(arr, k));
 
 Output9
-[Better Approach - 1] Using Prefix Sum - O(n) Time and O(n) SpaceThe idea is to precompute the prefix sum array where each element at index i stores the sum of elements from index 0 to i-1. Using this, we can compute the sum of any subarray in constant time O(1) using the difference of two prefix values. This eliminates the need to iterate over each subarray element repeatedly.
+[Better Approach] Prefix Sum - O(n) Time and O(n) SpaceCompute the prefix sum array where each element at index i stores the sum of elements from index 0 to i-1. We compute sum of subarrays of size k using prefix sum array. We mainly traverse through the prefix sum array and consider all differences between two indexes that are k distant.  The differences give us all sums of sizes k.
             C++
 
     #include <iostream>
@@ -327,181 +327,7 @@ const k = 3;
 console.log(maxSubarraySum(arr, k));
 
 Output9
-[Better Approach - 2] Sliding Window using Queue - O(n) Time and O(k) SpaceThe idea is to use a queue to maintain a window of the last k elements as we iterate through the array. We keep track of the current window sum by adding the new element to the sum and removing the oldest element (from the front of the queue) once the size exceeds k. At each step where the window size is exactly k, we update the maximum sum encountered so far.This ensures that we process each element exactly once and maintain the sliding window efficiently.
-            C++
-
-    #include <iostream>
-#include <vector>
-#include <queue>
-using namespace std;
-
-int maxSubarraySum(vector<int>& arr, int k) {
-    int n = arr.size();
-    queue<int> q;
-    int sum = 0, maxSum = 0;
-
-    for (int i = 0; i < n; i++) {
-        sum += arr[i];
-        q.push(arr[i]);
-
-        // maintain window of size k
-        if (q.size() > k) {
-            sum -= q.front();
-            q.pop();
-        }
-
-        // update maximum when window size becomes k
-        if (q.size() == k) {
-            maxSum = max(maxSum, sum);
-        }
-    }
-
-    return maxSum;
-}
-
-int main() {
-    vector<int> arr = {2, 1, 5, 1, 3, 2};
-    int k = 3;
-    cout << maxSubarraySum(arr, k) << endl;
-    return 0;
-}
-
-
-            Java
-
-    import java.util.LinkedList;
-import java.util.Queue;
-
-class GfG {
-
-    static int maxSubarraySum(int[] arr, int k) {
-        int n = arr.length;
-        Queue<Integer> q = new LinkedList<>();
-        int sum = 0, maxSum = 0;
-
-        for (int i = 0; i < n; i++) {
-            sum += arr[i];
-            q.add(arr[i]);
-
-            // maintain window of size k
-            if (q.size() > k) {
-                sum -= q.poll();
-            }
-
-            // update maximum when window size becomes k
-            if (q.size() == k) {
-                maxSum = Math.max(maxSum, sum);
-            }
-        }
-
-        return maxSum;
-    }
-
-    public static void main(String[] args) {
-        int[] arr = {2, 1, 5, 1, 3, 2};
-        int k = 3;
-        System.out.println(maxSubarraySum(arr, k));
-    }
-}
-
-
-            Python
-
-    from collections import deque
-
-def maxSubarraySum(arr, k):
-    q = deque()
-    sum = 0
-    maxSum = 0
-
-    for num in arr:
-        sum += num
-        q.append(num)
-
-        # maintain window of size k
-        if len(q) > k:
-            sum -= q.popleft()
-
-        # update maximum when window size becomes k
-        if len(q) == k:
-            maxSum = max(maxSum, sum)
-
-    return maxSum
-
-if __name__ == "__main__":
-    arr = [2, 1, 5, 1, 3, 2]
-    k = 3
-    print(maxSubarraySum(arr, k))
-
-
-            C#
-
-    using System;
-using System.Collections.Generic;
-
-class GfG {
-    static int maxSubarraySum(int[] arr, int k) {
-        Queue<int> q = new Queue<int>();
-        int sum = 0, maxSum = 0;
-
-        for (int i = 0; i < arr.Length; i++) {
-            sum += arr[i];
-            q.Enqueue(arr[i]);
-
-            // maintain window of size k
-            if (q.Count > k) {
-                sum -= q.Dequeue();
-            }
-
-            // update maximum when window size becomes k
-            if (q.Count == k) {
-                maxSum = Math.Max(maxSum, sum);
-            }
-        }
-
-        return maxSum;
-    }
-
-    static void Main() {
-        int[] arr = {2, 1, 5, 1, 3, 2};
-        int k = 3;
-        Console.WriteLine(maxSubarraySum(arr, k));
-    }
-}
-
-
-            JavaScript
-
-    function maxSubarraySum(arr, k) {
-    let q = [];
-    let sum = 0;
-    let maxSum = 0;
-
-    for (let i = 0; i < arr.length; i++) {
-        sum += arr[i];
-        q.push(arr[i]);
-
-        // maintain window of size k
-        if (q.length > k) {
-            sum -= q.shift();
-        }
-
-        // update maximum when window size becomes k
-        if (q.length === k) {
-            maxSum = Math.max(maxSum, sum);
-        }
-    }
-
-    return maxSum;
-}
-
-// Driver Code
-let arr = [2, 1, 5, 1, 3, 2];
-let k = 3;
-console.log(maxSubarraySum(arr, k));
-
-Output9
-[Expected Approach] Optimized Sliding Window - O(n) Time and O(1) SpaceThe idea is to use a sliding window of size k to efficiently compute the maximum sum of any subarray of size k.First, calculate the sum of the initial window of size k.Then, slide the window by one element at a time: subtract the element that goes out of the window and add the new element that comes in.Step by Step Implementation: Calculate the sum of the first k elements and store it as currSum.Initialize maxSum = currSum.For each index i from k to n - 1, update the window by doing currSum = currSum + arr[i] - arr[i - k].This adds the new element arr[i] and removes the element that slid out arr[i - k].Update maxSum = max(maxSum, currSum) after each step.After the loop, return maxSum.
+[Expected Approach] Optimized Sliding Window - O(n) Time and O(1) SpaceThe idea is to use a sliding window of size k to efficiently compute the maximum sum of any subarray of size k.Calculate the sum of the initial window of size k.Slide the window by one element at a time: subtract the element that goes out of the window and add the new element that comes in.At each step, update the maximum sum encountered so far.Step by Step Implementation: Calculate the sum of the first k elements and store it as currSum.Initialize maxSum = currSum.For each index i from k to n - 1, update the window by doing currSum = currSum + arr[i] - arr[i - k].This adds the new element arr[i] and removes the element that slid out arr[i - k].Update maxSum = max(maxSum, currSum) after each step.After the loop, return maxSum.
             C++
 
     #include <iostream>

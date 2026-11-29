@@ -1,96 +1,92 @@
 # Josephus Problem - GeeksforGeeks
 
-There are n people standing in a circle, numbered from 1 to n. Starting from person 1, counting proceeds in clockwise direction. In each step, exactly k-1 people are skipped, and the k-th person is eliminated from the circle. The counting then resumes from the next person, and the process continues until only one person remains.Determine the position of the last surviving person in the original circle.Examples:Input: n = 5, k = 2Output: 3Explanation: Firstly, the person at position 2 is killed, then the person at position 4 is killed, then the person at position 1 is killed. Finally, the person at position 5 is killed. So the person at position 3 survives. Input: n = 7, k = 3Output: 4Explanation: The persons at positions 3, 6, 2, 7, 5, and 1 are killed in order, and the person at position 4 survives.Try It YourselfTable of Content[Naive Approach - 1]  Recursively Removing Elements - O(n^2) Time and O(n) Space[Naive Approach - 2] Using Iterative Simulation - O(n^2) Time and O(n) Space [Expected Approach - 1] Using Recursive Relation - O(n) Time and O(n) Space[Expected Approach - 2] Iterative Mathematical Approach - O(n) Time and O(1) Space[Naive Approach - 1]  Recursively Removing Elements - O(n^2) Time and O(n) SpaceWe can store people in an array from 1 to n. Since counting is 0-based in the code, we use k-1 instead of k. Starting at index 0, in each step we remove the person at position: (index+(k-1)) % current size.After removing, the recursive call continues from this new index with the reduced array. This process repeats until only one person remains, who is the survivor.Illustration:
+You are playing a game with n people standing in a circle, numbered from 1 to n. Starting from person 1, every kth person is eliminated in a circular fashion. The process continues until only one person remains.Given integers n and k, return the position (1-based index) of the person who will survive.Examples:Input: n = 5, k = 2Output: 3Explanation: Firstly, the person at position 2 is killed, then the person at position 4 is killed, then the person at position 1 is killed. Finally, the person at position 5 is killed. So the person at position 3 survives. Input: n = 7, k = 3Output: 4Explanation: The elimination order is 3 -> 6 -> 2 -> 7 -> 5 -> 1, and the person at position 4 survives.Try It YourselfTable of Content[Naive Approach - 1]  Recursively Removing Elements - O(n ^ 2) Time and O(n ^ 2) Space[Naive Approach - 2] Iterative Simulation - O(n *k * log n) Time and O(n) Space [Expected Approach - 1] Recursive Relation - O(n) Time and O(n) Space[Expected Approach - 2] Iterative Mathematical Approach - O(n) Time and O(1) Space[Naive Approach - 1]  Recursively Removing Elements - O(n ^ 2) Time and O(n ^ 2) SpaceWe can store people in an array from 1 to n. Since counting is 0-based in the code, we use k - 1 instead of k. Starting at index 0, in each step we remove the person at position: (index + (k - 1)) % current size.After removing, the recursive call continues from this new index with the reduced array. This process repeats until only one person remains, who is the survivor.Illustration:
             C++
 
     #include <iostream>
-#include<vector>
+#include <vector>
 using namespace std;
 
-int josephusRec(vector<int> person, int k, int index){
-    
-    // Base case , when only one person is left
-    if (person.size() == 1) { ;
+int josephusRec(vector<int> person, int k, int index)
+{
+    // Base case: Only one person remains
+    if (person.size() == 1)
         return person[0];
-    }
 
-    // find the index of first person which will die
-    index = ((index + k) % person.size());
+    // Find the index of the person to be eliminated
+    index = (index + k) % person.size();
 
-    // remove the first person which is going to be killed
+    // Remove the eliminated person
     person.erase(person.begin() + index);
 
-    // recursive call for n-1 persons
+    // Recursive call for remaining people
     return josephusRec(person, k, index);
 }
 
-int josephus(int n,int k){
-    
-    // The index where the person which will die
-    int index= 0; 
-
+int josephus(int n, int k)
+{
+    int index = 0;
     vector<int> person;
-    
-    // fill the person vector
-    for (int i = 1; i <= n; i++) {
+
+    // Fill the vector with people numbered from 1 to n
+    for (int i = 1; i <= n; i++)
         person.push_back(i);
-    }
-    return josephusRec(person,k,index);
+
+    return josephusRec(person, k - 1, index);
 }
 
-int main(){
-    int n = 7; 
-    int k = 3;
-    
-    // (k-1)th person will be killed
-    k--;
-    cout<<josephus(n, k)<<endl;
+int main()
+{
+    int n = 5;
+    int k = 2;
+
+    cout << josephus(n, k) << endl;
+
+    return 0;
 }
 
 
             Java
 
     import java.util.ArrayList;
+import java.util.List;
 
 public class GFG {
 
-    static int josephusRec(ArrayList<Integer> person, int k, int index) {
-
-        // Base case , when only one person is left
-        if (person.size() == 1) { 
+    public static int josephusRec(List<Integer> person,
+                                  int k, int index)
+    {
+        // Base case: Only one person remains
+        if (person.size() == 1)
             return person.get(0);
-        }
 
-        // find the index of first person which will die
+        // Find the index of the person to be eliminated
         index = (index + k) % person.size();
 
-        // remove the first person which is going to be killed
+        // Remove the eliminated person
         person.remove(index);
 
-        // recursive call for n-1 persons
+        // Recursive call for remaining people
         return josephusRec(person, k, index);
     }
 
-    static int josephus(int n, int k) {
-        
-        // The index where the person which will die
+    public static int josephus(int n, int k)
+    {
         int index = 0;
+        List<Integer> person = new ArrayList<>();
 
-        ArrayList<Integer> person = new ArrayList<>();
-
-        // fill the person vector
-        for (int i = 1; i <= n; i++) {
+        // Fill the list with people numbered from 1 to n
+        for (int i = 1; i <= n; i++)
             person.add(i);
-        }
-        return josephusRec(person, k, index);
+
+        return josephusRec(person, k - 1, index);
     }
 
-    public static void main(String[] args) {
-        int n = 7;
-        int k = 3;
+    public static void main(String[] args)
+    {
+        int n = 5;
+        int k = 2;
 
-        // (k-1)th person will be killed
-        k--;
         System.out.println(josephus(n, k));
     }
 }
@@ -99,41 +95,31 @@ public class GFG {
             Python
 
     def josephusRec(person, k, index):
-    
-    # Base case , when only one person is left
+    # Base case: Only one person remains
     if len(person) == 1:
         return person[0]
 
-    # find the index of first person which will die
+    # Find the index of the person to be eliminated
     index = (index + k) % len(person)
 
-    # remove the first person which is going to be killed
+    # Remove the eliminated person
     person.pop(index)
 
-    # recursive call for n-1 persons
+    # Recursive call for remaining people
     return josephusRec(person, k, index)
-
 
 def josephus(n, k):
-    
-    # The index where the person which will die
     index = 0
+    person = list(range(1, n + 1))
 
-    person = []
-
-    # fill the person vector
-    for i in range(1, n + 1):
-        person.append(i)
-
-    return josephusRec(person, k, index)
+    # Fill the list with people numbered from 1 to n
+    return josephusRec(person, k - 1, index)
 
 if __name__ == "__main__":
-     n = 7
-     k = 3
-    
-    # (k-1)th person will be killed
-     k -= 1
-     print(josephus(n, k))
+    n = 5
+    k = 2
+
+    print(josephus(n, k))
 
 
             C#
@@ -141,45 +127,42 @@ if __name__ == "__main__":
     using System;
 using System.Collections.Generic;
 
-class GFG {
-    static int josephusRec(List<int> person, int k, int index) {
-        
-        // Base case , when only one person is left
-        if (person.Count == 1) {
-            return person[0];
-        }
+public class GFG {
 
-        // find the index of first person which will die
+    public static int josephusRec(List<int> person, int k,
+                                  int index)
+    {
+        // Base case: Only one person remains
+        if (person.Count == 1)
+            return person[0];
+
+        // Find the index of the person to be eliminated
         index = (index + k) % person.Count;
 
-        // remove the first person which is going to be killed
+        // Remove the eliminated person
         person.RemoveAt(index);
 
-        // recursive call for n-1 persons
+        // Recursive call for remaining people
         return josephusRec(person, k, index);
     }
 
-    static int josephus(int n, int k) {
-        
-        // The index where the person which will die
+    public static int josephus(int n, int k)
+    {
         int index = 0;
-
         List<int> person = new List<int>();
 
-        // fill the person vector
-        for (int i = 1; i <= n; i++) {
+        // Fill the list with people numbered from 1 to n
+        for (int i = 1; i <= n; i++)
             person.Add(i);
-        }
 
-        return josephusRec(person, k, index);
+        return josephusRec(person, k - 1, index);
     }
 
-    static void Main() {
-        int n = 7;
-        int k = 3;
+    public static void Main()
+    {
+        int n = 5;
+        int k = 2;
 
-        // (k-1)th person will be killed
-        k--;
         Console.WriteLine(josephus(n, k));
     }
 }
@@ -187,83 +170,72 @@ class GFG {
 
             JavaScript
 
-    function josephusRec(person, k, index) {
-    
-    // Base case , when only one person is left
-    if (person.length === 1) {
+    function josephusRec(person, k, index)
+{
+    // Base case: Only one person remains
+    if (person.length === 1)
         return person[0];
-    }
 
-    // find the index of first person which will die
+    // Find the index of the person to be eliminated
     index = (index + k) % person.length;
 
-    // remove the first person which is going to be killed
+    // Remove the eliminated person
     person.splice(index, 1);
 
-    // recursive call for n-1 persons
+    // Recursive call for remaining people
     return josephusRec(person, k, index);
 }
 
-function josephus(n, k) {
-    
-    // The index where the person which will die
+function josephus(n, k)
+{
     let index = 0;
-
     let person = [];
 
-    // fill the person vector
-    for (let i = 1; i <= n; i++) {
+    // Fill the array with people numbered from 1 to n
+    for (let i = 1; i <= n; i++)
         person.push(i);
-    }
 
-    return josephusRec(person, k, index);
+    return josephusRec(person, k - 1, index);
 }
 
-// Driver code
-let n = 7;
-let k = 3;
+// Driver Code
+let n = 5;
+let k = 2;
 
-// (k-1)th person will be killed
-k--;
 console.log(josephus(n, k));
 
-Output4
-[Naive Approach - 2] Using Iterative Simulation - O(n^2) Time and O(n) Space The idea is to use an array to mark alive people. Initially, all people are alive. Starting from the first person, we count k alive persons in the circle, skipping those already eliminated. When we reach the k-th alive person, we mark them as dead.After each elimination, counting resumes from the next alive person. We continue this process iteratively, handling the circular nature by wrapping around the array indices, until only one person remains alive.
+Output3
+[Naive Approach - 2] Iterative Simulation - O(n *k * log n) Time and O(n) Space The idea is to use an array to mark alive people. Initially, all people are alive. Starting from the first person, we count k alive persons in the circle, skipping those already eliminated.When we reach the k-th alive person, we mark them as dead.After each elimination, counting resumes from the next alive person. We continue this process iteratively, handling the circular nature by wrapping around the array indices, until only one person remains alive.
             C++
 
     #include <iostream>
-#include<vector>
+#include <vector>
 using namespace std;
 
-int josephus(int n, int k) {
+int josephus(int n, int k)
+{
     k--;
-    int arr[n];
+    vector<int> arr(n, 1);
 
-    // Makes all the 'n' people alive by
-    // assigning them value = 1
-    for (int i = 0; i < n; i++) {
-        arr[i] = 1;
-    }
-    
     int cnt = 0, cut = 0,
-    
+
         // Cut = 0 gives the sword to 1st person.
         num = 1;
 
     // Loop continues till n-1 person dies.
-    while (cnt < (n - 1)) {
-
+    while (cnt < (n - 1))
+    {
         // Checks next (kth) alive persons.
-        while (num <= k) {
+        while (num <= k)
+        {
             cut++;
 
-            // Checks and resolves overflow
-            // of Index.
+            // Checks and resolves overflow of index.
             cut = cut % n;
-            if (arr[cut] == 1) {
-                
-                // Updates the number of persons
-                // alive.
+
+            if (arr[cut] == 1)
+            {
+                // Updates the number of persons alive.
                 num++;
             }
         }
@@ -271,87 +243,94 @@ int josephus(int n, int k) {
         // Refreshes value to 1 for next use.
         num = 1;
 
-        // Kills the person at position of 'cut'
+        // Kills the person at position of 'cut'.
         arr[cut] = 0;
 
-        // Updates the no. of killed persons.
+        // Updates the number of killed persons.
         cnt++;
         cut++;
 
-        // Checks and resolves overflow of Index.
+        // Checks and resolves overflow of index.
         cut = cut % n;
 
-        // Checks the next alive person the
-        // sword is to be given.
-        while (arr[cut] == 0) {
+        // Finds the next alive person.
+        while (arr[cut] == 0)
+        {
             cut++;
-
-            // Checks and resolves overflow
-            // of Index.
             cut = cut % n;
         }
     }
 
-    // Output is the position of the last
-    // man alive(Index + 1);
+    // Returns the position of the last person alive.
     return cut + 1;
 }
 
-int main(){
+int main()
+{
     int n = 7, k = 3;
-    cout << josephus(n, k);
+
+    cout << josephus(n, k) << endl;
+
     return 0;
 }
 
 
             Java
 
-    public class GFG {
+    import java.util.Arrays;
 
-    static int josephus(int n, int k) {
-        
-        // adjust for 0-based index
-        k--; 
+public class GFG {
+    public static int josephus(int n, int k)
+    {
+        k--;
         int[] arr = new int[n];
+        Arrays.fill(arr, 1);
 
-        // Mark all persons as alive (1 = alive)
-        for (int i = 0; i < n; i++) {
-            arr[i] = 1;
-        }
+        int cnt = 0, cut = 0,
+            // Cut = 0 gives the sword to 1st person.
+            num = 1;
 
-        int cnt = 0, cut = 0, num = 1;
-
-        // Continue until n - 1 people are dead
+        // Loop continues till n-1 person dies.
         while (cnt < (n - 1)) {
-
-            // Find the k-th alive person
+            // Checks next (kth) alive persons.
             while (num <= k) {
                 cut++;
-                cut = cut % n; // wrap around
+
+                // Checks and resolves overflow of index.
+                cut = cut % n;
+
                 if (arr[cut] == 1) {
+                    // Updates the number of persons alive.
                     num++;
                 }
             }
 
-            // Reset num for next round
+            // Refreshes value to 1 for next use.
             num = 1;
 
-            // Kill the person at index 'cut'
+            // Kills the person at position of 'cut'.
             arr[cut] = 0;
-            cnt++;
-            cut = (cut + 1) % n; // move to next
 
-            // Skip dead persons
+            // Updates the number of killed persons.
+            cnt++;
+            cut++;
+
+            // Checks and resolves overflow of index.
+            cut = cut % n;
+
+            // Finds the next alive person.
             while (arr[cut] == 0) {
-                cut = (cut + 1) % n;
+                cut++;
+                cut = cut % n;
             }
         }
 
-        // Return position of survivor (1-based index)
+        // Returns the position of the last person alive.
         return cut + 1;
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         int n = 7, k = 3;
         System.out.println(josephus(n, k));
     }
@@ -361,61 +340,52 @@ int main(){
             Python
 
     def josephus(n, k):
-    
     k -= 1
-    arr = [0]*n
-    for i in range(n):
-        
-        # Makes all the 'n' people alive by
-        # assigning them value = 1
-        arr[i] = 1 
+    arr = [1] * n
+
     cnt = 0
     cut = 0
-    
-    # Cut = 0 gives the sword to 1st person.
-    num = 1 
-    while (cnt < (n - 1)):
-      
-        # Loop continues till n-1 person dies.
-        while (num <= k):
-          
-            # Checks next (kth) alive persons.
-            cut += 1
-            
-            # Checks and resolves overflow
-            # of Index.
-            cut = cut % n 
-            if (arr[cut] == 1):
-                
-                # Updates the number of persons
-                # alive.
-                num+=1 
-                
-        # refreshes value to 1 for next use.
-        num = 1 
-        
-         # Kills the person at position of 'cut'
-        arr[cut] = 0
-        
-        # Updates the no. of killed persons.
-        cnt += 1 
-        cut += 1
-        
-        # Checks and resolves overflow of Index.
-        cut = cut % n 
-        while (arr[cut] == 0):
-          
-            # Checks the next alive person the
-            # sword is to be given.
-            cut += 1
-            
-            # Checks and resolves overflow
-            # of Index.
-            cut = cut % n 
-    return cut + 1 
 
-if __name__ == "__main__":
-    n, k = 7, 3 #map (int, input().splut())
+    # Cut = 0 gives the sword to 1st person.
+    num = 1
+
+    # Loop continues till n-1 person dies.
+    while cnt < (n - 1):
+        # Checks next (kth) alive persons.
+        while num <= k:
+            cut += 1
+
+            # Checks and resolves overflow of index.
+            cut = cut % n
+
+            if arr[cut] == 1:
+                # Updates the number of persons alive.
+                num += 1
+
+        # Refreshes value to 1 for next use.
+        num = 1
+
+        # Kills the person at position of 'cut'.
+        arr[cut] = 0
+
+        # Updates the number of killed persons.
+        cnt += 1
+        cut += 1
+
+        # Checks and resolves overflow of index.
+        cut = cut % n
+
+        # Finds the next alive person.
+        while arr[cut] == 0:
+            cut += 1
+            cut = cut % n
+
+    # Returns the position of the last person alive.
+    return cut + 1
+
+if __name__ == '__main__':
+    n = 7
+    k = 3
     print(josephus(n, k))
 
 
@@ -423,54 +393,57 @@ if __name__ == "__main__":
 
     using System;
 
-class GFG {
-    static int josephus(int n, int k){
-        
-        // adjust for 0-based index
-        k--; 
+public class GFG {
+    public static int josephus(int n, int k)
+    {
+        k--;
         int[] arr = new int[n];
+        Array.Fill(arr, 1);
 
-        // Mark all persons as alive 
-        for (int i = 0; i < n; i++){
-            arr[i] = 1;
-        }
+        int cnt = 0, cut = 0,
+            // Cut = 0 gives the sword to 1st person.
+            num = 1;
 
-        int cnt = 0, cut = 0, num = 1;
-
-        // Continue until n - 1 people are dead
-        while (cnt < n - 1){
-            
-            // Find the k-th alive person
-            while (num <= k){
+        // Loop continues till n-1 person dies.
+        while (cnt < (n - 1)) {
+            // Checks next (kth) alive persons.
+            while (num <= k) {
                 cut++;
-                cut = cut % n; 
-                if (arr[cut] == 1){
+
+                // Checks and resolves overflow of index.
+                cut = cut % n;
+
+                if (arr[cut] == 1) {
+                    // Updates the number of persons alive.
                     num++;
                 }
             }
 
-            // Reset num for next round
+            // Refreshes value to 1 for next use.
             num = 1;
 
-            // Kill the person at index 'cut'
+            // Kills the person at position of 'cut'.
             arr[cut] = 0;
-            cnt++;
-            
-            // move to next
-            cut = (cut + 1) % n; 
 
-            // Skip dead persons
-            while (arr[cut] == 0)
-            {
-                cut = (cut + 1) % n;
+            // Updates the number of killed persons.
+            cnt++;
+            cut++;
+
+            // Checks and resolves overflow of index.
+            cut = cut % n;
+
+            // Finds the next alive person.
+            while (arr[cut] == 0) {
+                cut++;
+                cut = cut % n;
             }
         }
 
-        // Return position of survivor (1-based index)
+        // Returns the position of the last person alive.
         return cut + 1;
     }
 
-    static void Main()
+    public static void Main()
     {
         int n = 7, k = 3;
         Console.WriteLine(josephus(n, k));
@@ -480,119 +453,129 @@ class GFG {
 
             JavaScript
 
-    function josephus(n, k) {
-    
-    // adjust for 0-based index
-    k--; 
-    let arr = new Array(n).fill(1); 
+    function josephus(n, k)
+{
+    k--;
+    let arr = new Array(n).fill(1);
 
-    let cnt = 0, cut = 0, num = 1;
+    let cnt = 0, cut = 0,
+        // Cut = 0 gives the sword to 1st person.
+        num = 1;
 
-    // Continue until n - 1 people are dead
-    while (cnt < n - 1) {
-
-        // Find the k-th alive person
+    // Loop continues till n-1 person dies.
+    while (cnt < (n - 1)) {
+        // Checks next (kth) alive persons.
         while (num <= k) {
             cut++;
-            cut = cut % n; 
+
+            // Checks and resolves overflow of index.
+            cut = cut % n;
+
             if (arr[cut] === 1) {
+                // Updates the number of persons alive.
                 num++;
             }
         }
 
-        // Reset num for next round
+        // Refreshes value to 1 for next use.
         num = 1;
 
-        // Kill the person at index 'cut'
+        // Kills the person at position of 'cut'.
         arr[cut] = 0;
-        cnt++;
-        
-        // move to next
-        cut = (cut + 1) % n; 
 
-        // Skip dead persons
+        // Updates the number of killed persons.
+        cnt++;
+        cut++;
+
+        // Checks and resolves overflow of index.
+        cut = cut % n;
+
+        // Finds the next alive person.
         while (arr[cut] === 0) {
-            cut = (cut + 1) % n;
+            cut++;
+            cut = cut % n;
         }
     }
 
-    // Return position of survivor (1-based index)
+    // Returns the position of the last person alive.
     return cut + 1;
 }
 
-// Driver code
+// Driver Code
 let n = 7, k = 3;
-console.log(josephus(n, k)); 
+console.log(josephus(n, k));
 
-Output4[Expected Approach - 1] Using Recursive Relation - O(n) Time and O(n) SpaceThe Josephus problem can be solved recursively using the relation:josephus(n,k) = (josephus(n−1,k)+k−1) % n + 1The key idea is after each elimination, the circle shrinks, but the pattern of safe positions stays the same it’s just rotated. So if we know the safe position for n-1 people, we can shift it forward by k positions to get the safe position for n people. Repeat this shrinking-and-shifting idea until only 1 person remains, which is trivially safe.Working:Base case: If there’s only 1 person, return position 1.Recursive call: Solve Josephus for n-1 people. This gives the safe position relative to the smaller circle.Adjust for the shift: The eliminated person shifts positions by k. So the safe position in the original circle is (safe_from_smaller + k-1) % n + 1.+k-1: move forward by k steps (0-based counting).%n: wrap around the circle.+1: convert from 0-based to 1-based indexing.
+Output4[Expected Approach - 1] Recursive Relation - O(n) Time and O(n) SpaceThe Josephus problem can be solved recursively using the relation: josephus(n , k) = (josephus(n - 1, k) + k - 1) % n + 1The key idea is after each elimination, the circle shrinks, but the pattern of safe positions stays the same it’s just rotated. So if we know the safe position for n-1 people, we can shift it forward by k-1 positions using 0-based indexing to get the safe position for n people.Repeat this shrinking-and-shifting idea until only 1 person remains, which is trivially safe.Working of Approach:Base case: If there is only 1 person, return position 1.Recursive call: Solve Josephus for n-1 people. This gives the safe position relative to the smaller circle.Adjust for the shift: The safe position in the original circle is calculated using (josephus(n - 1, k) + k - 1) % n + 1.+ k - 1: Move forward by k-1 positions using 0-based indexing.% n: Wrap around the circle.+ 1: Convert the result back to 1-based indexing.
             C++
 
     #include <iostream>
 using namespace std;
 
-int josephus(int n, int k){
+int josephus(int n, int k)
+{
+    // Base case: Only one person remains
     if (n == 1)
         return 1;
-    else
 
-        // The position returned by josephus(n - 1, k)
-        // is adjusted because the recursive call
-        // josephus(n - 1, k) considers the
-        // original position k % n + 1 as position 1
-        return (josephus(n - 1, k) + k - 1) % n + 1;
+    // The position returned by josephus(n - 1, k)
+    // is adjusted because the recursive call
+    // josephus(n - 1, k) considers the
+    // original position k % n + 1 as position 1
+    return (josephus(n - 1, k) + k - 1) % n + 1;
 }
 
-
-int main() {
-    
+int main()
+{
     int n = 7, k = 3;
-    cout <<  josephus(n, k);
+
+    cout << josephus(n, k);
+
     return 0;
 }
 
 
             Java
 
-    class GFG {
-
-    static int josephus(int n, int k){
+    public class GFG {
+    // Base case: Only one person remains
+    static int josephus(int n, int k)
+    {
         if (n == 1)
             return 1;
-        else
-            /* The position returned by josephus(n - 1, k)
-            is adjusted because the recursive call
-            josephus(n - 1, k) considers the original
-            position k%n + 1 as position 1 */
-            return (josephus(n - 1, k) + k - 1) % n + 1;
+
+        // The position returned by josephus(n - 1, k)
+        // is adjusted because the recursive call
+        // josephus(n - 1, k) considers the
+        // original position k % n + 1 as position 1
+        return (josephus(n - 1, k) + k - 1) % n + 1;
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         int n = 7, k = 3;
-        System.out.println( josephus(n, k));
+
+        System.out.println(josephus(n, k));
     }
 }
 
 
             Python
 
-    def  josephus(n, k):
-
-    if (n == 1):
+    def josephus(n, k):
+    # Base case: Only one person remains
+    if n == 1:
         return 1
-    else:
 
-        # The position returned by
-        # josephus(n - 1, k) is adjusted
-        # because the recursive call
-        # josephus(n - 1, k) considers
-        # the original position
-        # k % n + 1 as position 1
-        return (josephus(n - 1, k) + k-1) % n + 1
+    # The position returned by josephus(n - 1, k)
+    # is adjusted because the recursive call
+    # josephus(n - 1, k) considers the
+    # original position k % n + 1 as position 1
+    return (josephus(n - 1, k) + k - 1) % n + 1
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     n = 7
     k = 3
-    
+
     print(josephus(n, k))
 
 
@@ -601,22 +584,23 @@ if __name__ == "__main__":
     using System;
 
 class GFG {
-
-    static int josephus(int n, int k) {
+    // Base case: Only one person remains
+    static int josephus(int n, int k)
+    {
         if (n == 1)
             return 1;
-        else
-            /* The position returned
-            by josephus(n - 1, k) is
-            adjusted because the
-            recursive call josephus(n
-            - 1, k) considers the
-            original position k%n + 1
-            as position 1 */
-            return (josephus(n - 1, k) + k - 1) % n + 1;
+
+        // The position returned by josephus(n - 1, k)
+        // is adjusted because the recursive call
+        // josephus(n - 1, k) considers the
+        // original position k % n + 1 as position 1
+        return (josephus(n - 1, k) + k - 1) % n + 1;
     }
-    public static void Main() {
+
+    static void Main(string[] args)
+    {
         int n = 7, k = 3;
+
         Console.WriteLine(josephus(n, k));
     }
 }
@@ -624,24 +608,22 @@ class GFG {
 
             JavaScript
 
-     function josephus(n, k) {
-        if (n == 1)
-            return 1;
-        else
-            /* The position returned
-            by josephus(n - 1, k) is
-            adjusted because the
-            recursive call josephus(n
-            - 1, k) considers the
-            original position k%n + 1
-            as position 1 */
-            return (josephus(n - 1, k)
-                       + k-1) % n + 1;
-    }
-      //Driven Code
-    let n = 7;
-    let k = 3;
-    console.log( josephus(n, k));
+    function josephus(n, k)
+{
+    // Base case: Only one person remains
+    if (n === 1)
+        return 1;
+
+    // The position returned by josephus(n - 1, k)
+    // is adjusted because the recursive call
+    // josephus(n - 1, k) considers the
+    // original position k % n + 1 as position 1
+    return (josephus(n - 1, k) + k - 1) % n + 1;
+}
+
+// Driver Code
+let n = 7, k = 3;
+console.log(josephus(n, k));
 
 Output4[Expected Approach - 2] Iterative Mathematical Approach - O(n) Time and O(1) SpaceWe can solve this iteratively by building the solution from 1 person up to n.For 1 person, the safe position is obviously 1.When we add a new person, the safe position shifts by k (because every k-th person is eliminated), wrapping around the current circle size.Repeating this update until n people gives the final survivor.
             C++
@@ -649,14 +631,16 @@ Output4[Expected Approach - 2] Iterative Mathematical Approach - O(n) Time and O
     #include <iostream>
 using namespace std;
 
-int josephus(int n, int k){
+int josephus(int n, int k)
+{
 
     // Initialize variables i and ans with 1 and 0
     // respectively.
     int i = 1, ans = 0;
 
     // Run a while loop till i <= n
-    while (i <= n) {
+    while (i <= n)
+    {
 
         // Update the Value of ans and Increment i by 1
         ans = (ans + k) % i;
@@ -667,7 +651,8 @@ int josephus(int n, int k){
     return ans + 1;
 }
 
-int main(){
+int main()
+{
 
     int n = 7, k = 3;
     cout << josephus(n, k) << endl;
@@ -678,74 +663,16 @@ int main(){
             Java
 
     class GFG {
-  public static int josephus(int n, int k) {
+    public static int josephus(int n, int k)
+    {
 
-    // Initialize variables i and ans with 1 and 0 
-    // respectively.
-    int i = 1, ans = 0;
-
-    // Run a while loop till i <= n
-    while (i <= n) {
-
-      // Update the Value of ans and Increment i by 1
-      ans = (ans + k) % i;
-      i++;
-    }
-
-    // Return required answer
-    return ans + 1;
-  }
-
-  public static void main (String[] args) {
-
-    int n = 7, k = 3;
-    int ans = josephus(n, k);
-    System.out.println(ans);
-  }
-}
-
-
-            Python
-
-    def josephus(n, k):
-
-    #  Initialize variables i and ans with 1 and 0 
-    #  respectively.
-    i = 1
-    ans = 0
-    
-    # Run a while loop till i <= n
-    while(i <= n):
-
-        # update the value of ans
-        ans = (ans + k) % i
-        i += 1
-    
-    # returning the required answer
-    return ans + 1
-
-if __name__ == "__main__":
-    n = 7
-    k = 3
-    
-    result = josephus(n, k)
-    print(result)
-    
-
-
-            C#
-
-    using System;
-
-class GFG {
-    public static int josephus(int n, int k){
-        
-        // Initialize variables i and ans with 1 and 0 respectively.
+        // Initialize variables i and ans with 1 and 0
+        // respectively.
         int i = 1, ans = 0;
 
         // Run a while loop till i <= n
-        while (i <= n){
-            
+        while (i <= n) {
+
             // Update the Value of ans and Increment i by 1
             ans = (ans + k) % i;
             i++;
@@ -754,8 +681,69 @@ class GFG {
         // Return required answer
         return ans + 1;
     }
-    
-    static void Main(string[] args) {
+
+    public static void main(String[] args)
+    {
+
+        int n = 7, k = 3;
+        int ans = josephus(n, k);
+        System.out.println(ans);
+    }
+}
+
+
+            Python
+
+    def josephus(n, k):
+
+    # Initialize variables i and ans with 1 and 0
+    # respectively.
+    i = 1
+    ans = 0
+
+    # Run a while loop till i <= n
+    while i <= n:
+
+        # Update the Value of ans and Increment i by 1
+        ans = (ans + k) % i
+        i += 1
+
+    # Return required answer
+    return ans + 1
+
+
+if __name__ == "__main__":
+    n = 7
+    k = 3
+    print(josephus(n, k))
+
+
+            C#
+
+    using System;
+
+class GFG {
+    public static int josephus(int n, int k)
+    {
+
+        // Initialize variables i and ans with 1 and 0
+        // respectively.
+        int i = 1, ans = 0;
+
+        // Run a while loop till i <= n
+        while (i <= n) {
+
+            // Update the Value of ans and Increment i by 1
+            ans = (ans + k) % i;
+            i++;
+        }
+
+        // Return required answer
+        return ans + 1;
+    }
+
+    static void Main(string[] args)
+    {
         int n = 7, k = 3;
         int ans = josephus(n, k);
         Console.WriteLine(ans);
@@ -765,26 +753,28 @@ class GFG {
 
             JavaScript
 
-    function josephus(n, k){
-    
-    // Initialize variables i and ans with 1 and 0 respectively.
-    let i = 1, ans = 0;
-    
-    // Run a while loop till i <= n
-    while(i <= n ) {
+    function josephus(n, k)
+{
 
-        // update the value of ans 
+    // Initialize variables i and ans with 1 and 0
+    // respectively.
+    let i = 1, ans = 0;
+
+    // Run a while loop till i <= n
+    while (i <= n) {
+
+        // update the value of ans
         ans = (ans + k) % i;
         i++;
     }
-    
+
     // Return required answer
     return ans + 1;
 }
 
 // Driver code
 let n = 7, k = 3;
-console.log(josephus(n,k));
+console.log(josephus(n, k));
 
 Output4
 Related Article: Josephus problem | Set 2 (A Simple Solution when k = 2)

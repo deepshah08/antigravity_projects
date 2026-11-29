@@ -1,6 +1,6 @@
 # Duplicate Rows in a Binary Matrix - GeeksforGeeks
 
-Given a binary matrix mat[][], print the rows which are duplicates of rows that are already present in the matrix.Examples: Input: mat[][] = [[1, 1, 0, 1, 0, 1],                             [0, 0, 1, 0, 0, 1],                             [1, 0, 1, 1, 0, 0],                             [1, 1, 0, 1, 0, 1],                             [0, 0, 1, 0, 0, 1],                             [0, 0, 1, 0, 0, 1]]Output: [4, 5, 6]Explanation: Row at index 4 is same as 0. Rows at indexes 5 and 6 are same as index 1 Try It YourselfTable of Content[Naive Approach] Traverse All Rows - O((m^2)*n) Time and O(1) Space[Expected Approach-1] Using Trie - O(m*n) Time and O(m*n) Space[Expected Approach-2] Using a hash set of rows as strings: O(m*n) Time and O(m*n) Space[Naive Approach] Traverse All Rows - O((m^2)*n) Time and O(1) SpaceFor each row, check if it already exists by scanning all previous rows.
+Given a binary matrix mat[][], print the rows which are duplicates of rows that are already present in the matrix.Examples: Input: mat[][] = [[1, 1, 0, 1, 0, 1],                             [0, 0, 1, 0, 0, 1],                             [1, 0, 1, 1, 0, 0],                             [1, 1, 0, 1, 0, 1],                             [0, 0, 1, 0, 0, 1],                             [0, 0, 1, 0, 0, 1]]Output: [4, 5, 6]Explanation: Row at index 4 is same as 0. Rows at indexes 5 and 6 are same as index 1 Try It YourselfTable of Content[Naive Approach] Traverse All Rows - O((m^2)*n) Time and O(1) Space[Expected Approach-1] Trie - O(m*n) Time and O(m*n) Space[Expected Approach-2] Hash Set of Rows as Strings - O(m*n) Time and O(m*n) Space[Naive Approach] Traverse All Rows - O((m^2)*n) Time and O(1) SpaceFor each row, check if it already exists by scanning all previous rows.
             C++
 
     #include <iostream>
@@ -282,7 +282,7 @@ for (let idx of duplicates) {
     console.log(idx + 1);
 }
 
-Output4 5 6 [Expected Approach-1] Using Trie - O(m*n) Time and O(m*n) SpaceA Trie is used to efficiently store rows of the binary matrix since each row contains only 0 and 1. Each row is inserted as a path in the Trie. If the path already exists and the final node is marked as a leaf, the row is identified as a duplicate, otherwise the row is inserted and the end node is marked. 
+Output4 5 6 [Expected Approach-1] Trie - O(m*n) Time and O(m*n) SpaceA Trie is used to efficiently store rows of the binary matrix since each row contains only 0 and 1. Each row is inserted as a path in the Trie. If the path already exists and the final node is marked as a leaf, the row is identified as a duplicate, otherwise the row is inserted and the end node is marked. 
             C++
 
     #include <iostream>
@@ -443,6 +443,7 @@ class GFG {
     def insert(head, row):
         curr = head
         for val in row:
+            
             # Create a new node if path doesn't exist
             if curr.children[val] is None:
                 curr.children[val] = Trie()
@@ -462,6 +463,7 @@ def repeatedRows(mat):
     head = Trie()
 
     for i in range(len(mat)):
+        
         # Insert row and check for duplication
         if not insert(head, mat[i]):
             result.append(i)
@@ -628,7 +630,7 @@ for (let idx of duplicates) {
     console.log(idx + 1);
 }
 
-Output4 5 6 [Expected Approach-2] Using a hash set of rows as strings: O(m*n) Time and O(m*n) SpaceUse a hash set to store string representations of each row, allowing for quick lookup and comparison. Iterate through the rows and concate their elements into strings, then checks for duplicate strings in the hash set. If a duplicate is found, the index of the corresponding row is added to a result array. 
+Output4 5 6 [Expected Approach-2] Hash Set of Rows as Strings - O(m*n) Time and O(m*n) SpaceUse a hash set to store string representations of each row, allowing for quick lookup and comparison. Iterate through the rows and concate their elements into strings, then checks for duplicate strings in the hash set. If a duplicate is found, the index of the corresponding row is added to a result array. 
             C++
 
     #include <iostream>

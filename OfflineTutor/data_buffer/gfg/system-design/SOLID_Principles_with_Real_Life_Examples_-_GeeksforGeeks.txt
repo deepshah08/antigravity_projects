@@ -1,215 +1,258 @@
 # SOLID Principles with Real Life Examples - GeeksforGeeks
 
-SOLID Principles are five object-oriented design principles that help developers create maintainable, flexible, and loosely coupled software. They guide how classes, interfaces, and dependencies should be designed to make applications easier to test, modify, and extend.Helps developers modify components without unnecessarily affecting unrelated functionality.Supports adding new features with minimal changes to existing code.Example: In an e-commerce application, the Order, Payment, and Notification components can follow SOLID principles to keep business logic separate and support multiple payment and notification methods.SOLID1. Single Responsibility PrincipleThe Single Responsibility Principle (SRP) states that a class should have only one primary responsibility or reason to change. Each class should focus on a specific task instead of handling unrelated functionality. Real-Life Example – Bakery: In a bakery, a baker prepares bread, an inventory manager manages stock, and customer service assists customers. Separating these responsibilities makes operations easier to manage. Similarly, software classes should have clearly defined responsibilities.Code Implementation:
+SOLID principles are five object-oriented design principles used to create maintainable, flexible, and loosely coupled software. They guide the design of classes, interfaces, and dependencies.Reduce dependencies between software components.Simplify testing, modification, and feature extension.1. Single Responsibility Principle (SRP)The Single Responsibility Principle (SRP) that a class should have only one reason to change. Real-Life Example – Restaurant: Without SRP, a single RestaurantManager class handles food preparation, payment processing, and customer service. With SRP, these responsibilities are divided into Chef, Cashier, and Waiter classes.
             C++
 
     #include <iostream>
 using namespace std;
 
-// Handles bread preparation
-class BreadBaker {
-public:
-    void bakeBread() {
-        cout << "Baking bread..." << endl;
+class Chef
+{
+  public:
+    void prepareFood()
+    {
+        cout << "Preparing food\n";
     }
 };
 
-// Handles inventory management
-class InventoryManager {
-public:
-    void manageInventory() {
-        cout << "Managing inventory..." << endl;
+class Cashier
+{
+  public:
+    void processPayment()
+    {
+        cout << "Processing payment\n";
     }
 };
 
-// Handles customer service
-class CustomerService {
-public:
-    void serveCustomer() {
-        cout << "Serving customer..." << endl;
+class Waiter
+{
+  public:
+    void serveFood()
+    {
+        cout << "Serving food\n";
     }
 };
 
-int main() {
-    BreadBaker baker;
-    InventoryManager inventory;
-    CustomerService service;
+int main()
+{
+    Chef chef;
+    Cashier cashier;
+    Waiter waiter;
 
-    baker.bakeBread();
-    inventory.manageInventory();
-    service.serveCustomer();
-
-    return 0;
+    chef.prepareFood();
+    cashier.processPayment();
+    waiter.serveFood();
 }
 
 
             Java
 
-    // Handles bread preparation
-class BreadBaker {
-    void bakeBread() {
-        System.out.println("Baking bread...");
+    class Chef {
+    public void prepareFood()
+    {
+        System.out.println("Preparing food");
     }
 }
 
-// Handles inventory management
-class InventoryManager {
-    void manageInventory() {
-        System.out.println("Managing inventory...");
+class Cashier {
+    public void processPayment()
+    {
+        System.out.println("Processing payment");
     }
 }
 
-// Handles customer service
-class CustomerService {
-    void serveCustomer() {
-        System.out.println("Serving customer...");
+class Waiter {
+    public void serveFood()
+    {
+        System.out.println("Serving food");
     }
 }
 
 public class Main {
-    public static void main(String[] args) {
-        BreadBaker baker = new BreadBaker();
-        InventoryManager inventory = new InventoryManager();
-        CustomerService service = new CustomerService();
+    public static void main(String[] args)
+    {
+        Chef chef = new Chef();
+        Cashier cashier = new Cashier();
+        Waiter waiter = new Waiter();
 
-        baker.bakeBread();
-        inventory.manageInventory();
-        service.serveCustomer();
+        chef.prepareFood();
+        cashier.processPayment();
+        waiter.serveFood();
     }
 }
 
 
             Python
 
-    # Handles bread preparation
-class BreadBaker:
-    def bake_bread(self):
-        print("Baking bread...")
+    class Chef:
+    def prepareFood(self):
+        print("Preparing food")
 
 
-# Handles inventory management
-class InventoryManager:
-    def manage_inventory(self):
-        print("Managing inventory...")
+class Cashier:
+    def processPayment(self):
+        print("Processing payment")
 
 
-# Handles customer service
-class CustomerService:
-    def serve_customer(self):
-        print("Serving customer...")
+class Waiter:
+    def serveFood(self):
+        print("Serving food")
 
 
-baker = BreadBaker()
-inventory = InventoryManager()
-service = CustomerService()
+if __name__ == '__main__':
+    chef = Chef()
+    cashier = Cashier()
+    waiter = Waiter()
 
-baker.bake_bread()
-inventory.manage_inventory()
-service.serve_customer()
+    chef.prepareFood()
+    cashier.processPayment()
+    waiter.serveFood()
+
+
+            C#
+
+    using System;
+
+class Chef {
+    public void prepareFood()
+    {
+        Console.WriteLine("Preparing food");
+    }
+}
+
+class Cashier {
+    public void processPayment()
+    {
+        Console.WriteLine("Processing payment");
+    }
+}
+
+class Waiter {
+    public void serveFood()
+    {
+        Console.WriteLine("Serving food");
+    }
+}
+
+class Program {
+    static void Main(string[] args)
+    {
+        Chef chef = new Chef();
+        Cashier cashier = new Cashier();
+        Waiter waiter = new Waiter();
+
+        chef.prepareFood();
+        cashier.processPayment();
+        waiter.serveFood();
+    }
+}
 
 
             JavaScript
 
-    // Handles bread preparation
-class BreadBaker {
-    bakeBread() {
-        console.log("Baking bread...");
-    }
+    class Chef {
+    prepareFood() { console.log("Preparing food"); }
 }
 
-// Handles inventory management
-class InventoryManager {
-    manageInventory() {
-        console.log("Managing inventory...");
-    }
+class Cashier {
+    processPayment() { console.log("Processing payment"); }
 }
 
-// Handles customer service
-class CustomerService {
-    serveCustomer() {
-        console.log("Serving customer...");
-    }
+class Waiter {
+    serveFood() { console.log("Serving food"); }
 }
 
-const baker = new BreadBaker();
-const inventory = new InventoryManager();
-const service = new CustomerService();
+let chef = new Chef();
+let cashier = new Cashier();
+let waiter = new Waiter();
 
-baker.bakeBread();
-inventory.manageInventory();
-service.serveCustomer();
+chef.prepareFood();
+cashier.processPayment();
+waiter.serveFood();
 
-OutputBaking bread...Managing inventory...Serving customer...2. Open/Closed PrincipleThe Open/Closed Principle (OCP) states that software components should be open for extension but closed for unnecessary modification. New functionality should be added by extending existing abstractions rather than repeatedly changing tested code. Real-Life Example – Payment System: An e-commerce application may initially support credit card payments and later add PayPal or UPI. By using a common payment abstraction, new payment methods can be introduced without modifying the existing payment-processing logic.Code Implementation:
+OutputPreparing food
+Processing payment
+Serving food
+Explanation: Each class handles a separate responsibility. Changes in payment processing do not require modifying food preparation or food service classes.2. Open/Closed Principle (OCP)The Open/Closed Principle (OCP) states that software components should be open for extension but closed for modification. Real-Life Example – Payment System: An e-commerce application can introduce new payment methods, such as PayPal or UPI, without modifying its existing payment-processing logic.
             C++
 
     #include <iostream>
 using namespace std;
 
-// Common payment abstraction
-class Payment {
-public:
-    virtual void pay(double amount) = 0;
+class Payment
+{
+  public:
+    virtual void pay(int amount) = 0;
     virtual ~Payment() = default;
 };
 
-// Credit card implementation
-class CreditCard : public Payment {
-public:
-    void pay(double amount) override {
-        cout << "Paid by Credit Card: " << amount << endl;
+class CreditCard : public Payment
+{
+  public:
+    void pay(int amount) override
+    {
+        cout << "Credit Card: " << amount << "\n";
     }
 };
 
-// PayPal implementation
-class PayPal : public Payment {
-public:
-    void pay(double amount) override {
-        cout << "Paid by PayPal: " << amount << endl;
+class PayPal : public Payment
+{
+  public:
+    void pay(int amount) override
+    {
+        cout << "PayPal: " << amount << "\n";
     }
 };
 
-// Works with any Payment implementation
-void processPayment(Payment& payment, double amount) {
+void processPayment(Payment &payment, int amount)
+{
     payment.pay(amount);
 }
 
-int main() {
+int main()
+{
     CreditCard card;
     PayPal paypal;
 
     processPayment(card, 100);
     processPayment(paypal, 200);
-
-    return 0;
 }
 
 
             Java
 
-    abstract class Payment {
-    abstract void pay(double amount);
+    import java.util.ArrayList;
+
+// Define the Payment abstract class
+abstract class Payment {
+    public abstract void pay(int amount);
 }
 
+// CreditCard class implementing Payment
 class CreditCard extends Payment {
-    @Override
-    void pay(double amount) {
-        System.out.println("Paid by Credit Card: " + amount);
+    @Override public void pay(int amount)
+    {
+        System.out.println("Credit Card: " + amount);
     }
 }
 
+// PayPal class implementing Payment
 class PayPal extends Payment {
-    @Override
-    void pay(double amount) {
-        System.out.println("Paid by PayPal: " + amount);
+    @Override public void pay(int amount)
+    {
+        System.out.println("PayPal: " + amount);
     }
 }
 
 public class Main {
-    static void processPayment(Payment payment, double amount) {
+    public static void processPayment(Payment payment,
+                                      int amount)
+    {
         payment.pay(amount);
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         CreditCard card = new CreditCard();
         PayPal paypal = new PayPal();
 
@@ -223,54 +266,106 @@ public class Main {
 
     from abc import ABC, abstractmethod
 
+# Define the Payment abstract class
 class Payment(ABC):
     @abstractmethod
     def pay(self, amount):
         pass
 
-
+# CreditCard class implementing Payment
 class CreditCard(Payment):
     def pay(self, amount):
-        print("Paid by Credit Card:", amount)
+        print(f'Credit Card: {amount}')
 
-
+# PayPal class implementing Payment
 class PayPal(Payment):
     def pay(self, amount):
-        print("Paid by PayPal:", amount)
+        print(f'PayPal: {amount}')
 
-
-def process_payment(payment, amount):
+def processPayment(payment, amount):
     payment.pay(amount)
 
+if __name__ == '__main__':
+    card = CreditCard()
+    paypal = PayPal()
 
-card = CreditCard()
-paypal = PayPal()
+    processPayment(card, 100)
+    processPayment(paypal, 200)
 
-process_payment(card, 100)
-process_payment(paypal, 200)
+
+            C#
+
+    using System;
+
+// Define the Payment abstract class
+public abstract class Payment {
+    public abstract void Pay(int amount);
+}
+
+// CreditCard class implementing Payment
+public class CreditCard : Payment {
+    public override void Pay(int amount)
+    {
+        Console.WriteLine("Credit Card: " + amount);
+    }
+}
+
+// PayPal class implementing Payment
+public class PayPal : Payment {
+    public override void Pay(int amount)
+    {
+        Console.WriteLine("PayPal: " + amount);
+    }
+}
+
+public class Program {
+    public static void ProcessPayment(Payment payment,
+                                      int amount)
+    {
+        payment.Pay(amount);
+    }
+
+    public static void Main(string[] args)
+    {
+        CreditCard card = new CreditCard();
+        PayPal paypal = new PayPal();
+
+        ProcessPayment(card, 100);
+        ProcessPayment(paypal, 200);
+    }
+}
 
 
             JavaScript
 
-    class Payment {
-    pay(amount) {
-        throw new Error("pay() must be implemented");
+    // Define the Payment abstract class
+class Payment {
+    constructor()
+    {
+        if (new.target === Payment) {
+            throw new TypeError(
+                "Cannot construct abstract instances directly");
+        }
+    }
+    pay(amount)
+    {
+        throw new Error(
+            "Method 'pay()' must be implemented.");
     }
 }
 
+// CreditCard class implementing Payment
 class CreditCard extends Payment {
-    pay(amount) {
-        console.log("Paid by Credit Card:", amount);
-    }
+    pay(amount) { console.log(`Credit Card: ${amount}`); }
 }
 
+// PayPal class implementing Payment
 class PayPal extends Payment {
-    pay(amount) {
-        console.log("Paid by PayPal:", amount);
-    }
+    pay(amount) { console.log(`PayPal: ${amount}`); }
 }
 
-function processPayment(payment, amount) {
+function processPayment(payment, amount)
+{
     payment.pay(amount);
 }
 
@@ -280,325 +375,320 @@ const paypal = new PayPal();
 processPayment(card, 100);
 processPayment(paypal, 200);
 
-OutputPaid by Credit Card: 100Paid by PayPal: 2003. Liskov's Substitution PrincipleThe Liskov Substitution Principle states that objects of a derived class should be replaceable for objects of their base class without breaking the expected behavior of the program.A derived class must preserve the behavioral contract of its parent type, including relevant preconditions, postconditions, and invariants. Real-Life Example – Rectangle and Square: A rectangle allows its width and height to be changed independently. A square must maintain equal sides. If a mutable Square inherits from Rectangle, changing its width may unexpectedly change its height, violating the expected behavior of Rectangle.Example of LSP Violation:A common example is making a mutable Square inherit from Rectangle.
+OutputCredit Card: 100
+PayPal: 200
+Explanation: New payment methods can implement the Payment abstraction without modifying processPayment().3. Liskov Substitution Principle (LSP)The Liskov Substitution Principle states that objects of a derived class should be replaceable for objects of their base class without breaking the expected behavior of the program. Real-Life Example – Rectangle and Square: A mutable rectangle allows its width and height to change independently, whereas a square must maintain equal sides. Making a mutable square inherit from such a rectangle can violate its expected behavior.Example: Demonstrating LSP Violation
             C++
 
-    class Rectangle {
-protected:
-    double width;
-    double height;
+    #include <iostream>
+using namespace std;
 
-public:
-    virtual void setWidth(double w) {
+class Rectangle
+{
+  protected:
+    int width = 0, height = 0;
+
+  public:
+    virtual void setWidth(int w)
+    {
         width = w;
     }
 
-    virtual void setHeight(double h) {
+    virtual void setHeight(int h)
+    {
         height = h;
     }
+
+    int area() const
+    {
+        return width * height;
+    }
+
+    virtual ~Rectangle() = default;
 };
 
-class Square : public Rectangle {
-public:
-    void setWidth(double w) override {
+class Square : public Rectangle
+{
+  public:
+    void setWidth(int w) override
+    {
         width = height = w;
     }
 
-    void setHeight(double h) override {
+    void setHeight(int h) override
+    {
         width = height = h;
     }
 };
 
-A client expecting setWidth() to change only the rectangle width may behave incorrectly when given a Square. Therefore, the subtype does not preserve the expected behavior of the base type.LSP-Compliant Design:
-            C++
+void testArea(Rectangle &r)
+{
+    r.setWidth(5);
+    r.setHeight(10);
 
-    #include <iostream>
-using namespace std;
-
-// Common abstraction
-class Shape {
-public:
-    virtual double area() const = 0;
-    virtual ~Shape() = default;
-};
-
-class Rectangle : public Shape {
-private:
-    double width;
-    double height;
-
-public:
-    Rectangle(double w, double h) : width(w), height(h) {}
-
-    double area() const override {
-        return width * height;
-    }
-};
-
-class Square : public Shape {
-private:
-    double side;
-
-public:
-    Square(double s) : side(s) {}
-
-    double area() const override {
-        return side * side;
-    }
-};
-
-void printArea(const Shape& shape) {
-    cout << "Area: " << shape.area() << endl;
+    cout << "Expected: 50, Actual: " << r.area() << "\n";
 }
 
-int main() {
-    Rectangle rectangle(10, 5);
-    Square square(5);
+int main()
+{
+    Rectangle rectangle;
+    Square square;
 
-    printArea(rectangle);
-    printArea(square);
-
-    return 0;
+    testArea(rectangle);
+    testArea(square);
 }
 
 
             Java
 
-    abstract class Shape {
-    abstract double area();
+    import java.io.*;
+
+class Rectangle {
+    protected int width = 0, height = 0;
+
+    public void setWidth(int w) { width = w; }
+
+    public void setHeight(int h) { height = h; }
+
+    public int area() { return width * height; }
+
+    public void finalize() {}
 }
 
-class Rectangle extends Shape {
-    private double width;
-    private double height;
+class Square extends Rectangle {
+    public void setWidth(int w) { width = height = w; }
 
-    Rectangle(double width, double height) {
-        this.width = width;
-        this.height = height;
-    }
-
-    @Override
-    double area() {
-        return width * height;
-    }
-}
-
-class Square extends Shape {
-    private double side;
-
-    Square(double side) {
-        this.side = side;
-    }
-
-    @Override
-    double area() {
-        return side * side;
-    }
+    public void setHeight(int h) { width = height = h; }
 }
 
 public class Main {
-    static void printArea(Shape shape) {
-        System.out.println("Area: " + shape.area());
+    static void testArea(Rectangle r)
+    {
+        r.setWidth(5);
+        r.setHeight(10);
+
+        System.out.println("Expected: 50, Actual: "
+                           + r.area());
     }
 
-    public static void main(String[] args) {
-        Rectangle rectangle = new Rectangle(10, 5);
-        Square square = new Square(5);
+    public static void main(String[] args)
+    {
+        Rectangle rectangle = new Rectangle();
+        Square square = new Square();
 
-        printArea(rectangle);
-        printArea(square);
+        testArea(rectangle);
+        testArea(square);
     }
 }
 
 
             Python
 
-    from abc import ABC, abstractmethod
+    class Rectangle:
+  def __init__(self):
+    self.width = 0
+    self.height = 0
 
-class Shape(ABC):
-    @abstractmethod
-    def area(self):
-        pass
+  def setWidth(self, w):
+    self.width = w
+
+  def setHeight(self, h):
+    self.height = h
+
+  def area(self):
+    return self.width * self.height
+
+  def __del__(self):
+    pass
+
+class Square(Rectangle):
+  def setWidth(self, w):
+    self.width = self.height = w
+
+  def setHeight(self, h):
+    self.width = self.height = h
+
+def testArea(r):
+  r.setWidth(5)
+  r.setHeight(10)
+
+  print("Expected: 50, Actual:", r.area())
+
+if __name__ == '__main__':
+  rectangle = Rectangle()
+  square = Square()
+
+  testArea(rectangle)
+  testArea(square)
 
 
-class Rectangle(Shape):
-    def __init__(self, width, height):
-        self.width = width
-        self.height = height
+            C#
 
-    def area(self):
-        return self.width * self.height
+    using System;
 
+public class Rectangle {
+    protected int width = 0, height = 0;
 
-class Square(Shape):
-    def __init__(self, side):
-        self.side = side
+    public virtual void setWidth(int w) { width = w; }
 
-    def area(self):
-        return self.side * self.side
+    public virtual void setHeight(int h) { height = h; }
 
+    public int area() { return width * height; }
 
-def print_area(shape):
-    print("Area:", shape.area())
+    ~Rectangle() {}
+}
 
+public class Square : Rectangle {
+    public override void setWidth(int w)
+    {
+        width = height = w;
+    }
 
-rectangle = Rectangle(10, 5)
-square = Square(5)
+    public override void setHeight(int h)
+    {
+        width = height = h;
+    }
+}
 
-print_area(rectangle)
-print_area(square)
+public class Program {
+    public static void testArea(Rectangle r)
+    {
+        r.setWidth(5);
+        r.setHeight(10);
+
+        Console.WriteLine("Expected: 50, Actual: "
+                          + r.area());
+    }
+
+    public static void Main()
+    {
+        Rectangle rectangle = new Rectangle();
+        Square square = new Square();
+
+        testArea(rectangle);
+        testArea(square);
+    }
+}
 
 
             JavaScript
 
-    class Shape {
-    area() {
-        throw new Error("area() must be implemented");
+    class Rectangle {
+    constructor()
+    {
+        this.width = 0;
+        this.height = 0;
     }
+
+    setWidth(w) { this.width = w; }
+
+    setHeight(h) { this.height = h; }
+
+    area() { return this.width * this.height; }
 }
 
-class Rectangle extends Shape {
-    constructor(width, height) {
-        super();
-        this.width = width;
-        this.height = height;
-    }
+class Square extends Rectangle {
+    setWidth(w) { this.width = this.height = w; }
 
-    area() {
-        return this.width * this.height;
-    }
+    setHeight(h) { this.width = this.height = h; }
 }
 
-class Square extends Shape {
-    constructor(side) {
-        super();
-        this.side = side;
-    }
+function testArea(r)
+{
+    r.setWidth(5);
+    r.setHeight(10);
 
-    area() {
-        return this.side * this.side;
-    }
+    console.log(`Expected: 50, Actual: ${r.area()}`);
 }
 
-function printArea(shape) {
-    console.log("Area:", shape.area());
-}
+const rectangle = new Rectangle();
+const square = new Square();
 
-const rectangle = new Rectangle(10, 5);
-const square = new Square(5);
+testArea(rectangle);
+testArea(square);
 
-printArea(rectangle);
-printArea(square);
-
-OutputArea: 50Area: 254. Interface Segregation PrincipleThe Interface Segregation Principle (ISP) states that clients should not be forced to depend on methods they do not use. Large interfaces should be divided into smaller, focused interfaces based on client requirements. Real-Life Example – Restaurant Menu: A restaurant may provide separate vegetarian, non-vegetarian, and drinks menus. Customers can use only the menu relevant to them instead of depending on unrelated menu categories.Code Implementation:
+OutputExpected: 50, Actual: 50
+Expected: 50, Actual: 100
+Explanation: Replacing Rectangle with Square changes the expected result because setting the square's height also changes its width.To follow LSP, both classes can implement a common Shape abstraction containing an area() method, without inheriting independent dimension setters.4. Interface Segregation Principle (ISP)The Interface Segregation Principle states that clients should not be forced to depend on methods they do not use. Large interfaces should be divided into smaller, focused interfaces. Real-Life Example – Restaurant Menu: A common menu interface containing getVegItems() and getNonVegItems() would force a vegetarian-only restaurant to implement an unnecessary non-vegetarian method. Separate interfaces eliminate this dependency.
             C++
 
     #include <iostream>
-#include <vector>
-#include <string>
 using namespace std;
 
-class IVegetarianMenu {
-public:
-    virtual vector<string> getVegetarianItems() = 0;
+class IVegetarianMenu
+{
+  public:
+    virtual void getVegItems() = 0;
     virtual ~IVegetarianMenu() = default;
 };
 
-class INonVegetarianMenu {
-public:
-    virtual vector<string> getNonVegetarianItems() = 0;
+class INonVegetarianMenu
+{
+  public:
+    virtual void getNonVegItems() = 0;
     virtual ~INonVegetarianMenu() = default;
 };
 
-class VegetarianMenu : public IVegetarianMenu {
-public:
-    vector<string> getVegetarianItems() override {
-        return {"Vegetable Curry", "Paneer Tikka", "Salad"};
+class VegetarianMenu : public IVegetarianMenu
+{
+  public:
+    void getVegItems() override
+    {
+        cout << "Paneer Tikka\n";
     }
 };
 
-class NonVegetarianMenu : public INonVegetarianMenu {
-public:
-    vector<string> getNonVegetarianItems() override {
-        return {"Chicken Curry", "Fish Fry", "Mutton Biryani"};
+class NonVegetarianMenu : public INonVegetarianMenu
+{
+  public:
+    void getNonVegItems() override
+    {
+        cout << "Chicken Curry\n";
     }
 };
 
-void displayVegetarianMenu(IVegetarianMenu& menu) {
-    cout << "Vegetarian Menu:" << endl;
+int main()
+{
+    VegetarianMenu veg;
+    NonVegetarianMenu nonVeg;
 
-    for (const string& item : menu.getVegetarianItems()) {
-        cout << "- " << item << endl;
-    }
-}
-
-void displayNonVegetarianMenu(INonVegetarianMenu& menu) {
-    cout << "Non-Vegetarian Menu:" << endl;
-
-    for (const string& item : menu.getNonVegetarianItems()) {
-        cout << "- " << item << endl;
-    }
-}
-
-int main() {
-    VegetarianMenu vegMenu;
-    NonVegetarianMenu nonVegMenu;
-
-    displayVegetarianMenu(vegMenu);
-    displayNonVegetarianMenu(nonVegMenu);
-
-    return 0;
+    veg.getVegItems();
+    nonVeg.getNonVegItems();
 }
 
 
             Java
 
-    import java.util.Arrays;
-import java.util.List;
-
-interface IVegetarianMenu {
-    List<String> getVegetarianItems();
+    interface IVegetarianMenu {
+    void getVegItems();
 }
 
 interface INonVegetarianMenu {
-    List<String> getNonVegetarianItems();
+    void getNonVegItems();
 }
 
 class VegetarianMenu implements IVegetarianMenu {
-    public List<String> getVegetarianItems() {
-        return Arrays.asList("Vegetable Curry", "Paneer Tikka", "Salad");
+    @Override public void getVegItems()
+    {
+        System.out.println("Paneer Tikka");
     }
 }
 
 class NonVegetarianMenu implements INonVegetarianMenu {
-    public List<String> getNonVegetarianItems() {
-        return Arrays.asList("Chicken Curry", "Fish Fry", "Mutton Biryani");
+    @Override public void getNonVegItems()
+    {
+        System.out.println("Chicken Curry");
     }
 }
 
 public class Main {
-    static void displayVegetarianMenu(IVegetarianMenu menu) {
-        System.out.println("Vegetarian Menu:");
+    public static void main(String[] args)
+    {
+        VegetarianMenu veg = new VegetarianMenu();
+        NonVegetarianMenu nonVeg = new NonVegetarianMenu();
 
-        for (String item : menu.getVegetarianItems()) {
-            System.out.println("- " + item);
-        }
-    }
-
-    static void displayNonVegetarianMenu(INonVegetarianMenu menu) {
-        System.out.println("Non-Vegetarian Menu:");
-
-        for (String item : menu.getNonVegetarianItems()) {
-            System.out.println("- " + item);
-        }
-    }
-
-    public static void main(String[] args) {
-        VegetarianMenu vegMenu = new VegetarianMenu();
-        NonVegetarianMenu nonVegMenu = new NonVegetarianMenu();
-
-        displayVegetarianMenu(vegMenu);
-        displayNonVegetarianMenu(nonVegMenu);
+        veg.getVegItems();
+        nonVeg.getNonVegItems();
     }
 }
 
@@ -607,198 +697,194 @@ public class Main {
 
     from abc import ABC, abstractmethod
 
+
 class IVegetarianMenu(ABC):
     @abstractmethod
-    def get_vegetarian_items(self):
+    def getVegItems(self):
         pass
 
 
 class INonVegetarianMenu(ABC):
     @abstractmethod
-    def get_non_vegetarian_items(self):
+    def getNonVegItems(self):
         pass
 
 
 class VegetarianMenu(IVegetarianMenu):
-    def get_vegetarian_items(self):
-        return ["Vegetable Curry", "Paneer Tikka", "Salad"]
+    def getVegItems(self):
+        print("Paneer Tikka")
 
 
 class NonVegetarianMenu(INonVegetarianMenu):
-    def get_non_vegetarian_items(self):
-        return ["Chicken Curry", "Fish Fry", "Mutton Biryani"]
+    def getNonVegItems(self):
+        print("Chicken Curry")
 
 
-def display_vegetarian_menu(menu):
-    print("Vegetarian Menu:")
-    for item in menu.get_vegetarian_items():
-        print("-", item)
+if __name__ == '__main__':
+    veg = VegetarianMenu()
+    nonVeg = NonVegetarianMenu()
+
+    veg.getVegItems()
+    nonVeg.getNonVegItems()
 
 
-def display_non_vegetarian_menu(menu):
-    print("Non-Vegetarian Menu:")
-    for item in menu.get_non_vegetarian_items():
-        print("-", item)
+            C#
 
+    using System;
 
-veg_menu = VegetarianMenu()
-non_veg_menu = NonVegetarianMenu()
+abstract class IVegetarianMenu {
+    public abstract void getVegItems();
+}
 
-display_vegetarian_menu(veg_menu)
-display_non_vegetarian_menu(non_veg_menu)
+abstract class INonVegetarianMenu {
+    public abstract void getNonVegItems();
+}
+
+class VegetarianMenu : IVegetarianMenu {
+    public override void getVegItems()
+    {
+        Console.WriteLine("Paneer Tikka");
+    }
+}
+
+class NonVegetarianMenu : INonVegetarianMenu {
+    public override void getNonVegItems()
+    {
+        Console.WriteLine("Chicken Curry");
+    }
+}
+
+class Program {
+    static void Main(string[] args)
+    {
+        VegetarianMenu veg = new VegetarianMenu();
+        NonVegetarianMenu nonVeg = new NonVegetarianMenu();
+
+        veg.getVegItems();
+        nonVeg.getNonVegItems();
+    }
+}
 
 
             JavaScript
 
-    class VegetarianMenu {
-    getVegetarianItems() {
-        return ["Vegetable Curry", "Paneer Tikka", "Salad"];
+    class IVegetarianMenu {
+    getVegItems()
+    {
+        throw new Error("Method not implemented.");
     }
 }
 
-class NonVegetarianMenu {
-    getNonVegetarianItems() {
-        return ["Chicken Curry", "Fish Fry", "Mutton Biryani"];
+class INonVegetarianMenu {
+    getNonVegItems()
+    {
+        throw new Error("Method not implemented.");
     }
 }
 
-function displayVegetarianMenu(menu) {
-    console.log("Vegetarian Menu:");
-
-    for (const item of menu.getVegetarianItems()) {
-        console.log("- " + item);
-    }
+class VegetarianMenu extends IVegetarianMenu {
+    getVegItems() { console.log("Paneer Tikka"); }
 }
 
-function displayNonVegetarianMenu(menu) {
-    console.log("Non-Vegetarian Menu:");
-
-    for (const item of menu.getNonVegetarianItems()) {
-        console.log("- " + item);
-    }
+class NonVegetarianMenu extends INonVegetarianMenu {
+    getNonVegItems() { console.log("Chicken Curry"); }
 }
 
-const vegMenu = new VegetarianMenu();
-const nonVegMenu = new NonVegetarianMenu();
+const veg = new VegetarianMenu();
+const nonVeg = new NonVegetarianMenu();
 
-displayVegetarianMenu(vegMenu);
-displayNonVegetarianMenu(nonVegMenu);
+veg.getVegItems();
+nonVeg.getNonVegItems();
 
-OutputVegetarian Menu:- Vegetable Curry- Paneer Tikka- SaladNon-Vegetarian Menu:- Chicken Curry- Fish Fry- Mutton Biryani5. Dependency Inversion PrincipleThe Dependency Inversion Principle (DIP) states that high-level modules should not depend directly on low-level modules. Both should depend on abstractions, and abstractions should not depend on implementation details. Real-Life Example – Version Control System: A development team performs operations such as commit, push, and pull. By depending on a common version-control abstraction, the team can work with different implementations without changing its workflow.Code Implementation:
+OutputPaneer Tikka
+Chicken Curry
+Explanation: Each menu class implements only the interface relevant to its requirements, avoiding unnecessary methods.5. Dependency Inversion Principle (DIP)The Dependency Inversion Principle (DIP) states that:High-level and low-level modules should depend on abstractions.Abstractions should not depend on implementation details; implementation details should depend on abstractions. Real-Life Example – Version Control System: A development team can perform version-control operations through a common abstraction instead of depending directly on a specific tool such as Git.
             C++
 
     #include <iostream>
 #include <string>
 using namespace std;
 
-// Abstraction
-class IVersionControl {
-public:
-    virtual void commit(const string& message) = 0;
-    virtual void push() = 0;
-    virtual void pull() = 0;
+class IVersionControl
+{
+  public:
+    virtual void commit(const string &message) = 0;
     virtual ~IVersionControl() = default;
 };
 
-// Low-level implementation
-class GitVersionControl : public IVersionControl {
-public:
-    void commit(const string& message) override {
-        cout << "Committing changes: " << message << endl;
-    }
-
-    void push() override {
-        cout << "Pushing changes to repository." << endl;
-    }
-
-    void pull() override {
-        cout << "Pulling changes from repository." << endl;
+class GitVersionControl : public IVersionControl
+{
+  public:
+    void commit(const string &message) override
+    {
+        cout << "Git Commit: " << message << "\n";
     }
 };
 
-// High-level module depends on abstraction
-class DevelopmentTeam {
-private:
-    IVersionControl& versionControl;
+class DevelopmentTeam
+{
+    IVersionControl &vc;
 
-public:
-    DevelopmentTeam(IVersionControl& vc) : versionControl(vc) {}
-
-    void makeCommit(const string& message) {
-        versionControl.commit(message);
+  public:
+    DevelopmentTeam(IVersionControl &control) : vc(control)
+    {
     }
 
-    void performPush() {
-        versionControl.push();
-    }
-
-    void performPull() {
-        versionControl.pull();
+    void saveChanges()
+    {
+        vc.commit("Initial commit");
     }
 };
 
-int main() {
+int main()
+{
     GitVersionControl git;
     DevelopmentTeam team(git);
 
-    team.makeCommit("Initial commit");
-    team.performPush();
-    team.performPull();
-
-    return 0;
+    team.saveChanges();
 }
 
 
             Java
 
-    interface IVersionControl {
+    import java.util.function.Consumer;
+
+// Java does not have direct support for abstract classes
+// with default methods, so we will use an interface with
+// default methods for the version control system.
+
+interface IVersionControl {
     void commit(String message);
-    void push();
-    void pull();
+    default void close(){};
 }
 
 class GitVersionControl implements IVersionControl {
-    public void commit(String message) {
-        System.out.println("Committing changes: " + message);
-    }
-
-    public void push() {
-        System.out.println("Pushing changes to repository.");
-    }
-
-    public void pull() {
-        System.out.println("Pulling changes from repository.");
+    @Override public void commit(String message)
+    {
+        System.out.println("Git Commit: " + message);
     }
 }
 
 class DevelopmentTeam {
-    private final IVersionControl versionControl;
+    private final IVersionControl vc;
 
-    DevelopmentTeam(IVersionControl versionControl) {
-        this.versionControl = versionControl;
+    public DevelopmentTeam(IVersionControl control)
+    {
+        this.vc = control;
     }
 
-    void makeCommit(String message) {
-        versionControl.commit(message);
-    }
-
-    void performPush() {
-        versionControl.push();
-    }
-
-    void performPull() {
-        versionControl.pull();
+    public void saveChanges()
+    {
+        vc.commit("Initial commit");
     }
 }
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         GitVersionControl git = new GitVersionControl();
         DevelopmentTeam team = new DevelopmentTeam(git);
-
-        team.makeCommit("Initial commit");
-        team.performPush();
-        team.performPull();
+        team.saveChanges();
     }
 }
 
@@ -807,106 +893,95 @@ public class Main {
 
     from abc import ABC, abstractmethod
 
+# Python uses ABC (Abstract Base Classes) to define interfaces.
+
 class IVersionControl(ABC):
     @abstractmethod
-    def commit(self, message):
+    def commit(self, message: str):
         pass
-
-    @abstractmethod
-    def push(self):
-        pass
-
-    @abstractmethod
-    def pull(self):
-        pass
-
 
 class GitVersionControl(IVersionControl):
-    def commit(self, message):
-        print("Committing changes:", message)
-
-    def push(self):
-        print("Pushing changes to repository.")
-
-    def pull(self):
-        print("Pulling changes from repository.")
-
+    def commit(self, message: str):
+        print(f"Git Commit: {message}")
 
 class DevelopmentTeam:
-    def __init__(self, version_control):
-        self.version_control = version_control
+    def __init__(self, vc: IVersionControl):
+        self.vc = vc
 
-    def make_commit(self, message):
-        self.version_control.commit(message)
+    def saveChanges(self):
+        self.vc.commit("Initial commit")
 
-    def perform_push(self):
-        self.version_control.push()
+if __name__ == "__main__":
+    git = GitVersionControl()
+    team = DevelopmentTeam(git)
+    team.saveChanges()
 
-    def perform_pull(self):
-        self.version_control.pull()
 
+            C#
 
-git = GitVersionControl()
-team = DevelopmentTeam(git)
+    using System;
 
-team.make_commit("Initial commit")
-team.perform_push()
-team.perform_pull()
+// C# uses interfaces to define contracts.
+public interface IVersionControl {
+    void Commit(string message);
+}
+
+public class GitVersionControl : IVersionControl {
+    public void Commit(string message)
+    {
+        Console.WriteLine("Git Commit: " + message);
+    }
+}
+
+public class DevelopmentTeam {
+    private IVersionControl vc;
+
+    public DevelopmentTeam(IVersionControl control)
+    {
+        vc = control;
+    }
+
+    public void SaveChanges()
+    {
+        vc.Commit("Initial commit");
+    }
+}
+
+public class Program {
+    public static void Main()
+    {
+        GitVersionControl git = new GitVersionControl();
+        DevelopmentTeam team = new DevelopmentTeam(git);
+        team.SaveChanges();
+    }
+}
 
 
             JavaScript
 
     class IVersionControl {
-    commit(message) {
-        throw new Error("commit() must be implemented");
-    }
-
-    push() {
-        throw new Error("push() must be implemented");
-    }
-
-    pull() {
-        throw new Error("pull() must be implemented");
+    commit(message)
+    {
+        throw new Error("Method not implemented.");
     }
 }
 
 class GitVersionControl extends IVersionControl {
-    commit(message) {
-        console.log("Committing changes:", message);
-    }
-
-    push() {
-        console.log("Pushing changes to repository.");
-    }
-
-    pull() {
-        console.log("Pulling changes from repository.");
+    commit(message)
+    {
+        console.log(`Git Commit: ${message}`);
     }
 }
 
 class DevelopmentTeam {
-    constructor(versionControl) {
-        this.versionControl = versionControl;
-    }
+    constructor(vc) { this.vc = vc; }
 
-    makeCommit(message) {
-        this.versionControl.commit(message);
-    }
-
-    performPush() {
-        this.versionControl.push();
-    }
-
-    performPull() {
-        this.versionControl.pull();
-    }
+    saveChanges() { this.vc.commit("Initial commit"); }
 }
 
 const git = new GitVersionControl();
 const team = new DevelopmentTeam(git);
+team.saveChanges();
 
-team.makeCommit("Initial commit");
-team.performPush();
-team.performPull();
-
-OutputCommitting changes: Initial commitPushing changes to repository.Pulling changes from repository.IVersionControl: Defines common operations like commit, push, and pull.Need for SOLID PrinciplesGitVersionControl: Implements IVersionControl.DevelopmentTeam: Depends on the IVersionControl abstraction, not directly on GitVersionControl.
+OutputGit Commit: Initial commit
+Explanation:IVersionControl defines the common abstraction.GitVersionControl implements the abstraction.DevelopmentTeam depends on the abstraction rather than a concrete implementation.Summary of SOLID PrinciplesPrinciplePurposeSRPOne reason for a class to changeOCPExtend functionality without modifying existing logicLSPEnsure behavioral compatibility between base and derived typesISPAvoid unnecessary interface dependenciesDIPDepend on abstractions rather than concrete implementations

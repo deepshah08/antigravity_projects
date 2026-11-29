@@ -1,79 +1,24 @@
 # Java Try Catch Block - GeeksforGeeks
 
-A try-catch block in Java is used to handle exceptions and prevent the program from terminating unexpectedly.Try block contains code that may generate an exception.Catch block handles the exception if it occurs.Example: Handling the ArithmeticException using a simple try-catch block.
+A try-catch block in Java is used to handle exceptions that occur during program execution. It allows the program to respond to errors without terminating unexpectedly when the exception is handled.The try block contains code that may throw an exception.The catch block handles an exception when its type matches the specified exception class.Example: Program to demonstrate the try-catch block in Java.
             Java
 
-    import java.io.*;
-
-class Geeks {
-    public static void main(String[] args) {
-        try {
-          
-            // This will throw an ArithmeticException
-            int res = 10 / 0;
-        }
-        // Here we are Handling the exception
-        catch (ArithmeticException e) {
+    class Geeks{
+    public static void main(String[] args){
+        try{
+            
+            // Division by zero throws an exception
+            int result = 10 / 0;
+            System.out.println(result);
+        }catch (ArithmeticException e){
             System.out.println("Exception caught: " + e);
         }
 
-        // This line will executes weather an exception
-        // occurs or not
-        System.out.println("I will always execute");
+        // Executes after the exception is handled
+        System.out.println("Program continues...");
     }
 }
 
 OutputException caught: java.lang.ArithmeticException: / by zero
-I will always execute
-Syntax of try Catch BlockThe basic syntax of a try-catch block in Java is:try {    // Code that might throw an exception}catch (ExceptionType e) {    // Code that handles the exception}1. try BlockThe try block contains a set of statements where an exception can occur.try{    // statement(s) that might cause exception}2. catch BlockThe catch block is used to handle the uncertain condition of a try block. A try block must be followed by at least one catch block or a finally block. which handles the exception that occurs in the associated try block.catch{   // statement(s) that handle an exception   // examples, closing a connection, closing   // file, exiting the process after writing   // details to a log file.}Internal Working of try-catch BlockWhen Java executes a try-catch block, the following steps occur:The code inside the try block is executed.If an exception occurs, the remaining statements in the try block are skipped.Java searches for a matching catch block to handle the exception.If a matching catch block is found, it is executed and the program continues after the exception-handling construct.If no suitable handler is found, the exception propagates up the call stack and may eventually cause the program to terminate.try{ // this will throw ArithmeticExceptionint ans = 10/0;} catch(ArithmeticException e) {System.out.println("caught ArithmeticException");} finally {System.out.println("I will always execute whether an Exception occur or not");}Example: Here, we demonstrate the working try catch block with multiple catch statements.
-            Java
-
-    import java.util.*;
-
-public class Geeks {
-    public static void main(String[] args)
-    {
-        try {
-            System.out.println("Outer try block started");
-
-            // Inner try block 1
-            try {
-                int n = 10;
-                int res = n / 0;
-            }
-            catch (ArithmeticException e) {
-                System.out.println(
-                    "Caught ArithmeticException: "
-                    + e.getClass().getName());
-            }
-
-            // Inner try block 2
-            try {
-                String s = null;
-                System.out.println(s.length());
-            }
-            catch (NullPointerException e) {
-                System.out.println(
-                    "Caught NullPointerException: "
-                    + e.getClass().getName());
-            }
-        }
-        catch (Exception e) {
-            System.out.println(
-                "Caught exception in outer try-catch: "
-                + e);
-        }
-        finally {
-            System.out.println("Finally block executed");
-        }
-
-        System.out.println(
-            "Program continues after nested try-catch");
-    }
-}
-
-OutputOuter try block started
-Caught ArithmeticException: java.lang.ArithmeticException
-Caught NullPointerException: java.lang.NullPointerException
-Finally block executed
-Program continues after nested try-...
+Program continues...
+Explanation:The expression 10 / 0 throws an ArithmeticException.The matching catch block handles the exception and prints its details.After the catch block completes, execution continues with the next statement.Syntax of Try-Catch Blocktry{    // Code that may throw an exception}catch (ExceptionType e){    // Code to handle the exception}try contains statements that may throw an exception.catch handles exceptions matching the specified type. The parameter e refers to the caught exception object.A try block must be followed by at least one catch or finally block, unless it uses the try-with-resources form.Internal Working of Try-Catch BlockWhen an exception occurs inside a try block, Java searches for a suitable exception handler.Working of Try-Catch BlockThe process follows these steps:Java executes statements inside the try block.If an exception occurs, the remaining statements in that try block are skipped.Java checks whether the associated catch block matches the exception type.If a matching handler is found, its statements execute.After the exception is handled, execution continues after the try-catch statement.If no matching handler is found, the exception propagates to the calling method, where another handler may catch it.Related Articles:Nested Try-CatchMultiple Catch Blocks

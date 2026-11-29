@@ -1,29 +1,27 @@
 # Parameter Passing Techniques in C++ - GeeksforGeeks
 
-In C++, data is passed to functions during a call to perform operations. This data is known as parameters or arguments, and C++ supports various parameter-passing techniques. Before exploring them, understand the following terms:Formal Parameters: Variables used in parameter list of a function as placeholders. Also called only parameters.Actual Parameters: The expressions or values passed in during a function call. Also called arguments.There are 3 different methods using which we can pass parameters to a function in C++. These are:Pass by ValueIn pass by value method, a variable's value is copied and then passed to the function. As the result, any changes to the parameter inside the function will not affect the variable's original value in the caller. This method is simple, easy to implement but it is not preferred for large size of data structures as it involves copying the value.
+Parameter passing determines how arguments are supplied to a function. It controls whether a function receives a copy of an object or accesses the original object.Formal parameters are variables declared in a function's parameter list.Actual arguments are values or expressions supplied during a function call.Types of Parameter PassingC++ supports two fundamental parameter-passing mechanisms: pass by value and pass by reference. Passing a pointer by value also allows indirect access to the original object. 1. Pass by ValueFunction receives a separate copy of the argument in the example below. Changes made to the parameter do not affect the original variable.Syntax:return_type function_name(data_type parameter);
             C++
 
     #include <iostream>
 using namespace std;
 
-// Arguments are pass by value
+// Pass by value
 void change(int a) {
-  
-  	// Modifying arguments
     a = 22;
 }
 
 int main() {
     int x = 5;
 
-    // Passing x by value to change()
+    // Passing a copy of x
     change(x);
-    
+
     cout << x;
     return 0;
 }
 
-Output5In this program, when the change function is called with x as the argument, a copy of x is created and passed to the function. Inside the function, the parameter a is modified, but this modification only affects the local copy of the value, not the original variable x, as demonstrated by the output.Pass by ReferenceIn pass-by-reference method, instead of passing the value of the argument, we pass the reference of an argument to the function. This allows the function to change the value of the original argument. This is useful when you have to pass large size data.
+Output5Explanation: The function modifies the local copy a, leaving the original variable x unchanged.2. Pass by ReferenceThe parameter becomes an alias for the original object. It allows the function to access or modify the object without creating a copy.Syntax:return_type function_name(data_type& parameter);
             C++
 
     #include <iostream>
@@ -46,27 +44,25 @@ int main() {
     return 0;
 }
 
-Output22As we can see, the original value is modified. Just declaring the parameter a as a reference changes it from pass by value to pass by reference.Pass by PointerThe pass-by-pointer is very similar to the pass-by-reference method. The only difference is that we pass the raw address of the argument as the parameter to the function instead of reference.
+Output22Explanation: The parameter a refers to x. Modifying a changes the original value of x.Pass by Const ReferenceA const reference (const T&) allows a function to access an object without copying it or modifying it through the reference. It is useful for passing large objects for read-only operations.void display(const string& str);3. Pass by PointerThe address of an object is passed to a function using a pointer, allowing the function to modify the original object.Syntax:return_type function_name(data_type* parameter);
             C++
 
     #include <iostream>
 using namespace std;
 
-// Arguments are pass by value
+// Passing a pointer by value
 void change(int* a) {
-  
-  	// Modifying arguments
     *a = 22;
 }
 
 int main() {
     int x = 5;
 
-    // Passing address of x to change()
+    // Passing the address of x
     change(&x);
-    
+
     cout << x;
     return 0;
 }
 
-Output22The original value is modified, but it increases to complexity of the program as we need to be careful of referencing, referencing and passing addresses. So, passing reference is preferred over this method.
+Output22Explanation: The pointer a stores the address of x. Dereferencing it using *a modifies the original value.Note:Pointers are useful when a parameter may contain nullptr or needs to point to different objects. A pointer must point to a valid object before it is dereferenced.Difference Between Pass by Value, Reference and PointerFeaturePass by ValuePass by ReferencePass by PointerParameter syntaxint aint& aint* aFunction callchange(x)change(x)change(&x)What is receivedCopy of valueAlias of objectCopy of addressCan modify original integerNoYesYesCopies original integerYesNoNoSupports null addressesNot applicableNoYes

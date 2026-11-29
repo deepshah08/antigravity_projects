@@ -1,49 +1,85 @@
 # Encapsulation in C++ - GeeksforGeeks
 
-Encapsulation is one of the fundamental concepts of Object-Oriented Programming (OOP) that combines data and member functions into a single class while restricting direct access to the data.Provides controlled access to object data through member functions. Improves code security, modularity, and maintainability.Implementing Encapsulation in C++A common way to implement encapsulation is by declaring data members as private and providing public getter and setter functions.Declare data members as private. Use getter functions to read data. Use setter functions to modify data after validation. 
+Encapsulation  is an Object-Oriented Programming (OOP) concept that combines data and member functions into a single class while controlling access to its members.Private data members cannot be accessed directly from unrelated code.Public member functions can validate changes to maintain a valid object state.Implementing Encapsulation Encapsulation is commonly implemented using private data members and public member functions.Declare data members as private.Use getter functions to access data.Use setter functions to update data with validation when required.
             C++
 
     #include <iostream>
 #include <string>
 using namespace std;
 
-class Programmer
-{
+class Programmer {
 private:
     string name;
+    int age = 0;
 
 public:
-    // Getter
-    string getName()
-    {
+    // Setter for name
+    void setName(const string& newName) {
+        if (!newName.empty())
+            name = newName;
+    }
+
+    // Setter with age validation
+    void setAge(int newAge) {
+        if (newAge >= 0)
+            age = newAge;
+    }
+
+    // Getter functions
+    string getName() const {
         return name;
     }
 
-    // Setter
-    void setName(string newName)
-    {
-        name = newName;
+    int getAge() const {
+        return age;
     }
 };
 
-int main()
-{
+int main() {
     Programmer p;
 
+    // Set values using public methods
     p.setName("Geek");
+    p.setAge(22);
 
-    cout << "Name = " << p.getName();
+    cout << "Name: " << p.getName() << endl;
+    cout << "Age: " << p.getAge() << endl;
+
+    // Attempt to set an invalid age
+    p.setAge(-5);
+    cout << "Age after invalid input: " << p.getAge();
 
     return 0;
 }
 
-OutputName = GeekExplanation: The data member name is private, so it cannot be accessed directly from outside the class. Instead, the setName() function updates its value and the getName() function returns it, ensuring controlled access to the object's data.Getters and SettersGetter and setter functions provide controlled access to private data members.Getter returns the value of a private member. Setter modifies the value of a private member. Setter functions can validate input before updating the data. 
+OutputName: Geek
+Age: 22
+Age after invalid input: 22Explanation:The name and age members are private and cannot be accessed directly from outside the class.The setter functions update the values, while the getter functions return them.The setAge() function rejects negative values, so the age remains 22 after the invalid update.Getters and SettersGetters and setters provide controlled access to private data members in a class, supporting encapsulation.Getters retrieve private data, while setters modify it.Setters can validate values before updating them.
             C++
 
-    void setAge(int age)
-{
-    if (age >= 0)
-        this->age = age;
+    #include <iostream>
+using namespace std;
+
+class Student {
+private:
+    int age;
+
+public:
+    void setAge(int a) {
+        if (a > 0)
+            age = a;
+    }
+
+    int getAge() {
+        return age;
+    }
+};
+
+int main() {
+    Student s;
+    s.setAge(20);
+    cout << s.getAge();
+    return 0;
 }
 
-Here, invalid values are rejected before updating the object's state.Advantages of EncapsulationEncapsulation improves the design, safety, and maintainability of C++ programs.Prevents unauthorized access to object data. Allows validation before modifying data. Hides implementation details from users of the class. Improves code maintainability and modularity. Makes classes easier to reuse. Data Hiding vs EncapsulationAlthough the terms are often used together, they are not the same.AspectData HidingEncapsulationDefinitionRestricting direct access to data.Wrapping data and methods into a single unit.PurposeProtect object data.Organize code and provide controlled access to data.FocusSecurity of data.Object design and maintainability.Achieved UsingAccess specifiers such as private and protected.Classes, methods, and access specifiers.RelationshipData hiding is a part of encapsulation.Encapsulation often uses data hiding to protect data.Best PracticesFollowing good encapsulation practices makes classes more reliable and easier to maintain.Keep data members private whenever possible. Expose only the required operations through public member functions. Validate data inside setter functions. Avoid providing setters for values that should remain constant (such as IDs). Limitations of EncapsulationAlthough encapsulation is recommended in most cases, there are situations where it may not be the best choice.Additional getter and setter functions may increase code size. Function calls may introduce a small performance overhead in performance-critical code. Some applications may require direct data access for maximum flexibility.
+Here, invalid values are rejected before updating the object's state.Advantages of EncapsulationEncapsulation improves the design, safety, and maintainability of C++ programs.Keep data members private when their access needs to be controlled.Expose only the required operations through public member functions.Validate input before modifying data to maintain a valid object state.Hide implementation details so internal changes have less impact on code using the class.Avoid unnecessary setters for values that should not be modified.Data Hiding Vs EncapsulationData hiding and encapsulation are related concepts but serve different purposes.AspectData HidingEncapsulationDefinitionRestricts direct access to implementation details.Groups related data and operations into a class.PurposeControls access to internal members.Organizes data and behavior behind a defined interface.ImplementationUses access specifiers such as private and protected.Uses classes, data members, and member functions.RelationshipOften supports encapsulation.Can use data hiding to control access to members. Limitations of EncapsulationGetters and setters may introduce additional code when not required.Excessive abstraction can make simple classes harder to maintain.Simple getter and setter functions can often be inlined by the compiler, so function-call overhead is not always significant.

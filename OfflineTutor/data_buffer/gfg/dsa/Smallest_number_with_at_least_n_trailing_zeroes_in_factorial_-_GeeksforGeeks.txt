@@ -1,6 +1,6 @@
 # Smallest number with at least n trailing zeroes in factorial - GeeksforGeeks
 
-Given an integer n, find the smallest positive integer x such that the factorial of x (i.e.,  x ! ) contains at least n trailing zeroes.Examples : Input: n = 6Output: 25Explanation: 25! = 15511210043330985984000000, It ends with 6 trailing zeroes, which is the minimum required.Input: n = 1Output: 5Explanation: 5! = 120, It ends with 1 trailing zero, which meets the requirement.Try It YourselfTable of Content[Naive Approach] Simple Loop-Based Search - O( n × log n) Time and O(1) Space[Expected Approach] Binary Search on Answer[Naive Approach] Simple Loop-Based Search - O( n × log n) Time and O(1) SpaceIn this approach, we use a while loop to iterate over each number starting from 1. For each number, we count the number of trailing zeroes in its factorial by continuously dividing it by 5 and adding the result to the answer until the number becomes less than 5. Once the count of trailing zeroes becomes greater than or equal to n, we return the current number as the answer.
+Given an integer n, find the smallest positive integer x such that the factorial of x (i.e.,  x ! ) contains at least n trailing zeroes.Examples : Input: n = 6Output: 25Explanation: 25! = 15511210043330985984000000, It ends with 6 trailing zeroes, which is the minimum required.Input: n = 1Output: 5Explanation: 5! = 120, It ends with 1 trailing zero, which meets the requirement.Try It YourselfTable of Content[Naive Approach] Iterative Search - O( n × log n) Time and O(1) Space[Expected Approach] Binary Search on Answer[Naive Approach] Iterative Search - O( n × log n) Time and O(1) SpaceIterate over each number starting from 1.  For each number, count the trailing zeroes in its factorial by continuously dividing it by 5 and adding the result to the answer until the number becomes less than 5. Once the count of trailing zeroes becomes greater than or equal to n, we return the current number as the answer.
             C++
 
     #include <iostream>
@@ -44,12 +44,14 @@ int main() {
         int cnt = 0;
         while (true) {
             int temp = num;
+            
             // count how many times 5 divides 
             // current number
             while (temp % 5 == 0) {
                 cnt++;
                 temp /= 5;
             }
+            
             // If total trailing zeros counted so far 
             // is at least n, return current number
             if (cnt >= n) {
@@ -73,11 +75,13 @@ int main() {
     cnt = 0
     while True:
         temp = num
+        
         # count how many times 5 divides 
         # current number
         while temp % 5 == 0:
             cnt += 1
             temp //= 5
+            
         # If total trailing zeros counted so far 
         # is at least n, return current number
         if cnt >= n:
@@ -99,12 +103,14 @@ class GfG {
         int cnt = 0;
         while (true) {
             int temp = num;
+            
             // count how many times 5 divides 
             // current number
             while (temp % 5 == 0) {
                 cnt++;
                 temp /= 5;
             }
+            
             // If total trailing zeros counted so far 
             // is at least n, return current number
             if (cnt >= n) {
@@ -128,12 +134,14 @@ class GfG {
     let cnt = 0;
     while (true){
         let temp = num;
+        
         // count how many times 5 divides 
         // current number
         while (temp % 5 === 0) {
             cnt += 1;
             temp /= 5; 
         }
+        
         // If total trailing zeros counted so far 
         // is at least n, return current number
         if (cnt >= n) {
@@ -148,7 +156,7 @@ const n = 6;
 console.log(findNum(n));
 
 Output25
-[Expected Approach] Binary Search on AnswerThe idea is to use binary search to find the smallest number x such that x! has at least n trailing zeroes. We use Legendre’s formula to count how many times 5 divides numbers from 1 to x, since each 5 contributes to a trailing zero. The count of trailing zeroes increases monotonically, so binary search on the answer space is valid. The first x for which the trailing zero count is ≥ n is the required minimum.Trailing 0s in x! = Count of 5s in prime factors of x!  = floor(x/5) + floor(x/25) + floor(x/125) + .... In the article for Count trailing zeroes in factorial of a number, we have discussed number of zeroes is equal to number of 5's in prime factors of x!. We have discussed below formula to count number of 5's.
+[Expected Approach] Binary Search on AnswerWe use the below Legendre’s formula to count how many times 5 divides numbers from 1 to x, since each 5 contributes to a trailing zero.       Trailing 0s in x! = Count of 5s in prime factors of x!  = floor(x/5) + floor(x/25) + floor(x/125) + .... The count of trailing zeroes increases monotonically, so binary search on the answer space is valid. The first x for which the trailing zero count is ≥ n is the required minimum.In the article for Count trailing zeroes in factorial of a number, we have discussed number of zeroes is equal to number of 5's in prime factors of x!. We have discussed below formula to count number of 5's.
             C++
 
     #include <iostream>

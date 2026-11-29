@@ -1,117 +1,71 @@
 # Lambda Expression in C++ - GeeksforGeeks
 
-Lambda expressions are anonymous and inline functions introduced in C++11 that allow writing small pieces of logic directly at the place of use. They improve code readability by keeping behavior close to where it is applied and remove the need for separate named functions.Used to assign custom logic to algorithms like sort, for_each, and find_if in C++ STL.Used in Callbacks and Event Handling for asynchronous tasks and events.
+A lambda expression creates an anonymous callable object. Introduced in C++11, lambdas let you define a short operation where you use it.A lambda can capture local variables by value or by reference.We can store a lambda in a variable or pass it directly to a function.
+            C++
+
+    #include <iostream>
+
+int main(){
+    
+    auto add = [](int x, int y) { return x + y; };
+    std::cout << add(3, 7) << '\n';
+}
+
+Output10
+Explanation: add(3, 7) passes 3 and 7 to the lambda. The compiler deduces the return type as int from x + y.Syntax[capture](parameters) -> return_type { /* body */ }The brackets [] specify the captures, the parentheses () hold the parameters, and the braces {} enclose the body. You can omit -> return_type when the compiler can deduce the type. Note:In C++14 and later, a lambda with multiple return statements can use return type deduction if their deduced types are the same. An explicit return type can be specified when needed.Capture ClauseThe capture clause allows a lambda to access eligible local variables from its enclosing scope.CaptureDescription[]Captures no variables.[=]Captures required eligible variables by value.[&]Captures required eligible variables by reference.[a]Captures a by value.[&a]Captures a by reference.[a, &b]Captures a by value and b by reference.
             C++
 
     #include <iostream>
 using namespace std;
 
 int main() {
-    
-    // Defining a lambda
-    auto res = [](int x) {
-        return x + x;
+    int x = 10;
+
+    // Capture by value
+    auto byVal = [x]() mutable {
+        x += 5;
+        cout << "By value: " << x << endl;
     };
-    
-    // Using the lambda
-    cout << res(5);
-    
+
+    // Capture by reference
+    auto byRef = [&x]() {
+        x += 5;
+        cout << "By reference: " << x << endl;
+    };
+
+    byVal();
+    cout << "Original value: " << x << endl;
+
+    byRef();
+    cout << "Original value: " << x;
+
     return 0;
 }
 
-Output10Explanation: The lambda expression in the above program takes an integer x as input and returns the sum of x with itself. SyntaxSyntax of lambda FunctionParameters: These parameters are similar to the function parameters in every way.Return Type: Generally, the return-type in lambda expressions is evaluated by the compiler itself and we don’t need to specify it explicitly. However, in some complex cases e.g. conditional statements, the compiler can’t determine the return type and explicit specification is required.Capture ClauseA lambda expression can access variables from the enclosing scope, which regular functions cannot do directly. We can capture external variables from the enclosing scope in three ways using capture clause:[&]: capture all external variables by reference.[=]: capture all external variables by value.[a, &b]: capture 'a' by value and 'b' by reference.Note: A lambda with an empty capture clause [] cannot access variables from the enclosing scope, it can only use its own parameters or global/static variables.
+OutputBy value: 15
+Original value: 10
+By reference: 15
+Original value: 15Explanation:Capture by value modifies a separate copy of x.Capture by reference modifies the original variable x.The mutable keyword allows modification of value-captured copies. It can also be used in lambdas with mixed captures.An empty capture clause [] captures no local variables but can still access global and static variables.Lambda with std::sortstd::sort accepts a comparator that decides which of two elements comes first.
             C++
 
     #include <iostream>
 #include <vector>
+#include <algorithm>
 using namespace std;
 
-void print(const vector<int>& v)
-{
-    for (auto x : v)
+int main() {
+    vector<int> v = {5, 1, 8, 3, 9, 2};
+
+    // Lambda for descending order
+    sort(v.begin(), v.end(), [](int a, int b) {
+        return a > b;
+    });
+
+    // Print sorted elements
+    for (int x : v)
         cout << x << " ";
-    cout << endl;
-}
-
-int main()
-{
-    vector<int> v1, v2;
-
-    //  Capture all by reference
-    auto byRef = [&](int m) {
-        v1.push_back(m);
-        v2.push_back(m);
-    };
-
-    //  Capture all by value
-    auto byVal = [=](int m) mutable {
-        v1.push_back(m);
-        v2.push_back(m);
-    };
-
-    //  Capture v1 by reference and v2 by value
-    auto mixed = [&v1, v2](int m) mutable {
-        v1.push_back(m);
-        v2.push_back(m);
-    };
-
-    // Case 1: byRef — modifies both v1 and v2
-    byRef(20);
-
-    // Case 2: byVal — modifies only copies (originals unchanged)
-    byVal(234);
-
-    // Case 3: mixed — modifies only v1 (since v2 is captured by value)
-    mixed(10);
-
-    print(v1);
-    print(v2);
 
     return 0;
 }
 
-Output20 10 
-20 
-Explanation: byRef captures all by reference. So pushing 20 will push it into original v1 and v2.byVal captures all by value. So pushing 234 modifies only the copies, leaving the original vectors unchanged.mixed captures v1 by reference and v2 by value. So pushing 10 will only push it into v1.The mutable keyword here is used in capture by value lambdas only because, by default, value captured objects are const.Lambda Expressions with STL:1. Sort Vector in Descending Order
-            C++
-
-    #include <iostream>
-#include <vector>
-#include <algorithm>
-using namespace std;
-
-int main() {
-	vector<int> v = {5, 1, 8, 3, 9, 2};
-
-	// Sort in descending order
-	sort(v.begin(), v.end(), [] (const int& a, const int&b) {
-		return a > b;
-	});
-
-	for (int x : v)
-		cout << x << " ";
-	return 0;
-}
-
-Output9 8 5 3 2 1 Explanation: The program stores numbers in a vector and uses sort() to arrange them in order.A lambda function "[](const int& a, const int& b){ return a > b; }" is passed to sort() to compare elements and sort them in descending order.Finally, the sorted values are printed using a range-based for loop.2. Find First Number Divisible by 3
-            CPP
-
-    #include <iostream>
-#include <vector>
-#include <algorithm>
-using namespace std;
-
-int main() {
-	vector<int> v = {5, 1, 8, 3, 9, 2};
-
-    // Find first element divisible by 3
-	auto it = find_if(v.begin(), v.end(), [] (const int& a) {
-		return a % 3 == 0;
-	});
-
-    if (it != v.end()) cout << *it;
-	else cout << "No such element";
-	return 0;
-}
-
-Output3Explanation: The program stores integers in a vector and searches for a specific value using find_if().A lambda function "[](const int& a){ return a % 3 == 0; }" is used as a condition to find the first element divisible by 3.If such an element is found, it is printed, otherwise, the program prints "No such element".
+Output9 8 5 3 2 1 Explanation: The lambda expression acts as a comparator for sort() and arranges the elements in descending order.Similarly, lambdas can be used with find_if() to search for elements that satisfy a condition and for_each() to perform operations on elements.

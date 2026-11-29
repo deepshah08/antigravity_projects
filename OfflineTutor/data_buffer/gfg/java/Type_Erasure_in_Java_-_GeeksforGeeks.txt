@@ -1,119 +1,72 @@
 # Type Erasure in Java - GeeksforGeeks
 
-Type Erasure is the process used by the Java compiler to translate generic code by removing or replacing type parameters. During compilation, type parameters are replaced with their upper bounds, or with Object when no explicit bound is specified.During type erasure, the compiler:Replaces unbounded type parameters with Object.Replaces bounded type parameters with their upper bound.Inserts type casts where required to preserve type correctness.Generates bridge methods when necessary to preserve polymorphism in generic class hierarchies.Note: Generic type parameters are erased from ordinary runtime object representations. However, some generic type information may still be stored in class-file metadata and can be available through reflection.How Type Erasure WorksNow, we are going to discuss how Type Erasure works in Java1. Unbounded Type Example
+Type erasure is a process used by the Java compiler to translate generic code into non-generic bytecode representations. It replaces type parameters with their bounds or Object when no explicit bound is specified.Maintains compatibility with Java code written before generics were introduced.Inserts type casts and generates bridge methods when required to preserve type correctness and polymorphism.How Type Erasure WorksDuring compilation, Java replaces type parameters with their corresponding erased types. The replacement depends on whether the type parameter has an explicit bound.1. Unbounded Type ParametersWhen a type parameter has no explicit bound, the compiler replaces it with Object.
             JAVA
 
-    // Here, T is unbounded (default bound: Object)
-class GFG<T>{
-    
-    T obj;
-
-    GFG(T o) {
-        obj = o;
+    class Box<T>{
+    private T value;
+    Box(T value){
+        this.value = value;
     }
-
-    T getob() {
-        return obj;
+    T getValue(){
+        return value;
     }
 }
 
 After Type Erasure
             Java
 
-    class GFG{
-    
-    Object obj;
-
-    GFG(Object o){
-        
-        obj = o;
+    class Box{
+    private Object value;
+    Box(Object value){
+        this.value = value;
     }
-
-    Object getob(){
-        
-        return obj;
+    Object getValue(){
+        return value;
     }
 }
 
-Since T has no explicit bound, it is replaced with Object.2. Bounded Type Example
+Since T has no explicit upper bound, it is erased to Object.2. Bounded Type ParametersWhen a type parameter has an explicit upper bound, the compiler replaces it with the erasure of its leftmost bound.
             JAVA
 
-    class Geeks<T extends String>{
-    
-    T str;
-
-    Geeks(T o) {
-        str = o;
+    class NumberBox<T extends Number>{
+    private T value;
+    NumberBox(T value){
+        this.value = value;
     }
-
-    T getob() {
-        return str;
+    T getValue(){
+        return value;
     }
 }
 
 After Type Erasure
             Java
 
-    class Geeks{
-    
-    String str;
-
-    Geeks(String o){
-        
-        str = o;
+    class NumberBox{
+    private Number value;
+    NumberBox(Number value){
+        this.value = value;
     }
-
-    String getob(){
-        
-        return str;
+    Number getValue(){
+        return value;
     }
 }
 
-Here, T is bounded by String, so it is replaced with String.Viewing Erased BytecodeAfter compiling the classes, you can inspect their contents using:javap GFGjavap GeeksThese will show that the type parameters no longer exist at runtime.Type Erasure in ActionNow, we will see example to understand how type erasure affects code during runtime.Example 1: Using Generics
+Here, T extends Number specifies Number as the upper bound. Therefore, the field, constructor parameter, and method return type are erased to Number.Note: When multiple bounds are specified, such as T extends Number & Comparable<T>, the erasure of T is determined by its leftmost bound, Number.Type Erasure in ActionThe Java compiler inserts type casts where required when values are retrieved from generic objects.Example:  Program to demonstrate compiler-inserted type casting.
             Java
 
     import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
-
 public class Geeks{
-    
-    public static void main(String args[]){
-        
+    public static void main(String[] args){
         List<String> list = new ArrayList<>();
         list.add("Hello");
 
-        Iterator<String> iter = list.iterator();
-        while (iter.hasNext()) {
-            String s = iter.next();
-            System.out.println(s);
-        }
+        // Retrieve the element without explicit casting
+        String value = list.get(0);
+        System.out.println(value);
     }
 }
 
 OutputHello
-Explanation:Compiler checks type safety -> OK (String list)At runtime, the generic type (String) does not exist.Type casts inserted by compiler ensure safety.Example 2: Raw Types
-            JAVA
-
-    class Box<T extends Number> {
-    private T value;
-
-    Box(T value) { this.value = value; }
-
-    T getValue() { return value; }
-}
-
-public class Geeks {
-    public static void main(String[] args)
-    {
-        Box<Integer> intBox = new Box<>(10);
-        Box<Double> doubleBox = new Box<>(5.5);
-
-        System.out.println(intBox.getValue());
-        System.out.println(doubleBox.getValue());
-    }
-}
-
-Output10
-5.5
-Explanation: T extends Number restricts T to Number and its subclasses. Therefore, types such as Integer and Double can be used, making the purpose of a bounded type parameter clear.Issues Caused by Type ErasureThe issues caused by Type Erasure is listed below:The JVM loses information of the generic type at runtime, that's why we can not use instanceof or create new instances of generic types.When we work with raw types, the compiler will give warning.We can not create array of generic types directly.
+Explanation:The compiler ensures that only compatible values are added to List<String>.After type erasure, the erased return type of get() is Object.The compiler inserts a cast to String when retrieving the value.The erased code is an illustrative representation of the compiler's translation, not the recommended way to write generic Java programs.Viewing Erased BytecodeThe javap command allows us to inspect compiled Java class files and understand how type erasure affects method signatures and bytecode.Save the previous program as Geeks.java and execute the following commands:javac Geeks.javajavap -c GeeksRelevant Bytecode:invokeinterface java/util/List.get:(I)Ljava/lang/Object;checkcast java/lang/StringThe get() method returns Object in the erased bytecode, and the checkcast instruction converts the reference to the expected String type after checking its compatibility.Similarly, after compiling the earlier NumberBox class, execute:javap -s NumberBoxOutput:class NumberBox<T extends java.lang.Number>{    NumberBox(T);        descriptor: (Ljava/lang/Number;)V    T getValue();        descriptor: ()Ljava/lang/Number;}The descriptors show that T is erased to Number.However, generic declarations may still be retained in class-file metadata. The following command displays this information:javap -v NumberBoxLimitations of Type ErasureType erasure introduces certain restrictions when working with Java generics.Cannot create an instance of a type parameter directly using new T().Cannot directly create arrays using new T[10] or new List<String>[10].Cannot use instanceof to distinguish between generic type arguments, such as checking an Object against List<String>.Cannot overload methods whose parameter types have the same erasure, such as process(List<Integer>) and process(List<String>).

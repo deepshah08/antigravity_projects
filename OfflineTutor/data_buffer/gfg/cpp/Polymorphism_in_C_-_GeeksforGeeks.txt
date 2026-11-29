@@ -1,6 +1,6 @@
 # Polymorphism in C++ - GeeksforGeeks
 
-The word polymorphism means having many forms. In C++, polymorphism concept can be applied to functions and operators. A single function name can work differently in different situations. Similarly, an operator works different when used in different context.Same function or operator can behave differently depending on the context or object it is used with. Achieved through function overloading and function overriding, improving code reusability and flexibility.
+Polymorphism allows the same function or operator to perform different operations depending on its arguments or the object involved. It is an important concept of Object-Oriented Programming (OOP).Compile-time polymorphism uses function and operator overloading.Runtime polymorphism uses virtual functions and function overriding.
             C++
 
     #include <iostream>
@@ -31,111 +31,88 @@ int main() {
     return 0;
 }
 
-OutputDog barksExplanation: The Dog class provides its own implementation of the sound() function. When d.sound() is called, the Dog class version is executed, showing how the same function name can have different behavior in different classes.Types of PolymorphismIn C++, polymorphism is mainly divided into two typesTypes of PolymorphismCompile-Time PolymorphismCompile-time polymorphism is also known as static polymorphism or early binding. In this type of polymorphism, the compiler decides which function or operator to call during compilation. It is achieved using:1. Function OverloadingFunction Overloading allows multiple functions to have the same name but different parameter lists.Functions differ by the number or type of parameters. The compiler selects the appropriate function during compilation. Improves code readability by using a common function name.
+OutputDog barksExplanation: The Dog class provides its own implementation of the sound() function. When d.sound() is called, the Dog class version is executed, showing how the same function name can have different behavior in different classes.Types of Polymorphism Polymorphism is mainly divided into two types 1. Compile-Time PolymorphismCompile-time polymorphism, also called static polymorphism, allows the same function name or operator to work in different ways based on the arguments or operands. The compiler decides which function or operation to use during compilation.Function overloading: Allows multiple functions to share the same name with different parameter lists. The compiler selects the appropriate overload based on the arguments.Operator overloading: Allows us to use existing operators, such as +, -, and *, with user-defined data types. It defines how these operators work with objects of a class.
             C++
-
-    #include <bits/stdc++.h>
-using namespace std;
-
-class Geeks {
-public:
-    
-    // Function to add two integers
-    void add(int a, int b) {
-        cout << "Integer Sum = " << a + b
-        << endl;
-    }
-    
-    // Function to add two floating point values
-    void add(double a, double b) {
-        cout << "Float Sum = " << a + b
-        << endl ;
-    }
-};
-
-int main() {
-    Geeks gfg;
-    
-    // add() called with int values
-    gfg.add(10, 2);
-
-    // add() called with double value
-    gfg.add(5.3, 6.2);
-
-    return 0;
-}
-
-OutputInteger Sum = 12
-Float Sum = 11.5
-Explanation: The class contains two add() functions with different parameter types. The compiler selects the appropriate function based on the arguments passed during the function call.2. Operator OverloadingOperator overloading allows operators such as +, -, and * to work with user-defined types.Gives custom meaning to existing operators. Makes user-defined objects easier to use. Improves code readability.Note: Operators such as ::, ., .*, ?:, and sizeof cannot be overloaded because they are essential to the core functionality of the language.
-            CPP
 
     #include <iostream>
 using namespace std;
 
-class Complex {
-public:
-    int real, imag;
-    
-    Complex(int r, int i) :
-    real(r), imag(i) {}
+// Function overloading
+void show(int x) {
+    cout << "Integer: " << x << '\n';
+}
 
-    // Overloading the '+' operator
-    Complex operator+(const Complex& obj) {
-        return Complex(real + obj.real, imag + obj.imag);
+void show(double x) {
+    cout << "Double: " << x << '\n';
+}
+
+struct Number {
+    int value;
+
+    // Operator overloading
+    Number operator+(const Number& other) const {
+        return {value + other.value};
     }
 };
 
 int main() {
-    Complex c1(10, 5), c2(2, 4);
-    
-    // Adding c1 and c2 using + operator
-    Complex c3 = c1 + c2;  
-    cout << c3.real << " + i" << c3.imag;
+    show(5);
+    show(2.5);
+
+    Number a{2}, b{3};
+    cout << "Sum: " << (a + b).value;
+
     return 0;
 }
 
-Output12 + i9
-Explanation: The overloaded + operator adds the real and imaginary parts of two Complex objects. When c1 + c2 is used, the overloaded operator function is called automatically.Runtime PolymorphismRuntime polymorphism is also known as dynamic polymorphism or late binding. The decision about which function to execute is made while the program is running.Achieved using virtual functions. Implemented through function overriding. Allows base class pointers or references to invoke derived class functions.Real-Life Example:Different animals represent polymorphism, where the same method speak() produces different outputs such as Bark, Meow, and Moo depending on the object calling the method.PolymorphismIn above Diagram:A Dog object says BarkA Cat object says MeowA Cow object says MooEven though all animals use the same function name speak(), the behavior changes according to the object.1. Function OverridingFunction Overriding occurs when a derived class provides its own implementation of a virtual function defined in the base class.Base class function must be declared as virtual. Derived class provides its own implementation. Function call is resolved at runtime.
+OutputInteger: 5
+Double: 2.5
+Sum: 5Explanation: The compiler selects the appropriate show() function based on the argument type. The overloaded + operator adds the values of two Number objects.2. Runtime PolymorphismRuntime polymorphism, also called dynamic polymorphism, allows a virtual function call to select an implementation based on the object's actual type.It is achieved through function overriding and virtual dispatch using base-class pointers or references.Function overriding: Occurs when a derived class provides its own implementation of a virtual function declared in the base class.Example: Different animals represent polymorphism, where the same method speak() produces different outputs such as Bark, Meow, and Moo depending on the object calling the method.
             C++
 
-    #include <bits/stdc++.h>
+    #include <iostream>
 using namespace std;
 
-class Base {
+class Animal {
 public:
-
     // Virtual function
-    virtual void display() {
-        cout << "Base class function";
+    virtual void sound() const {
+        cout << "Animal sound\n";
+    }
+
+    virtual ~Animal() = default;
+};
+
+class Dog : public Animal {
+public:
+    // Override base class function
+    void sound() const override {
+        cout << "Dog barks\n";
     }
 };
 
-class Derived : public Base {
+class Cat : public Animal {
 public:
-
-    // Overriding the base class function
-    void display() override {
-        cout << "Derived class function";
+    void sound() const override {
+        cout << "Cat meows\n";
     }
 };
 
 int main() {
-    
-    // Creating a pointer of type Base
-    Base* basePtr;
-    
-    // Creating an object of Derived class
-    Derived derivedObj;
+    Dog dog;
+    Cat cat;
 
-    // Pointing base class pointer to 
-    // derived class object
-    basePtr = &derivedObj;
-    
-    // Calling the display function 
-    // using base class pointer
-    basePtr->display();
+    // Base class pointer to Dog object
+    Animal* animal = &dog;
+    animal->sound();
+
+    // Reassign pointer to Cat object
+    animal = &cat;
+    animal->sound();
+
     return 0;
 }
 
-OutputDerived class functionExplanationA virtual function display() is defined in the base class and is overridden in the derived class.A base class pointer is used to point to a derived class object.When display() is called using the base pointer, the derived class version is executed at runtime due to dynamic binding.Advantages of PolymorphismPolymorphism makes C++ programs more flexible and easier to maintain.Promotes code reusability by using a common interface. Simplifies program design by reducing duplicate code. Makes applications easier to extend with new classes. Improves maintainability through loose coupling. Enables dynamic behavior using inheritance and virtual functions.Compile-Time Vs Runtime PolymorphismThe major difference between the compile-time and runtime polymorphism is:Compile Time PolymorphismRun time PolymorphismAlso called static bindingAlso called dynamic bindingAchieved using function overloading and operator overloadingAchieved using virtual functions and function overridingDecision made by the compiler at compile timeDecision made at runtime using vtables Faster due to early bindingMore flexible but slightly slower
+OutputDog barks
+Cat meows
+Explanation: The base-class pointer animal first points to a Dog object and then to a Cat object. Because sound() is virtual, the corresponding derived-class implementation is selected at runtime. Advantages of PolymorphismPolymorphism makes  programs more flexible and easier to maintain. Allows different classes to provide implementations of a common interface. Reduces the need for separate code paths for each derived type. Makes applications easier to extend with new derived classes.Related Article: Compile Time And Run Time Polymorphism

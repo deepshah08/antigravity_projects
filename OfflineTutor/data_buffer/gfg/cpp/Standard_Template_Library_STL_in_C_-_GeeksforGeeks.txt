@@ -1,3 +1,34 @@
 # Standard Template Library (STL) in C++ - GeeksforGeeks
 
-STL (Standard Template Library) is a collection of pre-built classes and functions in C++ used for efficient data handling and programming. It provides ready-to-use data structures and algorithms that simplify development.Includes containers like vectors, stacks, queues, and maps. Saves time and improves performance using reusable components.Components of STLThe components of STL are the features provided by STL in C++ that can be classified into 3 types: ContainersContainers are the data structures used to store objects and data according to the requirement. Each container is implemented as a template class that also contains the methods to perform basic operations on it. Every STL container is defined inside its own header file.Containers can be further classified into 4 types:Sequence Containers : Vector, Deque, List, Forward List, ArrayContainer Adaptors : Stack, Queue, Priority QueueAssociative Containers : Set, Multiset, Map, MultimapUnordered Associative Containers : Unordered Set, Unordered Multiset, Unordered Map, Unordered MultimapAlgorithmsSTL algorithms offer a wide range of functions to perform common operations on data (mainly containers). These functions implement the most efficient version of the algorithm for tasks such as sorting, searching, modifying and manipulating data in containers, etc. Most STL algorithms are defined in <algorithm> and <numeric>, while some specialized algorithms and utilities are available in other headers like <memory>, <functional>, and <iterator>. Some of the most frequently used algorithms are: Sort : Arranges elements in ascending order (default).Binary Search : Checks whether a value exists in a sorted range.Find : Searches for the first occurrence of a given value.Count : Counts how many times a value appears in the given range.Reverse : Reverses the order of elements in the given range.Accumulate : Computes the sum of all elements in the range.Unique : Removes consecutive duplicate elements.Lower bound : Returns iterator to the first element ≥ value in a sorted range.Upper bound : Returns iterator to the first element > value in a sorted range.Replace : Replaces all occurrences of old value with new value in the given range.IteratorsIterators provide a common way to access and traverse elements stored in STL containers.Act as pointer-like objects for accessing container elements.Connect STL containers with generic algorithms.Support operations such as traversing, accessing, and modifying elements.Different containers provide different types of iterators based on their capabilities.Benefits STL STL provides reusable and efficient components that simplify C++ programming.Reliable and Tested: Provides well-established implementations of common data structures and algorithms. Fast and Efficient: Offers optimized implementations with well-defined complexity guarantees. Reusable: Generic components can be used with different data types. Type-Safe: Templates provide compile-time type checking while supporting different data types.
+The Standard Template Library (STL) provides reusable data structures and algorithms for storing and processing data. It uses templates to support different data types.Provides containers such as vectors, lists, stacks, and maps.Supports generic algorithms that work with compatible iterator ranges..Components of STLThe components of STL are the features provided by STL in C++ that can be classified into 3 types: ContainersContainers are template-based data structures that store and organize elements. They provide member functions for operations such as insertion, deletion and accessing elements.Containers can be further classified into 4 types:Sequence Containers: Vector, Deque, List, Forward List, ArrayContainer Adaptors: Stack, Queue, Priority QueueAssociative Containers: Set, Multiset, Map, MultimapUnordered Associative Containers: Unordered Set, Unordered Multiset, Unordered Map, Unordered MultimapAlgorithmsSTL Algorithms provide generic functions for operations such as sorting, searching, counting, and modifying elements.Most common algorithms are defined in <algorithm> and <numeric>. They have specified complexity guarantees, but their suitability depends on the data structure and use case.Sort: Arranges elements in ascending order (default).Binary Search: Checks whether a value exists in a sorted range.Find: Searches for the first occurrence of a given value.Count: Counts how many times a value appears in the given range.Reverse: Reverses the order of elements in the given range.Accumulate: Computes the sum of all elements in the range.Unique: Removes consecutive duplicate elements.Lower bound: Returns iterator to the first element ≥ value in a sorted range.Upper bound: Returns iterator to the first element > value in a sorted range.Replace: Replaces all occurrences of old value with new value in the given range.IteratorsIterators provide a common way to access and traverse elements stored in STL containers.Support operations such as accessing and moving between elements.Connect containers with generic algorithms.Have different capabilities depending on their iterator categoryExample: Program to demonstrates how containers, algorithms and iterators work together to sort elements and remove duplicates.
+            C++
+
+    #include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    // Container to store integers
+    vector<int> numbers = {4, 2, 2, 3, 1, 3, 3};
+
+    // Sort elements
+    sort(numbers.begin(), numbers.end());
+
+    // Move duplicates outside the logical range
+    auto newEnd = unique(numbers.begin(), numbers.end());
+
+    // Remove remaining elements
+    numbers.erase(newEnd, numbers.end());
+
+    cout << "Unique sorted elements: ";
+
+    // Traverse using an iterator
+    for (auto it = numbers.begin(); it != numbers.end(); ++it) {
+        cout << *it << " ";
+    }
+
+    return 0;
+}
+
+OutputUnique sorted elements: 1 2 3 4 Explanation:vector stores the integer elements.sort() arranges the elements in ascending order.unique() moves consecutive duplicates outside the logical range, and erase() removes them from the vector.The iterator traverses and prints the remaining elements.Benefits of STLReduces development time through reusable components.Provides specified time complexity guarantees for operations.Enables compile-time type checking through templates.Reduces the need to implement common data structures and algorithms manually.

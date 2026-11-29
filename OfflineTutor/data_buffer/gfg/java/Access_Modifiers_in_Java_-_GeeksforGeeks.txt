@@ -1,138 +1,92 @@
 # Access Modifiers in Java - GeeksforGeeks
 
-Access modifiers in Java are used to control the visibility and accessibility of classes, methods, and variables. They help enforce encapsulation by restricting access to different parts of a program. Java provides four types of access modifiers to define scope and protection levels.Public modifier: Accessible from anywhere in the programProtected modifier: Accessible within the same package and by subclassesPrivate modifier: Accessible only within the same classDefault modifier: Accessible only within the same packageReal-World Example: In a banking app, private is used for balance (hidden), default for internal helpers, protected for methods used in subclasses, and public for actions like deposit or view details.Types of Access Modifiers There are 4 types of access modifiers available in Java: Access Modifiers in Java1. Private Access ModifierThe private access modifier is specified using the keyword private. The methods or data members declared as private are accessible only within the class in which they are declared. Provides the highest level of restriction.Commonly used to protect fields and implementation details.
+Access modifiers in Java control the visibility of classes, constructors, methods, and fields. They help implement encapsulation by restricting access to different parts of a program.Public modifier accessible from anywhere in the programProtected modifier accessible within the same package and by subclassesPrivate modifier accessible only within the same classDefault modifier accessible only within the same packageReal-World Example: In a banking app, private is used for balance (hidden), default for internal helpers, protected for methods used in subclasses, and public for actions like deposit or view details.Types of Access ModifiersJava provides four access levels, each with different rules for accessing classes and their members.1. Private Access ModifierThe private modifier restricts access to members within their enclosing class. It is commonly used to protect fields and internal implementation details.
             Java
 
-    class Person {
-
-    // private variable
+    class Person{
     private String name;
-
-    public void setName(String name)  {
-
-        this.name = name; // accessible within class
+    public void setName(String name){
+        this.name = name;
     }
-
-    public String getName() { return name; }
+    public String getName(){
+        return name;
+    }
 }
-
-public class Geeks {
-    public static void main(String[] args)
-    {
-
+public class Geeks{
+    public static void main(String[] args){
         Person p = new Person();
         p.setName("Alice");
 
-        // System.out.println(p.name); // Error: 'name'
-        // has private access
+        // Access private field using getter
         System.out.println(p.getName());
+
+        // System.out.println(p.name); // Compile-time error
     }
 }
 
 OutputAlice
-Explanation: Direct access to name is not allowed outside Person, enforcing encapsulation.2. Default Access ModifierIf no access modifier is specified, this means only classes within the same package can access it. Provides more access than private but less than protected and public.Cannot be directly accessed from classes in other packages.
+Explanation: The name field cannot be accessed directly from the Geeks class because it is private. The public getter and setter methods provide access to the field.2. Default Access Modifier (Package-Private)When no access modifier is specified, a class or member has package-private access. It can be accessed by other classes within the same package.
             Java
 
-    class Car {
-    String model; // default access
-}
+    class Car{
 
-public class Main {
-    
+    // Package-private variable
+    String model;
+}
+public class Geeks{
     public static void main(String[] args){
-        
         Car c = new Car();
-        c.model = "Tesla"; // accessible within the same package
+        c.model = "Tesla";
         System.out.println(c.model);
     }
 }
 
 OutputTesla
-Explanation: Members with default access cannot be accessed from classes in a different package.Geeks.java: Default class within the same package
-            Java
-
-    // default access modifier 
-package p1; 
-
-// Class Geek is having 
-// Default access modifier 
-class Geek 
-{ 
-    void display() 
-    { 
-        System.out.println("Hello World!"); 
-    } 
-}
-
-GeeksNew.java:  Default class from a different package (for contrast)
-            C++
-
-    // package with default modifier 
-package p2; 
-import p1.*;    // importing package p1
-
-// This class is having 
-// default access modifier 
-class GeekNew { 
-    public static void main(String args[]) { 
-      
-        // Accessing class Geek from package p1 
-        Geek o = new Geek(); 
-
-        o.display(); 
-    } 
-}
-
-Explanation: In this example, the program will show the compile-time error when we try to access a default modifier class from a different package.3. Protected Access ModifierThe protected access modifier is specified using the keyword protected. The methods or data members declared as protected are accessible within the same package or subclasses in different packages. Provides more access than private and default access, but less access than public.Commonly used for methods or classes intended to be accessed externally.
+Explanation: The model variable has package-private access. Since Car and Geeks belong to the same package, Geeks can access it directly.Note: default is not an access modifier keyword. Package-private access is applied when no access modifier is specified.3. Protected Access ModifierThe protected modifier allows access within the same package and from subclasses in other packages, subject to Java's protected-access rules.File: Vehicle.java (package p1)
             Java
 
     package p1;
-public class Vehicle {
-    protected int speed;
+public class Vehicle{
+    protected int speed = 100;
 }
 
-// File: Bike.java in package p2
-package p2;
-import p1.Vehicle;
-public class Bike extends Vehicle {
-    void showSpeed() {
-        speed = 100; // allowed: subclass in different package
-        System.out.println(speed);
-    }
-}
-
-// File: Test.java in package p2
-package p2;
-import p1.Vehicle;
-public class Test {
-    public static void main(String[] args) {
-        Bike b = new Bike();
-        b.showSpeed(); // prints 100
-
-        Vehicle v = new Vehicle();
-        // System.out.println(v.speed); // ERROR: cannot access protected outside package & non-subclass
-    }
-} 
-
-OutputAccess via subclass method: 100
-0
-Explanation: speed is accessible via subclass methods and other classes in the same package, but direct access from a different package (non-subclass) would fail.4. Public Access ModifierThe public access modifier is specified using the keyword public. Public members are accessible from everywhere in the program. There is no restriction on the scope of public data members.
+File: Bike.java (package p2)
             Java
 
-    class MathUtils { 
-    
-    public static int add(int a, int b) {
+    package p2;
+import p1.Vehicle;
+public class Bike extends Vehicle{
+    public void showSpeed(){
+        
+        // Access inherited protected field
+        System.out.println("Speed: " + speed);
+    }
+}
+
+File: Test.java (package p2)
+            Java
+
+    package p2;
+public class Test{
+    public static void main(String[] args){
+        Bike b = new Bike();
+        b.showSpeed();
+    }
+}
+
+OutputSpeed: 100Explanation: Bike extends Vehicle and accesses the inherited protected field speed through its own method, even though the classes belong to different packages.Note: A subclass in another package can access an inherited protected instance member through this, super, or a qualifying reference whose type is the accessing subclass or one of its subclasses. It cannot access that member through an arbitrary superclass reference. Top-level classes cannot be declared protected.4. Public Access ModifierThe public modifier provides the widest accessibility. Public members can be accessed from other classes wherever their declaring type is accessible.
+            Java
+
+    class MathUtils{
+    public static int add(int a, int b){
         return a + b;
     }
 }
-
-public class Main {
-    
-    public static void main(String[] args) {
-        
-        System.out.println(MathUtils.add(5, 10)); // accessible anywhere
+public class Geeks{
+    public static void main(String[] args){
+        System.out.println(MathUtils.add(5, 10));
     }
 }
 
 Output15
-Explanation: add() is globally accessible due to the public modifier.Top-level classes or interfaces can not be declared as private because, private means "only visible within the enclosing class". Comparison Table of Access Modifiers in JavaAccess-ModifierWhen to Use Access Modifier in Real-World ProjectsPrivate: The idea should be use as restrictive access as possible, so private should be used as much as possible. Default (Package-Private): Often used in package-scoped utilities or helper classes.Protected: Commonly used in inheritance-based designs like framework extensions.Public: This is used for API endpoints, service classes, or utility methods shared across different parts of an application.
+Explanation: The add() method is declared public, allowing the Geeks class to access it through MathUtils.Note: Public accessibility depends on the visibility of the declaring type and Java module access rules, including package exports. Top-level classes and interfaces can be declared public or package-private, but not private or protected.Comparison Table of Access Modifiers in JavaAccess LocationprivateDefaultprotectedpublicSame classYesYesYesYesOther classes in the same packageNoYesYesYesSubclass in a different packageNoNoYesYesNon-subclass in a different packageNoNoNoYesNotes:Private members are also accessible under Java's nested-class and nestmate access rules.Protected access across packages is restricted. A subclass can access an inherited protected instance member through this, super, or a reference whose qualifying type is that subclass or a subclass of it.The table assumes the declaring type is accessible. Java module boundaries may impose additional restrictions.

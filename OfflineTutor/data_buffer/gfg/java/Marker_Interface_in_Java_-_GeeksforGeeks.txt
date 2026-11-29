@@ -1,151 +1,89 @@
 # Marker Interface in Java - GeeksforGeeks
 
-A Marker Interface in Java is an interface that contains no methods or fields. It is used to mark a class so that the Java runtime or compiler can identify some special behavior or capability of that class.Syntax:public interface Serializable { }Here, Serializable has no methods but if a class implements it, Java knows that objects of that class can be serialized.Role of Marker InterfacesMarker interfaces give information to the JVM or compiler about:How to treat the objectWhat operation is allowed or disallowedWhat special behavior should be appliedThey function like a flag for the runtime environment.
+A marker interface in Java is an interface that contains no methods or fields. It identifies classes with specific capabilities that can be recognized by the JVM, libraries, frameworks, or application code.Provides type information without requiring additional method implementations.Common examples include Serializable, Cloneable, and Remote.
             Java
 
-    //Driver Code Starts
-interface Serializable {
-  	// Marker Interface
+    interface Eligible{
 }
-//Driver Code Ends
-
-
-// Define Person class that implements the marker interface
-class Person implements Serializable {
-    public Person() {
-        System.out.println("Person object created");
+class Person implements Eligible{
+}
+class Animal{
+}
+public class Geeks{
+    public static void main(String[] args){
+        Object p = new Person();
+        Object a = new Animal();
+        System.out.println(p instanceof Eligible);
+        System.out.println(a instanceof Eligible);
     }
 }
 
-// Define Animal class does not implement marker interface
-class Animal {
-    public Animal() {
-        System.out.println("Animal object created");
-    }
-}
-
-public class Geeks
-{
-    public static void main(String[] args) 
-    {
-        Person person = new Person();
-
-//Driver Code Starts
-        Animal animal = new Animal();
-
-        if (person instanceof Serializable)
-            System.out.println("Person is serializable");
-        else 
-            System.out.println("Person is not serializable");
-       
-
-        if (animal instanceof Serializable)
-            System.out.println("Animal is serializable");
-        else
-            System.out.println("Animal is not serializable");
-    }
-}
-//Driver Code Ends
-
-OutputPerson object created
-Animal object created
-Person is serializable
-Animal is not serializable
-Common Marker Interfaces in JavaThere are some more real time examples of Marker Interface which are used in real-time applications. Like Cloneable Interface, Serializable interface, etc. Let us check one by one:1. Cloneable InterfaceCloneable interface is a marker interface in java.lang that allows an object to be cloned using Object.clone(). If a class does not implement Cloneable, calling clone() on its object throws CloneNotSupportedException.
+Outputtrue
+false
+Explanation: The Person class implements the Eligible marker interface, while Animal does not. The instanceof operator identifies whether an object implements the interface.Syntax of Marker Interfaceinterface InterfaceName{}A custom marker interface does not automatically provide special behavior. Application code or a framework must recognize it and perform the corresponding operation.Common Marker Interfaces1. Cloneable InterfaceThe Cloneable interface belongs to the java.lang package. It indicates that an object's fields can be copied using the Object.clone() method.
             Java
 
-    import java.lang.Cloneable;
-
-// Making class A cloneable using cloneable interface
-class A implements Cloneable
-{
-    int i;
-  
-    // A class constructor
-    public A(int i) {
-        this.i = i;
+    class Student implements Cloneable{
+    int id;
+    Student(int id){
+        this.id = id;
     }
-
-    // Overriding clone() method by simply calling Object class clone() method.
     @Override
-    protected Object clone() 
-      throws CloneNotSupportedException
-    {
-        return super.clone();
+    public Student clone() throws CloneNotSupportedException{
+        return (Student) super.clone();
     }
 }
-
-public class Geeks
-{
+class Geeks{
     public static void main(String[] args)
-        throws CloneNotSupportedException
-    {
-        A a = new A(20);
-
-        // cloning 'a' and holding new cloned object reference in b
-
-        // down-casting as clone() return type is Object
-        A b = (A)a.clone();
-
-        System.out.println(b.i);
+        throws CloneNotSupportedException{
+        Student s1 = new Student(20);
+        Student s2 = s1.clone();
+        System.out.println(s2.id);
+        System.out.println(s1 == s2);
     }
 }
 
 Output20
-2. Serializable InterfaceSerializable interface is present in java.io package. It is used to make an object eligible for saving its state into a file. This is called Serialization. Classes that do not implement serializable will not have their state serialized or deserialized. All subtypes of a serializable class are themselves serializable.
+false
+Explanation:Implementing Cloneable allows Object.clone() to create a shallow copy.Both objects contain the same id value but have different references.If the object's class does not implement Cloneable, the Object.clone() implementation throws CloneNotSupportedException.2. Serializable InterfaceThe Serializable interface belongs to the java.io package. It marks a class as eligible for serialization and deserialization, allowing its object state to be converted into a byte stream and reconstructed later.
             Java
 
     import java.io.*;
-
-class A implements Serializable
-{
-    int i;
-    String s;
-
-    // A class constructor
-    public A(int i,String s)
-    {
-        this.i = i;
-        this.s = s;
+class Student implements Serializable{
+    private static final long serialVersionUID = 1L;
+    int id;
+    String name;
+    Student(int id, String name){
+        this.id = id;
+        this.name = name;
     }
 }
-
-public class Geeks
-{
+class Geeks{
     public static void main(String[] args)
-      throws IOException, ClassNotFoundException
-    {
-        A a = new A(20,"GeeksForGeeks");
+        throws IOException, ClassNotFoundException{
+        Student s = new Student(20, "Geeks");
 
-        // Serializing 'a'
-        FileOutputStream fos = new FileOutputStream("xyz.txt");
-        ObjectOutputStream oos = new ObjectOutputStream(fos);
-        oos.writeObject(a);
+        // Serialization
+        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("student.ser"))){
+            out.writeObject(s);
+        }
 
-        // De-serializing 'a'
-        FileInputStream fis = new FileInputStream("xyz.txt");
-        ObjectInputStream ois = new ObjectInputStream(fis);
-        A b = (A)ois.readObject(); // down-casting object
-
-        System.out.println(b.i+" "+b.s);
-
-        // closing streams
-        oos.close();
-        ois.close();
+        // Deserialization
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream("student.ser"))){
+            Student obj = (Student) in.readObject();
+            System.out.println(obj.id + " " + obj.name);
+        }
     }
 }
 
-Output20 GeeksForGeeks
-3. Remote InterfaceRemote interface (in java.rmi) is a marker interface that identifies objects whose methods can be invoked remotely from another JVM. Any class implementing Remote is eligible to be used in Java RMI, allowing distributed communication between systems.
+Output20 Geeks
+Explanation:writeObject() serializes the Student object into a file.readObject() reconstructs the object from the serialized data.The try-with-resources statement automatically closes the streams.Implementing Serializable does not guarantee successful serialization if the object contains non-serializable referenced objects that are not excluded from serialization.3. Remote InterfaceThe Remote interface belongs to the java.rmi package. It identifies interfaces whose methods can be invoked remotely through Java Remote Method Invocation (RMI).
             Java
 
     import java.rmi.Remote;
 import java.rmi.RemoteException;
-
-// Remote interface must extend Remote
 public interface Hello extends Remote{
-    
     String sayHello() throws RemoteException;
 }
 
-Explanation: Extending Remote marks the interface as eligible for remote invocation. Each remote method must declare throws RemoteException.
+Explanation: The Hello interface extends Remote to define a remote service contract. Remote methods must declare RemoteException or one of its superclasses. A remote object implementation must also be exported before receiving remote calls.Built-in Marker InterfacesMarker InterfacePackagePurposeCloneablejava.langEnables field-by-field copying through Object.clone().Serializablejava.ioMarks objects as eligible for serialization.Remotejava.rmiIdentifies remote interfaces for RMI.RandomAccessjava.utilIndicates that a list supports fast random access.Marker Interface Vs Normal InterfaceFeatureMarker InterfaceNormal InterfaceMembersContains no methods or fields.Can contain methods and constants.PurposeIdentifies a capability or characteristic.Defines a behavioral contract.ImplementationDoes not require method implementation.Concrete implementing classes must implement unresolved abstract methods.ExampleSerializable, CloneableRunnable, Comparable

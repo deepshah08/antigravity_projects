@@ -1,106 +1,74 @@
 # Dynamic Memory Allocation in C++ - GeeksforGeeks
 
-Dynamic memory allocation in C++ refers to performing memory allocation manually by a programmer.Dynamic memory allocation gives programmers the ability to:Allocate memory at runtime on the Heap.Deallocate memory when it's no longer needed.Dynamic memory allocation is useful when the required memory size cannot be determined during compile time.Key Functions for Dynamic Memory Allocation:new: Allocates memory in C++.delete: Deallocates memory in C++.malloc and calloc: Legacy C-style functions used for memory allocation.Please refer new and delete Operators in C++ for more details of these.Example 1: Allocating Memory
+Dynamic memory allocation allows a program to allocate memory during runtime. It is useful when memory requirements are not known at compile time.The new operator allocates memory for objects or arrays.The delete and delete[] operators release dynamically allocated memory.Example: Program to demonstrate dynamic memory allocation.
             C++
 
     #include <iostream>
 using namespace std;
 
 int main() {
-    int *ptr = new int[10];  
+    int a = 10;             // Stack memory
+    int* ptr = new int(20); // Heap memory
+
+    cout << "a = " << a << endl;
+    cout << "*ptr = " << *ptr << endl;
+
+    delete ptr;             // Free heap memory
     return 0;
 }
 
-Explanation:Heap Allocation: Memory is allocated on the heap for 10 integers. The pointer ptr stores the address of the first element.Example 2: Accessing Uninitialized Memory
+Outputa = 10
+*ptr = 20
+Explanation: Variable a stores 10 in stack memory, while new int(20) allocates memory on the heap. The pointer ptr accesses the heap value, and delete ptr frees the allocated memory. Dynamic Memory Allocation OperatorsC++ provides four operators for allocating and releasing dynamic memory.OperatorDescriptionnewAllocates memory for a single object.new[]Allocates memory for an array of objects.deleteReleases memory allocated using single-object new.delete[]Releases memory allocated using new[].Syntax// Single objectdata_type* ptr = new data_type(value);delete ptr;// Arraydata_type* arr = new data_type[size]{};delete[] arr;Allocating Dynamic ArraysDynamic arrays allow their size to be determined during program execution. Their elements can be accessed using indexing or pointer arithmetic.
             C++
 
     #include <iostream>
 using namespace std;
 
-int main() {
-    int *ptr = new int[5];
-    cout << *(ptr + 2);  // Access the third element in the array
+int main(){
+    int n;
+    cin >> n;
+
+    if (n <= 0)
+        return 0;
+
+    // Allocate and initialize an array
+    int* arr = new int[n]{};
+
+    for (int i = 0; i < n; i++)
+        arr[i] = (i + 1) * 10;
+
+    for (int i = 0; i < n; i++)
+        cout << arr[i] << " ";
+
+    delete[] arr;
+
     return 0;
 }
 
-Explanation: The value at *(ptr + 2) is uninitialized and may contain garbage data.Example 3: Initializing and Accessing Dynamic Memory
+Input:5Output:10 20 30 40 50Explanation: The array size is determined by user input. The new[] operator allocates memory, and delete[] releases it after use.Returning Dynamically Allocated Memory from a FunctionMemory allocated using new remains allocated after the function returns, until it is properly deallocated.
             C++
 
     #include <iostream>
 using namespace std;
 
+// Allocate an integer dynamically
+int* createNumber() {
+    return new int(10);
+}
+
 int main() {
-    int *ptr = new int[5];
-    *(ptr + 2) = 10;       
-    cout << *(ptr + 2);     
+    // Receive the allocated memory address
+    int* ptr = createNumber();
+
+    cout << "Value: " << *ptr << endl;
+
+    // Release allocated memory
+    delete ptr;
+    ptr = nullptr;
+
     return 0;
 }
 
-Explanation: The third element of the allocated array (*(ptr + 2)) is initialized to 10.Example 4: Deallocating Memory
-            C++
-
-    #include <iostream>
-using namespace std;
-
-int main() {
-    int *ptr = new int[5];
-    *(ptr + 2) = 10;         
-    delete[] ptr;            
-    ptr = NULL;          
-}
-
-Explanation:After delete[] ptr, the allocated memory is returned to the system.Setting ptr = NULL ensures it does not point to invalid memory.Example 5: Returning Address of Local Variable
-            C++
-
-    #include <iostream>
-using namespace std;
-
-int *fun() {
-    int a = 10;             
-    int *ptr = &a;         
-    return ptr;
-}
-
-int main() {
-    cout << *fun();          // Undefined behavior
-    return 0;
-}
-
-Explanation: The function returns the address of a local variable that is destroyed after the function ends, so the output is undefined or a garbage value.Example 6:  Returning Dynamically Allocated Memory
-            C++
-
-    #include <iostream>
-using namespace std;
-
-int *fun() {
-    int *ptr = new int;      
-    *ptr = 10;         
-    return ptr;           
-}
-
-int main() {
-    cout << *fun();          // Access dynamically allocated value
-    return 0;
-}
-
-Explanation: Memory allocated inside fun persists even after the function ends since it is allocated on the Heap.Example 7: Proper Deallocation After Function Call
-            C++
-
-    #include <iostream>
-using namespace std;
-
-int *fun() {
-    int *ptr = new int;
-    *ptr = 10;
-    return ptr;
-}
-
-int main() {
-    int *ptr = fun();       
-    cout << *ptr;      
-    delete ptr;             // Deallocate memory
-    ptr = NULL;             // Set pointer to NULL
-    return 0;
-}
-
-Note: Always deallocate memory using delete to avoid memory leaks.Common Mistakes with Dynamic Memory AllocationMemory Leaks: Forgetting to deallocate memory results in unused memory occupying the heap.Dangling Pointers: Accessing memory after it has been deallocated leads to undefined behavior.delete ptr;cout << *ptr;  // Undefined behaviorAccessing Invalid Memory: Returning the address of a local variable (stack memory) is invalid because the variable is destroyed when the function ends, leading to undefined or garbage values.
+OutputValue: 10
+Explanation: The createNumber() function allocates an integer and returns its address. The main() function accesses the value and releases the memory using delete.Common Mistakes with Dynamic Memory AllocationMistakeDescriptionPreventionMemory LeakAllocated memory is not released.Release memory or use smart pointers.Uninitialized MemoryReading values before initialization.Initialize memory using new int[n]{}.Dangling PointerAccessing an object after its lifetime ends.Avoid accessing deallocated objects.Double DeletionReleasing the same allocation twice.Maintain clear ownership of memory.Mismatched DeallocationUsing delete for memory allocated with new[], or vice versa.Use the corresponding deallocation operator.Dynamic Memory Management in Modern C++Modern C++ provides automatic resource management through standard library containers and smart pointers, reducing the need for manual memory allocation.std::vector manages dynamically sized arrays.std::unique_ptr manages objects with exclusive ownership.std::shared_ptr manages objects with shared ownership.Prefer these alternatives over manual new and delete operations whenever possible.

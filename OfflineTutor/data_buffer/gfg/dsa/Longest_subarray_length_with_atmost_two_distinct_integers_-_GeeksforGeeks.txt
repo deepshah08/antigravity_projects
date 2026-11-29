@@ -1,0 +1,695 @@
+# Longest subarray length with atmost two distinct integers - GeeksforGeeks
+
+Given an array arr[] of integers, find the length of the longest contiguous subarray that contains at most two distinct integers.Examples:Input: arr[] = [2, 1, 2]Output: 3Explanation: It's optimal to pick elements (0-indexed) [0, 1, 2], forming the subarray [2, 1, 2] which has only two distinct elements.Input: arr[] = [3, 1, 2, 2, 2, 2]Output: 5Explanation: It's optimal to pick elements (0-indexed) [1, 2, 3, 4, 5], forming the subarray [1, 2, 2, 2, 2] with only two distinct elements.Try It YourselfTable of Content[Naive Approach] Generate all subarrays, check distinct element - O(n^3) Time and O(1) Space [Better Approach] Generate all subarrays, efficiently check distinct elements - O(n^2) Time and O(1) Space[Expected Approach] Using Sliding Window - O(n) Time and O(1) Space[Naive Approach] Generate all subarrays - O(n^3) Time and O(1) Space The main idea of this approach is to generate all possible subarrays using two nested loops. For each subarray, we use an inner loop to iterate over its elements and insert them into a set to count the number of distinct elements. If the set size remains at most two, we update the maximum subarray length.
+            C++
+
+    #include <iostream>          
+#include <vector>            
+#include <unordered_set>     
+#include <algorithm> 
+using namespace std;
+
+int totalElements(vector<int> &arr) {
+    
+    int n = arr.size();
+    
+    // Size of the largest subarray 
+    // with at most two distinct elements
+    int size = 0;
+    
+    // Generate all subarrays
+    for (int i = 0; i < n; i++) {
+        for (int j = i; j < n; j++) {
+    
+            // Create a set to 
+            // store distinct elements
+            unordered_set<int> distinct;
+            
+            // Check if the subarray has
+            // at most two distinct elements
+            for (int k = i; k <= j; k++) {
+                distinct.insert(arr[k]);
+                if (distinct.size() > 2) {
+                    break;
+                }
+            }
+            
+            // Update the size of the largest subarray
+            if (distinct.size() <= 2) {
+                size = max(size, j-i+1);
+            }
+        }
+    }
+    
+    return size;
+}
+
+int main() {
+    
+    vector<int> arr = {0, 1, 2, 2, 2, 2};
+    
+    int ans = totalElements(arr);
+    cout << ans << endl;
+    
+    return 0;
+}
+
+
+            Java
+
+    import java.util.Set;
+import java.util.HashSet;
+
+class GfG {
+
+    public static int totalElements(int[] arr) {
+        
+        int n = arr.length;
+        int size = 0; 
+        
+        // Generate all subarrays
+        for (int i = 0; i < n; i++) {
+            for (int j = i; j < n; j++) {
+                
+                // Create a set to store distinct elements
+                Set<Integer> distinct = new HashSet<>();
+                
+                // Check if the subarray has 
+                // at most two distinct elements
+                for (int k = i; k <= j; k++) {
+                    distinct.add(arr[k]);
+                    if (distinct.size() > 2) {
+                        break;
+                    }
+                }
+                
+                // Update the size of the largest subarray
+                if (distinct.size() <= 2) {
+                    size = Math.max(size, j-i+1);
+                }
+            }
+        }
+        
+        return size;
+    }
+    
+    // Driver code
+    public static void main(String[] args) {
+        int[] arr = {0, 1, 2, 2, 2, 2};
+        
+        // Function call
+        int ans = totalElements(arr);
+        System.out.println(ans);
+    }
+}
+
+
+            Python
+
+    def totalElements(arr):
+    
+    # Size of the largest subarray
+    # with at most two distinct elements
+    size = 0 
+    n = len(arr)
+    
+    # Generate all subarrays
+    for i in range(n):
+        for j in range(i, n):
+      
+            # Create a set to store
+            # distinct elements
+            distinct = set()
+            
+            # Check if the subarray has at
+            # most two distinct elements
+            for k in range(i, j+1):
+                distinct.add(arr[k])
+                if len(distinct) > 2:
+                    break
+            
+            # Update the size of the largest subarray
+            if len(distinct) <= 2:
+                size = max(size, j-i+1)
+    
+    return size
+
+
+if __name__ == "__main__":
+    arr = [0, 1, 2, 2, 2, 2]
+    
+    ans = totalElements(arr)
+    print(ans)
+
+
+            C#
+
+    using System;
+using System.Collections.Generic;
+
+class GfG{
+    
+    public static int totalElements(int[] arr){
+        
+        // Size of the largest subarray 
+        // with at most two distinct elements
+        int size = 0; 
+        
+        int n = arr.Length;
+        
+        // Generate all subarrays
+        for (int i = 0; i < n; i++){
+            
+            for (int j = i; j < n; j++){
+                
+                // Create a set to store distinct elements
+                HashSet<int> distinct = new HashSet<int>();
+
+                // Check if the subarray has at
+                // most two distinct elements
+                for (int k = i; k <= j; k++){
+                    
+                    distinct.Add(arr[k]);
+                    if (distinct.Count > 2){
+                        
+                        break;
+                    }
+                }
+
+                // Update the size of
+                // the largest subarray
+                if (distinct.Count <= 2){
+                    
+                    size = Math.Max(size, j - i + 1);
+                }
+            }
+        }
+
+        return size;
+    }
+
+    public static void Main(){
+        int[] arr = new int[] {0, 1, 2, 2, 2, 2};
+
+        int ans = totalElements(arr);
+        Console.WriteLine(ans);
+    }
+}
+
+
+            JavaScript
+
+    function totalElements(arr) {
+    
+    // Size of the largest subarray 
+    // with at most two distinct elements
+    let size = 0;
+    let n = arr.length;
+    
+    // Generate all subarrays
+    for (let i = 0; i < n; i++) {
+        for (let j = i; j < n; j++) {
+       
+            // Create a set to store
+            // distinct elements
+            const distinct = new Set();
+            
+            // Check if the subarray has
+            // at most two distinct elements
+            for (let k = i; k <= j; k++) {
+                distinct.add(arr[k]);
+                if (distinct.size > 2) {
+                    break;
+                }
+            }
+            
+            // Update the size of the largest subarray
+            if (distinct.size <= 2) {
+                size = Math.max(size, j-i+1);
+            }
+        }
+    }
+    
+    return size;
+}
+
+// Driver Code
+const arr = [0, 1, 2, 2, 2, 2];
+const ans = totalElements(arr);
+console.log(ans);
+
+Output5
+[Better Approach] Generate all subarrays, efficiently check distinct elements - O(n^2) Time and O(1) SpaceThe idea is to find the longest subarray with at most two distinct integers by trying every possible starting index. For each starting point, we expand the subarray to the right while tracking the frequency of elements using a map. If the number of distinct elements exceeds two, we stop expanding. During this process, we update the maximum length of valid subarrays encountered.
+            C++
+
+    #include <iostream>          
+#include <vector>            
+#include <unordered_map>     
+#include <algorithm> 
+using namespace std;
+
+int totalElements(vector<int>& arr) {
+    
+    int n = arr.size();
+    int best = 0;
+
+    // Try every possible starting
+    // point of the subarray
+    for (int i = 0; i < n; ++i) {
+
+        // Tracks how many times
+        // each number appears
+        unordered_map<int,int> freq;
+
+        // Number of unique elements
+        // in the current window
+        int distinct = 0;
+
+        // Expand the window to the right
+        // one element at a time
+        for (int j = i; j < n; ++j) {
+            int val = arr[j];
+
+            if (freq[val] == 0) distinct++;
+
+            // Update the frequency of
+            // the current number
+            ++freq[val];
+
+            // If we have more than 2 distinct numbers
+            // this window is invalid
+            if (distinct > 2) break;
+
+            best = max(best, j - i + 1);
+        }
+    }
+    return best;
+}
+
+int main() {
+    vector<int> arr = {0, 1, 2, 2, 2, 2};
+    cout << totalElements(arr) << '\n';
+    return 0;
+}
+
+
+            Java
+
+    import java.util.HashMap;   
+
+class GfG {
+
+    static int totalElements(int[] arr) {
+        
+        int n = arr.length;
+        int best = 0;
+
+        // Try every possible starting 
+        // point of the subarray
+        for (int i = 0; i < n; i++) {
+
+            // Tracks how many times each number appears
+            HashMap<Integer, Integer> freq = new HashMap<>();
+
+            int distinct = 0;
+
+            // Expand the window to the right
+            // one element at a time
+            for (int j = i; j < n; j++) {
+                int val = arr[j];
+
+                if (!freq.containsKey(val) ||
+                        freq.get(val) == 0) distinct++;
+
+                freq.put(val, freq.getOrDefault(val, 0) + 1);
+
+                // If we have more than 2 distinct numbers
+                // this window is invalid
+                if (distinct > 2) break;
+
+                best = Math.max(best, j - i + 1);
+            }
+        }
+        return best;
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {0, 1, 2, 2, 2, 2};
+        System.out.println(totalElements(arr)); 
+    }
+}
+
+
+            Python
+
+    def totalElements(arr):
+    
+    n = len(arr)
+    best = 0
+
+    # Try every possible starting point of the subarray
+    for i in range(n):
+
+        # Tracks how many times each number appears
+        freq = {}
+
+        # Number of unique elements in the current window
+        distinct = 0
+
+        # Expand the window to the right, one element at a time
+        for j in range(i, n):
+            val = arr[j]
+
+            if freq.get(val, 0) == 0:
+                distinct += 1
+
+            freq[val] = freq.get(val, 0) + 1
+
+            if distinct > 2:
+                break
+
+            best = max(best, j - i + 1)
+
+    return best
+
+
+if __name__ == "__main__":
+    arr = [0, 1, 2, 2, 2, 2]
+    print(totalElements(arr))  
+
+
+            C#
+
+    using System;
+using System.Collections.Generic;
+
+class GfG{
+    static int totalElements(int[] arr){
+        
+        int n = arr.Length;
+        int best = 0;
+
+        // Try every possible starting point of the subarray
+        for (int i = 0; i < n; i++){
+            
+            // Tracks how many times each number appears
+            Dictionary<int, int> freq = new Dictionary<int, int>();
+
+            int distinct = 0;
+
+            // Expand the window to the right, one element at a time
+            for (int j = i; j < n; j++){
+                
+                int val = arr[j];
+
+                if (!freq.ContainsKey(val) || freq[val] == 0)
+                    distinct++;
+
+                freq[val] = freq.GetValueOrDefault(val, 0) + 1;
+
+                if (distinct > 2) break;
+
+                best = Math.Max(best, j - i + 1);
+            }
+        }
+        return best;
+    }
+
+    public static void Main(){
+        
+        int[] arr = { 0, 1, 2, 2, 2, 2 };
+        Console.WriteLine(totalElements(arr)); 
+    }
+}
+
+
+            JavaScript
+
+    function totalElements(arr) {
+    
+  const n = arr.length;
+  let best = 0;
+
+  // Try every possible starting point of the subarray
+  for (let i = 0; i < n; i++) {
+
+    const freq = new Map(); 
+    
+    let distinct = 0;       
+
+    // Expand the window to the right, one element at a time
+    for (let j = i; j < n; j++) {
+      const val = arr[j];
+
+      if (!freq.has(val) || freq.get(val) === 0) distinct++;
+
+      freq.set(val, (freq.get(val) || 0) + 1);
+
+      if (distinct > 2) break;
+
+      best = Math.max(best, j - i + 1);
+    }
+  }
+
+  return best;
+}
+
+// Driver Code
+const arr = [0, 1, 2, 2, 2, 2];
+console.log(totalElements(arr)); 
+
+Output5
+[Expected Approach] Using Sliding Window - O(n) Time and O(1) SpaceThe Idea is to use a sliding window with two pointers to maintain a subarray with at most two distinct elements. Expand the right pointer to include new elements, and move the left pointer to shrink the window whenever the count of distinct elements exceeds two. Track the maximum window size throughout.Step By Step Implementation:Initialize a map to count frequencies, and two pointers i and j for the window.Start a while loop to expand the window by moving j from 0 to end of the array.Add arr[j] to the map and increment its frequency.If map size > 2, shrink the window from the left by moving i.While shrinking, decrement frequency of arr[i] and remove it if frequency becomes 0.Update the maximum window size when the current window is valid (at most 2 distinct).Increment j to continue sliding the window forward.After the loop, return the maximum size found.
+            C++
+
+    #include <iostream>
+#include <vector>
+#include <map>
+#include <algorithm>
+using namespace std;
+
+int totalElements(vector<int>& arr) {
+
+    map<int, int> mp;  
+    int i = 0, j = 0, n = arr.size();
+    int size = 0;
+
+    while (j < n) {
+
+        mp[arr[j]]++;
+
+        // If we have more than 2 distinct elements, 
+        // shrink the window from the left
+        while (mp.size() > 2) {
+
+            mp[arr[i]]--;
+
+            // If a number’s count becomes 0
+            // remove it completely from the map
+            if (mp[arr[i]] == 0)
+                mp.erase(arr[i]);
+            
+            // move the left boundary forward
+            i++;  
+        }
+
+        // Window is valid (has at most 2 distinct numbers)
+        // update the best size
+        size = max(size, j - i + 1);
+        
+        // expand the window to the right
+        j++;  
+    }
+
+    return size;
+}
+
+int main() {
+    vector<int> arr = {0, 1, 2, 2, 2, 2};
+
+    int ans = totalElements(arr);
+    cout << ans << endl;  
+
+    return 0;
+}
+
+
+            Java
+
+    import java.util.Map;
+import java.util.HashMap;
+
+class GfG {
+
+    static int totalElements(int[] arr) {
+
+        Map<Integer, Integer> mp = new HashMap<>();
+        int i = 0, j = 0, n = arr.length;
+        int size = 0;
+
+        while (j < n) {
+            
+            // Add the current element 
+            // to the map (or update its count)
+            mp.put(arr[j], mp.getOrDefault(arr[j], 0) + 1);
+
+            // If we have more than 2 distinct elements
+            // shrink the window from the left
+            while (mp.size() > 2) {
+                mp.put(arr[i], mp.get(arr[i]) - 1);
+
+                // Remove the number completely 
+                // if its count becomes 0
+                if (mp.get(arr[i]) == 0)
+                    mp.remove(arr[i]);
+                
+                // move the left boundary
+                i++; 
+            }
+
+            size = Math.max(size, j - i + 1);
+            
+            // expand the window to the right
+            j++; 
+        }
+
+        return size;
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {0, 1, 2, 2, 2, 2};
+
+        int ans = totalElements(arr);
+        System.out.println(ans);  
+    }
+}
+
+
+            Python
+
+    def totalElements(arr):
+    
+    # keeps frequency of elements
+    # in the current window
+    mp = {}                     
+    i = j = 0
+    n = len(arr)
+    size = 0
+
+    while j < n:
+
+        # Add the current element 
+        # to the map (or update its count)
+        mp[arr[j]] = mp.get(arr[j], 0) + 1
+
+        # If we have more than 2 distinct elements
+        # shrink from the left
+        while len(mp) > 2:
+            mp[arr[i]] -= 1
+
+            # Remove the number completely
+            # if its count becomes 0
+            if mp[arr[i]] == 0:
+                del mp[arr[i]]
+            i += 1 
+
+        # update the longest size found so far
+        size = max(size, j - i + 1)
+        j += 1  
+
+    return size
+
+
+if __name__ == "__main__":
+    arr = [0, 1, 2, 2, 2, 2]
+    print(totalElements(arr))   
+
+
+            C#
+
+    using System;
+using System.Collections.Generic;
+
+class GfG {
+
+    static int totalElements(int[] arr) {
+
+        Dictionary<int, int> mp = new Dictionary<int, int>();
+        int i = 0, j = 0, n = arr.Length;
+        int size = 0;
+
+        while (j < n) {
+            
+            // Add current element to map
+            // or update its count
+            if (!mp.ContainsKey(arr[j]))
+                mp[arr[j]] = 0;
+            mp[arr[j]]++;
+
+            // If we have more than 2 distinct elements
+            // shrink the window
+            while (mp.Count > 2) {
+                mp[arr[i]]--;
+
+                // Remove it completely if count is 0
+                if (mp[arr[i]] == 0)
+                    mp.Remove(arr[i]);
+
+                i++; 
+            }
+
+            //  update best size
+            size = Math.Max(size, j - i + 1);
+            j++; 
+        }
+
+        return size;
+    }
+
+    public static void Main() {
+        int[] arr = {0, 1, 2, 2, 2, 2};
+
+        int ans = totalElements(arr);
+        Console.WriteLine(ans); 
+    }
+}
+
+
+            JavaScript
+
+    function totalElements(arr) {
+  
+  const mp = new Map();
+  let i = 0, j = 0, n = arr.length;
+  let size = 0;
+
+  while (j < n) {
+  
+    // Add the current element
+    // to the map (or update its count)
+    mp.set(arr[j], (mp.get(arr[j]) || 0) + 1);
+
+    // If we have more than 2 distinct elements
+    // shrink from the left
+    while (mp.size > 2) {
+      mp.set(arr[i], mp.get(arr[i]) - 1);
+  
+      // Remove the number completely
+      // if its count becomes 0
+      if (mp.get(arr[i]) === 0) mp.delete(arr[i]);
+      
+      i++; 
+    }
+
+    // Update the longest size found so far
+    size = Math.max(size, j - i + 1);
+    j++; 
+  }
+  return size;
+}
+
+// Driver Code
+const arr = [0, 1, 2, 2, 2, 2];
+console.log(totalElements(arr)); 
+
+Output5

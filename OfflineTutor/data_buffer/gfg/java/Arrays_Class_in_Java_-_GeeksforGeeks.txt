@@ -1,92 +1,127 @@
 # Arrays Class in Java - GeeksforGeeks
 
-The Arrays class in java.util is a utility class that provides static methods to perform operations like sorting, searching, comparing, and converting arrays. It cannot be instantiated and is used only for utility purposes.Provides static methods such as sort(), binarySearch(), equals(), toString()Implicitly extends Object and is not meant to be instantiatedArray ClassClass DeclarationArrays is a final utility class in java.util package that extends Object class, which is the root of the Java class hierarchypublic  final class Arrays To use Arrays,Arrays.<function name>;Arrays.sort(array_name);Why do we need Arrays classJava provides a utility class called java.util.Arrays to help developers perform common array operations easily and efficiently. like:Fill an array with a particular value.Sort an arraySearch in an arrayAnd many moreMethods In Array Class The Arrays class of the java.util package contains several static methods that can be used to fill, sort, search, etc in arrays. Let's take a look at methods and their implementation:1. asList() method.This method converts an array into a list.
+The Arrays class in Java is a utility class available in the java.util package. It provides static methods for performing operations such as sorting, searching, comparing, and manipulating arrays.Supports operations on both primitive and object arrays.Cannot be instantiated because it has a private constructor.Provides methods for converting arrays into lists, streams, and string representations.Example: Using the Arrays class to sort and display an array.
             Java
 
     import java.util.Arrays;
 
-class Geeks{
-  
-    public static void main(String[] args){
-        // Get the Array
-        int intArr[] = { 10, 20, 15, 22, 35 };
-
-        // To convert the elements as List
-        System.out.println("int Array as List: "
-                           + Arrays.asList(intArr));
-    }
-}
-
-OutputInteger Array as List: [[I@19469ea2]
-Explanation: Arrays.asList() works as expected with object arrays such as Integer[] and String[]. When a primitive array such as int[] is passed, the entire array is treated as a single list element rather than each integer becoming a separate element.Note: asList() does not work properly with primitive arrays (like int[], char[]). It treats the entire array as a single element instead of converting each value into a list.2. binarySearch() MethodThis methods search for the specified element in the array with the help of the binary search algorithm.
-            Java
-
-    import java.util.Arrays;
-
-public class Geeks {
-
+public class Geeks{
     public static void main(String[] args){
 
-        // Get the Array
-        int intArr[] = { 10, 20, 15, 22, 35 };
+        int[] arr = {10, 20, 15, 22, 35};
 
-        Arrays.sort(intArr);
+        Arrays.sort(arr);
 
-        int intKey = 22;
-
-        // Print the key and corresponding index
-        System.out.println(
-            intKey + " found at index = "
-            + Arrays.binarySearch(intArr, intKey));
+        System.out.println(Arrays.toString(arr));
     }
 }
 
-Output22 found at index = 3
-Explanation: This method searches an element in a sorted array using binary search. If the element is found, it returns its index; otherwise, it returns a negative value indicating the insertion point.3. binarySearch(array, fromIndex, toIndex, key) Method This method searches a range of the specified array for the specified object using the binary search algorithm.
+Output[10, 15, 20, 22, 35]
+Explanation: The sort() method arranges the array elements in ascending order, while toString() returns their string representation.Class DeclarationArrays is a final utility class that implicitly extends the Object class.public final class ArraysIts methods can be accessed directly using the class name without creating an object.Syntax:Arrays.methodName(arguments);To use the Arrays class, import it from the java.util package.import java.util.Arrays;Commonly Used Methods of Arrays Class1. asList() MethodThe asList() method returns a fixed-size list backed by the specified array. Changes made to existing elements through the list are reflected in the original array and vice versa.
+            Java
+
+    import java.util.Arrays;
+import java.util.List;
+
+public class Geeks{
+    public static void main(String[] args){
+
+        Integer[] arr = {10, 20, 15, 22, 35};
+
+        List<Integer> list = Arrays.asList(arr);
+
+        System.out.println("Array as List: " + list);
+    }
+}
+
+OutputArray as List: [10, 20, 15, 22, 35]
+Explanation: The asList() method returns a list backed by the Integer array. Elements can be updated using set(), but operations that change the list size, such as add() and remove(), are not supported.Note: When a primitive array such as int[] is passed to asList(), the entire array is treated as a single list element. Use wrapper arrays such as Integer[] to obtain a list of individual elements.2. binarySearch() MethodThe binarySearch() method searches for a specified element in a sorted array using the binary search algorithm.
             Java
 
     import java.util.Arrays;
 
-public class Main {
-    public static void main(String[] args)
-    {
+public class Geeks{
+    public static void main(String[] args){
 
-        // Get the Array
-        int intArr[] = { 10, 20, 15, 22, 35 };
+        int[] arr = {10, 20, 15, 22, 35};
 
-        Arrays.sort(intArr);
+        Arrays.sort(arr);
 
-        int intKey = 22;
+        int key = 22;
 
-        System.out.println(
-            intKey
-            + " found at index = "
-            + Arrays
-                  .binarySearch(intArr, 1, 3, intKey));
+        int index = Arrays.binarySearch(arr, key);
+
+        System.out.println(key + " found at index: " + index);
     }
 }
 
-Output22 found at index = -4
-Explanation: After sorting, the array becomes [10, 15, 20, 22, 35]. The method searches from index 1 (inclusive) to index 3 (exclusive), so only 15 and 20 are searched. Since 22 is not in this range, the method returns -4, indicating its insertion point.4. compare(array 1, array 2) Method This method returns the difference as an integer lexicographically.
+Output22 found at index: 3
+Explanation:sort() arranges the elements in ascending order.binarySearch() searches for the specified key.If the element is found, its index is returned.If the element is not found, the method returns -(insertion point) - 1.The array must be sorted before performing binary search; otherwise, the result is undefined.3. binarySearch(array, fromIndex, toIndex, key) MethodMethod searches for an element within a specified range of a sorted array. The starting index is inclusive, while the ending index is exclusive.
             Java
 
     import java.util.Arrays;
 
-public class Main {
-    public static void main(String[] args)
-    {
+public class Geeks{
+    public static void main(String[] args){
 
-        // Get the Array
-        int intArr[] = { 10, 20, 15, 22, 35 };
+        int[] arr = {10, 20, 15, 22, 35};
 
-        // Get the second Array
-        int intArr1[] = { 10, 15, 22 };
+        Arrays.sort(arr);
 
-        // To compare both arrays
-        System.out.println("int Arrays on comparison: "
-                           + Arrays.compare(intArr, intArr1));
+        int key = 22;
+
+        int result = Arrays.binarySearch(arr, 1, 3, key);
+
+        System.out.println("Search result: " + result);
     }
 }
 
-OutputInteger Arrays on comparison: 1
-Explanation: This method compares two arrays lexicographically. It returns 0 if arrays are equal, a negative value if the first array is smaller, and a positive value if the first array is greater.Methods of Array Class Below table contains list of all methodsMethods Action PerformedasList()Returns a fixed-size list backed by the specified Arrays  binarySearch()Searches for the specified element in the array with the help of the Binary Search AlgorithmbinarySearch(array, fromIndex, toIndex, key ) MethodSearches a range of the specified array for the specified object using the Binary Search Algorithmcompare(array 1, array 2)Compares two arrays lexicographically: returns negative, 0, or positive if the first array is smaller, equal, or greater respectively.copyOf(originalArray, newLength)Copies the specified array, truncating or padding with the default value (if necessary) so the copy has the specified length.copyOfRange(originalArray, fromIndex, endIndex)Copies the specified range of the specified array into a new Arrays.deepEquals(Object[] a1, Object[] a2)Returns true if the two specified arrays are deeply equal to one another.deepHashCode(Object[] a) Returns a hash code based on the "deep contents" of the specified Arrays.deepToString(Object[] a)Returns a string representation of the "deep contents" of the specified Arrays.equals(array1, array2)Checks if both the arrays are equal or not.fill(originalArray, fillValue)Assigns this fill value to each index of this arrays.hashCode(originalArray) Returns an integer hashCode of this array instance.mismatch(array1, array2) Finds and returns the index of the first unmatched element between the two specified arrays.parallelPrefix(originalArray, fromIndex, endIndex, functionalOperator)Performs parallelPrefix for the given range of the array with the specified functional operator.parallelPrefix(originalArray, operator)Performs parallelPrefix for complete array with the specified functional operator. parallelSetAll(originalArray, functionalGenerator)Sets all the elements of this array in parallel, using the provided generator function. parallelSort(originalArray)Sorts the specified array using parallel sort.setAll(originalArray, functionalGenerator)Sets all the elements of the specified array using the generator function provided. sort(originalArray)Sorts the complete array in ascending order. sort(originalArray, fromIndex, endIndex)Sorts the specified range of array in ascending order.sort(T[] a, int fromIndex, int toIndex, Comparator< super T> c)Sorts the specified range of the specified array of objects according to the order induced by the specified comparator.sort(T[] a, Comparator< super T> c)Sorts the specified array of objects according to the order induced by the specified comparator.spliterator(originalArray)Returns a Spliterator covering all of the specified Arrays.spliterator(originalArray, fromIndex, endIndex) Returns a Spliterator of the type of the array covering the specified range of the specified arrays.stream(originalArray) Returns a sequential stream with the specified array as its source.toString(originalArray) It returns a string representation of the array, where elements are enclosed in square brackets [] and separated by a comma and a space.
+OutputSearch result: -4
+Explanation: After sorting, the array becomes [10, 15, 20, 22, 35]. The search covers indices 1 and 2, containing 15 and 20. Since 22 is not present within this range, the method returns -4, calculated using the insertion point of 3.4. compare() MethodThe compare() method, introduced in Java 9, compares two arrays lexicographically by examining their corresponding elements.Returns a negative value if the first array is lexicographically smaller.Returns zero if both arrays are equal.Returns a positive value if the first array is lexicographically greater.
+            Java
+
+    import java.util.Arrays;
+
+public class Geeks{
+    public static void main(String[] args){
+
+        int[] arr1 = {10, 20, 15, 22, 35};
+        int[] arr2 = {10, 15, 22};
+
+        System.out.println("Comparison result: " + Arrays.compare(arr1, arr2));
+    }
+}
+
+OutputComparison result: 1
+Explanation: The first elements of both arrays are equal. At index 1, the value 20 in arr1 is greater than 15 in arr2, so the method returns a positive value.5. Other Common Array OperationsThe Arrays class also supports copying, filling, comparing, and converting arrays.
+            Java
+
+    import java.util.Arrays;
+
+public class Geeks{
+    public static void main(String[] args){
+
+        int[] arr = {10, 20, 30, 40, 50};
+
+        // Copy an array
+        int[] copy = Arrays.copyOf(arr, arr.length);
+        System.out.println("Copied Array: " + Arrays.toString(copy));
+
+        // Compare array contents
+        System.out.println("Equal Arrays: " + Arrays.equals(arr, copy));
+
+        // Copy a specified range
+        int[] range = Arrays.copyOfRange(arr, 1, 4);
+        System.out.println("Range: " + Arrays.toString(range));
+
+        // Fill an array with a value
+        Arrays.fill(arr, 5);
+        System.out.println("Filled Array: " + Arrays.toString(arr));
+    }
+}
+
+OutputCopied Array: [10, 20, 30, 40, 50]
+Equal Arrays: true
+Range: [20, 30, 40]
+Filled Array: [5, 5, 5, 5, 5]
+Explanation:copyOf() creates a new array with the specified length.equals() compares the contents of two arrays.copyOfRange() copies elements within the specified index range.fill() assigns the specified value to every element of the array.Methods of Arrays ClassThe following table lists the important methods of the Arrays class, including their commonly used overloads.MethodDescriptionasList(array)Returns a fixed-size list backed by the specified array.binarySearch(array, key)Searches for an element in a sorted array.binarySearch(array, fromIndex, toIndex, key)Searches within a specified sorted range of an array.compare(array1, array2)Compares two arrays lexicographically.compareUnsigned(array1, array2)Compares supported integer arrays lexicographically using unsigned values.copyOf(array, newLength)Copies an array, truncating or padding it with default values if necessary.copyOfRange(array, fromIndex, toIndex)Copies the specified range into a new array.deepEquals(array1, array2)Compares the contents of nested arrays recursively.deepHashCode(array)Returns a hash code based on the deep contents of an array.deepToString(array)Returns a string representation of nested array contents.equals(array1, array2)Checks whether two arrays contain equal corresponding elements in the same order.fill(array, value)Assigns the specified value to every element.fill(array, fromIndex, toIndex, value)Assigns a value to elements within the specified range.hashCode(array)Returns a hash code based on the array contents.mismatch(array1, array2)Returns the index of the first difference or -1 if the arrays are equal.parallelPrefix(array, operator)Performs cumulative operations on array elements in parallel using an associative operator.parallelPrefix(array, fromIndex, toIndex, operator)Performs parallel prefix operations within a specified range.parallelSetAll(array, generator)Sets array elements in parallel using a generator function.parallelSort(array)Sorts an array using a parallel sorting algorithm where appropriate.setAll(array, generator)Sets array elements using a generator function.sort(array)Sorts the array in ascending or natural order.sort(array, fromIndex, toIndex)Sorts the specified range of an array.sort(array, comparator)Sorts an object array according to the specified comparator.sort(array, fromIndex, toIndex, comparator)Sorts a specified range of an object array using a comparator.spliterator(array)Returns a Spliterator covering the specified array.spliterator(array, fromIndex, toIndex)Returns a Spliterator covering the specified range.stream(array)Returns a sequential stream for supported array types.stream(array, fromIndex, toIndex)Returns a sequential stream covering the specified range.toString(array)Returns a string representation of the array elements enclosed in square brackets.Note: For methods that accept index ranges, fromIndex is inclusive and toIndex is exclusive. Method availability and supported array types depend on the specific overload.

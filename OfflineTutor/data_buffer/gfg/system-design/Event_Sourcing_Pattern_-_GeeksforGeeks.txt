@@ -1,434 +1,89 @@
 # Event Sourcing Pattern - GeeksforGeeks
 
-Event Sourcing is a data persistence pattern in which changes to application state are stored as a sequence of immutable events instead of storing only the latest state. The current state of an entity can be reconstructed by replaying its events, optionally starting from a previously stored snapshot.Maintains a complete history of state changes.Events are appended to an event stream instead of updating previous events.Example: In a banking system, instead of storing only the current account balance, events such as MoneyDeposited, MoneyWithdrawn, and TransferCompleted are stored. The current balance can be reconstructed by applying these events in sequence. Real World ApplicationsEvent Sourcing finds applications in diverse domains and use cases where tracking and analyzing historical data is crucial. Below are some notable examples:Financial Systems: Can be used where a detailed history of transactions, account activity, and state changes is important for auditing and traceability.Healthcare Systems: Can be useful in systems that require detailed histories of patient-record changes, treatment updates, or workflow transitions.Supply Chain Management: Can track inventory movements, shipment updates, warehouse activity, and other state changes over time.E-commerce Platforms: Can preserve order lifecycle changes such as creation, payment, cancellation, fulfillment, refund, and inventory updates.Gaming Systems: Can be used where replayable game-state changes, player-account history, or auditability are important.  Components Event Sourcing in system design revolves around several core concepts and components:Events: Immutable records of accepted state changes. Together, the events in an aggregate’s stream contain the information needed to reconstruct its state.Event Store: Durable storage that maintains the complete stream of events in order and acts as the source of truth for the system. Messaging systems such as Apache Kafka or RabbitMQ may be used to distribute events to other components, but event distribution is a separate responsibility from the authoritative Event Store.Aggregate: A logical group of related domain objects that processes commands, applies business logic, and generates events. Each aggregate is associated with its own event stream.Command: Requests issued by clients or system components to perform actions, which are validated and processed by aggregates.Projection: A read model built by processing events, typically optimized for querying, reporting, or presenting derived application state.Event Bus: Messaging infrastructure that enables asynchronous communication by allowing components to publish and subscribe to events.Working The steps to understand how event sourcing pattern works are:Capture Events Instead of State: Every system change is stored as an event, such as “order created” or “item added,” instead of only saving the final state.Store Events in Sequence: Events are stored in the exact order they occur, forming a chronological event stream that acts as the system’s source of truth.Reconstruct State by Replaying Events: The current state is rebuilt by replaying stored events in sequence. For long event streams, the system may load a snapshot first and replay only the events that occurred after that snapshot.Handle New Events: New changes generate additional events that are appended to the sequence without modifying previous events.Replay Events for Debugging: Events can be replayed to trace system behavior, understand state changes over time, and investigate issues or errors.Implementation Example Consider an event registration system.1. Traditional Registration SystemIn a traditional CRUD-based registration system, user registrations and cancellations directly modify database records. Unless additional mechanisms are implemented, previous states and changes may not be preserved.Limited History: Database updates may overwrite previous values, making it difficult to reconstruct past registration states without maintaining separate history records.Auditability: Tracking when, why, and by whom changes were made requires additional mechanisms, such as audit logs or history tables.Notification Challenges: Sending notifications alongside database updates requires coordination to prevent missed or inconsistent notifications when failures occur.
+Event Sourcing is a data persistence pattern that stores application state changes as a sequence of immutable events instead of storing only the latest state. The current state is reconstructed by replaying these events.New events are appended without modifying existing events.Snapshots can reduce the time required to reconstruct state.Example: In a banking system, events such as MoneyDeposited and MoneyWithdrawn are stored instead of updating only the account balance. Applying these events in sequence determines the current balance.Components of Event SourcingEvent: An immutable record of an accepted state change.Event Store: Durable storage that maintains event streams and acts as the source of truth.Aggregate: A domain entity or group of related entities that validates commands and generates events.Command: A request to perform an action, such as creating or cancelling an order.Projection: A read model generated by processing events for efficient querying and reporting.Event Bus: An optional messaging mechanism that distributes events to interested services.Working of Event Sourcing The client sends a command to perform an operation.The aggregate validates the command against business rules and generates an event if accepted.The event is appended to the event store with an aggregate identifier and a sequential version number.Stored events are replayed in version order to reconstruct the aggregate's state.Projections can process these events to update read models for queries and reporting.Implementation of Event SourcingConsider an event registration system where users can register for an event and cancel their registration.Traditional Registration System: In a CRUD-based system, registration and cancellation operations directly update the registration record. The database maintains the latest status unless a separate history mechanism is implemented. Registration System Using Event Sourcing: Each registration change is stored as an immutable event. Every registration has a unique aggregate identifier, and version numbers maintain the order of events within its stream.
             C++
 
     #include <iostream>
+#include <stdexcept>
 #include <string>
 #include <unordered_map>
-#include <stdexcept>
-using namespace std;
-
-enum class RegistrationState {
-    REGISTERED,
-    CANCELLED
-};
-
-class Database {
-public:
-    static unordered_map<string, RegistrationState> records;
-
-    static void update(const string& key, RegistrationState state) {
-        records[key] = state;
-    }
-};
-
-unordered_map<string, RegistrationState> Database::records;
-
-class Registration {
-private:
-    string userId;
-    string eventId;
-    bool isRegistered = false;
-    RegistrationState state = RegistrationState::CANCELLED;
-
-public:
-    Registration(const string& userId, const string& eventId)
-        : userId(userId), eventId(eventId) {}
-
-    void registerUser() {
-        if (isRegistered) {
-            throw runtime_error("Registration already exists");
-        }
-
-        state = RegistrationState::REGISTERED;
-        isRegistered = true;
-
-        Database::update(userId + ":" + eventId, state);
-    }
-
-    void cancel() {
-        if (!isRegistered ||
-            state != RegistrationState::REGISTERED) {
-            throw runtime_error("No active registration");
-        }
-
-        state = RegistrationState::CANCELLED;
-
-        Database::update(userId + ":" + eventId, state);
-    }
-};
-
-int main() {
-    Registration registration("U101", "E201");
-
-    registration.registerUser();
-    cout << "After Registration: REGISTERED" << endl;
-
-    registration.cancel();
-    cout << "After Cancellation: CANCELLED" << endl;
-
-    cout << "Database: ";
-
-    for (const auto& record : Database::records) {
-        cout << (record.second == RegistrationState::REGISTERED
-                     ? "REGISTERED" : "CANCELLED");
-    }
-
-    return 0;
-}
-
-
-            Java
-
-    import java.util.HashMap;
-import java.util.Map;
-
-enum RegistrationState {
-    REGISTERED,
-    CANCELLED
-}
-
-class Database {
-    private static final Map<String, RegistrationState> records =
-            new HashMap<>();
-
-    public static void update(Registration registration) {
-        String key = registration.getUserId() + ":" +
-                     registration.getEventId();
-
-        records.put(key, registration.getState());
-    }
-
-    public static RegistrationState getState(
-            String userId, String eventId) {
-        return records.get(userId + ":" + eventId);
-    }
-}
-
-class Registration {
-    private final String userId;
-    private final String eventId;
-    private RegistrationState state;
-
-    public Registration(String userId, String eventId) {
-        this.userId = userId;
-        this.eventId = eventId;
-    }
-
-    public void register() {
-        if (state != null) {
-            throw new IllegalStateException(
-                "Registration already exists"
-            );
-        }
-
-        state = RegistrationState.REGISTERED;
-        Database.update(this);
-    }
-
-    public void cancel() {
-        if (state != RegistrationState.REGISTERED) {
-            throw new IllegalStateException(
-                "Registration is not active"
-            );
-        }
-
-        state = RegistrationState.CANCELLED;
-        Database.update(this);
-    }
-
-    public String getUserId() {
-        return userId;
-    }
-
-    public String getEventId() {
-        return eventId;
-    }
-
-    public RegistrationState getState() {
-        return state;
-    }
-}
-
-public class Main {
-    public static void main(String[] args) {
-        Registration registration =
-                new Registration("U101", "E201");
-
-        registration.register();
-
-        System.out.println("After Registration: " +
-                Database.getState("U101", "E201"));
-
-        registration.cancel();
-
-        System.out.println("After Cancellation: " +
-                Database.getState("U101", "E201"));
-    }
-}
-
-
-            Python
-
-    class RegistrationState:
-    REGISTERED = "REGISTERED"
-    CANCELLED = "CANCELLED"
-
-
-class Database:
-    records = {}
-
-    @staticmethod
-    def update(registration):
-        key = (registration.user_id, registration.event_id)
-        Database.records[key] = registration.state
-
-
-class Registration:
-    def __init__(self, user_id, event_id):
-        self.user_id = user_id
-        self.event_id = event_id
-        self.state = None
-
-    def register(self):
-        if self.state is not None:
-            raise ValueError("Registration already exists")
-
-        self.state = RegistrationState.REGISTERED
-        Database.update(self)
-
-    def cancel(self):
-        if self.state != RegistrationState.REGISTERED:
-            raise ValueError("No active registration")
-
-        self.state = RegistrationState.CANCELLED
-        Database.update(self)
-
-
-# Example
-registration = Registration("U101", "E201")
-
-registration.register()
-print("After Registration:", Database.records)
-
-registration.cancel()
-print("After Cancellation:", Database.records)
-
-
-            JavaScript
-
-    const RegistrationState = {
-    REGISTERED: "REGISTERED",
-    CANCELLED: "CANCELLED"
-};
-
-class Database {
-    static records = new Map();
-
-    static update(registration) {
-        const key = `${registration.userId}:${registration.eventId}`;
-        this.records.set(key, registration.state);
-    }
-}
-
-class Registration {
-    constructor(userId, eventId) {
-        this.userId = userId;
-        this.eventId = eventId;
-        this.state = null;
-    }
-
-    register() {
-        if (this.state !== null) {
-            throw new Error("Registration already exists");
-        }
-
-        this.state = RegistrationState.REGISTERED;
-        Database.update(this);
-    }
-
-    cancel() {
-        if (this.state !== RegistrationState.REGISTERED) {
-            throw new Error("No active registration");
-        }
-
-        this.state = RegistrationState.CANCELLED;
-        Database.update(this);
-    }
-}
-
-// Example
-const registration = new Registration("U101", "E201");
-
-registration.register();
-console.log("After Registration:", registration.state);
-
-registration.cancel();
-console.log("After Cancellation:", registration.state);
-
-console.log("Database:", [...Database.records.values()]);
-
-2. Registration System Using Event SourcingIn an event-sourced registration system, changes to registration status are recorded as immutable events rather than storing only the latest state. These events preserve the history of changes and can be replayed to reconstruct the registration state.Command Processing: Commands such as RegisterUser and CancelRegistration are validated, and accepted state changes generate events such as RegistrationCreated and RegistrationCancelled.Event Storage: Events are appended to an event store, maintaining a chronological history of registration changes.State Reconstruction: The current or previous registration state can be reconstructed by replaying stored events.Event-Driven Notifications: Event subscribers can react to registration events and send notifications. Reliable delivery requires appropriate retry and failure-handling mechanisms.
-            C++
-
-    #include <iostream>
-#include <memory>
-#include <stdexcept>
-#include <string>
 #include <vector>
 using namespace std;
 
-// Registration states
-enum class RegistrationState {
-    NOT_REGISTERED,
-    REGISTERED,
-    CANCELLED
-};
+// Immutable event
+struct Event
+{
+    const string aggregateId;
+    const int version;
+    const string type;
 
-// Base event
-class Event {
-public:
-    virtual ~Event() = default;
-};
-
-// Registration created event
-class RegistrationCreatedEvent : public Event {
-public:
-    string userId;
-    string eventId;
-
-    RegistrationCreatedEvent(string user, string event)
-        : userId(user), eventId(event) {}
-};
-
-// Registration cancelled event
-class RegistrationCancelledEvent : public Event {};
-
-// Event Store
-class EventStore {
-private:
-    vector<shared_ptr<Event>> events;
-
-public:
-    void append(shared_ptr<Event> event) {
-        events.push_back(event);
-    }
-
-    const vector<shared_ptr<Event>>& getEvents() const {
-        return events;
+    Event(string id, int v, string t) : aggregateId(id), version(v), type(t)
+    {
     }
 };
 
-// Registration Aggregate
-class Registration {
-private:
-    RegistrationState state = RegistrationState::NOT_REGISTERED;
-    string userId;
-    string eventId;
+// In-memory event store
+class EventStore
+{
+    unordered_map<string, vector<Event>> streams;
 
-public:
-    void registerUser(const string& user,
-                      const string& event,
-                      EventStore& store) {
+  public:
+    void append(string id, string type, int expectedVersion)
+    {
+        auto &events = streams[id];
 
-        if (state != RegistrationState::NOT_REGISTERED) {
-            throw runtime_error(
-                "Registration already exists"
-            );
-        }
+        // Prevent conflicting event versions
+        if (expectedVersion != static_cast<int>(events.size()))
+            throw runtime_error("Version conflict");
 
-        auto e = make_shared<RegistrationCreatedEvent>(
-            user, event
-        );
-
-        store.append(e);
-        apply(*e);
+        events.emplace_back(id, expectedVersion + 1, type);
     }
 
-    void cancel(EventStore& store) {
-        if (state != RegistrationState::REGISTERED) {
-            throw runtime_error(
-                "No active registration"
-            );
-        }
-
-        auto e = make_shared<RegistrationCancelledEvent>();
-
-        store.append(e);
-        apply(*e);
-    }
-
-    void apply(const Event& event) {
-        if (auto e = dynamic_cast<
-                const RegistrationCreatedEvent*>(&event)) {
-
-            userId = e->userId;
-            eventId = e->eventId;
-            state = RegistrationState::REGISTERED;
-        }
-        else if (dynamic_cast<
-                const RegistrationCancelledEvent*>(&event)) {
-
-            state = RegistrationState::CANCELLED;
-        }
-    }
-
-    // Rebuild state from stored events
-    void replay(const EventStore& store) {
-        state = RegistrationState::NOT_REGISTERED;
-        userId.clear();
-        eventId.clear();
-
-        for (const auto& event : store.getEvents()) {
-            apply(*event);
-        }
-    }
-
-    RegistrationState getState() const {
-        return state;
+    const vector<Event> &getEvents(const string &id) const
+    {
+        return streams.at(id);
     }
 };
 
-string stateToString(RegistrationState state) {
-    switch (state) {
-        case RegistrationState::NOT_REGISTERED:
-            return "NOT_REGISTERED";
-        case RegistrationState::REGISTERED:
-            return "REGISTERED";
-        case RegistrationState::CANCELLED:
-            return "CANCELLED";
+// Reconstruct registration state
+string replay(const vector<Event> &events)
+{
+    string state = "NOT_REGISTERED";
+
+    for (const auto &event : events)
+    {
+        if (event.type == "RegistrationCreated")
+            state = "REGISTERED";
+        else if (event.type == "RegistrationCancelled")
+            state = "CANCELLED";
     }
-    return "UNKNOWN";
+
+    return state;
 }
 
-int main() {
+int main()
+{
     EventStore store;
-    Registration registration;
+    string id = "U101:E201";
 
-    registration.registerUser("U101", "E201", store);
+    // Register user
+    store.append(id, "RegistrationCreated", 0);
+    cout << "After Registration: " << replay(store.getEvents(id)) << endl;
 
-    cout << "After Registration: "
-         << stateToString(registration.getState())
-         << endl;
+    // Cancel registration
+    store.append(id, "RegistrationCancelled", 1);
+    cout << "After Cancellation: " << replay(store.getEvents(id)) << endl;
 
-    registration.cancel(store);
+    // Display event history
+    cout << "\nEvent History:\n";
 
-    cout << "After Cancellation: "
-         << stateToString(registration.getState())
-         << endl;
+    for (const auto &event : store.getEvents(id))
+    {
+        cout << "Version " << event.version << ": " << event.type << endl;
+    }
 
-    // Reconstruct the registration from events
-    Registration restored;
-    restored.replay(store);
-
-    cout << "After Event Replay: "
-         << stateToString(restored.getState())
-         << endl;
-
-    cout << "Total Events Stored: "
-         << store.getEvents().size()
-         << endl;
+    // Reconstruct current state
+    cout << "\nReconstructed State: " << replay(store.getEvents(id)) << endl;
 
     return 0;
 }
@@ -437,332 +92,251 @@ int main() {
             Java
 
     import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
-enum RegistrationState {
-    NOT_REGISTERED,
-    REGISTERED,
-    CANCELLED
+// Immutable event
+class Event {
+    final String aggregateId;
+    final int version;
+    final String type;
+
+    Event(String id, int v, String t)
+    {
+        this.aggregateId = id;
+        this.version = v;
+        this.type = t;
+    }
 }
 
-// Base event
-interface Event {}
-
-// Registration events
-record RegistrationCreatedEvent(
-    String userId, String eventId
-) implements Event {}
-
-record RegistrationCancelledEvent()
-    implements Event {}
-
-// Simple in-memory event store
+// In-memory event store
 class EventStore {
-    private final List<Event> events = new ArrayList<>();
+    Map<String, List<Event> > streams = new HashMap<>();
 
-    public void append(Event event) {
-        events.add(event);
+    void append(String id, String type, int expectedVersion)
+    {
+        List<Event> events = streams.computeIfAbsent(
+            id, k -> new ArrayList<>());
+
+        // Prevent conflicting event versions
+        if (expectedVersion != events.size())
+            throw new RuntimeException("Version conflict");
+
+        events.add(
+            new Event(id, expectedVersion + 1, type));
     }
 
-    public List<Event> getEvents() {
-        return List.copyOf(events);
+    List<Event> getEvents(String id)
+    {
+        return streams.getOrDefault(id, new ArrayList<>());
     }
 }
 
-// Registration aggregate
-class Registration {
-    private RegistrationState state =
-        RegistrationState.NOT_REGISTERED;
-
-    private String userId;
-    private String eventId;
-
-    public void register(
-            String userId,
-            String eventId,
-            EventStore store) {
-
-        if (state != RegistrationState.NOT_REGISTERED) {
-            throw new IllegalStateException(
-                "Registration already exists"
-            );
-        }
-
-        Event event = new RegistrationCreatedEvent(
-            userId, eventId
-        );
-
-        store.append(event);
-        apply(event);
-    }
-
-    public void cancel(EventStore store) {
-        if (state != RegistrationState.REGISTERED) {
-            throw new IllegalStateException(
-                "No active registration"
-            );
-        }
-
-        Event event = new RegistrationCancelledEvent();
-
-        store.append(event);
-        apply(event);
-    }
-
-    // Apply an event to update the current state
-    public void apply(Event event) {
-        if (event instanceof RegistrationCreatedEvent e) {
-            userId = e.userId();
-            eventId = e.eventId();
-            state = RegistrationState.REGISTERED;
-        } else if (event instanceof RegistrationCancelledEvent) {
-            state = RegistrationState.CANCELLED;
-        }
-    }
-
-    // Reconstruct state from event history
-    public void replay(List<Event> events) {
-        state = RegistrationState.NOT_REGISTERED;
-        userId = null;
-        eventId = null;
+// Reconstruct registration state
+public class Main {
+    static String replay(List<Event> events)
+    {
+        String state = "NOT_REGISTERED";
 
         for (Event event : events) {
-            apply(event);
+            if ("RegistrationCreated".equals(event.type)) {
+                state = "REGISTERED";
+            }
+            else if ("RegistrationCancelled".equals(
+                         event.type)) {
+                state = "CANCELLED";
+            }
         }
-    }
 
-    public RegistrationState getState() {
         return state;
     }
-}
 
-public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         EventStore store = new EventStore();
-        Registration registration = new Registration();
+        String id = "U101:E201";
 
-        registration.register("U101", "E201", store);
+        // Register user
+        store.append(id, "RegistrationCreated", 0);
         System.out.println("After Registration: "
-            + registration.getState());
+                           + replay(store.getEvents(id)));
 
-        registration.cancel(store);
+        // Cancel registration
+        store.append(id, "RegistrationCancelled", 1);
         System.out.println("After Cancellation: "
-            + registration.getState());
+                           + replay(store.getEvents(id)));
 
-        Registration restored = new Registration();
-        restored.replay(store.getEvents());
+        // Display event history
+        System.out.println("\nEvent History:\n");
 
-        System.out.println("After Replay: "
-            + restored.getState());
+        for (Event event : store.getEvents(id)) {
+            System.out.println("Version " + event.version
+                               + ": " + event.type);
+        }
 
-        System.out.println("Total Events: "
-            + store.getEvents().size());
+        // Reconstruct current state
+        System.out.println("\nReconstructed State: "
+                           + replay(store.getEvents(id)));
     }
 }
 
 
             Python
 
-    class RegistrationState:
-    NOT_REGISTERED = "NOT_REGISTERED"
-    REGISTERED = "REGISTERED"
-    CANCELLED = "CANCELLED"
+    from collections import defaultdict
 
-
-# Events
+# Immutable event
 class Event:
-    pass
+    def __init__(self, id, v, t):
+        self.aggregateId = id
+        self.version = v
+        self.type = t
 
-
-class RegistrationCreatedEvent(Event):
-    def __init__(self, user_id, event_id):
-        self.user_id = user_id
-        self.event_id = event_id
-
-
-class RegistrationCancelledEvent(Event):
-    pass
-
-
-# In-memory Event Store
+# In-memory event store
 class EventStore:
     def __init__(self):
-        self.events = []
+        self.streams = defaultdict(list)
 
-    def append(self, event):
-        self.events.append(event)
+    def append(self, id, type, expectedVersion):
+        events = self.streams[id]
 
-    def get_events(self):
-        return list(self.events)
+        # Prevent conflicting event versions
+        if expectedVersion!= len(events):
+            raise RuntimeError('Version conflict')
 
+        events.append(Event(id, expectedVersion + 1, type))
 
-# Registration Aggregate
-class Registration:
-    def __init__(self):
-        self.state = RegistrationState.NOT_REGISTERED
-        self.user_id = None
-        self.event_id = None
+    def getEvents(self, id):
+        return self.streams[id]
 
-    def register(self, user_id, event_id, store):
-        if self.state != RegistrationState.NOT_REGISTERED:
-            raise ValueError("Registration already exists")
+# Reconstruct registration state
+def replay(events):
+    state = 'NOT_REGISTERED'
 
-        event = RegistrationCreatedEvent(user_id, event_id)
+    for event in events:
+        if event.type == 'RegistrationCreated':
+            state = 'REGISTERED'
+        elif event.type == 'RegistrationCancelled':
+            state = 'CANCELLED'
 
-        store.append(event)
-        self.apply(event)
+    return state
 
-    def cancel(self, store):
-        if self.state != RegistrationState.REGISTERED:
-            raise ValueError("No active registration")
+if __name__ == '__main__':
+    store = EventStore()
+    id = 'U101:E201'
 
-        event = RegistrationCancelledEvent()
+    # Register user
+    store.append(id, 'RegistrationCreated', 0)
+    print('After Registration:', replay(store.getEvents(id)))
 
-        store.append(event)
-        self.apply(event)
+    # Cancel registration
+    store.append(id, 'RegistrationCancelled', 1)
+    print('After Cancellation:', replay(store.getEvents(id)))
 
-    def apply(self, event):
-        if isinstance(event, RegistrationCreatedEvent):
-            self.state = RegistrationState.REGISTERED
-            self.user_id = event.user_id
-            self.event_id = event.event_id
+    # Display event history
+    print('\nEvent History:')
 
-        elif isinstance(event, RegistrationCancelledEvent):
-            self.state = RegistrationState.CANCELLED
+    for event in store.getEvents(id):
+        print(f'Version {event.version}: {event.type}')
 
-    def replay(self, events):
-        self.state = RegistrationState.NOT_REGISTERED
-        self.user_id = None
-        self.event_id = None
-
-        for event in events:
-            self.apply(event)
-
-
-# Example
-store = EventStore()
-registration = Registration()
-
-registration.register("U101", "E201", store)
-print("After Registration:", registration.state)
-
-registration.cancel(store)
-print("After Cancellation:", registration.state)
-
-# Reconstruct state from stored events
-restored = Registration()
-restored.replay(store.get_events())
-
-print("After Event Replay:", restored.state)
-print("Total Events Stored:", len(store.get_events()))
+    # Reconstruct current state
+    print('\nReconstructed State:', replay(store.getEvents(id)))
 
 
             JavaScript
 
-    const RegistrationState = {
-    NOT_REGISTERED: "NOT_REGISTERED",
-    REGISTERED: "REGISTERED",
-    CANCELLED: "CANCELLED"
-};
+    class Event {
+    constructor(id, v, t)
+    {
+        this.aggregateId = id;
+        this.version = v;
+        this.type = t;
 
-// Events
-class RegistrationCreatedEvent {
-    constructor(userId, eventId) {
-        this.userId = userId;
-        this.eventId = eventId;
+        // Prevent modification of event properties
+        Object.freeze(this);
     }
 }
 
-class RegistrationCancelledEvent {}
-
-// In-memory Event Store
 class EventStore {
-    constructor() {
-        this.events = [];
+    // Private event streams
+    #streams = new Map();
+
+    append(id, type, expectedVersion)
+    {
+        const events = this.#streams.get(id) || [];
+
+        // Prevent conflicting event versions
+        if (expectedVersion !== events.length) {
+            throw new Error("Version conflict");
+        }
+
+        events.push(
+            new Event(id, expectedVersion + 1, type));
+        this.#streams.set(id, events);
     }
 
-    append(event) {
-        this.events.push(event);
-    }
-
-    getEvents() {
-        return [...this.events];
+    getEvents(id)
+    {
+        // Return a copy to protect the stored stream
+        return [...(this.#streams.get(id) || []) ];
     }
 }
 
-// Registration Aggregate
-class Registration {
-    constructor() {
-        this.state = RegistrationState.NOT_REGISTERED;
-        this.userId = null;
-        this.eventId = null;
-    }
+// Reconstruct registration state
+function replay(events)
+{
+    let state = "NOT_REGISTERED";
 
-    register(userId, eventId, store) {
-        if (this.state !== RegistrationState.NOT_REGISTERED) {
-            throw new Error("Registration already exists");
+    for (const event of events) {
+        if (event.type === "RegistrationCreated") {
+            state = "REGISTERED";
         }
-
-        const event = new RegistrationCreatedEvent(
-            userId, eventId
-        );
-
-        store.append(event);
-        this.apply(event);
-    }
-
-    cancel(store) {
-        if (this.state !== RegistrationState.REGISTERED) {
-            throw new Error("No active registration");
-        }
-
-        const event = new RegistrationCancelledEvent();
-
-        store.append(event);
-        this.apply(event);
-    }
-
-    apply(event) {
-        if (event instanceof RegistrationCreatedEvent) {
-            this.state = RegistrationState.REGISTERED;
-            this.userId = event.userId;
-            this.eventId = event.eventId;
-        } else if (event instanceof RegistrationCancelledEvent) {
-            this.state = RegistrationState.CANCELLED;
+        else if (event.type === "RegistrationCancelled") {
+            state = "CANCELLED";
         }
     }
 
-    // Reconstruct state from stored events
-    replay(events) {
-        this.state = RegistrationState.NOT_REGISTERED;
-        this.userId = null;
-        this.eventId = null;
-
-        for (const event of events) {
-            this.apply(event);
-        }
-    }
-
-    getState() {
-        return this.state;
-    }
+    return state;
 }
 
-// Example
-const store = new EventStore();
-const registration = new Registration();
+function main()
+{
+    const store = new EventStore();
+    const id = "U101:E201";
 
-registration.register("U101", "E201", store);
-console.log("After Registration:", registration.getState());
+    // Register user
+    store.append(id, "RegistrationCreated", 0);
+    console.log("After Registration:",
+                replay(store.getEvents(id)));
 
-registration.cancel(store);
-console.log("After Cancellation:", registration.getState());
+    // Cancel registration
+    store.append(id, "RegistrationCancelled", 1);
+    console.log("After Cancellation:",
+                replay(store.getEvents(id)));
 
-// Restore registration from event history
-const restored = new Registration();
-restored.replay(store.getEvents());
+    // Display event history
+    console.log("\nEvent History:");
 
-console.log("After Event Replay:", restored.getState());
-console.log("Total Events Stored:", store.getEvents().length);
+    for (const event of store.getEvents(id)) {
+        console.log(
+            `Version ${event.version}: ${event.type}`);
+    }
 
-When to Use Event Sourcing Pattern Event Sourcing is suitable for systems where preserving state changes and reconstructing historical states are important.Complete Audit History is Required: The system must preserve a detailed record of state changes.Historical State Reconstruction is Needed: You need to determine what an entity looked like at an earlier point in time.Complex State Transitions Exist: Business rules depend on how an entity reached its current state.Events Have Business Value: The sequence of domain events is important, not just the latest state.New Projections May Be Needed: Historical events can be replayed to build additional read models or reports.State Recovery is Important: Application state must be reconstructable from an authoritative event history.When Not to Use Event Sourcing PatternEvent Sourcing may introduce unnecessary complexity when an application does not require historical tracking or event-based state reconstruction.Simple CRUD Applications: Traditional databases are often sufficient when only the current state is required.High Storage Requirements: Maintaining a growing event history can increase storage and data management costs.Complex Consistency Management: Coordinating event processing and keeping multiple read models consistent requires additional design, especially in distributed systems.Replay and Maintenance Overhead: Reconstructing state from long event streams can be expensive without snapshots. Event schema evolution and versioning also require careful management.Benefits of Event SourcingEvent Sourcing improves traceability, debugging, and state management by storing changes as a sequence of events. Key benefits include:Complete Audit History: Preserves accepted state changes as events, providing a history of how the system reached its current state.State Reconstruction: Rebuilds current or previous states by replaying stored events.Temporal Queries: Enables retrieval of historical states, such as an order's status at a particular time, using event history.Debugging and Analysis: Helps developers investigate application behavior by examining event sequences.New Projections: Allows new read models to be created by replaying existing events without modifying the original event history.Integration Opportunities: Enables stored domain events to support analytics, notifications, and communication with other services.Challenges of Event SourcingEvent Sourcing introduces challenges related to event storage, consistency, concurrency, and system complexity. Key challenges include:Event Schema Evolution: Requires versioning and backward compatibility to support historical event formats.Storage and Replay Performance: Growing event histories increase storage requirements and replay time, often requiring snapshots and archival strategies.Eventual Consistency: Asynchronously updated read models may temporarily contain outdated data.Concurrency Management: Simultaneous updates require mechanisms such as optimistic concurrency control to prevent conflicting writes.Debugging and Replay Complexity: Tracing event flows is difficult, and replaying events must avoid repeating external side effects such as payments or notifications.
+    // Reconstruct current state
+    console.log("\nReconstructed State:",
+                replay(store.getEvents(id)));
+}
+
+main();
+
+OutputAfter Registration: REGISTERED
+After Cancellation: CANCELLED
+
+Event History:
+Version 1: RegistrationCreated
+Version 2: RegistrationCancelled
+
+Reconstructed State: CANCELLED
+Explanation:const fields prevent event data from being modified after creation.aggregateId associates events with a particular registration.version maintains the sequence of events within each aggregate.append() checks the expected version before storing a new event.replay() reconstructs the registration status from stored events.Note: This is a simplified demonstration using an in-memory event store. All events are lost when the program terminates. Production systems require durable storage, atomic version checks, concurrency control and business-rule validation.When to Use Event SourcingWhen detailed audit histories are required.When business decisions depend on previous state transitions.When new read models or reports must be generated from historical events.When historical states need to be reconstructed for debugging or analysis.Challenges of Event SourcingGrowing event streams increase storage requirements and state reconstruction time.Historical event formats must remain compatible with newer application versions.Asynchronous projections may temporarily return outdated data.Concurrent writes require atomic version checks to prevent conflicts.Replaying events must not repeat external operations such as payments or notifications.For simple CRUD applications that only require the latest state, traditional persistence is generally more suitable.Real-World ApplicationsFinancial Systems: Maintain transaction histories, deposits and withdrawals.E-commerce Platforms: Track order creation, payment, cancellation and delivery.Supply Chain Management: Record inventory movements, shipment updates and warehouse operations.

@@ -1,46 +1,51 @@
 # String vs StringBuilder vs StringBuffer in Java - GeeksforGeeks
 
-In Java, String, StringBuilder, and StringBuffer are used to store and manipulate sequences of characters. The main difference between them lies in mutability, thread safety, and performance. String is immutable, while StringBuilder and StringBuffer are mutable, making them suitable for different string manipulation requirements.String: Immutable and suitable for text that does not require frequent modifications.StringBuilder: Mutable and efficient for repeated string modifications without synchronization.StringBuffer: Mutable and synchronized, making individual method calls thread-safe.StringA String in Java is an immutable sequence of characters. Once a String object is created, its contents cannot be modified. Operations such as concat(), replace(), and substring() return a string result instead of changing the original object.
+Java provides String, StringBuilder, and StringBuffer classes to represent and manipulate sequences of characters. They differ primarily in mutability, thread safety, and performance.String objects are immutable, whereas StringBuilder and StringBuffer objects are mutable.StringBuffer provides synchronized operations, while StringBuilder does not.1. StringString represents an immutable sequence of characters. Once a String object is created, its contents cannot be modified. Operations such as concat(), replace(), and substring() return a string result without modifying the original object.
             Java
 
-    public class StringExample{
-    
+    public class Geeks {
     public static void main(String[] args){
-        
+
         String str = "Hello";
-        // creates a new object
+
+        // Concatenation does not modify the original string
         str.concat(" World");
-        System.out.println(str); 
+
+        System.out.println(str);
     }
 }
 
 OutputHello
-Explanation: Here, str.concat(" World") does not modify the original string. Instead, it creates a new String object, and the old one remains unchanged.StringBuilderStringBuilder is a mutable sequence of characters introduced in Java 5. Unlike String, it allows modifications to the existing object using methods such as append(), insert(), delete(), and reverse().StringBuilder is not synchronized, making it generally suitable for repeated string modifications when external synchronization is not required.
+Explanation: The concat() method returns a new string containing "Hello World". Since the returned value is not assigned to str, the original string remains unchanged.2. StringBuilderStringBuilder represents a mutable sequence of characters introduced in Java 5. It supports modifications using methods such as append(), insert(), delete(), and reverse() without replacing the existing StringBuilder object.
             Java
 
     public class Geeks{
-    
-    public static void main(String[] args){
-        
+    public static void main(String[] args) {
+
         StringBuilder sb = new StringBuilder("Hello");
+
+        // Modify the existing object
         sb.append(" World");
+
         System.out.println(sb);
     }
 }
 
 OutputHello World
-Explanation: In the above example append() method modifies the existing object directly without creating a new one.StringBufferStringBuffer is a mutable sequence of characters similar to StringBuilder. However, its main methods are synchronized, allowing individual operations to be performed safely when multiple threads access the same object. This synchronization introduces some overhead compared with StringBuilder.
+Explanation: The append() method modifies the contents of the existing StringBuilder object. Since its methods are not synchronized, it is generally efficient for repeated string modifications within a single thread.3. StringBufferStringBuffer represents a mutable sequence of characters with synchronized operations. It is suitable when multiple threads need to modify the same character sequence safely.
             Java
 
     public class Geeks{
-    
-    public static void main(String[] args){
-        
+    public static void main(String[] args) {
+
         StringBuffer sb = new StringBuffer("Hello");
+
+        // Modify the existing object
         sb.append(" World");
+
         System.out.println(sb);
     }
 }
 
 OutputHello World
-Explanation: In the above example append() modifies the existing object safely in a multi-threaded environment.Use Cases of String, StringBuilder, and StringBufferGeeks now you must be wondering when to use which one, do refer below as follows:If a string is going to remain constant throughout the program, then use the String class object because a String object is immutable.If a string can change (for example: lots of logic and operations in the construction of the string) and will only be accessed from a single thread, using a StringBuilder is good enough.If a string can change and will be accessed from multiple threads, use a StringBuffer because StringBuffer is synchronous, so you have thread-safety.If you don't want thread-safety than you can also go with StringBuilder class as it is not synchronized.StringBuilder vs String vs StringBufferThe table below demonstrates the difference between String, StringBuilder and StringBuffer:FeaturesStringStringBuilderStringBufferMutabilityStrings are immutable(creates new objects on modification)StringBuilder are mutable(modifies in place)StringBuffer are mutable (modifies in place)Thread-SafeIt is thread-safeIt is not thread-safeIt is thread-safePerformanceIt is slow because it creates an object each timeIt is faster (no object creation)it is slower due to synchronization overheaduse CaseFixed, unchanging stringsSingle-threaded string manipulationMulti-threaded string manipulation
+Explanation: The append() method modifies the existing StringBuffer object. Its synchronization protects individual operations when multiple threads access the same object.Difference Between String, StringBuilder and StringBufferFeatureStringStringBuilderStringBufferMutabilityImmutableMutableMutableThread SafetySafe to share due to immutabilityNot inherently thread-safeIndividual operations are thread-safeSynchronizationNot required for immutable contentsNot synchronizedProvides synchronized operationsPerformanceRepeated modifications may be expensiveGenerally faster for repeated modificationsMay incur synchronization overheadObject ModificationReturns a string result without modifying the original objectModifies the existing objectModifies the existing objectIntroduced InJava 1.0Java 5Java 1.0When to Use String, StringBuilder and StringBufferUse String for fixed text, configuration values, and occasional string operations.Use StringBuilder for constructing or repeatedly modifying strings when concurrent access is not required.Use StringBuffer when multiple threads need to modify the same character sequence using synchronized operations.Note: StringBuffer provides thread safety for individual method calls. Operations involving multiple method calls may still require additional synchronization. StringBuilder and StringBuffer may also allocate new internal storage when their capacity increases.

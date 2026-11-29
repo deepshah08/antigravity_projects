@@ -1,126 +1,56 @@
 # Set in Java - GeeksforGeeks
 
-Set interface is a part of the Java Collection Framework, located in the java.util package. It represents a collection of unique elements, meaning it does not allow duplicate values.The set interface does not allow duplicate elements.It can contain at most one null value except TreeSet implementation which does not allow null.The set interface provides efficient search, insertion, and deletion operations.
+The Set interface in Java is part of the Java Collections Framework and belongs to the java.util package. It extends the Collection interface and represents a collection of unique elements.It prevents duplicate elements and does not provide index-based access.Element ordering depends on the implementation.Null support and operation performance vary across Set implementations.
             Java
 
     import java.util.HashSet;
 import java.util.Set;
-
-public class Geeks {
-    
-  	public static void main(String args[]) 
-    {
-        // Create a Set using HashSet
-        Set<String> s = new HashSet<>();
-
-        // Displaying the Set
-        System.out.println("Set Elements: " + s);
+public class Geeks{
+    public static void main(String[] args){
+        Set<String> fruits = new HashSet<>();
+        fruits.add("Apple");
+        fruits.add("Banana");
+        fruits.add("Apple");
+        System.out.println("Size: " + fruits.size());
+        System.out.println("Contains Apple: " + fruits.contains("Apple"));
     }
 }
 
-Explanation: In the above example, HashSet will appear as an empty set, as no elements were added. The order of elements in HashSet is not guaranteed, so the elements will be displayed in a random order if any are added. DeclarationThe declaration of Set interface is listed below:public interface Set<E> extends Collection <E>Common Implementations of the Set InterfaceThe image below shows common implementations of the Set interface.Common Set ImplementationsNote: This diagram shows common Set implementations, not the complete inheritance hierarchy. Set extends Collection, and Collection extends Iterable. Therefore, Set is not a standalone interface.Classes that implement the Set interface:HashSet: A set that stores unique elements without any specific order, using a hash table and allows one null element.EnumSet : A high-performance set designed specifically for enum types, where all elements must belong to the same enum.LinkedHashSet: A set that maintains the order of insertion while storing unique elements.TreeSet: A set that stores unique elements in sorted order, either by natural ordering or a specified comparator.Creating Set ObjectsSince Set is an interface, objects cannot be created of the typeset. We always need a class that implements this interface in order to create an object. And also, after the introduction of Generics in Java 1.5, it is possible to restrict the type of object that can be stored in the Set. This type-safe set can be defined as:// Obj is the type of the object to be stored in Set Set<Obj> set = new HashSet<Obj> (); Performing Various Operations on SetSet interface provides commonly used operations to manage unique elements in a collection. Now let us discuss these operations individually as follows:1. Adding ElementsTo add elements to a Set in Java, use the add() method.
+OutputSize: 2
+Contains Apple: true
+Explanation: HashSet stores each distinct element only once. Adding "Apple" again does not increase the set size. The contains() method checks whether an element exists.Declaration of Set InterfaceThe Set interface extends Collection and inherits its common collection operations.Syntax:public interface Set<E> extends Collection<E>Here, E represents the type of elements stored in the Set.A Set reference can point to an object of an implementing class, such as HashSet or TreeSet.Common Implementations of Set InterfaceThe Set interface has several implementations with different ordering rules and performance characteristics.Hierarchy of Set Interface and Its ImplementationsThe following classes are commonly used to implement Set:HashSet stores unique elements without guaranteeing iteration order. It permits one null element.LinkedHashSet maintains insertion order and permits one null element.TreeSet maintains elements in sorted order through the NavigableSet and SortedSet interfaces. It generally does not permit null elements under natural ordering.EnumSet is designed for enum values and does not permit null elements.Note: HashSet generally provides expected constant-time operations, while TreeSet provides logarithmic-time operations. Actual performance depends on the implementation and workload.Operations on SetThe Set interface supports adding, removing, searching, and iterating over elements.Example: Program to demonstrates these operations using LinkedHashSet, which preserves insertion order.
             Java
 
-    import java.util.*;
+    import java.util.LinkedHashSet;
+import java.util.Set;
+public class Geeks{
+    public static void main(String[] args){
+        Set<String> set = new LinkedHashSet<>();
 
-// Main class
-class Geeks {
- 
-    public static void main(String[] args)
-    {
-        Set<String> s = new HashSet<String>();
+        // Adding elements
+        set.add("A");
+        set.add("B");
+        set.add("C");
+        set.add("B");
+        System.out.println("Initial Set: " + set);
 
-        s.add("B");
-        s.add("B");
-        s.add("C");
-        s.add("A");
+        // Searching for an element
+        System.out.println("Contains B: " + set.contains("B"));
 
-        System.out.println(s);
+        // Removing an element
+        set.remove("B");
+        System.out.println("After Removal: " + set);
+
+        // Iterating over elements
+        for (String element : set) {
+            System.out.println(element);
+        }
     }
 }
 
-Output[A, B, C]Explanation: The first example demonstrates how to add elements to a Set using the add() method. The HashSet stores "B", "C", and "A". When "B" is added a second time, it is ignored because a Set does not allow duplicate elements.2. Accessing the ElementsAfter adding the elements, if we wish to access the elements, we can use inbuilt methods like contains().
-            Java
-
-    import java.util.*;
-
-class Geeks {
-
-    public static void main(String[] args)
-    {
-        Set<String> h = new HashSet<String>();
-
-        h.add("A");
-        h.add("B");
-        h.add("C");
-        h.add("A");
-
-        System.out.println("Set is " + h);
-
-        String s = "D";
-
-        System.out.println("Contains " + s + " " + h.contains(s));
-    }
-}
-
-OutputSet is [A, B, C]
-Contains D false
-Explanation: The second example demonstrates how to check whether a particular element exists in a Set using the contains() method. The set contains "A", "B", and "C", so checking for "D" returns false.3. Removing ElementsThe values can be removed from the Set using the remove() method.
-            Java
-
-    import java.util.*;
-class Geeks {
-
-    public static void main(String[] args)
-    {
-        // Declaring object of Set of type String
-        Set<String> h = new HashSet<String>();
-
-        // Elements are added using add() method, Custom input elements
-        h.add("A");
-        h.add("B");
-        h.add("C");
-        h.add("B");
-        h.add("D");
-        h.add("E");
-        
-        System.out.println("Initial HashSet " + h);
-
-        // Removing custom element using remove() method
-        h.remove("B");
-        System.out.println("After removing element " + h);
-    }
-}
-
-OutputInitial HashSet [A, B, C, D, E]
-After removing element [A, C, D, E]Explanation: The third example demonstrates how to remove an element from a Set using the remove() method. The duplicate "B" is stored only once, and remove("B") removes that element from the set.4. Iterating elementsThere are various ways to iterate through the Set. The most famous one is to use the enhanced for loop.
-            Java
-
-     import java.util.*;
-
-class Geeks {
-
-    public static void main(String[] args)
-    {
-        // Creating object of Set and declaring String type
-        Set<String> h = new HashSet<String>();
-
-        // Adding elements to Set using add() method, Custom input elements 
-        h.add("A");
-        h.add("B");
-        h.add("C");
-        h.add("B");
-        h.add("D");
-        h.add("E");
-
-        // Iterating through the Set via for-each loop 
-        for (String value : h)
-
-            // Printing all the values inside the object 
-            System.out.print(value + ", ");
-        
-        System.out.println();
-    }
-}
-
-OutputA, B, C, D, E, Explanation: The fourth example demonstrates how to traverse all elements of a Set using the enhanced for loop. Each element is accessed one at a time and printed.Methods of Set InterfaceLet us discuss methods present in the Set interface provided below in a tabular format below as follows:MethodDescriptionadd(element)Adds the element if it is not already present. Returns true if added; otherwise, false.addAll(collection)Adds elements from the given collection that are not already present. Returns true if the set changes.clear()Removes all elements from the set. Returns void.contains(element)Returns true if the set contains the specified element; otherwise, false.containsAll(collection)Returns true if the set contains every element of the given collection.hashCode()Returns the sum of the hash codes of the set’s elements. A null element contributes zero.isEmpty()Returns true if the set contains no elements; otherwise, false.iterator()Returns an iterator over the elements of the set. Iteration order depends on the implementation.remove(element)Removes the specified element if present. Returns true if removed; otherwise, false.removeAll(collection)Removes from this set all elements also present in the given collection. Returns true if this set changes.retainAll(collection)Keeps only elements also present in the given collection. Returns true if this set changes.size()Returns the number of elements in the set.toArray()Returns an Object[] containing all elements of the set.
+OutputInitial Set: [A, B, C]
+Contains B: true
+After Removal: [A, C]
+A
+C
+Explanation:add() inserts unique elements. The second "B" is not added.contains() checks whether "B" exists in the set.remove() removes the specified element.The enhanced for loop traverses the remaining elements in insertion order.Methods of Set InterfaceThe Set interface inherits common methods from Collection and specifies additional contracts for operations such as equality and hash codes.MethodDescriptionadd(element)Adds an element if it is not already presentaddAll(collection)Adds elements from another collection.clear()Removes all elements.contains(element)Checks whether an element exists.containsAll(collection)Checks whether all specified elements exist.hashCode()Returns the sum of element hash codes, treating null as zero.isEmpty()Checks whether the set is empty.iterator()Returns an iterator over the set elements.remove(element)Removes a matching element if present.removeAll(collection)Removes elements also present in another collection.retainAll(collection)Retains only elements present in another collection.size()Returns the number of elements.toArray()Returns an array containing the elements.

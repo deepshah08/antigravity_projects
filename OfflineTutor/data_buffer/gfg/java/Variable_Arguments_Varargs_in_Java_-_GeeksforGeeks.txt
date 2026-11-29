@@ -1,57 +1,45 @@
 # Variable Arguments (Varargs) in Java - GeeksforGeeks
 
-Variable Arguments (Varargs) in Java allow methods to accept a variable number of parameters using a simplified syntax. Introduced in Java 5, it improves flexibility and reduces the need for multiple method overloads. Internally, varargs are handled as arrays, making them easy to process within methods.Declared using ... (ellipsis) and must be the last parameter in the method.Only one varargs parameter is allowed per method declaration.Can be combined with other parameters, but remaining arguments are grouped into an array.Syntax:Internally, the Varargs method is implemented by using the single dimensions arrays concept. Hence, in the Varargs method, we can differentiate arguments by using Index. A variable-length argument is specified by three periods or dots(…). public static void fun(int ... a) {   // method body} This syntax tells the compiler that fun( ) can be called with zero or more arguments. As a result, here, a is implicitly declared as an array of type int[].
+Variable Arguments (Varargs) allow a method to accept zero or more arguments of a specified type. Introduced in Java 5, varargs simplify method calls by eliminating the need for multiple overloads that differ only in the number of arguments.Represented using three dots (...) in the method declaration.Treated as an array inside the method body.Example: Passing different numbers of String arguments to a method.
             Java
 
-    import java.io.*;
-class Geeks {
-  
-    // Method that accepts variable number of String arguments using varargs
-    public static void Names(String... n) {
-      
-        // Iterate through the array and print each name
-        for (String i : n) {
-            System.out.print(i + " "); 
+    class Geeks{
+
+    static void names(String... n){
+
+        for (String name : n) {
+            System.out.print(name + " ");
         }
-        System.out.println(); 
+        System.out.println();
     }
 
-    public static void main(String[] args) {
-      
-        // Calling the 'Names' method with different number of arguments
-        Names("geek1", "geek2");           
-        Names("geek1", "geek2", "geek3");   
+    public static void main(String[] args){
+
+        names("geek1", "geek2");
+        names("geek1", "geek2", "geek3");
     }
 }
 
 Outputgeek1 geek2 
 geek1 geek2 geek3 
-Explanation: In the above example, the String... names allows the method to accept a variable number of String arguments. Inside the method, the for-each loop iterates over the names array and prints each name. The method is called twice in main(), with two and three arguments respectively.Use case of  VarargsBefore Java 5, handling a variable number of arguments generally required method overloading or passing arguments through an array, which could increase code complexity.Varargs were introduced in Java 5 to simplify this process. They allow a method to accept zero or more arguments of the same type using a single parameter.Example:  Demonstrating the working of varargs with integer argument
+Explanation: The String... n parameter accepts a variable number of String arguments. Inside the method, the arguments are accessed as an array using a for-each loop.Syntax of VarargsreturnType methodName(dataType... parameterName) {    // Method body}For example, int... a is treated as an int[] inside the method. Individual arguments can be accessed using array indexing, and the total number of arguments can be obtained using a.length.Working of VarargsWhen a method is called with individual varargs arguments, the compiler groups them into an array and passes it to the method. An existing array of the appropriate type can also be passed directly.Example: Passing different numbers of integer arguments.
             Java
 
-    class Geeks {
-  
-    // A method that takes variable number of integer arguments.
-    static void fun(int... a)
-    {
+    class Geeks{
+
+    static void fun(int... a){
         System.out.println("Number of arguments: " + a.length);
 
-        // using for each loop to display contents of a
-        for (int i : a)
+        for (int i : a){
             System.out.print(i + " ");
+        }
         System.out.println();
     }
 
-    // Driver code
-    public static void main(String args[])
-    {
-        // Calling the varargs method with one parameter
+    public static void main(String[] args){
+
         fun(100);
-
-        // four parameters
         fun(1, 2, 3, 4);
-
-        // no parameter
         fun();
     }
 }
@@ -60,35 +48,35 @@ OutputNumber of arguments: 1
 100 
 Number of arguments: 4
 1 2 3 4 
-Number of arguments: 0Explanation: In the above example, the fun(int... a) method accepts a variable number of integers. The length of the arguments is accessed using a.length. A for-each loop is used to iterate over the arguments and print each value.Note: A method can have variable length parameters with other parameters too, but one should ensure that there exists only one varargs parameter that should be written last in the parameter list of the method declaration.In this case, the first two arguments are matched with the first two parameters, and the remaining arguments belong to c.Example: Varargs with Other Arguments
+Number of arguments: 0Explanation:fun(100) receives an array containing one element.fun(1, 2, 3, 4) receives an array containing four elements.fun() receives an empty array.Varargs with Other ParametersA method can contain regular parameters along with a varargs parameter. The regular parameters receive their corresponding arguments, while the remaining arguments are grouped into an array.Example: Using a regular String parameter with integer varargs.
             Java
 
     class Geeks{
-    // Takes string as a argument followed by varargs
-    static void fun2(String s, int... a) {
-        System.out.println("String: " + s);
-        System.out.println("Number of arguments is: "
-                           + a.length);
-        // using for each loop to display contents of a
-        for (int i : a)
-            System.out.print(i + " ");
 
+    static void fun(String s, int... a){
+
+        System.out.println("String: " + s);
+        System.out.println("Number of arguments: " + a.length);
+
+        for (int i : a){
+            System.out.print(i + " ");
+        }
         System.out.println();
     }
-    public static void main(String args[])
-    {
-        // Calling fun2() with different parameter
-        fun2("GeeksforGeeks", 100, 200);
-        fun2("CSPortal", 1, 2, 3, 4, 5);
-        fun2("forGeeks");
+
+    public static void main(String[] args){
+
+        fun("GeeksforGeeks", 100, 200);
+        fun("CSPortal", 1, 2, 3, 4, 5);
+        fun("forGeeks");
     }
 }
 
 OutputString: GeeksforGeeks
-Number of arguments is: 2
+Number of arguments: 2
 100 200 
 String: CSPortal
-Number of arguments is: 5
+Number of arguments: 5
 1 2 3 4 5 
 String: forGeeks
-Number of arguments is: 0Important Rules and LimitationsCase 1: Specifying two Varargs in a single methodvoid method(String... gfg, int... q){    // Compile time error as there     // are two varargs}Note: Only one Varargs parameter is allowed per method.Case 2: Specifying Varargs as the first parameter of the method instead of the last one void method(int... gfg, String q){    // Compile time error as vararg     // appear before normal argument}
+Number of arguments: 0Explanation: The first argument is assigned to the String parameter s, while the remaining integer arguments are stored in the array a.Important Rules and Limitations of VarargsOnly one varargs parameter is allowed in a method declaration.The varargs parameter must be the last parameter in the method.Varargs and array parameters of the same type cannot be used as separate method overloads because they have equivalent method signatures.Overloading methods with different varargs types may cause ambiguity when called without arguments.Use Cases of VarargsCalculating the sum, minimum, or maximum of multiple values.Passing multiple values to logging and formatting methods.Creating flexible utility methods that accept different numbers of arguments.A common example of varargs in Java is the printf() method, which accepts a format string followed by a variable number of arguments.
