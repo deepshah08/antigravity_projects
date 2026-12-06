@@ -1,52 +1,54 @@
 # java.time.LocalTime Class in Java - GeeksforGeeks
 
-The LocalTime class, available in the java.time package, represents a time without date and timezone. Introduced in Java 8, it is part of the modern Date-Time API and is used to store and manipulate time values such as meeting schedules, alarms, business hours, and event timings. Represents only hour, minute, second, and nanosecond. Provides methods for formatting, parsing, and comparing time values.Immutable and thread-safe.Declaration Of java.time.LocalTime Classpublic final class LocalTime   extends Object    implements Temporal, TemporalAdjuster,       Comparable<LocalTime>, SerializableApproachImport the java.time.LocalTime class. Create a LocalTime object using methods such as now(), of(), or parse(). Perform operations like formatting, comparison, addition, or subtraction. Display the result using System.out.println().Example: Program to illustrate LocalTime Class
+The LocalTime class in Java represents a time without date or time-zone information. Introduced in Java 8, it belongs to the java.time package and is part of the Date-Time API Stores hours, minutes, seconds, and nanoseconds.Immutable and thread-safe, making it suitable for concurrent applications.Example: Creating and modifying a LocalTime object.
             Java
 
-    // Importing LocalDateTime class from
-// java.time package
-import java.time.LocalTime;
-
-// Main Class
-public class GFG {
-
-    // Main driver method
-    public static void main(String args[])
-    {
-
-        // Creating an object of LocalTime class by
-        // declaring a variable to store LocalTime
-        LocalTime ltime = LocalTime.now();
-
-        // Print and display the LocalTime value
-        System.out.println("Local time value : " + ltime);
+    import java.time.LocalTime;
+public class Geeks{
+    public static void main(String[] args){
+        LocalTime time = LocalTime.of(10, 30);
+        System.out.println("Time: " + time);
+        System.out.println("Hour: " + time.getHour());
+        System.out.println("Updated Time: " + time.plusMinutes(30));
     }
 }
 
-OutputLocal time value : 06:20:52.986897Explanation: The LocalTime.now() method returns the current system time. The program creates a LocalTime object and prints the current time, including hours, minutes, seconds, and nanoseconds.Example: Program to illustrate LocalTime where plusMethod() is illustrated
+OutputTime: 10:30
+Hour: 10
+Updated Time: 11:00
+Explanation: The of() method creates a LocalTime object with the specified hour and minute. The getHour() method retrieves the hour, while plusMinutes() adds 30 minutes without modifying the original object.Class Declarationpublic final class LocalTime extends Object    implements Temporal, TemporalAdjuster,               Comparable<LocalTime>, SerializableCreating LocalTime ObjectsThe LocalTime class does not provide public constructors. Objects are created using static factory methods.// Get the current timeLocalTime t1 = LocalTime.now();// Create a specific timeLocalTime t2 = LocalTime.of(10, 30);// Parse a time stringLocalTime t3 = LocalTime.parse("10:30:00");Commonly Used Methods of LocalTimeThe LocalTime class provides methods for creating, accessing, comparing, modifying, and formatting time values.1. Time Creation MethodsMethodDescriptionnow()Returns the current time using the system clock and default time zone.now(ZoneId zone)Returns the current time in the specified time zone.of(int hour, int minute)Creates a time with the specified hour and minute.of(int hour, int minute, int second)Creates a time with the specified hour, minute, and second.ofSecondOfDay(long secondOfDay)Creates a time from the number of seconds since midnight.ofNanoOfDay(long nanoOfDay)Creates a time from the number of nanoseconds since midnight.parse(CharSequence text)Parses an ISO-formatted time string.parse(CharSequence text, DateTimeFormatter formatter)Parses a time string using the specified formatter.2. Time Access MethodsMethodDescriptiongetHour()Returns the hour of the day (0–23).getMinute()Returns the minute of the hour (0–59).getSecond()Returns the second of the minute (0–59).getNano()Returns the nanosecond of the second.get(TemporalField field)Returns the specified field value as an int.getLong(TemporalField field)Returns the specified field value as a long.3. Time Modification MethodsMethodDescriptionplusHours(long hours)Adds the specified number of hours.plusMinutes(long minutes)Adds the specified number of minutes.plusSeconds(long seconds)Adds the specified number of seconds.plusNanos(long nanos)Adds the specified number of nanoseconds.minusHours(long hours)Subtracts the specified number of hours.minusMinutes(long minutes)Subtracts the specified number of minutes.minusSeconds(long seconds)Subtracts the specified number of seconds.minusNanos(long nanos)Subtracts the specified number of nanoseconds.withHour(int hour)Returns a time with the specified hour.withMinute(int minute)Returns a time with the specified minute.withSecond(int second)Returns a time with the specified second.withNano(int nanoOfSecond)Returns a time with the specified nanosecond value.4. Time Comparison MethodsMethodDescriptionisBefore(LocalTime other)Checks whether the time is before another time.isAfter(LocalTime other)Checks whether the time is after another time.equals(Object obj)Checks whether two LocalTime objects represent the same time.compareTo(LocalTime other)Compares two time values.5. Formatting and Conversion MethodsMethodDescriptionformat(DateTimeFormatter formatter)Formats the time using the specified formatter.atDate(LocalDate date)Combines the time with a date to create a LocalDateTime.atOffset(ZoneOffset offset)Combines the time with an offset to create an OffsetTime.toSecondOfDay()Returns the number of seconds since midnight.toNanoOfDay()Returns the number of nanoseconds since midnight.toString()Returns the time in ISO-8601 format.Examples of LocalTime Class1. Displaying and Formatting the Current TimeThe now() method obtains the current time, while DateTimeFormatter displays it in a specified format.
             Java
 
-    // Importing LocalTime class from
-// java.time package
-import java.time.LocalTime;
-
-// Main Class
-public class GFG {
-
-    // main driver method
-    public static void main(String args[])
-    {
-        // Creating an object of LocalTime Class by
-        // declaring a variable to store LocalTime
-        LocalTime ltime = LocalTime.now();
-
-        // Now plusMinute() will add up minutes to the
-        // LocalTime
-        LocalTime time3 = ltime.plusMinutes(120);
-
-        // Display the time using object of class
-        System.out.println("Time : " + time3);
+    import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+public class Geeks{
+    public static void main(String[] args){
+        LocalTime time = LocalTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss");
+        System.out.println("Current Time: " + time.format(formatter));
     }
 }
 
-OutputTime : 08:34:59.135137Explanation: The plusMinutes(120) method adds 120 minutes (2 hours) to the current time and returns a new LocalTime object. The original time remains unchanged because LocalTime is immutable.Advantages of LocalTimeThe LocalTime class provides a simple and reliable way to work with time without including date or time zone information.Provides methods for performing time-based calculations and comparisons.Creates new LocalTime objects instead of modifying existing instances, ensuring immutability.Supports different time formats using DateTimeFormatter.Useful for applications that require time handling without date or time zone information.Commonly Used Methods of LocalTimeMethodDescriptionnow()Returns the current time using the system clock and default time zone.of(int hour, int minute)Creates a LocalTime with the specified hour and minute.parse(CharSequence text)Creates a LocalTime by parsing a time string.getHour()Returns the hour of the day.getMinute()Returns the minute of the hour.getSecond()Returns the second of the minute.plusHours(long hours)Returns a copy with the specified number of hours added.plusMinutes(long minutes)Returns a copy with the specified number of minutes added.minusHours(long hours)Returns a copy with the specified number of hours subtracted.minusMinutes(long minutes)Returns a copy with the specified number of minutes subtracted.isBefore(LocalTime other)Checks whether this time is before another time.isAfter(LocalTime other)Checks whether this time is after another time.format(DateTimeFormatter formatter)Formats the time using the specified formatter.
+OutputCurrent Time: 12:04:59
+Explanation: The now() method obtains the current local time, and DateTimeFormatter.ofPattern() defines its display format. The output varies depending on the execution time.2. Modifying and Comparing TimeLocalTime provides methods to perform time arithmetic and compare different time values.
+            Java
+
+    import java.time.LocalTime;
+public class Geeks{
+    public static void main(String[] args){
+        LocalTime time = LocalTime.parse("10:30");
+        System.out.println("Original Time: " + time);
+        System.out.println("After 2 Hours: " + time.plusHours(2));
+        System.out.println("Before 30 Minutes: " + time.minusMinutes(30));
+        System.out.println("Updated Minute: " + time.withMinute(45));
+        LocalTime other = LocalTime.of(12, 0);
+        System.out.println("Is Before: " + time.isBefore(other));
+    }
+}
+
+OutputOriginal Time: 10:30
+After 2 Hours: 12:30
+Before 30 Minutes: 10:00
+Updated Minute: 10:45
+Is Before: true
+Explanation: The plusHours(), minusMinutes(), and withMinute() methods return time values without modifying the original object. The isBefore() method compares the original time with another time value.Applications of LocalTimeDefining business opening and closing hours.Managing recurring alarms and reminders.Representing daily meeting schedules.Storing class timings and daily appointment slots.

@@ -2,11 +2,11 @@
 
 The SQL EXCEPT operator returns rows from the first query that do not appear in the second. It works like subtracting one result set from another and is useful for identifying unmatched or missing records between tables.Returns only rows unique to the first SELECT.Removes duplicates automatically.Helps compare datasets and find non-overlapping records.Example: First, we will create a demo SQL database and table, on which we will use the  Except Clause command. Query:SELECT name FROM students
 EXCEPT
-SELECT name FROM students WHERE city = 'Berlin';Output: SyntaxSELECT column1, column2, ...
-FROM table1
+SELECT name FROM students WHERE city = 'Berlin';Output: Syntax:SELECT column_1, column_2, ...
+FROM table_1
 EXCEPT
-SELECT column1, column2, ...
-FROM table2;Examples Let’s consider two tables, Students and Teaching Assistant. We will perform all the examples based on these two tables. student table:teaching_assistant table:Example 1: Filter StudentsWe want to find all the students who are not teaching assistants.Query:SELECT name
+SELECT column_1, column_2, ...
+FROM table_2;Examples Let’s consider two tables, students and teaching_assistant. We will perform all the examples based on these two tables. student table:teaching_assistant table:Example 1: Filter StudentsWe want to find all the students who are not teaching assistants.Query:SELECT name
 FROM students
 
 EXCEPT
@@ -18,4 +18,4 @@ FROM students
 EXCEPT ALL
 
 SELECT name
-FROM teaching_assistant;Output:Note: EXCEPT ALL is supported in databases like PostgreSQL and Oracle, but is not supported in SQLite and MySQL.SQL EXCEPT vs. SQL NOT INHere are  the detailed comparison between SQL  EXCEPT and NOT IN.EXCEPTNOT INRemoves duplicates from the resultRetains duplicates in the resultGenerally more efficient for large datasets as it processes only the required rowsMay be slower for large datasets, especially when checking multiple conditionsWhen you need to find rows that exist in one result set but not the otherWhen you need to check a specific column’s values against a listNot supported by MySQLSupported by most SQL databasesNote: The two SELECT queries must return the same number of columns and the data types must be compatible.
+FROM teaching_assistant;Output:Note: EXCEPT ALL is supported in PostgreSQL, Oracle and MySQL 8.0.31 and later, but it is not supported in SQLite.How to Handle NULL & Blank ValuesTo handle NULL and blank values with EXCEPT, remember that if both queries return NULL in the same position, that row is removed from the result. A blank value ('') is different from NULL. It appears in the result if it is present in the first query but not in the second.SQL EXCEPT vs. SQL NOT INHere are  the detailed comparison between SQL  EXCEPT and NOT IN.EXCEPTNOT INRemoves duplicates from the resultRetains duplicates in the resultGenerally more efficient for large datasets as it processes only the required rowsMay be slower for large datasets, especially when checking multiple conditionsWhen you need to find rows that exist in one result set but not the otherWhen you need to check a specific column’s values against a listSupported in MySQL 8.0.31 and laterSupported by most SQL databasesNote: The two SELECT queries must return the same number of columns and the data types must be compatible.

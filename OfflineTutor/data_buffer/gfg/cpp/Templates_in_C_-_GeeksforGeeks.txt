@@ -1,257 +1,216 @@
 # Templates in C++ - GeeksforGeeks
 
-C++ templates allow us to write generic code that works with different data types without rewriting the same logic for each type.Reduce code duplication by allowing the same function or class to work with multiple data types.Provide type safety compared to approaches such as void* pointers and macros.Form the foundation of many STL components, including containers and algorithms .Example: Below code demonstrates a generic function that return the maximum among the two passed arguments to the function:
+Templates  allow functions and classes to work with different data types using a single generic definition. The compiler creates the required type-specific implementations when templates are instantiated.Provide compile-time type checking without using void* pointers or macros.Form the foundation of STL containers and algorithms.Example: Creating a function template to find the maximum of two values.
             C++
 
     #include <iostream>
 using namespace std;
 
-template <typename T> T myMax(T x, T y){
+// Function template
+template <typename T>
+T myMax(T x, T y) {
     return (x > y) ? x : y;
 }
 
-int main(){
+int main() {
+    cout << "Integer: " << myMax(3, 7) << endl;
+    cout << "Double: " << myMax(3.5, 7.5) << endl;
+    cout << "Character: " << myMax('g', 'e') << endl;
 
-    cout << "Max of 3 and 7 is: " << myMax<int>(3, 7) << endl;
-    cout << "Max of 3.5 and 7.5 is :" << myMax<double>(3.5, 7.5) << endl;
-    cout << "Max of 'g' and 'e' is: " << myMax<char>('g', 'e') << endl;
-    
     return 0;
 }
 
-OutputMax of 3 and 7 is: 7
-Max of 3.5 and 7.5 is :7.5
-Max of 'g' and 'e' is: g
-Explanation:template <typename T> makes myMax() a generic function for different data types.The compiler generates the required version of myMax() based on the type used.myMax<int>, myMax<double>, and myMax<char> compare values of their respective types.The function returns the larger value using (x > y) ? x : y.Compiler creates type-specific functions from a single template automatically.Syntax of TemplatesTemplates are defined using the template keyword and template parameters declared using typename or class.template <typename A, typename B, ...>entity_definitiontypename and class are interchangeable in template declarations.Types of TemplatesTemplates can be used to define:1. Function TemplatesIn C++, templates allow us to write generic code for functions that can be used with different data types, and this can be achieved by function templates. Example: Maximum of Two Values
-            C++
-
-    #include <iostream>
-using namespace std;
-
-template <typename T> T myMax(T x, T y){
-    return (x > y) ? x : y;
-}
-
-int main(){
-
-    cout << myMax<int>(3, 7) << endl;
-    cout << myMax<double>(3.0, 7.0) << endl;
-    cout << myMax<char>('g', 'e');
-    return 0;
-}
-
-Output7
-7
-g
-Explanation:template <typename T> makes myMax() a generic function.myMax<int>, myMax<double>, and myMax<char> use the same function logic with different data types.The function returns the larger value using the conditional operator.2. Class TemplatesA class template allows a class to work with different data types. It is useful when the class logic remains the same regardless of the type of data it stores. Class templates are commonly used to implement data structures such as linked lists, stacks, queues, and arrays.
+OutputInteger: 7
+Double: 7.5
+Character: g
+Explanation:template <typename T> defines a template parameter representing a data type.The compiler deduces T as int, double, or char based on the function arguments.The same myMax() function template compares values of different types without requiring separate function definitions. SyntaxTemplates are declared using the template keyword. The parameters can be specified using typename or class.template <typename T1, typename T2>return_type functionName(T1 a, T2 b) {    // Function body}Here:template introduces a template declaration.typename T declares a type template parameter.T represents a data type supplied or deduced when the template is instantiated.Note: The keywords typename and class are interchangeable when declaring a type template parameter.Types of TemplatesC++ supports different types of templates, including function, class, and variable templates.1. Function TemplatesA function template defines a generic function that operates on different data types. The compiler generates the appropriate function specialization based on the arguments.Example: Function template with different data types.
             C++
 
     #include <iostream>
 using namespace std;
 
 template <typename T>
+T multiply(T a, T b){
+    return a * b;
+}
+
+int main() {
+    cout << multiply(3, 4) << endl;
+    cout << multiply(2.5, 4.0);
+
+    return 0;
+}
+
+Output12
+10Explanation:multiply(3, 4) deduces T as int and returns 12.multiply(2.5, 4.0) deduces T as double and returns 10.Both calls use the same function template with different data types.2. Class TemplatesA class template allows a class to work with different data types. It is commonly used to implement reusable data structures.Example: Class template to store and display values.
+            C++
+
+    #include <iostream>
+using namespace std;
+
+template <typename T>
+class Geek{
+public:
+    T x, y;
+
+    Geek(T a, T b) : x(a), y(b) {}
+
+    void display() {
+        cout << x << " " << y << endl;
+    }
+};
+
+int main(){
+    Geek<int> obj1(10, 20);
+    Geek<double> obj2(3.14, 6.28);
+
+    obj1.display();
+    obj2.display();
+
+    return 0;
+}
+
+Output10 20
+3.14 6.28
+Explanation:Geek<T> defines a generic class.Geek<int> creates an object that stores integers.Geek<double> creates an object that stores double values.3. Variable Templates (C++14 Onwards)A variable template defines a family of variables whose types or values depend on template arguments. Variable templates were introduced in C++14.Syntaxtemplate <typename T>constexpr T pi = T(3.14159);
+            C++
+
+    #include <iostream>
+using namespace std;
+
+template <typename T>
+constexpr T pi = T(3.14159);
+
+int main(){
+    cout << pi<float> << endl;
+    cout << pi<double>;
+
+    return 0;
+}
+
+Output3.14159
+3.14159Explanation: pi<float> and pi<double> represent variable template specializations with different types. The constexpr keyword allows their values to be used in constant expressions.Multiple Template ParametersA template can accept multiple type parameters. This allows a class or function to work with values of different data types simultaneously.Syntax:template <typename T1, typename T2>class ClassName {    T1 first;    T2 second;};Example: Storing values of different types using multiple template parameters.
+            C++
+
+    #include <iostream>
+#include <string>
+using namespace std;
+
+template <typename T1, typename T2>
 class Geek {
 public:
-    T x;
-    T y;
+    T1 x;
+    T2 y;
 
-    Geek(T val1, T val2) : x(val1), y(val2) {}
+    Geek(T1 a, T2 b) : x(a), y(b) {}
 
-    void getValues() {
+    void display() {
         cout << x << " " << y;
     }
 };
 
 int main() {
-    Geek<int> intGeek(10, 20);
-    Geek<double> doubleGeek(3.14, 6.28);
+    Geek<int, string> obj(10, "Hello");
 
-    intGeek.getValues();
-    cout << endl;
-
-    doubleGeek.getValues();
+    obj.display();
 
     return 0;
-} 
+}
 
-Output10 20
-3.14 6.28Explanation:Geek<T> is a class template that can store values of type T.Geek<int> creates a class instance where T is int.Geek<double> creates a class instance where T is double.The constructor initializes x and y, and getValues() prints them.Multiple Template ParametersA template can have multiple type parameters, allowing a class or function to work with different types simultaneously.
+Output10 HelloExplanation:T1 and T2 represent two independent type parameters.Geek<int, string> specifies int for T1 and string for T2.The object stores and displays an integer and a string.Default Template ArgumentsDefault template arguments provide predefined types or values for template parameters. When an argument is omitted, the compiler can use its default.Syntax:template <typename T1, typename T2 = double>class ClassName {    // Class members};Example: Using a default type for a class template parameter.
+            C++
+
+    #include <iostream>
+#include <string>
+using namespace std;
+
+template <typename T1, typename T2 = double>
+class Geek{
+public:
+    T1 x;
+    T2 y;
+
+    Geek(T1 a, T2 b) : x(a), y(b) {}
+
+    void display(){
+        cout << x << " " << y;
+    }
+};
+
+int main() {
+    Geek<int> obj(10, 3.14);
+
+    obj.display();
+
+    return 0;
+}
+
+Output10 3.14Explanation:T1 is explicitly specified as int.T2 uses the default type double because no second template argument is provided.The object stores 10 as an integer and 3.14 as a double.Note: For primary class templates, a template parameter following one with a default argument generally must also have a default, except for a permitted trailing parameter pack.Non-Type Template ParametersTemplates can accept compile-time values in addition to data types. These are called non-type template parameters, or constant template parameters.They are useful for specifying fixed values such as array sizes.Syntax:template <typename T, int N>class Array {    T elements[N];};Example: Array size as a non-type template parameter.
             C++
 
     #include <iostream>
 using namespace std;
 
-template <typename T1, typename T2, typename T3> class Geek {
-  public:
-    T1 x;
-    T2 y;
-    T3 z;
+template <typename T, int N>
+class Array{
+public:
+    T arr[N];
 
-    Geek(T1 val1, T2 val2, T3 val3) : x(val1), y(val2), z(val3){
-    }
-
-    void getValues(){
-        cout << x << " " << y << " " << z;
+    void display() {
+        for (int i = 0; i < N; i++)
+            cout << arr[i] << " ";
     }
 };
 
 int main(){
+    Array<int, 3> obj = {{10, 20, 30}};
 
-    Geek<int, double, string> intDoubleStringGeek(10, 3.14, "Hello");
-    Geek<char, float, bool> charFloatBoolGeek('A', 5.67f, true);
+    obj.display();
 
-    intDoubleStringGeek.getValues();
-    cout << endl;
-    charFloatBoolGeek.getValues();
     return 0;
 }
 
-Output10 3.14 Hello
-A 5.67 13. Variable Templates (C++14 Onwards)A variable template allows a variable to be defined for different types. Each specialization of the variable template can have a different type.Syntax:template <typename T> constexpr T pi = T(3.14159);
+Output10 20 30 Explanation:T represents the element data type.N represents the array size.Array<int, 3> creates an integer array with three elements.Template Argument DeductionTemplate argument deduction allows the compiler to determine template types from function arguments or class initialization. This avoids specifying types explicitly in every template instantiation.1. Function Template Argument DeductionThe compiler automatically determines the template type from the arguments passed to a function.
             C++
 
     #include <iostream>
 using namespace std;
 
-template <typename T> constexpr T pi = T(3.14159);
-
-int main(){
-    cout << "Pi as float: " << pi<float> << endl;
-    cout << "Pi as double: " << pi<double>;
-    return 0;
+template <typename T>
+T multiply(T a, T b){
+    return a * b;
 }
 
-OutputPi as float: 3.14159
-Pi as double: 3.14159Explanation:pi<T> is a variable template whose type depends on T.pi<float> creates a float specialization, while pi<double> creates a double specialization.constexpr allows the value to be used as a constant expression.Default Template ArgumentsTemplate parameters can have default arguments. If a template argument is not explicitly provided, its default type is used.
-            C++
-
-    #include <iostream>
-using namespace std;
-
-template <typename T1, typename T2 = double, typename T3 = string> class Geek{
-  public:
-    T1 x;
-    T2 y;
-    T3 z;
-    
-    Geek(T1 val1, T2 val2, T3 val3) : x(val1), y(val2), z(val3){
-    }
-
-    void getValues(){
-        cout << x << " " << y << " " << z;
-    }
-};
-
-int main(){
-
-    Geek<int, float, string> intFloatStringGeek(10, 5.67f, "Hello");
-    Geek<char> charDoubleStringGeek('A', 3.14, "World");
-
-    intFloatStringGeek.getValues();
-    cout << endl;
-    charDoubleStringGeek.getValues();
-    return 0;
-}
-
-Output10 5.67 Hello
-A 3.14 WorldExplanation: In this code, when all template types are given, the class uses those exact types, but when only the first type is provided, the remaining template parameters automatically use their default types (double and string).Template Non-Type ArgumentsTemplates can take non-type parameters (constant values, not types). These are used to fix values like size, max, or min for a template. Non-type parameters must be compile-time constants because the compiler generates the template code using those values at compile time.
-            C++
-
-    #include <iostream>
-using namespace std;
-
-template <class T, int INIT>int arrMin(T arr[], int n){
-    int m = INIT;
-    for (int i = 0; i < n; i++)
-        if (arr[i] < m)
-            m = arr[i];
-    return m;
-}
-
-int main(){
-
-    int arr1[] = {10, 20, 15, 12};
-    int n1 = sizeof(arr1) / sizeof(arr1[0]);
-    char arr2[] = {1, 2, 3};
-    int n2 = sizeof(arr2) / sizeof(arr2[0]);
-    cout << arrMin<int, 10000>(arr1, n1) << endl;
-    cout << arrMin<char, 256>(arr2, n2);
-
-    return 0;
-}
-
-Output10
-1Template Argument DeductionTemplate argument deduction automatically deduces the data type of the argument passed to the templates. This allows us to instantiate the template without explicitly specifying the data type.Note: It is important to note that the template argument deduction for classes is only available since C++17, so if we try to use the auto template argument deduction for a class in previous version, it will throw an error.The below example demonstrates how the STL max() method deduces the data type without being explicitly specified.
-            C++
-
-    #include <bits/stdc++.h>
-using namespace std;
-
-int main()
-{
-    cout << max(3, 4);
-    return 0;
-}
-
-Output4Note: The above example uses function template argument deduction, which has been supported since C++98. The compiler automatically deduces the template type from the arguments passed to max().1. Function Template Arguments DeductionFunction template argument deduction has been part of C++ since the C++98 standard. We can skip declaring the type of arguments we want to pass to the function template and the compiler will automatically deduce the type using the arguments we passed in the function call.
-            C++
-
-    #include <iostream>
-using namespace std;
-
-template <typename t> t multiply(t first, t second){
-    return first * second;
-}
-
-int main(){
+int main() {
     cout << multiply(3, 4);
+
     return 0;
 }
 
-Output12Note: For the function templates which is having the same type for the arguments like template<typename t> void function(t a1, t a2){}, we cannot pass arguments of different types.2. Class Template Arguments Deduction (C++17 Onwards)The class template argument deduction was added in C++17 and has since been part of the language. It allows us to create the class template instances without explicitly definition the types just like function templates.
+Output12Explanation: The compiler deduces T as int from the two arguments. Explicitly writing multiply<int>() is not required.Note: When multiple parameters use the same template type, their arguments must allow the compiler to deduce a consistent type. For example, multiply(3, 4.5) cannot deduce a single T.2. Class Template Argument Deduction (C++17 Onwards)Class template argument deduction (CTAD) allows the compiler to determine class template arguments from constructor arguments.
             C++
 
     #include <iostream>
 using namespace std;
 
-template <typename T> class Geek{
-  public:
-    T x;
-    T y;
-    Geek(T val1, T val2) : x(val1), y(val2){}
-    void getValues(){
+template <typename T>
+class Geek{
+public:
+    T x, y;
+
+    Geek(T a, T b) : x(a), y(b) {}
+
+    void display(){
         cout << x << " " << y;
     }
 };
 
 int main(){
-    Geek intGeek(10, 20);
-    Geek doubleGeek(3.14, 6.28);
-    
-    intGeek.getValues();
-    cout << endl;
-    doubleGeek.getValues();
+    Geek obj(10, 20);
+
+    obj.display();
+
     return 0;
 }
 
-Output10 20
-3.14 6.28Template MetaprogrammingIn C++, template metaprogramming refers to template perform computation at the compile time rather than runtime. To perform computation at compile time, template metaprogramming involves recursive template structures where templates call other templates during compilation.
-            C++
-
-    #include <iostream>
-using namespace std;
-
-template <int N> struct Factorial{
-    static const int value = N * Factorial<N - 1>::value;
-};
-
-template <> struct Factorial<0>{
-    static const int value = 1;
-};
-
-int main(){
-    cout << "Factorial of 5 is: " << Factorial<5>::value;
-    return 0;
-}
-
-Try It YourselfOutputFactorial of 5 is: 120Explanation: "template <int N>" defines a template that computes factorial recursively at compile time."Factorial<N>::value" multiplies N with "Factorial<N-1>::value".The specialization "Factorial<0>" stops the recursion and returns 1."Factorial<5>::value" is calculated by the compiler and printed at runtime.
+Try It YourselfOutput10 20Explanation: The compiler deduces T as int from the constructor arguments and creates an object of Geek<int>.Related Article: Template Metaprogramming in C++.

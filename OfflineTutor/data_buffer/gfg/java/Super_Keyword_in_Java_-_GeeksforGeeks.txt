@@ -1,21 +1,18 @@
 # Super Keyword in Java - GeeksforGeeks
 
-The super keyword in Java is used to refer to the immediate parent class object in an inheritance hierarchy. It allows a subclass to explicitly access parent class members when they are hidden or overridden. This keyword helps maintain clarity and control while working with inheritance.Used to call parent class constructors using super().Helps access parent class methods and variables when overridden or hidden.Ensures proper inheritance behavior and code reusability.
+The super keyword in Java is used within a subclass to access members of its superclass. It also allows a subclass constructor to invoke its immediate superclass constructor.Accesses superclass variables and overridden methods.Supports constructor chaining between parent and child classes.Example: Accessing parent class and child class variables using super and this.
             Java
 
-    class Person {
+    class Person{
     String name = "Geeks";
 }
-
-class Student extends Person {
+class Student extends Person{
     String name = "Student";
-
-    void display() {
+    void display(){
         System.out.println("Child Name: " + this.name);
         System.out.println("Parent Name: " + super.name);
     }
-
-    public static void main(String[] args) {
+    public static void main(String[] args){
         Student s = new Student();
         s.display();
     }
@@ -23,142 +20,75 @@ class Student extends Person {
 
 OutputChild Name: Student
 Parent Name: Geeks
-Here, this.name refers to the name variable of the current Student object, while super.name accesses the name variable inherited from the parent Person class.Use of the super Keyword Super keywords are mainly used in the following contexts, which are listed below:1. Use of super with VariablesThis scenario occurs when a subclass and its superclass have a variable with the same name. The super keyword is used in the subclass to explicitly access the variable defined in the superclass.
+Explanation: The this.name accesses the variable declared in the Student class, while super.name accesses the variable declared in the Person class.Use of the super Keyword The super keyword is mainly used in the following three contexts.1. Use of super with VariablesWhen a subclass declares a variable with the same name as a superclass variable, the superclass variable is hidden. The super keyword provides access to the hidden variable.Syntax:super.variableName;
             Java
 
-    // Base class vehicle
-class Vehicle {
+    class Vehicle{
     int maxSpeed = 120;
 }
-
-// sub class Car extending vehicle
-class Car extends Vehicle {
+class Car extends Vehicle{
     int maxSpeed = 180;
-
-    void display()
-    {
-        // print maxSpeed from the vehicle class 
-        // using super
-        System.out.println("Maximum Speed: "
-                           + super.maxSpeed);
+    void display(){
+        System.out.println("Maximum Speed: " + super.maxSpeed);
     }
 }
-
-// Driver Program
-class Test {
-    public static void main(String[] args)
-    {
-        Car small = new Car();
-        small.display();
+class Geeks{
+    public static void main(String[] args){
+        Car car = new Car();
+        car.display();
     }
 }
 
 OutputMaximum Speed: 120
-Explanation: In the above example, both the base class and subclass have a member maxSpeed. We could access the maxSpeed of the base class in subclass using super keyword.2. Use of super with MethodsThis is used when we want to call the parent class method. So, When a subclass overrides a method of its superclass, super.methodName() can be used to explicitly invoke the superclass version of that method.
+Explanation: The super.maxSpeed accesses the variable declared in the Vehicle class instead of the variable declared in the Car class.2. Use of super with MethodsWhen a subclass overrides a superclass method, the super keyword can invoke the superclass implementation.Syntax:super.methodName(arguments);
             Java
 
-    // superclass Person
-class Person {
-    void message()
-    {
-        System.out.println("This is person class\n");
+    class Person{
+    void message(){
+        System.out.println("This is Person class");
     }
 }
-
-// Subclass Student
-class Student extends Person {
-    void message()
-    {
-        System.out.println("This is student class");
+class Student extends Person{
+    @Override
+    void message(){
+        System.out.println("This is Student class");
     }
-    
-    // Note that display() is
-    // only in Student class
-    void display()
-    {
-        // will invoke or call current
-        // class message() method
+    void display(){
         message();
-
-        // will invoke or call parent
-        // class message() method
         super.message();
     }
 }
-
-// Driver Program
-class Test {
-    public static void main(String args[])
-    {
+class Geeks{
+    public static void main(String[] args){
         Student s = new Student();
-
-        // calling display() of Student
         s.display();
     }
 }
 
-OutputThis is student class
-This is person classExplanation: In the above example, we have seen that if we only call method message() then, the current class message() is invoked but with the use of the super keyword, message() of the superclass could also be invoked.3. Use of super with ConstructorsThe super keyword can also be used to access the parent class constructor. One more important thing is that ‘super’ can call both parameterized as well as non-parameterized constructors depending on the situation. 
+OutputThis is Student class
+This is Person class
+Explanation: The message() invokes the overridden method in the Student class, while super.message() invokes the superclass implementation.3. Use of super with ConstructorsThe super() statement invokes the immediate superclass constructor. It can call both no-argument and parameterized constructors.Syntax:super(arguments);
             Java
 
-    // superclass Person
-class Person {
-    Person()
-    {
-        System.out.println("Person class Constructor");
+    class Person{
+    Person(String name){
+        System.out.println("Person Name: " + name);
     }
 }
+class Student extends Person{
+    Student(){
 
-// subclass Student extending the Person class
-class Student extends Person {
-    Student()
-    {
-        // invoke or call parent class constructor
-        super();
-
+        // Invoke superclass constructor
+        super("Geeks");
         System.out.println("Student class Constructor");
     }
 }
-
-// Driver Program
-class Test {
-    public static void main(String[] args)
-    {
+class Geeks{
+    public static void main(String[] args){
         Student s = new Student();
     }
 }
 
-OutputPerson class Constructor
+OutputPerson Name: Geeks
 Student class Constructor
-Explanation: In the above example, we have called the superclass constructor using the keyword "super" via subclass constructor.Example: How to modify parent methods result
-            Java
-
-    class ParentClass {
-    public boolean isTrue() { return true; }
-}
-
-class ChildClass extends ParentClass {
-    public boolean isTrue()
-    {
-        // calls parent implementation of isTrue()
-        boolean parentResult = super.isTrue();
-        // negates the parent result
-        return !parentResult;
-    }
-}
-
-public class Main {
-    public static void main(String[] args)
-    {
-        ChildClass child = new ChildClass();
-        
-        // calls child implementation
-        // of isTrue()
-        boolean result = child.isTrue();
-
-        System.out.println(result);
-    }
-}
-
-Outputfalse
-Explanation: In the above example, the child class changes the behavior of the parent class isTrue() method. It calls the parent's method using super keyword and changes the result, that's why the result is false.
+Explanation: The super("Geeks") invokes the parameterized constructor of the Person class before executing the remaining statements in the Student constructor.Important Rules of the super KeywordIt cannot directly access private members of the superclass.It cannot be used in a static context.It cannot be used as a standalone object reference.The super() constructor invocation can only be used inside a constructor.If neither super() nor this() is explicitly invoked, the compiler implicitly inserts a no-argument super() call.If the superclass has no accessible no-argument constructor, the subclass must explicitly arrange for an accessible superclass constructor to be invoked.this Vs super KeywordsFeaturethissuperReferenceRefers to the current object.Provides access to superclass members.Variablesthis.variableNamesuper.variableNameMethodsthis.methodName()super.methodName()Constructorsthis() invokes another constructor of the same class.super() invokes a superclass constructor.Static contextNot allowed.Not allowed.

@@ -1,98 +1,78 @@
 # Java 8 | Consumer Interface in Java with Examples - GeeksforGeeks
 
-The Consumer Interface is a functional interface available in the java.util.function package, introduced in Java 8. It represents an operation that accepts a single input argument and performs an action on it without returning any result. Consumer is commonly used for operations such as printing values, modifying collections, logging data, and performing side effects.Functional interface containing a single abstract method. Commonly used with Lambda Expressions and Streams. Useful for performing side-effect operations.
+The Consumer<T> interface is a functional interface introduced in Java 8 and available in the java.util.function package. It accepts a single input argument and performs an operation without returning a result.Supports lambda expressions and method references.Allows multiple Consumer operations to be chained for sequential execution.Example: Using Consumer to display a message.
             Java
 
     import java.util.function.Consumer;
 
-public class Main {
-    public static void main(String[] args) {
+public class Geeks{
+    public static void main(String[] args){
+        Consumer<String> display = name ->
+            System.out.println("Hello, " + name);
 
-        Consumer<String> display =
-            name -> System.out.println("Hello, " + name);
-
-        display.accept("John");
+        display.accept("Prakruthi");
     }
 }
 
-OutputHello, John
-Explanation: In this example, a Consumer<String> accepts a string value and prints a greeting message. The accept() method passes "John" to the Consumer, which performs the operation without returning any value.Syntax@FunctionalInterfacepublic interface Consumer<T>T: denotes the type of the input argument to the operation.Methods of Consumer InterfaceThe Consumer interface consists of the following two functions:1. accept() MethodThe accept() method accepts a single argument and performs the specified operation on it. Since Consumer is designed for side effects, this method does not return any value.Syntax: void accept(T t)Parameters: This method takes in one parameter: t- the input argumentReturns: This method does not return any value.
+OutputHello, Prakruthi
+Explanation: The accept() method passes the input to the Consumer, which prints a greeting without returning a value.Syntax of Consumer Interface@FunctionalInterfacepublic interface Consumer<T>Here, T represents the type of input accepted by the Consumer.Methods of Consumer InterfaceThe Consumer interface provides one abstract method and one default method.1. accept() MethodThe accept() method performs the specified operation on the given input without returning a result.Syntax:void accept(T t)Here, t represents the input argument.Example: Modifying the elements of a list.
             Java
 
     import java.util.ArrayList;
-import java.util.LinkedList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
 
-public class Main {
-    public static void main(String args[])
-    {
-        // Consumer to display a number
-        Consumer<Integer> display = a -> System.out.println(a);
+public class Geeks{
+    public static void main(String[] args){
+        List<Integer> numbers = new ArrayList<>(Arrays.asList(2, 4, 6));
 
-        // Implement display using accept()
-        display.accept(10);
+        Consumer<List<Integer>> modify = list -> list.replaceAll(n -> n * 2);
 
-        // Consumer to multiply 2 to every integer of a list
-        Consumer<List<Integer> > modify = list ->
-        {
-            for (int i = 0; i < list.size(); i++)
-                list.set(i, 2 * list.get(i));
-        };
+        modify.accept(numbers);
 
-        // Consumer to display a list of numbers
-        Consumer<List<Integer> >
-            dispList = list -> list.stream().forEach(a -> System.out.print(a + " "));
-
-        List<Integer> list = new ArrayList<Integer>();
-        list.add(2);
-        list.add(1);
-        list.add(3);
-
-        // Implement modify using accept()
-        modify.accept(list);
-
-        // Implement dispList using accept()
-        dispList.accept(list);
+        System.out.println(numbers);
     }
 }
 
-Output10
-4 2 6Explanation: In this example, a Consumer is created to display an integer value. When accept(10) is called, the Consumer receives the value 10 and prints it to the console. The Consumer receives a list and doubles each element. The accept() method executes the operation directly on the provided list.2. andThen() MethodThe andThen() method combines two Consumer operations into a single Consumer. The current Consumer executes first, followed by the Consumer passed as an argument.Syntax:default Consumer<T> andThen(Consumer<? super T> after)Parameter: after represents the Consumer operation that is executed after the current Consumer.Return Value: Returns a composed Consumer that performs the current operation first and then the after operation.Exception: Throws NullPointerException if the after Consumer is null.Example: Chaining Consumers with andThen()
+Output[4, 8, 12]
+Explanation: The Consumer uses replaceAll() to double each element of the existing list.2. andThen() MethodThe andThen() method combines two Consumer operations into a composed Consumer that executes them sequentially on the same input.Syntax:default Consumer<T> andThen(Consumer<? super T> after)after represents the Consumer executed after the current operation.Returns a composed Consumer containing both operations.Example: Chaining two Consumer operations.
             Java
 
-    import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Consumer;
+    import java.util.function.Consumer;
 
-public class Main {
-    public static void main(String[] args)
-    {
+public class Geeks{
+    public static void main(String[] args){
+        Consumer<Integer> square =
+            n -> System.out.println(n * n);
 
-        // Consumer to double each element
-        Consumer<List<Integer> > modify = list ->
-        {
-            for (int i = 0; i < list.size(); i++) {
-                list.set(i, 2 * list.get(i));
-            }
-        };
+        Consumer<Integer> doubleValue =
+            n -> System.out.println(n * 2);
 
-        // Consumer to display the elements
-        Consumer<List<Integer> > display = list ->
-        {
-            for (int value : list) {
-                System.out.print(value + " ");
-            }
-        };
-
-        List<Integer> list = new ArrayList<>();
-        list.add(2);
-        list.add(1);
-        list.add(3);
-
-        // Chaining Consumers using andThen()
-        modify.andThen(display).accept(list);
+        square.andThen(doubleValue).accept(10);
     }
 }
 
-Output4 2 6 Explanation: The modify Consumer first doubles each element of the list. After it completes, the display Consumer prints the modified elements. The andThen() method combines these two operations and executes them sequentially.
+Output100
+20
+Explanation: The first Consumer prints the square of 10, followed by the second Consumer, which prints its doubled value. Both operations receive the same input.Note: andThen() throws NullPointerException if the supplied Consumer is null. If the first operation throws an exception, the second operation is not executed.Using Consumer with Stream APIConsumer is commonly used with the forEach() method of the Stream API to perform operations on individual elements.Example: Displaying list elements using Consumer.
+            Java
+
+    import java.util.Arrays;
+import java.util.List;
+import java.util.function.Consumer;
+
+public class Geeks{
+    public static void main(String[] args){
+        List<String> names = Arrays.asList("Java", "Python", "C++");
+
+        Consumer<String> display = System.out::println;
+
+        names.stream().forEach(display);
+    }
+}
+
+OutputJava
+Python
+C++
+Explanation: The Consumer uses a method reference to print each element processed by the stream.Applications of Consumer InterfacePrinting and logging application data.Modifying mutable collection elements.Processing events and callbacks.Performing actions on elements using forEach().Consumer Vs Other Functional InterfacesInterfaceAbstract MethodInputReturn TypeConsumeraccept()One argumentvoidPredicatetest()One argumentbooleanFunctionapply()One argumentResultSupplierget()No argumentResult

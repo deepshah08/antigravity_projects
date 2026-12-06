@@ -1,79 +1,90 @@
 # Regex Character Classes in Java - GeeksforGeeks
 
-Regular Expressions (Regex) in Java are used to search, match, and manipulate text based on defined patterns. Character classes are an important part of regex that allow a pattern to match one character from a specified set or range of characters.Match characters from a defined set, such as [abc] or [0-9].Simplify patterns by representing multiple possible characters concisely.Help validate structured input such as usernames, phone numbers, and passwords.
+Character classes in Java regular expressions define a set of characters that can match a single character in the input. They are commonly used for pattern matching and input validation.Support character sets, ranges, negation, and set operations.Can be combined with quantifiers to match repeated characters.Example: Checking whether a string contains a lowercase English letter.
             Java
 
-    public class GFG{
-    
+    public class Geeks{
     public static void main(String[] args){
-        
         String input = "abc123";
-        System.out.println(input.matches(".*[a-z]+.*")); // true
-
+        System.out.println(input.matches(".*[a-z].*"));
     }
 }
 
 Outputtrue
-Explanation: .* allows any characters before and after the pattern.[a-z]+ checks that the string contains at least one lowercase letter, so "abc123" matches and returns true.Syntax[characters]Types of Character Classes in Java Regex1. Simple Character ClassA simple character class matches exactly one character from the given set inside square brackets. It is used when you want to allow multiple specific characters at a single position
+Explanation:[a-z] matches a single lowercase English letter..* matches zero or more characters before and after the letter, excluding line terminators by default.The matches() method returns true because the entire input satisfies the pattern.Syntax:[characters]Here, characters specifies the allowed character set.Types of Character ClassesJava supports the following character class constructs:TypeSyntaxDescriptionSimple[abc]Matches a, b, or c.Range[a-z]Matches a lowercase English letter.Negation[^abc]Matches any character except a, b, or c.Union[a-zA-Z]Matches a lowercase or uppercase English letter.Intersection[a-z&&[def]]Matches characters common to both sets (d, e, or f).Subtraction[a-z&&[^aeiou]]Matches lowercase English consonants.Example: Using different character classes.
             Java
 
-    public class GFG{
-    
+    public class Geeks{
     public static void main(String[] args){
-        
-        String regex = "[abc]";
 
-        System.out.println("a".matches(regex));
-        System.out.println("b".matches(regex)); 
-        System.out.println("d".matches(regex)); 
+        // Simple character class
+        System.out.println("a".matches("[abc]"));
+
+        // Range
+        System.out.println("5".matches("[0-9]"));
+
+        // Negation
+        System.out.println("5".matches("[^0-9]"));
+
+        // Union
+        System.out.println("A".matches("[a-zA-Z]"));
+
+        // Intersection
+        System.out.println("d".matches("[a-z&&[def]]"));
+
+        // Subtraction
+        System.out.println("b".matches("[a-z&&[^aeiou]]"));
     }
 }
 
 Outputtrue
 true
 false
-Explanation: The regex "[abc]" allows only one character, and it must be either a, b, or c, which is why "a" and "b" return true.The string "d" does not belong to the defined character set in the regex, so "d".matches(regex) returns false.2. Range Character ClassRange Character Class matches one character within a specified range using a hyphen (-). It is commonly used to validate digits, lowercase letters, or uppercase letters efficiently.
+true
+true
+true
+Predefined Character ClassesJava provides predefined character classes for commonly used character sets. The following table describes their default behavior when UNICODE_CHARACTER_CLASS is disabled.RegexDescription.Matches any character except line terminators by default.\dMatches a digit [0-9].\DMatches a character other than a digit.\wMatches a word character [a-zA-Z0-9_].\WMatches a non-word character.\sMatches ASCII whitespace, including space, tab, newline, vertical tab, form feed, and carriage return.\SMatches any character other than ASCII whitespace.\hMatches horizontal whitespace.\HMatches non-horizontal whitespace.\vMatches vertical whitespace.\VMatches non-vertical whitespace.Example: Using predefined character classes.
             Java
 
-    public class Main {
-    public static void main(String[] args) {
-        String regex = "[0-9]";
-
-        System.out.println("5".matches(regex)); 
-        System.out.println("a".matches(regex)); 
+    public class Geeks{
+    public static void main(String[] args){
+        System.out.println("5".matches("\\d"));
+        System.out.println("A".matches("\\D"));
+        System.out.println("_".matches("\\w"));
+        System.out.println("@".matches("\\W"));
+        System.out.println(" ".matches("\\s"));
+        System.out.println("A".matches("\\S"));
     }
 }
 
 Outputtrue
-false
-Explanation:The regex "[0-9]" matches any single digit from 0 to 9, so "5" returns true.The character "a" is outside the numeric range, so the match returns false.3. Multiple Ranges in a Character ClassMultiple Range Character Class allows combining several character ranges in one set. This is useful when validating inputs that can contain letters and digits together.
+true
+true
+true
+true
+true
+Note: Backslashes must be escaped in Java string literals. For example, the regex \d is written as "\\d" in Java. The definitions of \d, \w, \s, and their negated forms change to support Unicode when UNICODE_CHARACTER_CLASS is enabled.Quantifiers with Character ClassesQuantifiers specify how many times the preceding character class or other regex element can occur.QuantifierMeaningExampleDescription*Zero or more[a-z]*Matches zero or more lowercase English letters.+One or more[a-z]+Matches one or more lowercase English letters.?Zero or one[a-z]?Matches an optional lowercase English letter.{m}Exactly m times[0-9]{3}Matches exactly three digits.{m,}At least m times[0-9]{2,}Matches at least two digits.{m,n}Between m and n times[0-9]{2,4}Matches two to four digits.Example: Validating strings using character classes and quantifiers.
             Java
 
-    public class Main {
-    public static void main(String[] args) {
-        String regex = "[a-zA-Z0-9]";
+    public class Geeks{
+    public static void main(String[] args){
 
-        System.out.println("A".matches(regex)); 
-        System.out.println("7".matches(regex)); 
-        System.out.println("@".matches(regex)); 
+        // Exactly three digits
+        System.out.println("123".matches("[0-9]{3}"));
+
+        // One or more lowercase letters
+        System.out.println("java".matches("[a-z]+"));
+
+        // Two to four digits
+        System.out.println("12345".matches("[0-9]{2,4}"));
+
+        // Letters and digits
+        System.out.println("Java123".matches("[a-zA-Z0-9]+"));
     }
 }
 
 Outputtrue
 true
 false
-Explanation:The regex "[a-zA-Z0-9]" accepts uppercase letters, lowercase letters, or digits, so "A" and "7" match successfully.The character "@" is not included in any specified range, so the match returns false.4. Negated Character ClassA Negated Character Class is used to match any single character except the ones specified inside the brackets. It is identified by the caret (^) placed at the beginning of the character set.
-            Java
-
-    public class Main {
-    public static void main(String[] args) {
-        String regex = "[^0-9]";
-
-        System.out.println("a".matches(regex)); 
-        System.out.println("5".matches(regex)); 
-    }
-}
-
-Outputtrue
-false
-Explanation:The regex [^0-9] matches any non-digit character, so "a" returns true.The character "5" is a digit and is explicitly excluded, so the match returns false.5. Predefined Character ClassesJava provides predefined character classes for commonly used patterns.RegexDescription\dDigit [0-9]\DNon-digit\wWord character [a-zA-Z0-9_]\WNon-word character\sWhitespace (space, tab, newline)\SNon-whitespaceQuantifiers with Character ClassesQuantifiers are used to specify how many times a character from a defined set or range should appear. They make regex patterns more powerful for validating repeated characters like digits, letters, or symbols.QuantifierMeaningDescriptionExample*Zero or more timesAllows any number of occurrences of a character class[0]*[0-9]+One or more timesRequires at least one occurrence of a character class[0]+[0-9]?Zero or one timeMakes a character class optional[A-Za-z][A-Za-z]-?[0-9][0-9]{m}Exactly m timesMatches a character class exactly m times[0-9]{3}{m,}At least m timesMatches a character class m or more times[0-9]{2,}{m,n}At least m and at most n timesMatches a character class between m and n times[0-9]{2,4}Note:Quantifiers apply to the preceding regex element or atom, such as a character, character class, or group.[0-9]{3} → Matches exactly three digits.-? → Matches an optional hyphen (-), meaning zero or one occurrence.
+true
+Explanation:[0-9]{3} requires exactly three digits.[a-z]+ matches a sequence of one or more lowercase English letters.[0-9]{2,4} rejects the input because it contains five digits.[a-zA-Z0-9]+ accepts a non-empty sequence of English letters and digits.

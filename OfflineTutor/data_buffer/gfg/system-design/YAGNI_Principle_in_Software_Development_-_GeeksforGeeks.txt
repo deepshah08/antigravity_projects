@@ -1,31 +1,32 @@
 # YAGNI Principle in Software Development - GeeksforGeeks
 
-The YAGNI (You Aren't Gonna Need It) principle is a software development principle that encourages developers to implement functionality only when it is actually needed, rather than adding features based on assumptions about future requirements. It helps keep software simple, maintainable, and focused on current needs.Avoids implementing unnecessary features and speculative functionality.Reduces development time, code complexity, and maintenance effort.Example: If an e-commerce application currently supports only online payments, developers should not build a complex cryptocurrency payment system merely because it might be needed in the future.Importance of YAGNI PrincipleAdding features before they are required can increase development costs and introduce unnecessary complexity. YAGNI helps development teams focus on functionality that provides immediate value.Developers avoid spending time implementing features that may never be used.Fewer unnecessary components make applications easier to understand, maintain, and modify.Teams reduce testing and maintenance effort by avoiding speculative functionality.Development time and resources remain focused on confirmed and current requirements.Delaying uncertain decisions allows developers to adapt based on actual requirements instead of assumptions.How the YAGNI Principle WorksYAGNI encourages developers to evaluate whether a feature is genuinely required before implementing it. Follow these steps to avoid unnecessary features and development.Understand the functionality currently required by users or the business.Determine whether a proposed feature addresses a real and confirmed requirement.Build only the functionality needed to satisfy current requirements.Postpone features and abstractions that are based only on hypothetical future scenarios.Add new functionality when a concrete need arises and refactor the existing design where necessary.Example of YAGNI PrincipleConsider an application that needs to calculate discounts using a fixed discount rate of 10%.1. Without YAGNI PrincipleThe following program introduces multiple discount types even though the current application requires only a fixed discount.
+The YAGNI (You Aren't Gonna Need It) principle encourages developers to implement functionality only when it is required, rather than building features based on hypothetical future needs.Keeps development focused on confirmed requirements.Reduces unnecessary code, development time, and maintenance effort.Example: If an e-commerce application requires only online payments, developers should not implement cryptocurrency payments based on an assumed future requirement.How the YAGNI Principle WorksDevelopers evaluate proposed functionality before implementing it.Identify and validate current requirements.Implement functionality that satisfies confirmed needs.Defer speculative features until an actual requirement arises.Example of YAGNI PrincipleConsider an application that currently requires only a fixed discount of 10%. Additional discounts of 20% and 30% are hypothetical and have not been requested or planned.1. Without YAGNI PrincipleThe program implements multiple discount options despite having only one confirmed requirement.
             C++
 
     #include <iostream>
 using namespace std;
 
-class DiscountCalculator {
-public:
-    double calculate(double price, int type) {
-        if (type == 1) {
-            return price * 0.90; // Fixed discount
-        } else if (type == 2) {
-            return price * 0.80; // Future discount
-        } else if (type == 3) {
-            return price * 0.70; // Future discount
-        }
-
-        return price;
+double calculateDiscount(double price, int type)
+{
+    if (type == 1)
+    {
+        return price * 0.90;
     }
-};
+    else if (type == 2)
+    {
+        return price * 0.80;
+    }
+    else if (type == 3)
+    {
+        return price * 0.70;
+    }
 
-int main() {
-    DiscountCalculator calculator;
+    return price;
+}
 
-    cout << "Final Price: "
-         << calculator.calculate(1000, 1);
+int main()
+{
+    cout << "Final Price: " << calculateDiscount(1000, 1);
 
     return 0;
 }
@@ -33,88 +34,102 @@ int main() {
 
             Java
 
-    class DiscountCalculator {
-
-    double calculate(double price, int type) {
+    public class GFG {
+    public static double calculateDiscount(double price,
+                                           int type)
+    {
         if (type == 1) {
-            return price * 0.90; // Fixed discount
-        } else if (type == 2) {
-            return price * 0.80; // Future discount
-        } else if (type == 3) {
-            return price * 0.70; // Future discount
+            return price * 0.90;
         }
-
+        else if (type == 2) {
+            return price * 0.80;
+        }
+        else if (type == 3) {
+            return price * 0.70;
+        }
         return price;
     }
-}
-
-public class Main {
-    public static void main(String[] args) {
-        DiscountCalculator calculator = new DiscountCalculator();
-
-        System.out.println(
-            "Final Price: " + calculator.calculate(1000, 1)
-        );
+    public static void main(String[] args)
+    {
+        System.out.println("Final Price: "
+                           + calculateDiscount(1000, 1));
     }
 }
 
 
             Python
 
-    class DiscountCalculator:
-    def calculate(self, price, discount_type):
-        if discount_type == 1:
-            return price * 0.90  # Fixed discount
-        elif discount_type == 2:
-            return price * 0.80  # Future discount
-        elif discount_type == 3:
-            return price * 0.70  # Future discount
+    def calculateDiscount(price, type):
+    if type == 1:
+        return price * 0.90
+    elif type == 2:
+        return price * 0.80
+    elif type == 3:
+        return price * 0.70
+    return price
 
-        return price
+print("Final Price:", calculateDiscount(1000, 1))
 
 
-calculator = DiscountCalculator()
+            C#
 
-print("Final Price:", calculator.calculate(1000, 1))
+    using System;
+
+public class GFG {
+    public static double calculateDiscount(double price,
+                                           int type)
+    {
+        if (type == 1) {
+            return price * 0.90;
+        }
+        else if (type == 2) {
+            return price * 0.80;
+        }
+        else if (type == 3) {
+            return price * 0.70;
+        }
+        return price;
+    }
+    public static void Main()
+    {
+        Console.WriteLine("Final Price: "
+                          + calculateDiscount(1000, 1));
+    }
+}
 
 
             JavaScript
 
-    class DiscountCalculator {
-    calculate(price, type) {
-        if (type === 1) {
-            return price * 0.90; // Fixed discount
-        } else if (type === 2) {
-            return price * 0.80; // Future discount
-        } else if (type === 3) {
-            return price * 0.70; // Future discount
-        }
-
-        return price;
+    function calculateDiscount(price, type)
+{
+    if (type === 1) {
+        return price * 0.90;
     }
+    else if (type === 2) {
+        return price * 0.80;
+    }
+    else if (type === 3) {
+        return price * 0.70;
+    }
+    return price;
 }
 
-const calculator = new DiscountCalculator();
+console.log("Final Price:", calculateDiscount(1000, 1));
 
-console.log(
-    "Final Price:",
-    calculator.calculate(1000, 1)
-);
-
-OutputFinal Price: 900Problem: The application includes discount options that are not required. These additional branches increase complexity and testing effort without providing current value.2. With YAGNI PrincipleThe application implements only the required discount calculation.
+OutputFinal Price: 900Problem: The unused discount options introduce additional conditions, testing requirements, and maintenance effort without providing current value.2. With YAGNI PrincipleThe program implements only the required 10% discount.
             C++
 
     #include <iostream>
 using namespace std;
 
-// Implement only the required discount
-double calculateDiscount(double price) {
+double calculateDiscount(double price)
+{
     return price * 0.90;
 }
 
-int main() {
-    cout << "Final Price: "
-         << calculateDiscount(1000);
+int main()
+{
+    cout << "Final Price: " << calculateDiscount(1000);
 
     return 0;
 }
@@ -122,41 +137,52 @@ int main() {
 
             Java
 
-    public class Main {
-
-    // Implement only the required discount
-    static double calculateDiscount(double price) {
+    public class GFG {
+    public static double calculateDiscount(double price)
+    {
         return price * 0.90;
     }
 
-    public static void main(String[] args) {
-        System.out.println(
-            "Final Price: " + calculateDiscount(1000)
-        );
+    public static void main(String[] args)
+    {
+        System.out.println("Final Price: "
+                           + calculateDiscount(1000));
     }
 }
 
 
             Python
 
-    # Implement only the required discount
-def calculate_discount(price):
+    def calculateDiscount(price):
     return price * 0.90
 
+print("Final Price:", calculateDiscount(1000))
 
-print("Final Price:", calculate_discount(1000))
+
+            C#
+
+    using System;
+
+class GFG {
+    static double calculateDiscount(double price)
+    {
+        return price * 0.90;
+    }
+
+    static void Main()
+    {
+        Console.WriteLine("Final Price: "
+                          + calculateDiscount(1000));
+    }
+}
 
 
             JavaScript
 
-    // Implement only the required discount
-function calculateDiscount(price) {
+    function calculateDiscount(price) {
     return price * 0.90;
 }
 
-console.log(
-    "Final Price:",
-    calculateDiscount(1000)
-);
+console.log("Final Price:", calculateDiscount(1000));
 
-OutputFinal Price: 900Explanation: The second implementation supports the confirmed requirement without introducing unused discount types. Additional discount functionality can be added when needed.Techniques to Apply the YAGNI PrincipleSeveral development practices help teams avoid speculative features and unnecessary implementation work.TechniqueDescriptionExampleRequirement PrioritizationImplement functionality based on confirmed and current needs.Build essential checkout features before optional recommendations.Incremental DevelopmentAdd functionality gradually in small, usable increments.Introduce new payment methods when they are required.Simple DesignAvoid unnecessary classes, interfaces, and architectural layers.Use a simple service instead of a complex plugin framework.Continuous RefactoringImprove existing code when new requirements justify changes.Extract common logic after repeated use becomes clear.Deferred DecisionsPostpone uncertain technical choices until sufficient information is available.Select an advanced caching strategy when workload requirements are known.Real-World Applications of YAGNIYAGNI is commonly used in software projects where requirements evolve and development resources must be allocated efficiently.Minimum Viable Products (MVPs): Startups develop essential functionality to validate product ideas before adding optional features.E-Commerce Applications: Teams implement required checkout and payment capabilities before developing speculative loyalty or recommendation features.API Development: Developers expose endpoints for current use cases instead of building unused APIs for hypothetical integrations.System Architecture: Teams avoid introducing microservices, complex orchestration, or distributed infrastructure when a simpler architecture meets current requirements.Challenges of Applying YAGNI PrincipleAlthough YAGNI reduces speculative development, applying it requires balancing current needs with important long-term requirements.Deferring important architectural decisions may lead to expensive changes later.Teams may incorrectly classify genuinely necessary functionality as optional. Adding new capabilities later may require significant changes to existing components.Excessively short-term solutions can create designs that are difficult to maintain or extend.Developers and stakeholders may disagree about which features are necessary for the current release.
+OutputFinal Price: 900Explanation: The function satisfies the current requirement without unnecessary parameters or conditional branches. Additional discount options can be introduced when required.Real-World Applications of YAGNIYAGNI is commonly used in software projects where requirements evolve and development resources must be allocated efficiently.Minimum Viable Products (MVPs): Startups develop essential functionality to validate product ideas before adding optional features.E-Commerce Applications: Teams implement required checkout and payment capabilities before developing speculative loyalty or recommendation features.API Development: Developers expose endpoints for current use cases instead of building unused APIs for hypothetical integrations.System Architecture: Teams avoid introducing microservices, complex orchestration, or distributed infrastructure when a simpler architecture meets current requirements.Techniques to Apply the YAGNI PrincipleTechniqueDescriptionExampleIncremental DevelopmentDeliver functionality in small, usable increments.Introduce payment methods when required.Simple DesignAvoid unnecessary abstractions and architectural layers.Use a simple service instead of a plugin framework.Continuous RefactoringImprove existing code as requirements evolve.Extract common logic when duplication occurs.Challenges of Applying YAGNI PrincipleUnclear requirements can make it difficult to determine which features are necessary.Deferring critical architectural decisions may lead to expensive changes.Excessively narrow designs can make future modifications difficult.YAGNI discourages speculative implementation, not planning for known requirements or maintaining software quality.

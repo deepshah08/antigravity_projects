@@ -1,36 +1,41 @@
 # Length of cycle in Linked List - GeeksforGeeks
 
-Given the head of a singly linked list, determine the length of the cycle (loop) if one exists. A cycle occurs when a node's next pointer points to a previously visited node in the list. If no cycle is present, return 0.Examples:Input:  Output: 3Explanation: There exists a loop in the linked list and the length of the loop is 3. Input:  Output: 0Explanation: There is no loop present in the Linked List.Try It YourselfTable of Content[Naive Approach] Using Set - O(n) Time and O(n) Space [Expected Approach] Using Floyd’s Cycle Detection Algorithm - O(n) Time and O(1) Space[Naive Approach] Using Set - O(n) Time and O(n) Space The idea is to maintain a set to keep track of visited nodes so far. If the node is not present in set we will insert and move to another node, else we will maintain a counter from that node and will start traversing until we reach to it again by incrementing the counter variable every time.
+Given the head of a linked list. A linked list contains a cycle if a node's next pointer points to a previously visited node. If the given list contains a cycle, return the length of the cycle. Otherwise, return 0.Examples:Input: Output: 4Explanation: There exists a loop in the linked list 2 -> 3 -> 4 -> 5, the length of the loop is 4.Input:  Output: 3Explanation: There exists a loop in the linked list 19 -> 33 -> 10, the length of loop is 3.Input:  Output: 0Explanation: There is no loop present in the Linked List.Try It YourselfTable of Content[Naive Approach] Set - O(n) Time and O(n) Space [Expected Approach] Floyd’s Cycle Detection Algorithm - O(n) Time and O(1) Space[Naive Approach] Set - O(n) Time and O(n) Space The idea is to maintain a set to keep track of the visited nodes during traversal.If the current node is already present in the set, initialize a counter. Increment the counter at each step until the traversal reaches the same node again.Else mark the current node as visited and move to the next node.If we reach NULL, then we return 0 as there is no cycle.
             C++
 
     #include <iostream>
-#include<unordered_set>
+#include <unordered_set>
 using namespace std;
 
-// Node structure
-class Node {
-public:
+class Node
+{
+  public:
     int data;
-    Node* next;
-	Node(int x) {
-     	data = x;
-      	next = nullptr;
+    Node *next;
+    Node(int x)
+    {
+        data = x;
+        next = nullptr;
     }
 };
 
-int lengthOfLoop(Node* head) {
-  
-    unordered_set<Node*> visited;
-    Node* current = head;
+int lengthOfLoop(Node *head)
+{
+
+    unordered_set<Node *> visited;
+    Node *current = head;
     int count = 0;
 
-    while (current != nullptr) {
-      
-        // if the node is already visited, 
-      	// it means there is a loop
-        if (visited.find(current) != visited.end()) {
-            Node* startOfLoop = current;
-            do {
+    while (current != nullptr)
+    {
+
+        // if the node is already visited,
+        // it means there is a loop
+        if (visited.find(current) != visited.end())
+        {
+            Node *startOfLoop = current;
+            do
+            {
                 count++;
                 current = current->next;
             } while (current != startOfLoop);
@@ -47,14 +52,15 @@ int lengthOfLoop(Node* head) {
     return 0;
 }
 
-int main() {
-       	
-  	Node* head = new Node(25);
+int main()
+{
+
+    Node *head = new Node(25);
     head->next = new Node(14);
     head->next->next = new Node(19);
     head->next->next->next = new Node(33);
     head->next->next->next->next = new Node(10);
-  	
+
     head->next->next->next->next->next = head->next->next;
 
     cout << lengthOfLoop(head) << endl;
@@ -67,19 +73,20 @@ int main() {
 
     import java.util.HashSet;
 
-// Node structure
 class Node {
     int data;
     Node next;
-    Node(int x) {
+    Node(int x)
+    {
         data = x;
         next = null;
     }
 }
 
-class GfG {
+class GFG {
 
-    static int lengthOfLoop(Node head) {
+    static int lengthOfLoop(Node head)
+    {
 
         HashSet<Node> visited = new HashSet<>();
         Node current = head;
@@ -87,7 +94,7 @@ class GfG {
 
         while (current != null) {
 
-            // if the node is already visited, 
+            // if the node is already visited,
             // it means there is a loop
             if (visited.contains(current)) {
                 Node startOfLoop = current;
@@ -108,8 +115,9 @@ class GfG {
         return 0;
     }
 
-    public static void main(String[] args) {
-        
+    public static void main(String[] args)
+    {
+
         Node head = new Node(25);
         head.next = new Node(14);
         head.next.next = new Node(19);
@@ -125,8 +133,7 @@ class GfG {
 
             Python
 
-    # Node structure
-class Node:
+    class Node:
     def __init__(self, x):
         self.data = x
         self.next = None
@@ -176,18 +183,19 @@ if __name__ == "__main__":
     using System;
 using System.Collections.Generic;
 
-// Node structure
 class Node {
     public int data;
     public Node next;
-    public Node(int x) {
+    public Node(int x)
+    {
         data = x;
         next = null;
     }
 }
 
-class GfG {
-    static int lengthOfLoop(Node head) {
+class GFG {
+    static int lengthOfLoop(Node head)
+    {
 
         HashSet<Node> visited = new HashSet<Node>();
         Node current = head;
@@ -195,7 +203,7 @@ class GfG {
 
         while (current != null) {
 
-            // if the node is already visited, 
+            // if the node is already visited,
             // it means there is a loop
             if (visited.Contains(current)) {
                 Node startOfLoop = current;
@@ -216,8 +224,9 @@ class GfG {
         return 0;
     }
 
-    public static void Main(string[] args) {
- 
+    public static void Main(string[] args)
+    {
+
         Node head = new Node(25);
         head.next = new Node(14);
         head.next.next = new Node(19);
@@ -233,15 +242,16 @@ class GfG {
 
             JavaScript
 
-     // Node structure
-class Node {
-    constructor(x) {
+    class Node {
+    constructor(x)
+    {
         this.data = x;
         this.next = null;
     }
 }
 
-function lengthOfLoop(head) {
+function lengthOfLoop(head)
+{
 
     const visited = new Set();
     let current = head;
@@ -249,7 +259,7 @@ function lengthOfLoop(head) {
 
     while (current !== null) {
 
-        // if the node is already visited, 
+        // if the node is already visited,
         // it means there is a loop
         if (visited.has(current)) {
             const startOfLoop = current;
@@ -282,28 +292,31 @@ head.next.next.next.next.next = head.next.next;
 console.log(lengthOfLoop(head));
 
 Output3
-[Expected Approach] Using Floyd’s Cycle Detection Algorithm - O(n) Time and O(1) SpaceThe idea is to use Floyd’s Cycle detection algorithm for detecting the common point in the loop. Using fast and slow pointerStep by Step Approach:Use a fast and slow pointer pointing to head of linked list.move fast pointer to fast->next->next and slow pointer to slow->next.If a common meeting point exists between the slow and fast pointers, it confirms the presence of a loop. Once the loop is detected, we start counting the number of nodes in the loop by initializing a counter and traversing the loop starting from the meeting point.If no meeting point is found, it means there is no loop, so we return 0.
+[Expected Approach] Floyd’s Cycle Detection Algorithm - O(n) Time and O(1) SpaceThe idea is to use Floyd's Cycle Detection Algorithm (Slow and Fast Pointer Approach) to detect a loop in the linked list and count the number of nodes present in it.Detailed StepsInitialize two pointers, slow and fast, at the head of the linked list.Move the slow pointer one node at a time and the fast pointer two nodes at a time.If both pointers meet, a loop is present in the linked list.Initialize a counter res to 1 and start traversing from the meeting node.Move to the next node and increment the counter at each step.Continue until the traversal reaches the meeting node again.Return the counter as the length of the loop.If the pointers do not meet, return 0 because no loop exists.Please refer How Floyd's slow and fast pointers approach work for more details.Let us understand with an example:Input:Initialize slow and fast pointers at the head node (25).Move slow one step and fast two steps at a time until both pointers meet at node 33.Initialize res = 1 and curr = 33 to count the loop nodes.Traverse the loop and increment res at each step until curr->next points to node 33 again.Return res = 3, which is the length of the loop.
             C++
 
-    #include<iostream>
+    #include <iostream>
 using namespace std;
 
-// Node structure
-class Node {
-public:
+class Node
+{
+  public:
     int data;
-    Node* next;
-  	Node(int x) {
-     	data = x;
-      	next = nullptr;
+    Node *next;
+    Node(int x)
+    {
+        data = x;
+        next = nullptr;
     }
 };
 
 // Returns count of nodes present in loop.
-int countNodes(Node* node) {
+int countNodes(Node *node)
+{
     int res = 1;
-    Node* curr = node;
-    while (curr->next != node) {
+    Node *curr = node;
+    while (curr->next != node)
+    {
         res++;
         curr = curr->next;
     }
@@ -311,12 +324,13 @@ int countNodes(Node* node) {
 }
 
 // Detects and Counts nodes in loop
-int lengthOfLoop(Node* head) {
+int lengthOfLoop(Node *head)
+{
     Node *slow = head, *fast = head;
 
-    while (slow != nullptr && fast != nullptr 
-           && fast->next != nullptr) {
-               
+    while (slow != nullptr && fast != nullptr && fast->next != nullptr)
+    {
+
         slow = slow->next;
         fast = fast->next->next;
 
@@ -329,16 +343,17 @@ int lengthOfLoop(Node* head) {
     return 0;
 }
 
-int main() {
-    
-  	Node* head = new Node(25);
+int main()
+{
+
+    Node *head = new Node(25);
     head->next = new Node(14);
     head->next->next = new Node(19);
     head->next->next->next = new Node(33);
     head->next->next->next->next = new Node(10);
-  	
+
     head->next->next->next->next->next = head->next->next;
-    
+
     cout << lengthOfLoop(head) << endl;
 
     return 0;
@@ -347,20 +362,21 @@ int main() {
 
             Java
 
-    // Node structure
-class Node {
+    class Node {
     int data;
     Node next;
-    Node(int x) {
+    Node(int x)
+    {
         data = x;
         next = null;
     }
 }
 
-class GfG {
+class GFG {
 
     // Returns count of nodes present in loop.
-    static int countNodes(Node node) {
+    static int countNodes(Node node)
+    {
         int res = 1;
         Node curr = node;
         while (curr.next != node) {
@@ -371,10 +387,11 @@ class GfG {
     }
 
     // Detects and Counts nodes in loop
-    static int lengthOfLoop(Node head) {
+    static int lengthOfLoop(Node head)
+    {
         Node slow = head, fast = head;
 
-        while (slow != null && fast != null 
+        while (slow != null && fast != null
                && fast.next != null) {
 
             slow = slow.next;
@@ -389,16 +406,17 @@ class GfG {
         return 0;
     }
 
-    public static void main(String[] args) {
-        
-       Node head = new Node(25);
+    public static void main(String[] args)
+    {
+
+        Node head = new Node(25);
         head.next = new Node(14);
         head.next.next = new Node(19);
         head.next.next.next = new Node(33);
         head.next.next.next.next = new Node(10);
 
         head.next.next.next.next.next = head.next.next;
-        
+
         System.out.println(lengthOfLoop(head));
     }
 }
@@ -406,8 +424,7 @@ class GfG {
 
             Python
 
-    #  Node structure
-class Node:
+    class Node:
     def __init__(self, x):
         self.data = x
         self.next = None
@@ -456,7 +473,6 @@ if __name__ == "__main__":
 
     using System;
 
-// Node structure
 class Node {
     public int data;
     public Node next;
@@ -466,7 +482,7 @@ class Node {
     }
 }
 
-class GfG {
+class GFG {
 
     // Returns count of nodes present in loop.
     public static int countNodes(Node node) {
@@ -515,16 +531,17 @@ class GfG {
 
             JavaScript
 
-    // Node structure
-class Node {
-    constructor(x) {
+    class Node {
+    constructor(x)
+    {
         this.data = x;
         this.next = null;
     }
 }
 
 // Returns count of nodes present in loop.
-function countNodes(node) {
+function countNodes(node)
+{
     let res = 1;
     let curr = node;
     while (curr.next !== node) {
@@ -535,11 +552,12 @@ function countNodes(node) {
 }
 
 // Detects and Counts nodes in loop
-function lengthOfLoop(head) {
+function lengthOfLoop(head)
+{
     let slow = head, fast = head;
 
-    while (slow !== null && fast !== null &&
-           fast.next !== null) {
+    while (slow !== null && fast !== null
+           && fast.next !== null) {
 
         slow = slow.next;
         fast = fast.next.next;

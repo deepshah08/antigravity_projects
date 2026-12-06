@@ -5,8 +5,10 @@ Encapsulation is one of the core concepts of Object Oriented Programming (OOP).T
 
     class Employee:
     def __init__(self, name, salary):
-        self.name = name          # public attribute
-        self.__salary = salary    # private attribute
+        # public attribute
+        self.name = name   
+        # private attribute
+        self.__salary = salary    
 
 emp = Employee("Fedrick", 50000)
 print(emp.name)       
@@ -17,14 +19,17 @@ OutputFedrick ERROR!Traceback (most recent call last):  File "<main.py>", line 8
 
     class Employee:
     def __init__(self, name):
-        self.name = name   # public attribute
+        # public attribute
+        self.name = name   
 
-    def display_name(self):   # public method
+# public method
+    def display_name(self):   
         print(self.name)
 
 emp = Employee("John")
-emp.display_name()   # Accessible
-print(emp.name)      # Accessible
+# Accessible
+emp.display_name()   
+print(emp.name)      
 
 OutputJohn
 John
@@ -33,16 +38,21 @@ Explanation:self.name: Declared without underscores, so it is public.display_nam
 
     class Employee:
     def __init__(self, name, age):
-        self.name = name       # public
-        self._age = age        # protected
+        # public
+        self.name = name    
+        # protected
+        self._age = age        
 
 class SubEmployee(Employee):
     def show_age(self):
-        print("Age:", self._age)   # Accessible in subclass
+        # Accessible in subclass
+        print("Age:", self._age)   
 
 emp = SubEmployee("Ross", 30)
-print(emp.name)        # Public accessible
-emp.show_age()         # Protected accessed through subclass
+# Public accessible
+print(emp.name) 
+# Protected accessed through subclass
+emp.show_age()         
 
 OutputRoss
 Age: 30
@@ -51,16 +61,19 @@ Explanation:self._age: Defined with a single underscore, marking it as protected
 
     class Employee:
     def __init__(self, name, salary):
-        self.name = name          # public
-        self.__salary = salary    # private
+        # public
+        self.name = name  
+        # private
+        self.__salary = salary    
 
     def show_salary(self):
         print("Salary:", self.__salary)
 
 emp = Employee("Robert", 60000)
-print(emp.name)          # Public accessible
-emp.show_salary()        # Accessing private correctly
-# print(emp.__salary)    # Error: Not accessible directly
+# Public accessible
+print(emp.name)  
+# Accessing private correctly
+emp.show_salary()        
 
 OutputRobert
 Salary: 60000
@@ -72,22 +85,27 @@ Explanation:self.__salary: Defined with double underscores, so it is private.sho
         self.balance = 1000
 
     def _show_balance(self):
-        print(f"Balance: ₹{self.balance}")  # Protected method
+        # Protected method
+        print(f"Balance: ₹{self.balance}")  
 
     def __update_balance(self, amount):
-        self.balance += amount             # Private method
+        # Private method
+        self.balance += amount             
 
     def deposit(self, amount):
         if amount > 0:
-            self.__update_balance(amount)  # Accessing private method internally
-            self._show_balance()           # Accessing protected method
+            # Accessing private method internally
+            self.__update_balance(amount)  
+            # Accessing protected method
+            self._show_balance()           
         else:
             print("Invalid deposit amount!")
             
 account = BankAccount()
-account._show_balance()      # Works, but should be treated as internal
-# account.__update_balance(500)  # Error: private method
-account.deposit(500)         # Uses both methods internally
+# Works, but should be treated as internal
+account._show_balance()  
+# Uses both methods internally
+account.deposit(500)         
 
 OutputBalance: ₹1000
 Balance: ₹1500
@@ -96,21 +114,26 @@ Explanation:_show_balance(): (Protected method) Accessible from outside, but int
 
     class Employee:
     def __init__(self):
-        self.__salary = 50000  # Private attribute
+        # Private attribute
+        self.__salary = 50000  
 
-    def get_salary(self):    # Getter method
+# Getter method
+    def get_salary(self):    
         return self.__salary
 
-    def set_salary(self, amount):   # Setter method
+# Setter method
+    def set_salary(self, amount):   
         if amount > 0:
             self.__salary = amount
         else:
             print("Invalid salary amount!")
 
 emp = Employee()
-print(emp.get_salary())  # Access salary using getter
+# Access salary using getter
+print(emp.get_salary())  
 
-emp.set_salary(60000)   # Update salary using setter
+# Update salary using setter
+emp.set_salary(60000)   
 print(emp.get_salary()) 
 
 Output50000

@@ -1,6 +1,6 @@
 # Reversing a Queue - GeeksforGeeks
 
-Given a queue q[], reverse the queue so that the front element becomes the rear and the rear element becomes the front, while preserving the order of the remaining elements accordingly.Examples: Input: q[] = [5, 10, 15, 20, 25]Output: [25, 20, 15, 10, 5]Explanation: The original front 5 moves to the rear, and the rear 25 becomes the new front. All other elements follow the reversed order.Input: q[] = [1, 2, 3, 4, 5]Output: [5, 4, 3, 2, 1]Explanation: The queue is reversed completely: 1 goes to the rear, and 5 moves to the front, with all intermediate elements rearranged accordingly.Try It YourselfTable of Content[Approach 1] Using Stack - O(n) Time and O(n) Space[Approach 2] Using Recursion[Approach 1] Using Stack - O(n) Time and O(n) SpaceTo reverse the queue, we can use a stack data structure that follows the LIFO (Last In, First Out) principle. By storing the elements in stack, we can ensure that when the elements are re-inserted into the queue, they will appear in reverse order.Working:Pop the elements from the queue and insert into the stack now topmost element of the stack is the last element of the queue.Pop the elements of the stack to insert back into the queue the last element is the first one to be inserted into the queue.In JavaScript, there’s no built-in queue, so we use arrays. Removing elements with q.shift() takes O(n) time due to re-indexing, which makes repeated operations lead to an overall O(n²) time complexity.
+Given a queue q[], reverse the queue so that the front element becomes the rear and the rear element becomes the front, while preserving the order of the remaining elements accordingly.Examples: Input: q[] = [5, 10, 15, 20, 25]Output: [25, 20, 15, 10, 5]Explanation: The original front 5 moves to the rear, and the rear 25 becomes the new front. All other elements follow the reversed order.Input: q[] = [1, 2, 3, 4, 5]Output: [5, 4, 3, 2, 1]Explanation: The queue is reversed completely: 1 goes to the rear, and 5 moves to the front, with all intermediate elements rearranged accordingly.Try It YourselfTable of ContentUsing Stack - O(n) Time and O(n) SpaceUsing Recursion - O(n) Time and O(n) SpaceUsing Stack - O(n) Time and O(n) SpaceTo reverse the queue, we use a stack data structure that follows the LIFO (Last In, First Out) principle. By storing the elements in stack, we ensure that when the elements are re-inserted into the queue, they will appear in reverse order.Working:Pop the elements from the queue and insert into the stack now topmost element of the stack is the last element of the queue.Pop the elements of the stack to insert back into the queue the last element is the first one to be inserted into the queue.In JavaScript, there’s no built-in queue, so we use arrays. Removing elements with q.shift() takes O(n) time due to re-indexing, which makes repeated operations lead to an overall O(n²) time complexity.
             C++
 
     #include <iostream>
@@ -39,6 +39,132 @@ int main() {
         cout << q.front() << " ";
         q.pop();
     }
+}
+
+
+            C
+
+    #include <stdio.h>
+#include <stdlib.h>
+
+#define MAX 100
+
+// Queue implementation
+typedef struct
+{
+    int data[MAX];
+    int front, rear;
+} Queue;
+
+void initQueue(Queue *q)
+{
+    q->front = 0;
+    q->rear = -1;
+}
+
+int isQueueEmpty(Queue *q)
+{
+    return q->rear < q->front;
+}
+
+void enqueue(Queue *q, int value)
+{
+    if (q->rear == MAX - 1)
+    {
+        printf("Queue Overflow\n");
+        return;
+    }
+    q->rear++;
+    q->data[q->rear] = value;
+}
+
+int dequeue(Queue *q)
+{
+    if (isQueueEmpty(q))
+    {
+        printf("Queue Underflow\n");
+        return -1;
+    }
+    int value = q->data[q->front];
+    q->front++;
+    return value;
+}
+
+// Stack implementation
+typedef struct
+{
+    int data[MAX];
+    int top;
+} Stack;
+
+void initStack(Stack *s)
+{
+    s->top = -1;
+}
+
+int isStackEmpty(Stack *s)
+{
+    return s->top == -1;
+}
+
+void push(Stack *s, int value)
+{
+    if (s->top == MAX - 1)
+    {
+        printf("Stack Overflow\n");
+        return;
+    }
+    s->data[++s->top] = value;
+}
+
+int pop(Stack *s)
+{
+    if (isStackEmpty(s))
+    {
+        printf("Stack Underflow\n");
+        return -1;
+    }
+    return s->data[s->top--];
+}
+
+// Function to reverse queue
+void reverseQueue(Queue *q)
+{
+    Stack s;
+    initStack(&s);
+
+    // Transfer all elements from queue to stack
+    while (!isQueueEmpty(q))
+    {
+        push(&s, dequeue(q));
+    }
+
+    // Transfer back to queue (reversed order)
+    while (!isStackEmpty(&s))
+    {
+        enqueue(q, pop(&s));
+    }
+}
+
+int main()
+{
+    Queue q;
+    initQueue(&q);
+
+    enqueue(&q, 5);
+    enqueue(&q, 10);
+    enqueue(&q, 15);
+    enqueue(&q, 20);
+    enqueue(&q, 25);
+
+    reverseQueue(&q);
+
+    while (!isQueueEmpty(&q))
+    {
+        printf("%d ", dequeue(&q));
+    }
+
+    return 0;
 }
 
 
@@ -178,7 +304,7 @@ while (q.length > 0) {
 }
 console.log(res.join(' '));
 
-Output25 20 15 10 5 [Approach 2] Using RecursionA queue follows FIFO order (first in, first out). To reverse it, we need the front element to move to the rear, and repeat this process for all elements.Here’s how to use recursion:Remove the front element of the queue.Recursively reverse the remaining queue.Insert the removed element at the rear.Recursion uses the call stack to remember removed elements. When the recursive calls return, those elements are added back in reverse order.In JavaScript, there’s no built-in queue, so we use arrays. Removing elements with q.shift() takes O(n) time due to re-indexing, which makes repeated operations lead to an overall O(n²) time complexity.
+Output25 20 15 10 5 Using Recursion - O(n) Time and O(n) SpaceA queue follows FIFO order (first in, first out). To reverse it, we need the front element to move to the rear, and repeat this process for all elements.The main idea is to use recursion Remove elements from the front of the queue and let the recursion stack temporarily hold them. Once the queue becomes empty, the recursive calls start returning, and the removed elements are inserted back into the queue. Since elements are inserted after the recursive call, they get added in reverse order.Steps:If the queue is empty, return.Remove the front element of the queue.Recursively call the function to reverse the remaining queue.Insert the removed element at the rear of the queue.Continue until all elements are processed.Recursion automatically uses the call stack to store removed elements, which helps in reversing their order.
             C++
 
     #include <iostream>
@@ -214,6 +340,85 @@ int main() {
         cout << q.front() << " ";
         q.pop();
     }
+    return 0;
+}
+
+
+            C
+
+    #include <stdio.h>
+#include <stdlib.h>
+
+#define MAX 100
+
+// Queue implementation
+typedef struct
+{
+    int data[MAX];
+    int front, rear;
+} Queue;
+
+void initQueue(Queue *q)
+{
+    q->front = 0;
+    q->rear = -1;
+}
+
+int isQueueEmpty(Queue *q)
+{
+    return q->rear < q->front;
+}
+
+void enqueue(Queue *q, int value)
+{
+    if (q->rear == MAX - 1)
+    {
+        printf("Queue Overflow\n");
+        return;
+    }
+    q->rear++;
+    q->data[q->rear] = value;
+}
+
+int dequeue(Queue *q)
+{
+    if (isQueueEmpty(q))
+    {
+        printf("Queue Underflow\n");
+        return -1;
+    }
+    return q->data[q->front++];
+}
+
+// Recursive function to reverse queue
+void reverseQueue(Queue *q)
+{
+    if (isQueueEmpty(q))
+        return;
+
+    int front = dequeue(q);
+    reverseQueue(q);
+    enqueue(q, front);
+}
+
+int main()
+{
+    Queue q;
+    initQueue(&q);
+
+    enqueue(&q, 5);
+    enqueue(&q, 10);
+    enqueue(&q, 15);
+    enqueue(&q, 20);
+    enqueue(&q, 25);
+
+    reverseQueue(&q);
+
+    while (!isQueueEmpty(&q))
+    {
+        printf("%d ", dequeue(&q));
+    }
+
     return 0;
 }
 
@@ -342,4 +547,4 @@ while (q.length > 0) {
 }
 console.log(res.join(' '));
 
-Output25 20 15 10 5 Time Complexity: O(n)Auxiliary Space: O(n), due to recursion stack
+Output25 20 15 10 5

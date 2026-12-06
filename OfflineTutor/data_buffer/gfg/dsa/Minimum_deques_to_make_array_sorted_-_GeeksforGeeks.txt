@@ -1,43 +1,47 @@
 # Minimum deques to make array sorted - GeeksforGeeks
 
-Given an integer array arr[]. The task is to calculate the minimum number of deques required to make the array sorted.Example: Input: arr[] = [3, 6, 0, 9, 5, 4]Output: 2Explanation: All elements can be placed into 2 deques while maintaining sorted order:Start deque d1 with 3 → d1 = [3]Start deque d2 with 6 → d2 = [6]Push 0 to the front of d1 → d1 = [0, 3]Push 9 to the back of d2 → d2 = [6, 9]Push 5 to the front of d2 → d2 = [5, 6, 9]Push 4 to the front of d2 → d2 = [4, 5, 6, 9]Input: arr[] = [50, 45, 55, 60, 65, 40, 70, 35, 30, 75]Output: 1Explanation: All elements can be placed into a single deque while maintaining sorted order:Insert 50 → [50]Push 45 to front → [45, 50]Push 55 to back → [45, 50, 55]Continue pushing to front or back as suitable → Final deque: [30, 35, 40, 45, 50, 55, 60, 65, 70, 75]Approach: The idea is to use greedy insertion into the minimum number of deques such that each deque maintains a sorted order from front to back. The thought process is to iterate through the array and try to place each element at the front or back of an existing deque, only if doing so won’t violate the potential future placements. This is done by checking if any intervening element would make the insertion invalid. If it can't fit into any existing deque, we create a new one.Steps to implement the above idea:Initialize two arrays: fronts and backs to track front and back values of all current deques.Loop through each element in the input arr and try to insert it into an existing deque.For each arr[i], first check if it can be pushed at the front of any deque by comparing with fronts[j].If valid for front insertion, update fronts[j] and mark the element as inserted.If not inserted, check if it can be pushed at the back of any deque using the same logic with backs[j].If neither insertion is valid, create a new deque by adding the element to both fronts and backs.After traversing the entire array, return the size of fronts, which gives the minimum number of deques required.
+Given an array arr[] of distinct integers, find the minimum number of deques needed to sort the array by inserting elements at either end.Note: Process elements from left to right and concatenate the deques in increasing order.Examples: Input: arr[] = [3, 6, 0, 9, 5, 4]Output: 2Explanation: The elements can be arranged into two deques: [0, 3] and [4, 5, 6, 9]. Concatenating them forms a sorted array. Hence, the minimum number of deques required is 2.Input: arr[] = [50, 45, 55, 60, 65, 40, 70, 35, 30, 75]Output: 1Explanation: All elements can be inserted into a single deque to obtain [30, 35, 40, 45, 50, 55, 60, 65, 70, 75]. Hence, only one deque is required.Try It YourselfTable of Content[Naive Approach] Greedy Insertion - O(n ^ 3) Time and O(n) Space[Expected Approach] Sorting and Index Tracking - O(n log n) Time and O(n) Space[Naive Approach] Greedy Insertion - O(n ^ 3) Time and O(n) SpaceThe idea is to greedily insert each element while maintaining the sorted order of every deque.Insert an element at the front if it is smaller than the front element or at the back if it is greater than the back element, provided no unprocessed element has a value between them.If no valid insertion is possible, create a new deque containing the current element.Detailed Steps:Initialize two arrays, fronts[] and backs[], to store the front and back elements of all existing deques.Traverse arr[] from left to right. If arr[i] < fronts[j] and no unprocessed element has a value between them, update fronts[j].If front insertion fails, check whether arr[i] > backs[j] and no unprocessed element has a value between them. If valid, update backs[j].If neither insertion is possible, create a new deque by adding arr[i] to both fronts[] and backs[].Return the size of fronts[], representing the total number of deques created.
             C++
 
-    // C++ code to find the minimum number of 
-// deques required to make the array sorted 
-// using greedy approach
-#include <iostream>
+    #include <iostream>
 #include <vector>
 using namespace std;
 
-int minDeques(vector<int> &arr) {
-    
+int minDeques(vector<int> &arr)
+{
+
     int n = arr.size();
 
     // Store front and back elements of all active deques
     vector<int> fronts, backs;
 
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++)
+    {
 
         bool inserted = false;
 
         // Try to place current element at front of some deque
-        for (int j = 0; j < fronts.size(); j++) {
+        for (int j = 0; j < fronts.size(); j++)
+        {
 
             // If arr[i] < fronts[j], it's a potential front
-            if (arr[i] < fronts[j]) {
+            if (arr[i] < fronts[j])
+            {
                 bool valid = true;
 
                 // Check all elements between i and j in original array
-                for (int k = i + 1; k < n; k++) {
-                    if (arr[k] > arr[i] && arr[k] < fronts[j]) {
+                for (int k = i + 1; k < n; k++)
+                {
+                    if (arr[k] > arr[i] && arr[k] < fronts[j])
+                    {
                         valid = false;
                         break;
                     }
                 }
 
                 // Valid front insertion
-                if (valid) {
+                if (valid)
+                {
                     fronts[j] = arr[i];
                     inserted = true;
                     break;
@@ -46,23 +50,29 @@ int minDeques(vector<int> &arr) {
         }
 
         // Try to place current element at back of some deque
-        if (!inserted) {
-            for (int j = 0; j < backs.size(); j++) {
+        if (!inserted)
+        {
+            for (int j = 0; j < backs.size(); j++)
+            {
 
                 // If arr[i] > backs[j], it's a potential back
-                if (arr[i] > backs[j]) {
+                if (arr[i] > backs[j])
+                {
                     bool valid = true;
 
                     // Check all elements between i and j in original array
-                    for (int k = i + 1; k < n; k++) {
-                        if (arr[k] < arr[i] && arr[k] > backs[j]) {
+                    for (int k = i + 1; k < n; k++)
+                    {
+                        if (arr[k] < arr[i] && arr[k] > backs[j])
+                        {
                             valid = false;
                             break;
                         }
                     }
 
                     // Valid back insertion
-                    if (valid) {
+                    if (valid)
+                    {
                         backs[j] = arr[i];
                         inserted = true;
                         break;
@@ -72,7 +82,8 @@ int minDeques(vector<int> &arr) {
         }
 
         // If not inserted into any existing deque, start a new one
-        if (!inserted) {
+        if (!inserted)
+        {
             fronts.push_back(arr[i]);
             backs.push_back(arr[i]);
         }
@@ -81,11 +92,11 @@ int minDeques(vector<int> &arr) {
     return fronts.size();
 }
 
-// Driver code
-int main() {
+int main()
+{
 
     vector<int> arr = {3, 6, 0, 9, 5, 4};
-    
+
     cout << minDeques(arr);
 
     return 0;
@@ -94,18 +105,17 @@ int main() {
 
             Java
 
-    // Java code to find the minimum number of 
-// deques required to make the array sorted 
-// using greedy approach
-import java.util.*;
+    import java.util.*;
 
-class GfG {
+class GFG {
 
-    static int minDeques(int[] arr) {
-        
+    static int minDeques(int[] arr)
+    {
+
         int n = arr.length;
 
-        // Store front and back elements of all active deques
+        // Store front and back elements of all active
+        // deques
         ArrayList<Integer> fronts = new ArrayList<>();
         ArrayList<Integer> backs = new ArrayList<>();
 
@@ -113,16 +123,20 @@ class GfG {
 
             boolean inserted = false;
 
-            // Try to place current element at front of some deque
+            // Try to place current element at front of some
+            // deque
             for (int j = 0; j < fronts.size(); j++) {
 
-                // If arr[i] < fronts[j], it's a potential front
+                // If arr[i] < fronts[j], it's a potential
+                // front
                 if (arr[i] < fronts.get(j)) {
                     boolean valid = true;
 
-                    // Check all elements between i and j in original array
+                    // Check all elements between i and j in
+                    // original array
                     for (int k = i + 1; k < n; k++) {
-                        if (arr[k] > arr[i] && arr[k] < fronts.get(j)) {
+                        if (arr[k] > arr[i]
+                            && arr[k] < fronts.get(j)) {
                             valid = false;
                             break;
                         }
@@ -137,17 +151,21 @@ class GfG {
                 }
             }
 
-            // Try to place current element at back of some deque
+            // Try to place current element at back of some
+            // deque
             if (!inserted) {
                 for (int j = 0; j < backs.size(); j++) {
 
-                    // If arr[i] > backs[j], it's a potential back
+                    // If arr[i] > backs[j], it's a
+                    // potential back
                     if (arr[i] > backs.get(j)) {
                         boolean valid = true;
 
-                        // Check all elements between i and j in original array
+                        // Check all elements between i and
+                        // j in original array
                         for (int k = i + 1; k < n; k++) {
-                            if (arr[k] < arr[i] && arr[k] > backs.get(j)) {
+                            if (arr[k] < arr[i]
+                                && arr[k] > backs.get(j)) {
                                 valid = false;
                                 break;
                             }
@@ -163,7 +181,8 @@ class GfG {
                 }
             }
 
-            // If not inserted into any existing deque, start a new one
+            // If not inserted into any existing deque,
+            // start a new one
             if (!inserted) {
                 fronts.add(arr[i]);
                 backs.add(arr[i]);
@@ -173,8 +192,9 @@ class GfG {
         return fronts.size();
     }
 
-    public static void main(String[] args) {
-        int[] arr = {3, 6, 0, 9, 5, 4};
+    public static void main(String[] args)
+    {
+        int[] arr = { 3, 6, 0, 9, 5, 4 };
 
         System.out.print(minDeques(arr));
     }
@@ -183,11 +203,7 @@ class GfG {
 
             Python
 
-    # Python code to find the minimum number of 
-# deques required to make the array sorted 
-# using greedy approach
-
-def minDeques(arr):
+    def minDeques(arr):
 
     n = len(arr)
 
@@ -254,19 +270,18 @@ if __name__ == "__main__":
 
             C#
 
-    // C# code to find the minimum number of 
-// deques required to make the array sorted 
-// using greedy approach
-using System;
+    using System;
 using System.Collections.Generic;
 
-class GfG {
+class GFG {
 
-    static int minDeques(int[] arr) {
-        
+    static int minDeques(int[] arr)
+    {
+
         int n = arr.Length;
 
-        // Store front and back elements of all active deques
+        // Store front and back elements of all active
+        // deques
         List<int> fronts = new List<int>();
         List<int> backs = new List<int>();
 
@@ -274,16 +289,20 @@ class GfG {
 
             bool inserted = false;
 
-            // Try to place current element at front of some deque
+            // Try to place current element at front of some
+            // deque
             for (int j = 0; j < fronts.Count; j++) {
 
-                // If arr[i] < fronts[j], it's a potential front
+                // If arr[i] < fronts[j], it's a potential
+                // front
                 if (arr[i] < fronts[j]) {
                     bool valid = true;
 
-                    // Check all elements between i and j in original array
+                    // Check all elements between i and j in
+                    // original array
                     for (int k = i + 1; k < n; k++) {
-                        if (arr[k] > arr[i] && arr[k] < fronts[j]) {
+                        if (arr[k] > arr[i]
+                            && arr[k] < fronts[j]) {
                             valid = false;
                             break;
                         }
@@ -298,17 +317,21 @@ class GfG {
                 }
             }
 
-            // Try to place current element at back of some deque
+            // Try to place current element at back of some
+            // deque
             if (!inserted) {
                 for (int j = 0; j < backs.Count; j++) {
 
-                    // If arr[i] > backs[j], it's a potential back
+                    // If arr[i] > backs[j], it's a
+                    // potential back
                     if (arr[i] > backs[j]) {
                         bool valid = true;
 
-                        // Check all elements between i and j in original array
+                        // Check all elements between i and
+                        // j in original array
                         for (int k = i + 1; k < n; k++) {
-                            if (arr[k] < arr[i] && arr[k] > backs[j]) {
+                            if (arr[k] < arr[i]
+                                && arr[k] > backs[j]) {
                                 valid = false;
                                 break;
                             }
@@ -324,7 +347,8 @@ class GfG {
                 }
             }
 
-            // If not inserted into any existing deque, start a new one
+            // If not inserted into any existing deque,
+            // start a new one
             if (!inserted) {
                 fronts.Add(arr[i]);
                 backs.Add(arr[i]);
@@ -334,8 +358,9 @@ class GfG {
         return fronts.Count;
     }
 
-    static void Main() {
-        int[] arr = {3, 6, 0, 9, 5, 4};
+    static void Main()
+    {
+        int[] arr = { 3, 6, 0, 9, 5, 4 };
 
         Console.Write(minDeques(arr));
     }
@@ -344,11 +369,8 @@ class GfG {
 
             JavaScript
 
-    // JavaScript code to find the minimum number of 
-// deques required to make the array sorted 
-// using greedy approach
-
-function minDeques(arr) {
+    function minDeques(arr)
+{
 
     let n = arr.length;
 
@@ -359,16 +381,19 @@ function minDeques(arr) {
 
         let inserted = false;
 
-        // Try to place current element at front of some deque
+        // Try to place current element at front of some
+        // deque
         for (let j = 0; j < fronts.length; j++) {
 
             // If arr[i] < fronts[j], it's a potential front
             if (arr[i] < fronts[j]) {
                 let valid = true;
 
-                // Check all elements between i and j in original array
+                // Check all elements between i and j in
+                // original array
                 for (let k = i + 1; k < n; k++) {
-                    if (arr[k] > arr[i] && arr[k] < fronts[j]) {
+                    if (arr[k] > arr[i]
+                        && arr[k] < fronts[j]) {
                         valid = false;
                         break;
                     }
@@ -383,17 +408,21 @@ function minDeques(arr) {
             }
         }
 
-        // Try to place current element at back of some deque
+        // Try to place current element at back of some
+        // deque
         if (!inserted) {
             for (let j = 0; j < backs.length; j++) {
 
-                // If arr[i] > backs[j], it's a potential back
+                // If arr[i] > backs[j], it's a potential
+                // back
                 if (arr[i] > backs[j]) {
                     let valid = true;
 
-                    // Check all elements between i and j in original array
+                    // Check all elements between i and j in
+                    // original array
                     for (let k = i + 1; k < n; k++) {
-                        if (arr[k] < arr[i] && arr[k] > backs[j]) {
+                        if (arr[k] < arr[i]
+                            && arr[k] > backs[j]) {
                             valid = false;
                             break;
                         }
@@ -409,7 +438,8 @@ function minDeques(arr) {
             }
         }
 
-        // If not inserted into any existing deque, start a new one
+        // If not inserted into any existing deque, start a
+        // new one
         if (!inserted) {
             fronts.push(arr[i]);
             backs.push(arr[i]);
@@ -420,8 +450,238 @@ function minDeques(arr) {
 }
 
 // Driver Code
-let arr = [3, 6, 0, 9, 5, 4];
-
+let arr = [ 3, 6, 0, 9, 5, 4 ];
 console.log(minDeques(arr));
 
-Output2Time Complexity: O(n²), Each element may scan ahead in the array to check valid front/back insertion.Space Complexity: O(n), Arrays fronts and backs may grow up to size n in worst case.
+Output2[Expected Approach] Sorting and Index Tracking - O(n log n) Time and O(n) SpaceThe idea is to sort the array elements along with their original indices and identify valid deque groups based on the order of these indices.Within a valid deque, the original indices must first decrease and then increase, with either phase being optional.Whenever the indices start decreasing after an increasing sequence, a new deque is required.Detailed Steps:If the array is empty, return 0.Create a vector of pairs v[] to store each element along with its original index.Sort v[] in ascending order of element values.Initialize count = 1 and increasing = false.Traverse the sorted pairs. If the current index is greater than the previous index, set increasing = true. Otherwise, if increasing is true, increment count and reset increasing = false.Return count, representing the minimum number of deques required.Let us understand with an example:Input: arr[] = [3, 6, 0, 9, 5, 4]Store each element with its original index and sort the pairs: [(0, 2), (3, 0), (4, 5), (5, 4), (6, 1), (9, 3)].The resulting index sequence is [2, 0, 5, 4, 1, 3]. Initialize count = 1 and increasing = false.2 -> 0: Indices decrease, so continue with the same deque.0 -> 5: Indices increase, so set increasing = true.5 -> 4: Indices decrease after an increase. Increment count = 2 and reset increasing = false.4 -> 1: Indices decrease, so continue with the same deque.1 -> 3: Indices increase, so set increasing = true.The resulting deques are [0, 3, 4] and [5, 6, 9]. Concatenating them produces the sorted array [0, 3, 4, 5, 6, 9].Hence, the minimum number of deques required is 2.
+            C++
+
+    #include <algorithm>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int minDeques(vector<int> &arr)
+{
+    int n = arr.size();
+
+    if (n == 0)
+        return 0;
+
+    vector<pair<int, int>> v;
+
+    // Store elements with their original indices
+    for (int i = 0; i < n; i++)
+    {
+        v.push_back({arr[i], i});
+    }
+
+    // Sort pairs by element values
+    sort(v.begin(), v.end());
+
+    int count = 1;
+    bool increasing = false;
+
+    // Identify valid deque groups
+    for (int i = 1; i < n; i++)
+    {
+        if (v[i].second > v[i - 1].second)
+        {
+            increasing = true;
+        }
+        else if (increasing)
+        {
+            count++;
+            increasing = false;
+        }
+    }
+
+    return count;
+}
+
+int main()
+{
+    vector<int> arr = {3, 6, 0, 9, 5, 4};
+
+    cout << minDeques(arr);
+
+    return 0;
+}
+
+
+            Java
+
+    import java.util.Arrays;
+
+class GFG {
+    static int minDeques(int[] arr)
+    {
+        int n = arr.length;
+
+        if (n == 0)
+            return 0;
+
+        int[][] v = new int[n][2];
+
+        // Store elements with their original indices
+        for (int i = 0; i < n; i++) {
+            v[i][0] = arr[i];
+            v[i][1] = i;
+        }
+
+        // Sort pairs by element values
+        Arrays.sort(v,
+                    (a, b) -> Integer.compare(a[0], b[0]));
+
+        int count = 1;
+        boolean increasing = false;
+
+        // Identify valid deque groups
+        for (int i = 1; i < n; i++) {
+            if (v[i][1] > v[i - 1][1]) {
+                increasing = true;
+            }
+            else if (increasing) {
+                count++;
+                increasing = false;
+            }
+        }
+
+        return count;
+    }
+
+    public static void main(String[] args)
+    {
+        int[] arr = { 3, 6, 0, 9, 5, 4 };
+
+        System.out.println(minDeques(arr));
+    }
+}
+
+
+            Python
+
+    def minDeques(arr):
+    n = len(arr)
+
+    if n == 0:
+        return 0
+
+    v = []
+
+    # Store elements with their original indices
+    for i in range(n):
+        v.append((arr[i], i))
+
+    # Sort pairs by element values
+    v.sort()
+
+    count = 1
+    increasing = False
+
+    # Identify valid deque groups
+    for i in range(1, n):
+        if v[i][1] > v[i - 1][1]:
+            increasing = True
+        elif increasing:
+            count += 1
+            increasing = False
+
+    return count
+
+
+if __name__ == "__main__":
+    arr = [3, 6, 0, 9, 5, 4]
+
+    print(minDeques(arr))
+
+
+            C#
+
+    using System;
+
+class GFG {
+    static int minDeques(int[] arr)
+    {
+        int n = arr.Length;
+
+        if (n == 0)
+            return 0;
+
+        (int value, int index)[] v = new (int, int)[n];
+
+        // Store elements with their original indices
+        for (int i = 0; i < n; i++) {
+            v[i] = (arr[i], i);
+        }
+
+        // Sort pairs by element values
+        Array.Sort(v,
+                   (a, b) => a.value.CompareTo(b.value));
+
+        int count = 1;
+        bool increasing = false;
+
+        // Identify valid deque groups
+        for (int i = 1; i < n; i++) {
+            if (v[i].index > v[i - 1].index) {
+                increasing = true;
+            }
+            else if (increasing) {
+                count++;
+                increasing = false;
+            }
+        }
+
+        return count;
+    }
+
+    static void Main()
+    {
+        int[] arr = { 3, 6, 0, 9, 5, 4 };
+        Console.WriteLine(minDeques(arr));
+    }
+}
+
+
+            JavaScript
+
+    function minDeques(arr)
+{
+    let n = arr.length;
+
+    if (n === 0)
+        return 0;
+
+    let v = [];
+
+    // Store elements with their original indices
+    for (let i = 0; i < n; i++) {
+        v.push([ arr[i], i ]);
+    }
+
+    // Sort pairs by element values
+    v.sort((a, b) => a[0] - b[0]);
+
+    let count = 1;
+    let increasing = false;
+
+    // Identify valid deque groups
+    for (let i = 1; i < n; i++) {
+        if (v[i][1] > v[i - 1][1]) {
+            increasing = true;
+        }
+        else if (increasing) {
+            count++;
+            increasing = false;
+        }
+    }
+
+    return count;
+}
+
+// Driver Code
+let arr = [ 3, 6, 0, 9, 5, 4 ];
+console.log(minDeques(arr));
+
+Output2

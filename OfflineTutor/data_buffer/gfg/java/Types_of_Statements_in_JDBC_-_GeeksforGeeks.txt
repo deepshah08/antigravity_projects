@@ -1,155 +1,119 @@
 # Types of Statements in JDBC - GeeksforGeeks
 
-In JDBC (Java Database Connectivity), Statement objects are used to send SQL commands to a database and process the results. JDBC provides various types of statements to execute SQL queries efficiently, tailored to the application’s specific needs.There are three main types of statements in JDBC:Types of Statements1. StatementA Statement object is used for general-purpose access to databases and is useful for executing static SQL statements at runtime.Syntax:Statement statement = connection.createStatement();Execution Methodsexecute(String sql): Executes any SQL (SELECT, INSERT, UPDATE, DELETE). Returns true if a ResultSet is returned.executeUpdate(String sql): Executes DML (INSERT, UPDATE, DELETE). Returns number of rows affected.executeQuery(String sql): Executes SELECT queries. Returns a ResultSet.Example: Java Program illustrating Statement in JDBC
+JDBC provides statement interfaces to execute SQL commands and retrieve results from a database. These interfaces support direct SQL execution, parameterized queries and stored procedure calls.Supports SELECT, INSERT, UPDATE and DELETE operations.Provides three statement interfaces: Statement, PreparedStatement and CallableStatement.Types of StatementsPrerequisitesBefore executing the examples, configure MySQL Connector/J in your Java project and create the following database and table.CREATE DATABASE company;
+
+USE company;
+
+CREATE TABLE people (
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    age INT
+);
+
+INSERT INTO people VALUES
+(1, 'Akshat', 25),
+(2, 'Ravi', 30),
+(3, 'Rahul', 25);All the examples use the same database and table. Replace your_password with your MySQL password.1. StatementThe Statement interface executes SQL statements without parameter binding. It is suitable for fixed SQL statements that do not require external input.Syntax:Statement st = con.createStatement();Example: Retrieving records using Statement.
             Java
 
     import java.sql.*;
 
-public class Geeks {
+class Geeks {
     public static void main(String[] args) {
-        try {
-          
-            // Load the driver
-            Class.forName("com.mysql.cj.jdbc.Driver");
+        String url = "jdbc:mysql://localhost:3306/company";
+        String user = "root";
+        String password = "your_password";
 
-            // Establish the connection
-            Connection con = DriverManager.getConnection(
-                "jdbc:mysql://localhost:3306/world", "root", "12345");
+        String query = "SELECT name, age FROM people ORDER BY id";
 
-            // Create a statement
-            Statement st = con.createStatement();
-
-            // Execute a query
-            String sql = "SELECT * FROM people";
-            ResultSet rs = st.executeQuery(sql);
+        try (Connection con = DriverManager.getConnection(url, user, password);
+             Statement st = con.createStatement();
+             ResultSet rs = st.executeQuery(query)) {
 
             // Process the results
             while (rs.next()) {
-                System.out.println("Name: " + rs.getString("name") +
-                                   ", Age: " + rs.getInt("age"));
+                System.out.println("Name: " + rs.getString("name")
+                        + ", Age: " + rs.getInt("age"));
             }
 
-            // Close resources
-            rs.close();
-            st.close();
-            con.close();
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
         }
     }
 }
 
-Output: Name and age are as shown for random inputs.2. Prepared StatementA PreparedStatement is a precompiled SQL statement. It supports parameters (?) which can be set dynamically, making it faster and safer than Statement.Syntax:String query = "INSERT INTO people(name, age) VALUES (?, ?)";PreparedStatement pstmt = con.prepareStatement(query);Execution Methodsexecute(): This returns a boolean value and executes a static SQL statement that is present in the prepared statement object.executeQuery(): This returns a ResultSet from the current prepared statement.executeUpdate(): This returns the number of rows affected by the DML statements such as INSERT, DELETE and more that is present in the current Prepared Statement.Example: Java Program illustrating Prepared Statement in JDBC
+Output: Name: Akshat, Age: 25
+Name: Ravi, Age: 30
+Name: Rahul, Age: 25Explanation: The createStatement() method creates a Statement object. The executeQuery() method executes the SQL query and returns the results.Avoid concatenating untrusted user input into SQL statements, as it can lead to SQL injection.2. PreparedStatementThe PreparedStatement interface represents a prepared SQL statement that supports parameter binding using ? placeholders. It allows the same statement to be executed repeatedly with different parameter values.Syntax:String query = "SELECT name FROM people WHERE age = ?";PreparedStatement ps = con.prepareStatement(query);ps.setInt(1, 25);Example: Retrieving records using a parameterized query.
             Java
 
     import java.sql.*;
 
-import java.util.Scanner;
+class Geeks{
+    public static void main(String[] args){
+        String url = "jdbc:mysql://localhost:3306/company";
+        String user = "root";
+        String password = "your_password";
 
-class Geeks {
+        String query = "SELECT name FROM people WHERE age = ? ORDER BY id";
 
-    public static void main(String[] args) {
-      
-        // try block to check for exceptions
-        try {
+        try (Connection con = DriverManager.getConnection(url, user, password);
+             PreparedStatement ps = con.prepareStatement(query)){
 
-            // Loading drivers using forName() method
-            Class.forName("com.mysql.cj.jdbc.Driver");
+            // Bind the parameter value
+            ps.setInt(1, 25);
 
-            // Scanner class to take input from user
-            Scanner sc = new Scanner(System.in);
-
-            System.out.println(
-                "What age do you want to search?? ");
-
-            // Reading age an primitive datatype from user using nextInt() method
-            int age = sc.nextInt();
-
-            // Registering drivers using DriverManager
-            Connection con = DriverManager.getConnection(
-                "jdbc:mysql://localhost:3306/world", "root", "12345");
-
-            // Create a statement
-            PreparedStatement ps = con.prepareStatement(
-                "select name from world.people where age = ?");
-
-            // Execute the query
-            ps.setInt(1, age);
-            ResultSet res = ps.executeQuery();
-
-            // Condition check using next() method to check for element
-            while (res.next()) {
-
-                // Print and display elements(Names)
-                System.out.println("Name : "
-                                   + res.getString(1));
+            try (ResultSet rs = ps.executeQuery()){
+                while (rs.next()){
+                    System.out.println("Name: " + rs.getString("name"));
+                }
             }
 
-        }
-
-        // Catch block to handle database exceptions
-        catch (SQLException e) {
-
-            // Display the DB exception if any
-            System.out.println(e);
-        }
-
-        // Catch block to handle class exceptions
-        catch (ClassNotFoundException e) {
-
-            e.printStackTrace();
+        } catch (SQLException e){
+            System.out.println(e.getMessage());
         }
     }
 }
 
-Output: 3. Callable StatementA CallableStatement is used to execute stored procedures in the database. Stored procedures are precompiled SQL logic stored on the server, often used for complex operations.Syntax: CallableStatement cstmt = con.prepareCall("{call ProcedureName(?, ?)}");Execution Methodsexecute(): Executes the stored procedure and returns a boolean indicating whether the result is a ResultSet (true) or an update count (false).executeQuery(): Executes a stored procedure that returns a ResultSet.executeUpdate(): Executes a stored procedure that performs an update and returns the number of rows affected.Example: Java Program illustrating Callable Statement in JDBC
+Output: Name: Akshat
+Name: RahulExplanation: The setInt() method binds the age value to the first placeholder. The query retrieves people whose age is 25.PreparedStatement helps prevent SQL injection when external values are passed through bound parameters.3. CallableStatementThe CallableStatement interface executes stored procedures defined in a database. It extends PreparedStatement and supports IN, OUT and INOUT parameters.Syntax:CallableStatement cs = con.prepareCall("{call GetPeopleInfo()}");Example: Retrieving records using a stored procedure. First, create the stored procedure in MySQL.USE company;
+
+DELIMITER //
+
+CREATE PROCEDURE GetPeopleInfo()
+BEGIN
+    SELECT name, age FROM people ORDER BY id;
+END //
+
+DELIMITER ;Java program:
             Java
 
     import java.sql.*;
 
-public class Geeks {
+class Geeks{
+    public static void main(String[] args){
+        String url = "jdbc:mysql://localhost:3306/company";
+        String user = "root";
+        String password = "your_password";
 
-    public static void main(String[] args) {
-      
-        // Try block to check if any exceptions occur
-        try {
-          
-            // Load and register the driver
-            Class.forName("com.mysql.cj.jdbc.Driver");
+        String query = "{call GetPeopleInfo()}";
 
-            // Establish a connection
-            Connection con = DriverManager
-              .getConnection("jdbc:mysql://localhost:3306/world", "root", "12345");
+        try (Connection con = DriverManager.getConnection(url, user, password);
+             CallableStatement cs = con.prepareCall(query);
+             ResultSet rs = cs.executeQuery()){
 
-            // Create a CallableStatement
-            CallableStatement cs = 
-              con.prepareCall("{call GetPeopleInfo()}");
-
-            // Execute the stored procedure
-            ResultSet res = cs.executeQuery();
-
-            // Process the results
-            while (res.next()) {
-              
-                // Print and display elements (Name and Age)
-                System.out.println("Name : " + res.getString("name"));
-                System.out.println("Age : " + res.getInt("age"));
+            // Process stored procedure results
+            while (rs.next()){
+                System.out.println("Name: " + rs.getString("name")
+                        + ", Age: " + rs.getInt("age"));
             }
 
-            // Close resources
-            res.close();
-            cs.close();
-            con.close();
-        } 
-        // Catch block for SQL exceptions
-        catch (SQLException e) {
-            e.printStackTrace();
-        } 
-        // Catch block for ClassNotFoundException
-        catch (ClassNotFoundException e) {
-            e.printStackTrace();
+        } catch (SQLException e){
+            System.out.println(e.getMessage());
         }
     }
 }
 
-Output: Difference Between Statement, PreparedStatement and CallableStatementFeature/AspectStatementPreparedStatementCallableStatementPurposeUsed for executing simple/static SQL queriesUsed for executing parameterized SQL queriesUsed for executing stored proceduresSQL ReusabilitySQL query written directly inside executeQuery() or executeUpdate()SQL query is precompiled and stored; can be executed multiple times with different parametersCalls stored procedures that may contain multiple SQL statementsParameters SupportNot supported (values must be hard-coded in query)Supported using ? placeholdersSupported using ? placeholders for IN, OUT and INOUT parametersPerformanceSlower for repeated queries (query compiled each time)Faster for repeated queries (query compiled once and reused)Efficient when using stored procedures, since logic is precompiled in DBSecurity (SQL Injection)Vulnerable to SQL injection if user input is concatenated directly into queryPrevents SQL injection (parameters are bound safely)Prevents SQL injection (parameters are bound safely)Return TypeReturns single/multiple ResultSet or update countReturns single/multiple ResultSet or update countReturns single/multiple ResultSet, update count and can handle output parameters
+Output:Name: Akshat, Age: 25
+Name: Ravi, Age: 30
+Name: Rahul, Age: 25Explanation: The prepareCall() method prepares a stored procedure call. The executeQuery() method executes the procedure and retrieves its result set.JDBC Statement Execution MethodsAll three statement interfaces provide methods for executing SQL statements.MethodDescriptionReturn TypeexecuteQuery()Executes SQL that returns a single result set.ResultSetexecuteUpdate()Executes DML or SQL statements that return no result set, such as DDL.intexecute()Executes SQL that may return different types of results.booleanThe execute() method returns true if the first result is a ResultSet and false if it is an update count or there are no results.Note: Statement execution methods accept an SQL string, whereas PreparedStatement and CallableStatement use the SQL or procedure call specified during their creation.Difference Between Statement, PreparedStatement and CallableStatementFeatureStatementPreparedStatementCallableStatementPurposeDirect SQL executionParameterized SQL executionStored procedure executionCreation MethodcreateStatement()prepareStatement()prepareCall()Parameter BindingNot supportedSupports input parametersSupports IN, OUT and INOUT parametersReusabilityCan execute different SQL statementsReuses the prepared SQL with different valuesReuses stored procedure callsPerformanceSuitable for occasional executionMay improve repeated execution performanceDepends on the procedure and databaseSQL Injection ProtectionUnsafe when untrusted input is concatenatedSupports safe parameter bindingSupports safe parameter bindingReturn ValuesResult sets or update countsResult sets or update countsResult sets, update counts and output parametersUse CaseFixed SQL statementsQueries with external inputDatabase stored proceduresPreparedStatement extends Statement, while CallableStatement extends PreparedStatement.

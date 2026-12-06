@@ -1,80 +1,69 @@
 # Java 8 Optional Class - GeeksforGeeks
 
-Java 8 introduced the Optional class to represent a value that may or may not be present. It provides a clear way to handle missing values instead of relying directly on null.Provides methods to check, retrieve, transform, or provide alternatives for a value.Encourages explicit handling of potentially absent values.Why Do We Need Optional?Using null to represent a missing value requires explicit null checks. If these checks are missed, accessing the value can result in a NullPointerException. Optional makes the possibility of an absent value explicit and provides methods for handling both present and empty cases.Example: Program Without the Optional Class
+Java 8 introduced the Optional class in the java.util package to represent a value that may or may not be present. It provides methods to handle missing values without relying on direct null checks.Supports retrieving, transforming, and providing default values.Encourages explicit handling of absent values.Why Do We Need Optional?Accessing a null reference can cause a NullPointerException. The Optional class provides methods to handle absent values explicitly.Example: Program Without OptionalThe following program accesses a null array element without checking its value.
             Java
 
-    public class OptionalDemo {
-    public static void main(String[] args)
-    {
+    public class OptionalDemo{
+    public static void main(String[] args){
+
         String[] words = new String[10];
+
+        // Access a null element
+        
         String word = words[5].toLowerCase();
-        System.out.print(word);
+
+        System.out.println(word);
     }
 }
 
-Output:Exception in thread "main" java.lang.NullPointerExceptionTo avoid abnormal termination, we use the Optional class. In the following example, we are using Optional. So, our program can execute without crashing.Example: Program using Optional Class
+Output:Exception in thread "main" java.lang.NullPointerException: Cannot invoke "String.toLowerCase()" because "<local1>[5]" is null  at OptionalDemo.main(OptionalDemo.java:8)Example: Program Using OptionalThe following program uses map() and orElse() to handle a missing value.
             Java
 
     import java.util.Optional;
 
-// Driver Class
-public class OptionalDemo {
-      // Main Method
-    public static void main(String[] args)
-    {
+public class OptionalDemo{
+    public static void main(String[] args){
+
         String[] words = new String[10];
-        
-          Optional<String> checkNull = Optional.ofNullable(words[5]);
-        
-          if (checkNull.isPresent()) {
-            String word = words[5].toLowerCase();
-            System.out.print(word);
-        }
-        else
-            System.out.println("word is null");
+
+        // Handle a potentially null value
+        String result = Optional.ofNullable(words[5])
+                .map(String::toLowerCase)
+                .orElse("Word is null");
+
+        System.out.println(result);
     }
 }
 
-Outputword is null
-Creating Optional ObjectsThe Optional class provides factory methods to create objects based on whether a value is available or may be absent.Optional.empty(): Creates an Optional that contains no value.Optional.of(value): Creates an Optional with a non-null value. It throws NullPointerException if the value is null.Optional.ofNullable(value): Creates an Optional containing the value if it is non-null; otherwise, returns an empty Optional.Example 1: Using empty() and of()
+OutputWord is null
+Explanation:ofNullable() creates an empty Optional because words[5] is null.map() converts the value to lowercase only if it is present.orElse() returns the default message when no value exists.Note: Optional does not automatically prevent NullPointerException. Calling methods such as get() on an empty Optional also causes an exception NoSuchElementException. Methods such as map(), orElse(), and orElseThrow() help handle values explicitly.Creating Optional ObjectsThe Optional class provides three factory methods to create instances.Optional.empty(): Creates an empty Optional.Optional.of(value):	Creates an Optional containing a non-null value. Throws NullPointerException for null input.Optional.ofNullable(value):	Creates an Optional containing the value or an empty Optional if it is null.Example: Creating and Accessing Optional ValuesProgram to demonstrates how to create Optional objects and retrieve values using orElse() and orElseThrow().
             Java
 
     import java.util.Optional;
 
-class GFG {
-    public static void main(String[] args) {
-        String[] str = new String[5];
-        str[2] = "Geeks Classes are coming soon";
+class GFG{
+    public static void main(String[] args){
 
+        // Create an empty Optional
         Optional<String> empty = Optional.empty();
-        System.out.println(empty); 
 
-        Optional<String> value = Optional.of(str[2]);
-        System.out.println(value); 
+        // Create an Optional with a value
+        Optional<String> value = Optional.of("GeeksforGeeks");
+
+        // Create an Optional from a nullable value
+        Optional<String> nullable = Optional.ofNullable(null);
+
+        System.out.println(empty);
+        System.out.println(value);
+
+        // Retrieve values safely
+        System.out.println(nullable.orElse("Default Value"));
+        System.out.println(value.orElseThrow());
     }
 }
 
 OutputOptional.empty
-Optional[Geeks Classes are coming soon]
-Explanation: In this example, Optional.empty() creates an Optional object with no value. Then, Optional.of(str[2]) creates an Optional that contains a non-null string. The print statements display an empty Optional and an Optional holding a value, showing how Optional safely represents both cases.Example 2: Using get(), hashCode() and isPresent()
-            Java
-
-    import java.util.Optional;
-
-class GFG {
-    public static void main(String[] args) {
-        String[] str = new String[5];
-        str[2] = "Geeks Classes are coming soon";
-
-        Optional<String> value = Optional.of(str[2]);
-
-        System.out.println(value.get());       
-        System.out.println(value.hashCode());  
-        System.out.println(value.isPresent()); 
-    }
-}
-
-OutputGeeks Classes are coming soon
-1967487235
-true
-Explanation: Here, Optional.of(str[2]) stores a value inside the Optional object. The get() method retrieves that value, hashCode() returns its hash value, and isPresent() checks whether a value exists. Since the value is present, it returns true.Common Methods in OptionalThe Optional class offers methods such as isPresent() orElse() and ifPresent() to handle potentially null values more safely and functionally. The table below lists commonly used Optional methods and their descriptions.MethodDescriptionempty()Returns an empty Optional instance.of(T value)Returns an Optional containing the specified non-null value.ofNullable(T value)Returns an Optional containing the specified value if non-null; otherwise, returns an empty Optional.equals(Object obj)Checks whether another object is equal to this Optional.filter(Predicate<? super T> predicate)Returns the Optional if its value matches the given predicate; otherwise, returns an empty Optional.flatMap(Function<? super T, Optional<U>> mapper)Applies the given mapping function if a value is present and returns its Optional result; otherwise, returns an empty Optional.get()Returns the value if present; otherwise, throws NoSuchElementException.hashCode()Returns the hash code of the value if present; otherwise, returns 0.ifPresent(Consumer<? super T> consumer)Performs the given action if a value is present; otherwise, does nothing.map(Function<? super T, ? extends U> mapper)Applies the given mapping function if a value is present and returns an Optional containing the mapped result if non-null.orElse(T other)Returns the value if present; otherwise, returns the specified default value.orElseGet(Supplier<? extends T> other)Returns the value if present; otherwise, invokes the supplier and returns its result.orElseThrow(Supplier<? extends X> exceptionSupplier)Returns the value if present; otherwise, throws the exception supplied by the given supplier.toString()Returns a string representation of the Optional, suitable for debugging.
+Optional[GeeksforGeeks]
+Default Value
+GeeksforGeeks
+Explanation:empty() creates an Optional without a value.of() creates an Optional containing "GeeksforGeeks".ofNullable(null) returns an empty Optional.orElse() provides a default value, while orElseThrow() retrieves the present value.Note: The no-argument orElseThrow() method was introduced in Java 10. For Java 8, use orElseThrow(() -> new NoSuchElementException()) instead.Common Methods in OptionalThe following table lists commonly used Optional methods.MethodDescriptionempty()Returns an empty Optional.of(T value)Creates an Optional with a non-null value.ofNullable(T value)Creates an Optional from a nullable value.isPresent()Returns true if a value is present.isEmpty()Returns true if no value is present. Java 11+.ifPresent(Consumer)Performs an action when a value is present.ifPresentOrElse(Consumer, Runnable)Performs an action for a present or absent value. Java 9+.map(Function)Transforms the contained value if present.flatMap(Function)Applies a function returning an Optional.filter(Predicate)Retains the value if it satisfies a condition.orElse(T other)Returns the value or a default value.orElseGet(Supplier)Generates a default value if the Optional is empty.orElseThrow()Returns the value or throws NoSuchElementException. Java 10+.orElseThrow(Supplier)Returns the value or throws a supplied exception.stream()Returns a stream containing zero or one element. Java 9+.get()Returns the value or throws NoSuchElementException if empty.

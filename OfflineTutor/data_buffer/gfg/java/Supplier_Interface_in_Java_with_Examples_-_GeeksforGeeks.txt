@@ -1,54 +1,88 @@
 # Supplier Interface in Java with Examples - GeeksforGeeks
 
-The Supplier<T> interface is a functional interface introduced in Java 8 and available in the java.util.function package. It represents a supplier of results that does not accept any input arguments but returns a value of a specified type.Represents a function with no input and one output. Useful for lazy value generation and object creation. Supports lambda expressions and method references.
+The Supplier<T> interface is a functional interface introduced in Java 8 and available in the java.util.function package. It represents an operation that accepts no arguments and returns a result of type T.Useful for generating values on demand and lazy initialization.Supports lambda expressions and method references.Example: Returning a string using the Supplier interface.
             Java
 
     import java.util.function.Supplier;
-
-public class Main {
-    public static void main(String[] args) {
-
-        Supplier<String> message =
-            () -> "Welcome to Java";
-
+public class Geeks{
+    public static void main(String[] args){
+        Supplier<String> message = () -> "Welcome to Java";
         System.out.println(message.get());
     }
 }
 
 OutputWelcome to Java
-Explanation: In this example, the Supplier does not take any input. When the get() method is called, it returns the string "Welcome to Java".Syntax@FunctionalInterfacepublic interface Supplier<T>Here,T :Type of the result supplied by the function.Method of Supplier Interface1. get() MethodThe get() method is the functional method of the Supplier interface. It generates and returns a value without taking any input parameters.Takes no arguments. Returns a value of type T. Commonly used for lazy initialization and object creation.Syntax:T get()Return Value: Returns a value of type T
-
+Explanation:Supplier<String> defines a supplier that returns a string.The lambda expression accepts no arguments and returns "Welcome to Java".The get() method executes the lambda expression and returns its result.Syntax of Supplier Interface@FunctionalInterfacepublic interface Supplier<T>{    T get();}Here:T represents the type of result supplied by the interface.get() is the single abstract method that returns a value.@FunctionalInterface indicates that the interface contains exactly one abstract method.Method of Supplier Interfaceget() MethodThe get() method is the single abstract method of the Supplier interface. It returns a result without accepting any arguments.Syntax:T get();Each invocation may return the same value or a different value, depending on its implementation.Example: Generating a random value using Supplier.
             Java
 
     import java.util.function.Supplier;
-
-public class Main{
-    public static void main(String args[])
-    {
-
-        // This function returns a random value.
-        Supplier<Double> randomValue = () -> Math.random();
-
-        // Print the random value using get()
+public class Geeks{
+    public static void main(String[] args){
+        Supplier<Double> randomValue = Math::random;
         System.out.println(randomValue.get());
     }
 }
 
-Output0.33157850608822403
-Explanation: In this example, the Supplier generates a random double value whenever the get() method is called. Since no input is required, the value is produced directly by the supplier.Example: Supplying an Object
+Output0.7976214234653975
+Explanation:Math::random is a method reference that generates a random double value.Calling get() invokes the referenced method.The generated value ranges from 0.0 (inclusive) to 1.0 (exclusive).Supplier for Object CreationThe Supplier interface can defer object creation until the object is required. Instead of creating an object immediately, it provides an operation that creates the object when get() is invoked.Supports constructor references and lambda expressions for object creation.Can return a new object or an existing object, depending on its implementation.Example: Creating StringBuilder objects using Supplier.
             Java
 
     import java.util.function.Supplier;
 
-public class Main {
-    public static void main(String[] args) {
+public class Geeks{
+    public static void main(String[] args){
 
-        Supplier<StringBuilder> supplier =
-            () -> new StringBuilder("Java");
+        // Define a supplier for object creation
+        Supplier<StringBuilder> supplier = StringBuilder::new;
 
-        System.out.println(supplier.get());
+        // Create objects on demand
+        StringBuilder sb1 = supplier.get();
+        StringBuilder sb2 = supplier.get();
+
+        sb1.append("Java");
+        sb2.append("Programming");
+
+        System.out.println(sb1);
+        System.out.println(sb2);
     }
 }
 
 OutputJava
-Explanation: Here, the Supplier creates and returns a new StringBuilder object whenever get() is invoked.Supplier vs FunctionFeatureSupplierFunction<T, R>Input ArgumentsNoneOneReturn ValueYesYesFunctional Methodget()apply()Generic ParametersOne (T)Two (T, R)Common UseValue GenerationData TransformationAdvantages of Supplier InterfaceDoes not require any input arguments. Useful for generating values on demand. Supports lazy initialization. Works seamlessly with lambda expressions. Reduces boilerplate code. Commonly used in streams, factories, and object creation patterns
+Programming
+Explanation:StringBuilder::new is a constructor reference that creates a StringBuilder object.Each invocation of get() creates a new object in this example.Both objects can be modified independently.Supplier with OptionalThe Supplier interface can provide fallback values using the orElseGet() method of the Optional class. The supplier is invoked only when the Optional does not contain a value.Example: Providing a default value using Supplier.
+            Java
+
+    import java.util.Optional;
+import java.util.function.Supplier;
+
+public class Geeks{
+    public static void main(String[] args){
+
+        Optional<String> name = Optional.empty();
+
+        // Supplier for a fallback value
+        Supplier<String> defaultName = () -> "Guest";
+
+        String result = name.orElseGet(defaultName);
+
+        System.out.println(result);
+    }
+}
+
+OutputGuest
+Explanation:Optional.empty() creates an empty Optional object.defaultName supplies the fallback value "Guest".orElseGet() invokes the supplier because the Optional is empty.Primitive Specializations of SupplierJava provides specialized supplier interfaces for primitive data types. They avoid the boxing overhead associated with returning wrapper objects.'InterfaceFunctional MethodReturn TypeIntSuppliergetAsInt()intLongSuppliergetAsLong()longDoubleSuppliergetAsDouble()doubleBooleanSuppliergetAsBoolean()booleanExample: Generating an integer using IntSupplier.
+            Java
+
+    import java.util.function.IntSupplier;
+
+public class Geeks{
+    public static void main(String[] args){
+
+        IntSupplier supplier = () -> 100;
+
+        System.out.println(supplier.getAsInt());
+    }
+}
+
+Output100
+Explanation: The IntSupplier interface returns a primitive int value through its getAsInt() method, avoiding boxing into an Integer object.Supplier Vs FunctionFeatureSupplierFunctionDeclarationSupplier<T>Function<T, R>Input argumentsNoneOneReturn typeTRFunctional methodget()apply(T t)PurposeValue generationData transformationLambda example() -> 10x -> x * 2Applications of Supplier InterfaceGenerating values on demand using Stream.generate().Providing fallback values using Optional.orElseGet().Creating objects through factory methods.Deferring expensive computations until their results are required.

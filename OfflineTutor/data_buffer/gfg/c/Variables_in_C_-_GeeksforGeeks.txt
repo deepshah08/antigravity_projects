@@ -1,12 +1,12 @@
 # Variables in C - GeeksforGeeks
 
-Variables are named storage locations used to hold data during program execution. Each variable has a data type that determines the kind of value it can store.Variables can be accessed and updated within their scope.Local automatic variables should be initialized before their values are read.
+Variables are named objects used to store data during program execution. Each variable has a data type that determines the values it can hold and the operations that can be performed on it.Variables can be accessed within their scope, and their values can be changed if they are modifiable.Automatic local variables should be assigned a valid value before being read.
             C
 
     #include <stdio.h>
 
-int main(){
-    
+int main(void) {
+
     // Declaring and initializing variables
     int age = 20;
     float height = 5.7f;
@@ -17,8 +17,8 @@ int main(){
     printf("Height: %.1f\n", height);
     printf("Grade: %c\n", grade);
 
-    // Updating a variable
-    age = 21;
+    // Updating a variable using arithmetic
+    age = age + 1;
     printf("Updated Age: %d\n", age);
 
     return 0;
@@ -28,4 +28,19 @@ OutputAge: 20
 Height: 5.7
 Grade: A
 Updated Age: 21
-Explanation:age, height, and grade store values of different data types.printf() displays the values using appropriate format specifiers.The assignment operator (=) updates age from 20 to 21.Variable Declaration and InitializationDeclaration specifies the data type and name of a variable, while initialization assigns its initial value during declaration.Syntax:// DeclarationdataType variableName;// Declaration with initializationdataType variableName = value;A variable declaration with initialization contains three components. Data Type determines the kind of data stored.Variable Name identifies the variable within its scope.Initial Value is the value assigned during declaration.Example:int marks;          // Declarationmarks = 90;         // Assignment after declarationint score = 85;     // Declaration with initializationNote: An uninitialized automatic local variable generally has an indeterminate value. Reading it before assigning a valid value can result in undefined behavior.Rules for Naming VariablesWe can assign any name to a C variable as long as it follows the following rules:Variable names can contain letters, digits, and underscores (_).Names cannot begin with a digit.Keywords such as int, float, and return cannot be used.Variable names are case-sensitive, so age and Age are different.Spaces and special characters such as @ and # are not allowed.Names must be unique within the same scope, and reserved identifiers should be avoided. Note: Use meaningful variable names such as totalMarks, studentAge, and employeeSalary.Memory Allocation of VariablesA variable definition establishes an object, while a declaration using extern without an initializer can refer to an object defined elsewhere. The memory size required depends on its data type and implementation.The sizeof operator determines the size of a variable in bytes.Example:int num = 22;printf("%zu bytes", sizeof(num));On a system where int occupies 4 bytes, the output is:4 bytesThe size of int is implementation-dependent, so the result may vary across systems.Related Articles:Scope of Variables in Cconst in C
+Explanation:age, height and grade store integer, floating-point and character values, respectively.printf() displays their values using appropriate format specifiers.The expression age + 1 calculates a new value, which is assigned back to age.Variable DeclarationVariable declaration introduces a variable by specifying its data type and name. A variable definition also creates the object that stores its value.Syntax:// DeclarationdataType variableName;For example, int count; declares an integer variable named count. When written inside a function without extern, it also defines the variable. Variable InitializationVariable initialization assigns an initial value to a variable when it is defined. Initializing variables helps prevent the use of indeterminate values.Syntax:dataType variableName = value;For example, int age = 20; declares and initializes the variable age with the value 20. A variable declaration with initialization contains three components.Data type determines the kind of value the variable can store.Variable name identifies the variable within its scope.Initial value specifies the value provided during initialization.Example: Declaring a variable and assigning a value.int marks;          // Declarationmarks = 90;         // Assignment after declarationint score = 85;     // Declaration with initializationHere, marks is assigned a value after its declaration, while score is initialized when it is defined.Note: An uninitialized automatic local variable generally has an indeterminate value. Reading it before assigning a valid value can result in undefined behavior.Rules for Naming VariablesVariable names must follow the rules for valid C identifiers.Names can contain letters, digits, and underscores (_).Names cannot begin with a digit.Reserved keywords such as int, return, and while cannot be used.Variable names are case-sensitive, so age and Age are different identifiers.Names cannot contain spaces or special characters such as @ and #.Identifiers reserved for the implementation, including certain underscore-prefixed names, should be avoided. Note: Use meaningful variable names such as totalMarks, studentAge, and employeeSalary.Memory Allocation of VariablesA variable definition establishes an object, while a declaration using extern without an initializer can refer to an object defined elsewhere. The storage size of an object depends on its data type and implementation.The sizeof operator determines the size of a variable in bytes.
+            C++
+
+    #include <stdio.h>
+
+int main(void) {
+    int num = 22;
+
+    // Displaying the size of the variable
+    printf("%zu bytes\n", sizeof(num));
+
+    return 0;
+}
+
+Output4 bytes
+Explanation:num is an integer variable initialized with the value 22.sizeof(num) returns the size of the variable's type in bytes.%zu is used to display the result because sizeof produces a value of type size_t.Note: The size of int is implementation-dependent. It is commonly 4 bytes on modern systems. A C byte is defined as the size of char and is not necessarily eight bits.Related Articles:Data Types in CScope of Variables in Cconst in C

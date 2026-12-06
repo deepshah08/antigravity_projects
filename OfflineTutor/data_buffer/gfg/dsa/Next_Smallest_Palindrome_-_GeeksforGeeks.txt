@@ -1,48 +1,59 @@
 # Next Smallest Palindrome - GeeksforGeeks
 
-Given a number, in the form of an array arr[] of size n containing digits from 1 to 9(inclusive). Find the next smallest palindrome strictly larger than the given number.Input: arr[] = [9, 4, 1, 8, 7, 9, 7, 8, 3, 2, 2]Output: [9, 4, 1, 8, 8, 0, 8, 8, 1, 4, 9]Explanation: Next smallest palindrome is 9 4 1 8 8 0 8 8 1 4 9Input: arr[] = [2, 3, 5, 4, 5]Output: [2, 3, 6, 3, 2]Explanation: Next smallest palindrome is 2 3 6 3 2Try It YourselfTable of Content[Naive Approach] Try All Numbers [Expected Approach] Mirror and Carry Propagation - O(n) time and O(n) space[Naive Approach] Try All Numbers The idea is to keep adding 1 to the number and check if it becomes a palindrome. Stop when a palindrome is found.
+Given a number represented by an array arr[] containing digits from 1 to 9 (inclusive), find the smallest palindrome strictly greater than the given number.Input: arr[] = [9, 4, 1, 8, 7, 9, 7, 8, 3, 2, 2]Output: [9, 4, 1, 8, 8, 0, 8, 8, 1, 4, 9]Explanation: Next smallest palindrome is 9 4 1 8 8 0 8 8 1 4 9.Input: arr[] = [2, 3, 5, 4, 5]Output: [2, 3, 6, 3, 2]Explanation: Next smallest palindrome is 2 3 6 3 2.Try It YourselfTable of Content[Naive Approach] Try All Numbers - O(n * 10) Time and O(1) Space[Expected Approach] Mirror and Carry Propagation - O(n) Time and O(n) Space[Naive Approach] Try All Numbers - O(n * 10) Time and O(1) SpaceThe idea is to keep adding 1 to the number and check if it becomes a palindrome. Stop when a palindrome is found.
             C++
 
     #include <iostream>
 #include <vector>
 using namespace std;
 
-int checkPalindrome(vector<int>& arr) {
+int checkPalindrome(vector<int> &arr)
+{
     int n = arr.size();
-    for (int i = 0; i < n / 2; ++i) {
-        if (arr[i] != arr[n - 1 - i]) {
+    for (int i = 0; i < n / 2; ++i)
+    {
+        if (arr[i] != arr[n - 1 - i])
+        {
             return 0;
         }
     }
     return 1;
 }
 
-vector<int> nextPalindrome(vector<int>& arr) {
+vector<int> nextPalindrome(vector<int> &arr)
+{
     int n = arr.size();
 
-    while (true) {
+    while (true)
+    {
 
         // Add 1 to the number (always do this first)
         int carry = 1;
-        for (int i = n - 1; i >= 0; --i) {
+        for (int i = n - 1; i >= 0; --i)
+        {
             arr[i] += carry;
-            if (arr[i] == 10) {
+            if (arr[i] == 10)
+            {
                 arr[i] = 0;
                 carry = 1;
-            } else {
+            }
+            else
+            {
                 carry = 0;
                 break;
             }
         }
 
         // If carry remains, insert 1 at beginning
-        if (carry == 1) {
+        if (carry == 1)
+        {
             arr.insert(arr.begin(), 1);
             n++;
         }
 
         // Check if palindrome
-        if (checkPalindrome(arr)) {
+        if (checkPalindrome(arr))
+        {
             break;
         }
     }
@@ -50,12 +61,14 @@ vector<int> nextPalindrome(vector<int>& arr) {
     return arr;
 }
 
-int main() {
+int main()
+{
     vector<int> arr = {9, 4, 1, 8, 7, 9, 7, 8, 3, 2, 2};
 
     vector<int> res = nextPalindrome(arr);
 
-    for (int i = 0; i < res.size(); ++i) {
+    for (int i = 0; i < res.size(); ++i)
+    {
         cout << res[i] << " ";
     }
     cout << endl;
@@ -70,7 +83,8 @@ int main() {
 
 class GFG {
 
-    static int checkPalindrome(ArrayList<Integer> arr) {
+    static int checkPalindrome(ArrayList<Integer> arr)
+    {
         int n = arr.size();
         for (int i = 0; i < n / 2; ++i) {
             if (!arr.get(i).equals(arr.get(n - 1 - i))) {
@@ -80,7 +94,8 @@ class GFG {
         return 1;
     }
 
-    static ArrayList<Integer> nextPalindrome(int[] arr) {
+    static ArrayList<Integer> nextPalindrome(int[] arr)
+    {
         ArrayList<Integer> list = new ArrayList<>();
         for (int x : arr) {
             list.add(x);
@@ -96,7 +111,8 @@ class GFG {
                 if (val == 10) {
                     list.set(i, 0);
                     carry = 1;
-                } else {
+                }
+                else {
                     list.set(i, val);
                     carry = 0;
                     break;
@@ -118,8 +134,9 @@ class GFG {
         return list;
     }
 
-    public static void main(String[] args) {
-        int[] initial = {9, 4, 1, 8, 7, 9, 7, 8, 3, 2, 2};
+    public static void main(String[] args)
+    {
+        int[] initial = { 9, 4, 1, 8, 7, 9, 7, 8, 3, 2, 2 };
 
         ArrayList<Integer> res = nextPalindrome(initial);
 
@@ -182,15 +199,12 @@ if __name__ == "__main__":
     using System;
 using System.Collections.Generic;
 
-class GFG
-{
+class GFG {
     static int checkPalindrome(List<int> num)
     {
         int n = num.Count;
-        for (int i = 0; i < n / 2; ++i)
-        {
-            if (num[i] != num[n - 1 - i])
-            {
+        for (int i = 0; i < n / 2; ++i) {
+            if (num[i] != num[n - 1 - i]) {
                 return 0;
             }
         }
@@ -202,20 +216,16 @@ class GFG
         List<int> num = new List<int>(arr);
         int n = num.Count;
 
-        while (true)
-        {
+        while (true) {
             // Add 1 to the number (always do this first)
             int carry = 1;
-            for (int i = n - 1; i >= 0; --i)
-            {
+            for (int i = n - 1; i >= 0; --i) {
                 int val = num[i] + carry;
-                if (val == 10)
-                {
+                if (val == 10) {
                     num[i] = 0;
                     carry = 1;
                 }
-                else
-                {
+                else {
                     num[i] = val;
                     carry = 0;
                     break;
@@ -223,15 +233,13 @@ class GFG
             }
 
             // If carry remains, insert 1 at beginning
-            if (carry == 1)
-            {
+            if (carry == 1) {
                 num.Insert(0, 1);
                 n++;
             }
 
             // Check if palindrome
-            if (checkPalindrome(num) == 1)
-            {
+            if (checkPalindrome(num) == 1) {
                 break;
             }
         }
@@ -245,8 +253,7 @@ class GFG
 
         List<int> res = nextPalindrome(num);
 
-        for (int i = 0; i < res.Count; ++i)
-        {
+        for (int i = 0; i < res.Count; ++i) {
             Console.Write(res[i] + " ");
         }
         Console.WriteLine();
@@ -256,7 +263,8 @@ class GFG
 
             JavaScript
 
-    function checkPalindrome(num) {
+    function checkPalindrome(num)
+{
     let n = num.length;
     for (let i = 0; i < Math.floor(n / 2); ++i) {
         if (num[i] !== num[n - 1 - i]) {
@@ -266,7 +274,8 @@ class GFG
     return 1;
 }
 
-function nextPalindrome(num) {
+function nextPalindrome(num)
+{
     let n = num.length;
 
     while (true) {
@@ -278,7 +287,8 @@ function nextPalindrome(num) {
             if (num[i] === 10) {
                 num[i] = 0;
                 carry = 1;
-            } else {
+            }
+            else {
                 carry = 0;
                 break;
             }
@@ -299,30 +309,34 @@ function nextPalindrome(num) {
     return num;
 }
 
-let num = [9, 4, 1, 8, 7, 9, 7, 8, 3, 2, 2];
+let num = [ 9, 4, 1, 8, 7, 9, 7, 8, 3, 2, 2 ];
 
 let res = nextPalindrome(num);
 
 console.log(res.join(" "));
 
 Output9 4 1 8 8 0 8 8 1 4 9 
-Time Complexity:  Worst case O(n × 10ⁿ) Auxiliary Space: O(n)[Expected Approach] Mirror and Carry Propagation - O(n) time and O(n) spaceIf all digits are 9, return 1 followed by zeros and ending with 1 (Example: 999 -> 1001).Otherwise, copy the left half to the right to form a palindrome.If it is not greater than the original, increase the middle digit (odd length) or middle pair (even length).If a carry occurs, propagate it to the left and mirror the left half again to get the next palindrome.
+[Expected Approach] Mirror and Carry Propagation - O(n) Time and O(n) SpaceThe idea is to mirror the left half onto the right half and increment the middle digits if the resulting palindrome is not greater than the original number.If all digits are 9, return 1 followed by zeros and ending with 1 (Example: 999 -> 1001).Otherwise, copy the left half to the right to form a palindrome.If it is not greater than the original, increase the middle digit (odd length) or middle pair (even length).If a carry occurs, propagate it to the left and mirror the left half again to get the next palindrome.Why Does This Approach Work?A palindrome is determined by its left half and middle digit. Mirroring the left half preserves the most significant digits. If the resulting number is not greater than the original, incrementing the middle digit(s) produces the smallest possible increase while maintaining the palindrome property.Let us understand with an example:Input: arr[] = [9, 4, 1, 8, 7, 9, 7, 8, 3, 2, 2]Check if all digits are 9. Since they are not, proceed with the mirroring process.Find the middle index, mid = 5, and initialize i = 4 and j = 6.Compare digits from the middle towards the ends: 7 = 7, 8 = 8, and 1 < 3. Set leftSmaller = true.Mirror the left half onto the right half. The array becomes [9, 4, 1, 8, 7, 9, 7, 8, 1, 4, 9].Since leftSmaller = true, increment the middle digit. It becomes 0 with a carry of 1.Propagate the carry towards the left. The digit at index 4 becomes 8, and the carry becomes 0.Mirror the updated left half onto the right half. The array becomes [9, 4, 1, 8, 8, 0, 8, 8, 1, 4, 9].Output: [9, 4, 1, 8, 8, 0, 8, 8, 1, 4, 9].
             C++
 
     #include <iostream>
 #include <vector>
 using namespace std;
 
-//to check if all digits in num[] are 9
-int areAll9s(const vector<int>& arr) {
-    for (int i = 0; i < arr.size(); ++i) {
-        if (arr[i] != 9) return 0;
+// to check if all digits in num[] are 9
+int areAll9s(const vector<int> &arr)
+{
+    for (int i = 0; i < arr.size(); ++i)
+    {
+        if (arr[i] != 9)
+            return 0;
     }
     return 1;
 }
 
 // generate the next palindrome
-void nextPalindromeUtil(vector<int>& arr) {
+void nextPalindromeUtil(vector<int> &arr)
+{
     int n = arr.size();
     int mid = n / 2;
     bool leftSmaller = false;
@@ -330,32 +344,40 @@ void nextPalindromeUtil(vector<int>& arr) {
     int j = (n % 2) ? mid + 1 : mid;
 
     // Compare the left side with the right side
-    while (i >= 0 && arr[i] == arr[j]) i--, j++;
+    while (i >= 0 && arr[i] == arr[j])
+        i--, j++;
 
     // Check if we need to increment the middle digit(s)
-    if (i < 0 || arr[i] < arr[j]) leftSmaller = true;
+    if (i < 0 || arr[i] < arr[j])
+        leftSmaller = true;
 
     // Copy the left half to the right half
-    while (i >= 0) {
+    while (i >= 0)
+    {
         arr[j] = arr[i];
         j++;
         i--;
     }
 
     // If middle digits need to be incremented
-    if (leftSmaller) {
+    if (leftSmaller)
+    {
         int carry = 1;
         i = mid - 1;
-        if (n % 2 == 1) {
+        if (n % 2 == 1)
+        {
             arr[mid] += carry;
             carry = arr[mid] / 10;
             arr[mid] %= 10;
             j = mid + 1;
-        } else {
+        }
+        else
+        {
             j = mid;
         }
 
-        while (i >= 0) {
+        while (i >= 0)
+        {
             arr[i] += carry;
             carry = arr[i] / 10;
             arr[i] %= 10;
@@ -364,26 +386,34 @@ void nextPalindromeUtil(vector<int>& arr) {
     }
 }
 
-vector<int> nextPalindrome(vector<int>& arr) {
+vector<int> nextPalindrome(vector<int> &arr)
+{
     vector<int> ans;
-    if (areAll9s(arr)) {
+    if (areAll9s(arr))
+    {
         ans.push_back(1);
-        for (int i = 1; i < arr.size(); i++) ans.push_back(0);
+        for (int i = 1; i < arr.size(); i++)
+            ans.push_back(0);
         ans.push_back(1);
-    } else {
+    }
+    else
+    {
         nextPalindromeUtil(arr);
-        for (int i = 0; i < arr.size(); i++) {
+        for (int i = 0; i < arr.size(); i++)
+        {
             ans.push_back(arr[i]);
         }
     }
     return ans;
 }
 
-int main() {
+int main()
+{
     vector<int> arr = {9, 4, 1, 8, 7, 9, 7, 8, 3, 2, 2};
     vector<int> result = nextPalindrome(arr);
 
-    for (int i : result) {
+    for (int i : result)
+    {
         cout << i << " ";
     }
     cout << endl;
@@ -398,15 +428,18 @@ int main() {
 class GFG {
 
     // to check if all digits in num[] are 9
-    static int areAll9s(int[] arr) {
+    static int areAll9s(int[] arr)
+    {
         for (int i = 0; i < arr.length; ++i) {
-            if (arr[i] != 9) return 0;
+            if (arr[i] != 9)
+                return 0;
         }
         return 1;
     }
 
     // generate the next palindrome
-    static void nextPalindromeUtil(int[] arr) {
+    static void nextPalindromeUtil(int[] arr)
+    {
         int n = arr.length;
         int mid = n / 2;
         boolean leftSmaller = false;
@@ -440,7 +473,8 @@ class GFG {
                 carry = arr[mid] / 10;
                 arr[mid] %= 10;
                 j = mid + 1;
-            } else {
+            }
+            else {
                 j = mid;
             }
 
@@ -453,7 +487,8 @@ class GFG {
         }
     }
 
-    static ArrayList<Integer> nextPalindrome(int[] arr) {
+    static ArrayList<Integer> nextPalindrome(int[] arr)
+    {
         ArrayList<Integer> ans = new ArrayList<>();
         if (areAll9s(arr) == 1) {
             ans.add(1);
@@ -461,7 +496,8 @@ class GFG {
                 ans.add(0);
             }
             ans.add(1);
-        } else {
+        }
+        else {
             nextPalindromeUtil(arr);
             for (int i = 0; i < arr.length; i++) {
                 ans.add(arr[i]);
@@ -470,8 +506,9 @@ class GFG {
         return ans;
     }
 
-    public static void main(String[] args) {
-        int[] arr = {9, 4, 1, 8, 7, 9, 7, 8, 3, 2, 2};
+    public static void main(String[] args)
+    {
+        int[] arr = { 9, 4, 1, 8, 7, 9, 7, 8, 3, 2, 2 };
         ArrayList<Integer> result = nextPalindrome(arr);
 
         for (int i : result) {
@@ -559,14 +596,13 @@ if __name__ == "__main__":
     using System;
 using System.Collections.Generic;
 
-class GFG
-{
+class GFG {
     // To check if all digits in num[] are 9
     static int AreAll9s(int[] arr)
     {
-        for (int i = 0; i < arr.Length; ++i)
-        {
-            if (arr[i] != 9) return 0;
+        for (int i = 0; i < arr.Length; ++i) {
+            if (arr[i] != 9)
+                return 0;
         }
         return 1;
     }
@@ -581,45 +617,38 @@ class GFG
         int j = (n % 2 != 0) ? mid + 1 : mid;
 
         // Compare the left side with the right side
-        while (i >= 0 && arr[i] == arr[j])
-        {
+        while (i >= 0 && arr[i] == arr[j]) {
             i--;
             j++;
         }
 
         // Check if we need to increment the middle digit(s)
-        if (i < 0 || arr[i] < arr[j])
-        {
+        if (i < 0 || arr[i] < arr[j]) {
             leftSmaller = true;
         }
 
         // Copy the left half to the right half
-        while (i >= 0)
-        {
+        while (i >= 0) {
             arr[j] = arr[i];
             j++;
             i--;
         }
 
         // If middle digits need to be incremented
-        if (leftSmaller)
-        {
+        if (leftSmaller) {
             int carry = 1;
             i = mid - 1;
-            if (n % 2 == 1)
-            {
+            if (n % 2 == 1) {
                 arr[mid] += carry;
                 carry = arr[mid] / 10;
                 arr[mid] %= 10;
                 j = mid + 1;
             }
-            else
-            {
+            else {
                 j = mid;
             }
 
-            while (i >= 0)
-            {
+            while (i >= 0) {
                 arr[i] += carry;
                 carry = arr[i] / 10;
                 arr[i] %= 10;
@@ -631,20 +660,16 @@ class GFG
     static List<int> nextPalindrome(int[] arr)
     {
         List<int> ans = new List<int>();
-        if (AreAll9s(arr) == 1)
-        {
+        if (AreAll9s(arr) == 1) {
             ans.Add(1);
-            for (int i = 1; i < arr.Length; i++)
-            {
+            for (int i = 1; i < arr.Length; i++) {
                 ans.Add(0);
             }
             ans.Add(1);
         }
-        else
-        {
+        else {
             NextPalindromeUtil(arr);
-            for (int i = 0; i < arr.Length; i++)
-            {
+            for (int i = 0; i < arr.Length; i++) {
                 ans.Add(arr[i]);
             }
         }
@@ -656,8 +681,7 @@ class GFG
         int[] arr = { 9, 4, 1, 8, 7, 9, 7, 8, 3, 2, 2 };
         List<int> result = nextPalindrome(arr);
 
-        for (int i = 0; i < result.Count; i++)
-        {
+        for (int i = 0; i < result.Count; i++) {
             Console.Write(result[i] + " ");
         }
         Console.WriteLine();
@@ -668,15 +692,18 @@ class GFG
             JavaScript
 
     // to check if all digits in num[] are 9
-function areAll9s(arr) {
+function areAll9s(arr)
+{
     for (let i = 0; i < arr.length; ++i) {
-        if (arr[i] !== 9) return 0;
+        if (arr[i] !== 9)
+            return 0;
     }
     return 1;
 }
 
 // generate the next palindrome
-function nextPalindromeUtil(arr) {
+function nextPalindromeUtil(arr)
+{
     let n = arr.length;
     let mid = Math.floor(n / 2);
     let leftSmaller = false;
@@ -684,10 +711,14 @@ function nextPalindromeUtil(arr) {
     let j = (n % 2) ? mid + 1 : mid;
 
     // Compare the left side with the right side
-    while (i >= 0 && arr[i] === arr[j]) { i--; j++; }
+    while (i >= 0 && arr[i] === arr[j]) {
+        i--;
+        j++;
+    }
 
     // Check if we need to increment the middle digit(s)
-    if (i < 0 || arr[i] < arr[j]) leftSmaller = true;
+    if (i < 0 || arr[i] < arr[j])
+        leftSmaller = true;
 
     // Copy the left half to the right half
     while (i >= 0) {
@@ -706,7 +737,8 @@ function nextPalindromeUtil(arr) {
             carry = Math.floor(arr[mid] / 10);
             arr[mid] %= 10;
             j = mid + 1;
-        } else {
+        }
+        else {
             j = mid;
         }
 
@@ -719,22 +751,25 @@ function nextPalindromeUtil(arr) {
     }
 }
 
-function nextPalindrome(arr) {
+function nextPalindrome(arr)
+{
     let ans;
 
     if (areAll9s(arr)) {
-        ans = [1];
-        for (let i = 1; i < arr.length; i++) ans.push(0);
+        ans = [ 1 ];
+        for (let i = 1; i < arr.length; i++)
+            ans.push(0);
         ans.push(1);
-    } else {
+    }
+    else {
         nextPalindromeUtil(arr);
-        ans = [...arr];
+        ans = [...arr ];
     }
     return ans;
 }
 
 // Driver Code
-let arr = [9, 4, 1, 8, 7, 9, 7, 8, 3, 2, 2];
+let arr = [ 9, 4, 1, 8, 7, 9, 7, 8, 3, 2, 2 ];
 let result = nextPalindrome(arr);
 
 console.log(result.join(" "));

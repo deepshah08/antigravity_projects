@@ -1,31 +1,40 @@
 # How to Detach a Thread in C++? - GeeksforGeeks
 
-A thread in C++ represents an independent sequence of execution that allows multiple tasks to run concurrently. When a thread does not need to synchronize with the thread that created it, it can be detached to execute independently.std::thread::detach() separates a thread from its associated thread object.  A detached thread runs independently and releases its resources automatically after completion.
+std::thread::detach() is a member function of the std::thread class that separates a thread from its associated thread object. The detached thread executes independently, without requiring a later call to join().Allows the calling thread to continue without waiting for the detached thread.Automatically releases the detached thread's execution resources when it finishes.
             C++
 
     #include <iostream>
 #include <thread>
+#include <future>
+#include <utility>
 using namespace std;
 
-void task()
-{
-    cout << "Detached thread is running\n";
+void task(promise<int> result) {
+    int sum = 10 + 20;
+    result.set_value_at_thread_exit(sum);
 }
 
-int main()
-{
-    thread t(task);
+int main() {
+    promise<int> resultPromise;
+    future<int> result = resultPromise.get_future();
+
+    thread t(task, move(resultPromise));
 
     t.detach();
 
-    cout << "Main thread continues execution\n";
+    cout << "Main thread continues\n";
+    cout << "Joinable after detach: "
+         << boolalpha << t.joinable() << '\n';
+
+    cout << "Task result: " << result.get() << '\n';
 
     return 0;
 }
 
-OutputMain thread continues execution
-Detached thread is running
-Explanation: After calling detach(), the worker thread executes independently while the main thread continues without waiting for it.std::thread::detach()The detach() member function separates a thread from its std::thread object. After detaching, the thread continues executing in the background, and its resources are automatically released when execution completes.Syntax void detach();Parameters: This function does not accept any parameters.Return Value: It does not return any value.Working of std::thread::detach()After a thread is detached, it is no longer managed by the corresponding std::thread object. The detached thread continues executing independently until it finishes. The execution flow is as follows:Create a thread to execute a task. Call detach() on the thread object. The thread starts executing independently. The calling thread continues execution immediately. The detached thread releases its resources automatically after completion.
+OutputMain thread continues
+Joinable after detach: false
+Task result: 30
+Explanation:thread t(...) creates a worker thread to calculate the sum.t.detach() detaches the worker thread.joinable() returns false.result.get() waits and retrieves the sum.std::thread::detach()The detach() member function separates a thread from its std::thread object. After detaching, the thread continues executing in the background, and its resources are automatically released when execution completes.Syntax void detach();Working of std::thread::detach()After a thread is detached, it is no longer managed by the corresponding std::thread object. The detached thread continues executing independently until it finishes. The execution flow is as follows:Create a thread to execute a task. Call detach() on the thread object. The thread starts executing independently. The calling thread continues execution immediately. The detached thread releases its resources automatically after completion. The execution follows these steps:Create a std::thread object to execute a task.Call detach() on the joinable thread object.The calling thread continues without waiting for the worker thread to complete.The detached thread can continue executing even after its associated thread object is destroyed.The system releases the detached thread's execution resources when it finishes.Note: Detaching a thread does not guarantee that it will complete before the program terminates.
             C++
 
     #include <chrono>
@@ -33,8 +42,7 @@ Explanation: After calling detach(), the worker thread executes independently wh
 #include <thread>
 using namespace std;
 
-void threadFunction()
-{
+void threadFunction(){
     cout << "Detached thread executing...\n";
 
     this_thread::sleep_for(chrono::seconds(2));
@@ -42,8 +50,7 @@ void threadFunction()
     cout << "Detached thread completed.\n";
 }
 
-int main()
-{
+int main(){
     thread detachedThread(threadFunction);
 
     detachedThread.detach();
@@ -59,28 +66,4 @@ int main()
 OutputMain thread continuing...
 Detached thread executing...
 Detached thread completed.
-ExplanationA new thread is created and detached using detach(), allowing it to execute independently.The main thread continues execution immediately, while the detached thread completes its task and automatically releases its resources.Rules for Using std::thread::detach()While using detach(), keep the following rules in mind:A detached thread cannot be joined later. After detaching, the thread object becomes non-joinable. The thread continues executing even after the thread object is destroyed. std::thread::joinable() After detach()Once a thread is detached, it becomes non-joinable.
-            C++
-
-    #include <iostream>
-#include <thread>
-using namespace std;
-
-void task() {}
-
-int main()
-{
-    thread t(task);
-
-    t.detach();
-
-    if (t.joinable())
-        cout << "Thread is joinable\n";
-    else
-        cout << "Thread is not joinable\n";
-
-    return 0;
-}
-
-OutputThread is not joinable
-Explanation: Calling detach() transfers ownership of the thread to the operating system, so the associated std::thread object can no longer join it.Advantages of detach()Using detach() provides several benefits:Allows the calling thread to continue without waiting. Suitable for long-running background tasks. Automatically releases thread resources after completion. Simplifies execution when synchronization is not required. Limitations of detach()Despite its usefulness, detach() has a few limitations:Detached threads cannot be synchronized using join(). The return value or completion status of the thread cannot be obtained. Shared resources must remain valid until the detached thread finishes. When Should You Use detach()?detach() is useful in situations where:The thread performs independent background work. The calling thread does not need the thread's result. Synchronization between threads is unnecessary. Related article: Difference between remove() and detach() Methods
+ExplanationA new thread is created and detached using detach(), allowing it to execute independently.The main thread continues execution immediately, while the detached thread completes its task and automatically releases its resources.Rules for Using std::thread::detach()While using detach(), keep the following rules in mind:A detached thread cannot be joined later. After detaching, the thread object becomes non-joinable. The thread continues executing even after the thread object is destroyed. To avoid calling detach() on a non-joinable thread, use the following condition:if (t.joinable()) {    t.detach();}AdvantagesUsing detach() provides several benefits:Allows the calling thread to continue without waiting. Suitable for long-running background tasks. Automatically releases thread resources after completion. Simplifies execution when synchronization is not required. LimitationsDespite its usefulness, detach() has a few limitations:The calling thread cannot use join() to wait for a detached thread.Program termination may stop a detached thread before its work finishes.Accessing destroyed objects or unsynchronized shared data can cause undefined behavior.When to Use detach()Independent background tasks that do not require direct thread management.Tasks whose data and resource lifetimes are managed independently.Asynchronous operations that use separate synchronization mechanisms to communicate results.Background operations with an explicitly managed shutdown mechanism.Related article: Difference between remove() and detach() Methods

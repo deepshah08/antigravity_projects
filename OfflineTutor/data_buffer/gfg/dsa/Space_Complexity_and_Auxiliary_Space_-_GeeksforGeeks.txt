@@ -1,0 +1,45 @@
+# Space Complexity and Auxiliary Space - GeeksforGeeks
+
+Every algorithm needs memory to store data and perform computations. Space Complexity measures how the memory requirement of an algorithm grows with the input size.Two important concepts used in space analysis are Space Complexity and Auxiliary Space. Space Complexity counts all the memory an algorithm uses, while Auxiliary Space counts only the extra memory it uses during execution.Auxiliary SpaceAuxiliary Space is the extra memory an algorithm uses during execution, excluding the memory used by the input and the output.It includes:Temporary variables such as sum, i and temp.Extra arrays, lists or other data structures used during the work.Memory used by recursive function calls (the call stack). Space ComplexitySpace Complexity is the total memory required by an algorithm during execution. It is divided into three parts:Input Space: Memory used to store the input (for example, an input array of n elements).Auxiliary Space: Extra or temporary memory used during execution (variables, extra data structures and the call stack).Output Space: Memory used to store the result that the algorithm returns (for example, a new array that holds the answer). Example:Consider an algorithm that creates and returns a new array containing the square of each element in the input array.
+            C++
+
+    vector<int> squareArray(vector<int>& arr) {
+    int n = arr.size();
+    vector<int> result(n);
+
+    for (int i = 0; i < n; i++) {
+        result[i] = arr[i] * arr[i];
+    }
+
+    return result;
+}
+
+Here:Input Space: The input array arr contains n elements and requires O(n) space.Auxiliary Space: The variables n and i require O(1) space.Output Space: The new result array stores n answers and requires O(n) space.Space Complexity: Input Space + Auxiliary Space + Output Space = O(n) + O(1) + O(n) = O(n).Therefore, the auxiliary space is O(1), the output space is O(n), and the overall space complexity is O(n).Note: Some books and websites count the output space as part of the auxiliary space. In this article, we count it separately, so it is clear how much memory is used to store the answer.Why Does the Difference Matter?Auxiliary space is often a better criterion for comparing algorithms based on their extra memory requirements because the input space is generally common to algorithms solving the same problem.For example, consider three sorting algorithms:AlgorithmAuxiliary SpaceSpace ComplexityMerge SortO(n)O(n)Insertion SortO(1)O(n)Heap SortO(1)O(n)All three algorithms have O(n) space complexity when the input array is included. However, their auxiliary space needs are different.Therefore, auxiliary space helps compare the extra memory needs of algorithms more clearly.Note: Heap Sort uses O(1) auxiliary space only when heapify is written iteratively (using a loop). If heapify is written recursively, the call stack uses O(log n) auxiliary space.Common Space ComplexitiesThe memory requirement of an algorithm depends on how its memory usage grows with the input size.Some common examples are:O(1) Space: Using a fixed number of variables.O(n) Space: Creating an array of size n.O(n²) Space: Creating a two-dimensional array of size n × n.These complexities describe how memory requirements grow as the input size increases.Space Complexity in RecursionIn recursive algorithms, memory used by the function call stack must also be considered.Whenever a function calls itself, a new stack frame is created to store information about that function call. Each stack frame remains in memory until its corresponding function call returns.Example 1: Recursive Calls Using O(n) Space
+            C++
+
+    int add(int n) {
+    if (n <= 0) {
+        return 0;
+    }
+
+    return n + add(n - 1);
+}
+
+Suppose we call add(4). The recursive calls are made as follows: Each call stays in the call stack until the call it made returns. At the deepest point, all the calls, from add(4) down to add(0), are in the stack at the same time.Since the maximum number of active calls is n + 1, which is proportional to n, the auxiliary space used by the call stack is O(n).Time Complexity: O(n), because there are O(n) recursive calls.Auxiliary Space: O(n), because the call stack contains O(n) active calls.Example 2: Multiple Function Calls Using O(1) SpaceCalling a function O(n) times does not necessarily mean that an algorithm requires O(n) auxiliary space
+            C++
+
+    int addSequence(int n) {
+    int sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += pairSum(i, i + 1);
+    }
+
+    return sum;
+}
+
+int pairSum(int x, int y) {
+    return x + y;
+}
+
+Here, pairSum() is called n times inside the loop. However, each function call completes before the next call begins.Therefore, only one pairSum() call is active at a time, and its stack memory is released when the call returns.Time Complexity: O(n), because pairSum() is called O(n) times.Auxiliary Space: O(1), because only a constant amount of extra memory is used.The auxiliary space depends on the maximum number of simultaneously active function calls, not the total number of function calls.Actual memory consumption may vary depending on the programming language, compiler, and machine. However, asymptotic space complexity describes how memory requirements grow with the input size.

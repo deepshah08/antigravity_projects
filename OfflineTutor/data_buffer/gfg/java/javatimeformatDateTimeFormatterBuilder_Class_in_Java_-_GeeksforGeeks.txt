@@ -1,162 +1,118 @@
 # java.time.format.DateTimeFormatterBuilder Class in Java - GeeksforGeeks
 
-The DateTimeFormatterBuilder class in the java.time.format package is a builder class used to create custom DateTimeFormatter objects. It provides a flexible way to define complex date-time formatting and parsing rules by combining multiple formatting elements.Allows combining multiple formatting elements into a single formatter.Supports optional sections for flexible parsing. Enables adding custom literals, date-time fields, and patterns.Syntaxpublic final class DateTimeFormatterBuilderextends ObjectConstructor of DateTimeFormatterBuilderDateTimeFormatterBuilder()Creates an empty DateTimeFormatterBuilder that can be configured using builder methods.ApproachImport the required classes from the java.time and java.time.format packages. Create a DateTimeFormatterBuilder object. Append the required date/time fields, patterns, or literals. Convert the builder into a DateTimeFormatter using toFormatter(). Format or parse date-time values using the formatter.Example: Program to Illustrate DateTimeFormatterBuilder class by invoking appendValue() Method of this class
+The DateTimeFormatterBuilder class in Java belongs to the java.time.format package and is used to construct custom DateTimeFormatter objects for formatting and parsing date-time values.Supports combining date-time fields, patterns, and custom literals.Provides optional parsing sections, default field values, and case-sensitive or case-insensitive parsing.Example: Creating a custom formatter using appendValue() and appendLiteral().
             Java
 
-    // Importing required classes from respective packages
-import java.io.*;
-import java.lang.*;
-import java.time.LocalDateTime;
+    import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeFormatterBuilder;
-import java.time.format.TextStyle;
 import java.time.temporal.ChronoField;
+public class Geeks{
+    public static void main(String[] args){
+        LocalDate date = LocalDate.of(2026, 6, 15);
 
-// Main class
-public class GFG {
-
-    // Main driver method
-    public static void main(String[] args)
-    {
-        // Creating an object of this class
-        // inside main() method
-        DateTimeFormatterBuilder builder
-            = new DateTimeFormatterBuilder();
-
-        // Now creating object of DateTimeFormatter class
-        // over which appendValue() method is invoked
-        DateTimeFormatter formatter
-            = builder.appendLiteral("Day is:")
-                  .appendValue(ChronoField.DAY_OF_MONTH)
-                  .appendLiteral(", Month is:")
-                  .appendValue(ChronoField.MONTH_OF_YEAR)
-                  .toFormatter();
-
-        // Creating object of LocalDateTime class
-        // invoking now() method over it
-        LocalDateTime dateTime = LocalDateTime.now();
-
-        // Formatting the date and lately
-        // storing it in a string
-        String str = dateTime.format(formatter);
-
-        // Print and display the day and month
-        System.out.println(str);
+        // Create a custom formatter
+        DateTimeFormatter formatter = new DateTimeFormatterBuilder()
+            .appendLiteral("Day: ")
+            .appendValue(ChronoField.DAY_OF_MONTH)
+            .appendLiteral(", Month: ")
+            .appendValue(ChronoField.MONTH_OF_YEAR)
+            .toFormatter();
+        System.out.println(date.format(formatter));
     }
 }
 
-OutputDay is:2, Month is:2Explanation: This example creates a custom formatter using appendLiteral() and appendValue(). It formats the current date by displaying the day and month with custom labels.Example: Using optionalStart() and optionalEnd() Methods
+OutputDay: 15, Month: 6
+Explanation:appendLiteral() adds fixed text to the formatter.appendValue() adds numeric date-time fields, such as the day and month.toFormatter() creates a DateTimeFormatter object.format() formats the date according to the configured rules.Class Declarationpublic final class DateTimeFormatterBuilder extends ObjectThe class is declared as final, which means it cannot be extended.Constructor of DateTimeFormatterBuilderThe DateTimeFormatterBuilder class provides a no-argument constructor that creates an empty builder.Syntax:public DateTimeFormatterBuilder()Creates an empty builder that can be configured using formatting and parsing methods.Working of DateTimeFormatterBuilderDateTimeFormatterBuilder WorkflowThe process involves the following steps:Create a DateTimeFormatterBuilder object.Add formatting and parsing rules using methods such as appendPattern(), appendValue(), and appendLiteral().Convert the builder into a DateTimeFormatter using toFormatter().Use the resulting formatter to format or parse date-time values.Note: The builder is mutable and intended for single-threaded use, while the resulting formatter is immutable, thread-safe, and reusable.Formatting and Parsing Using DateTimeFormatterBuilderThe class provides several methods for constructing custom formatters, handling optional date-time fields, and controlling parsing behavior.1. Formatting Dates Using Custom PatternsThe appendPattern() method adds formatting and parsing rules using a date-time pattern. It can be combined with other builder methods to construct more complex formats.Example: Formatting a date using a custom pattern.
             Java
 
-    // Importing required libraries
-import java.io.*;
-import java.lang.*;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
+    import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatterBuilder;
+
+public class Geeks{
+    public static void main(String[] args){
+
+        LocalDate date = LocalDate.of(2026, 6, 15);
+
+        // Build a custom formatter
+        DateTimeFormatter formatter = new DateTimeFormatterBuilder()
+                .appendLiteral("Date: ")
+                .appendPattern("dd-MM-uuuu")
+                .toFormatter();
+
+        System.out.println(date.format(formatter));
+    }
+}
+
+OutputDate: 15-06-2026
+Explanation:appendLiteral("Date: ") adds a fixed prefix.appendPattern("dd-MM-uuuu") specifies the day, month, and year format.The resulting formatter combines both formatting rules.2. Parsing Optional Date FieldsThe optionalStart() and optionalEnd() methods define optional sections within a formatter. The parseDefaulting() method supplies default values for fields that are missing during parsing.Allows multiple input formats to be handled using a single formatter.Supports nested optional sections for dependent date-time fields.Example: Parsing dates containing only a year, a year and month, or a complete date.
+            Java
+
+    import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeFormatterBuilder;
 import java.time.temporal.ChronoField;
 
-// Main class
-public class GFG {
+public class Geeks{
+    public static void main(String[] args){
 
-    // Main driver methods
-    public static void main(String[] args)
-    {
+        DateTimeFormatter parser = new DateTimeFormatterBuilder()
+                .appendPattern("uuuu")
+                .optionalStart()
+                    .appendPattern("-MM")
+                    .optionalStart()
+                        .appendPattern("-dd")
+                    .optionalEnd()
+                .optionalEnd()
+                .parseDefaulting(ChronoField.MONTH_OF_YEAR, 1)
+                .parseDefaulting(ChronoField.DAY_OF_MONTH, 1)
+                .toFormatter();
 
-        // Creating an object of DateTimeFormatter class
-        DateTimeFormatter parser
-            = new DateTimeFormatterBuilder()
-                  .appendPattern("[yyyy][yyyyMM][yyyyMMdd]")
-                  .optionalStart()
-                  .parseDefaulting(
-                      ChronoField.MONTH_OF_YEAR, 1)
-                  .parseDefaulting(ChronoField.DAY_OF_MONTH,
-                                   1)
-                  .optionalEnd()
-                  .toFormatter();
-
-        // Print and display statements
-
-        // Execute if only year is given in parameter
-        System.out.println(
-            parser.parse("2021", LocalDate::from));
-
-        // Execute if year and month is given
-        System.out.println(
-            parser.parse("202106", LocalDate::from));
-
-        // Execute if year, month and date is given
-        System.out.println(
-            parser.parse("20210631", LocalDate::from));
+        // Parse different date formats
+        System.out.println(LocalDate.parse("2026", parser));
+        System.out.println(LocalDate.parse("2026-06", parser));
+        System.out.println(LocalDate.parse("2026-06-15", parser));
     }
 }
 
-Output2021-01-01
-2021-06-01
-2021-06-30Explanation: This example demonstrates optional parsing sections. The formatter accepts input in multiple formats (yyyy, yyyyMM, and yyyyMMdd). Missing month and day values are automatically assigned default values using parseDefaulting().Example 3: Java Program to illustrate DateTimeFormatterBuilder Class
+Output2026-01-01
+2026-06-01
+2026-06-15
+Explanation:The uuuu pattern makes the year mandatory.The month and day are defined inside optional sections.parseDefaulting() assigns 1 to missing month and day fields.Nested optional sections ensure that the day can appear only after the month.3. Locale-Specific Formatting and ParsingThe appendText() method adds textual representations of date-time fields, such as month names and days of the week. The toFormatter(Locale locale) method specifies the locale used by the formatter.Supports formatting date-time values according to different languages and regions.Allows case-insensitive parsing using parseCaseInsensitive().Example: Formatting and parsing English month names.
             Java
 
-    // Importing required classes
-import java.io.*;
-import java.lang.*;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
+    import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeFormatterBuilder;
 import java.time.format.TextStyle;
 import java.time.temporal.ChronoField;
 import java.util.Locale;
 
-// Main class
-// DateTimeFormatterBuilderExample
-class GFG {
+public class Geeks{
+    public static void main(String[] args){
 
-    // Main driver method
-    public static void main(String[] args)
-    {
-        // Creating object of LocalDate class
-        // inside main() method
-        LocalDate date = LocalDate.of(2021, 6, 30);
+        DateTimeFormatter formatter = new DateTimeFormatterBuilder()
+                .parseCaseInsensitive()
+                .appendValue(ChronoField.DAY_OF_MONTH)
+                .appendLiteral(" ")
+                .appendText(ChronoField.MONTH_OF_YEAR, TextStyle.FULL)
+                .appendLiteral(" ")
+                .appendValue(ChronoField.YEAR, 4)
+                .toFormatter(Locale.ENGLISH);
 
-        // Creating object of DateTimeFormatter class
+        LocalDate date = LocalDate.of(2026, 6, 15);
 
-        // Object 1
-        DateTimeFormatter formatter
-            = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-
-        // Object 2
-        DateTimeFormatter italianFormatter
-            = DateTimeFormatter.ofPattern("d. MMMM yyyy",
-                                          Locale.ITALIAN);
-
-        // Print and display date in format XX-XX-XX
-        System.out.println(
-            date.format(DateTimeFormatter.ISO_LOCAL_DATE));
-
-        // Print and display date in format XX/XX/XX
+        // Format the date
         System.out.println(date.format(formatter));
 
-        // Print and display Italian date formatter
-        System.out.println(date.format(italianFormatter));
-
-        // Object 3
-        DateTimeFormatter complexFormatter
-            = new DateTimeFormatterBuilder()
-                  .appendText(ChronoField.DAY_OF_MONTH)
-                  .appendLiteral(". ")
-                  .appendText(ChronoField.MONTH_OF_YEAR)
-                  .appendLiteral(" ")
-                  .appendText(ChronoField.YEAR)
-                  .parseCaseInsensitive()
-                  .toFormatter(Locale.US);
-
-        // Print and display US date formatter
-        System.out.println(date.format(complexFormatter));
+        // Parse case-insensitive text
+        System.out.println(
+                LocalDate.parse("15 JUNE 2026", formatter)
+        );
     }
 }
 
-Output2021-06-30
-30/06/2021
-30. giugno 2021
-30. June 2021Explanation: This example demonstrates different ways to format a date. It uses predefined patterns, locale-specific formatting, and a custom formatter built using DateTimeFormatterBuilder to display the date in different formats.Common Methods of DateTimeFormatterBuilderThey are pictorially depicted below in tabular format in alphabetical alongside the action performed by them which are as follows:MethodDescriptionappend(DateTimeFormatter formatter)Appends the elements of another formatter to the builder.appendPattern(String pattern)Appends date-time elements defined by a pattern.appendLiteral(char literal)Appends a character literal to the formatter.appendLiteral(String literal)Appends a string literal to the formatter.appendValue(TemporalField field)Appends the numeric value of the specified date-time field.appendText(TemporalField field)Appends the textual representation of a date-time field.appendFraction(TemporalField field, int minWidth, int maxWidth, boolean decimalPoint)Appends the fractional value of a date-time field.appendOptional(DateTimeFormatter formatter)Appends another formatter as an optional section.optionalStart()Marks the beginning of an optional section.optionalEnd()Marks the end of an optional section.parseCaseInsensitive()Makes subsequent parsing case-insensitive.parseCaseSensitive()Makes subsequent parsing case-sensitive.parseDefaulting(TemporalField field, long value)Provides a default value for a field when it is absent during parsing.toFormatter()Creates a DateTimeFormatter from the builder using the default locale.toFormatter(Locale locale)Creates a DateTimeFormatter using the specified locale.Advantages of DateTimeFormatterBuilderComplex Formatting: Builds formatters that go beyond simple pattern-based formatting.Flexible Parsing: Supports optional sections and default values for handling different input formats.Custom Formatting Rules: Allows literals, fields, text styles, and other formatting components to be combined as required.Reusable Formatters: The resulting DateTimeFormatter objects can be reused for formatting and parsing.
+Output15 June 2026
+2026-06-15
+Explanation:appendText() with TextStyle.FULL adds the complete month name.Locale.ENGLISH specifies English month names.parseCaseInsensitive() allows subsequent elements to be parsed regardless of letter case.LocalDate.parse() converts the input string into a date object.Common Methods of DateTimeFormatterBuilderMethodDescriptionappend(DateTimeFormatter formatter)Adds the formatting and parsing elements of another formatter.appendPattern(String pattern)Adds elements defined by a date-time pattern.appendLiteral(char literal)Adds a fixed character.appendLiteral(String literal)Adds fixed text.appendValue(TemporalField field)Adds a numeric date-time field.appendValue(TemporalField field, int width)Adds a numeric field with a fixed width.appendText(TemporalField field)Adds the textual representation of a field.appendText(TemporalField field, TextStyle textStyle)Adds a textual field using the specified text style.appendFraction(TemporalField field, int minWidth, int maxWidth, boolean decimalPoint)Adds a fractional field value.appendOptional(DateTimeFormatter formatter)Adds another formatter as an optional section.appendOffset(String pattern, String noOffsetText)Adds a UTC offset using the specified pattern.appendZoneId()Adds a time-zone ID.appendInstant()Adds an instant in ISO-8601 format.optionalStart()Begins an optional section.optionalEnd()Ends an optional section.parseCaseInsensitive()Enables case-insensitive parsing for subsequent elements.parseCaseSensitive()Enables case-sensitive parsing for subsequent elements.parseDefaulting(TemporalField field, long value)Supplies a default value for a missing field during parsing.parseStrict()Enables strict parsing for subsequent elements.parseLenient()Enables lenient parsing for subsequent elements.toFormatter()Creates a formatter using the default FORMAT locale.toFormatter(Locale locale)Creates a formatter using the specified locale.Important PointsFormatting and parsing rules can be combined using method chaining.Parsing is case-sensitive and strict at the text-matching stage by default.Formatters created using toFormatter() use ResolverStyle.SMART by default.Use ResolverStyle.STRICT when invalid calendar dates must be rejected.Use uuuu for the proleptic year instead of yyyy (year-of-era) when strict ISO date resolution is required.

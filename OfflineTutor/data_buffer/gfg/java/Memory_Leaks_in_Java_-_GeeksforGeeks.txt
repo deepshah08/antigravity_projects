@@ -1,42 +1,58 @@
 # Memory Leaks in Java - GeeksforGeeks
 
-Memory leaks in Java occur when objects that are no longer needed remain referenced, preventing garbage collection. Over time, this increases memory usage, degrades performance, and can eventually crash the application.Java provides automatic garbage collection, but it cannot remove objects that are still referenced.Poor reference management is the main reason memory leaks occur in Java applications. Example: Memory Leak Due to Unused Objects
+A memory leak in Java occurs when objects that are no longer needed remain reachable, preventing the garbage collector from reclaiming their memory.Memory leaks increase memory consumption and can degrade application performance over time.Long-lived references, unbounded collections, and improperly managed caches are common causes of memory leaks.How Memory Leaks OccurJava uses automatic garbage collection to reclaim memory occupied by unreachable objects. However, the garbage collector cannot determine whether a strongly reachable object is still useful to the application.Unused objects that remain strongly reachable occupy memory unnecessarily.Continuous accumulation of such objects can eventually cause an OutOfMemoryError. Example of a Memory LeakA static collection can cause a memory leak when it retains objects that are no longer required.
             Java
 
     import java.util.ArrayList;
 import java.util.List;
+class Geeks{
+    private static final List<String> list = new ArrayList<>();
+    public static void main(String[] args){
+        for (int i = 0; i < 1000000; i++){
 
-public class MemoryLeakExample {
-    private static List<String> list = new ArrayList<>();
-
-    public static void main(String[] args) {
-        for (int i = 0; i < 1000000; i++) {
-            
-            // Items keep being added but never removed
-            list.add("Item " + i); 
+            // Retain objects without removing them
+            list.add("Item " + i);
         }
-        System.out.println("Finished adding items!");
+        System.out.println("Stored objects: " + list.size());
     }
 }
 
-OutputFinished adding items!
-Explanation:The static list keeps all added items in memory, so even unused objects cannot be garbage collected, causing a memory leak.Working of Memory Management in JavaJava has automatic garbage collection, which simply means that Java can automatically free up memory for objects that are no longer in use or no longer needed.But if our program creates many objects but keeps references to them even if they are not needed, the garbage collector cannot destroy those objects. If memory use grows beyond the allowed limit, the program will crash.Note: If an object is no longer needed, it is important to remove references to it so the garbage collector can free its memory.Why Do Memory Leaks Happen in Java?Even though Java has automatic garbage collection, memory leaks can occur when the program keeps references to objects that are no longer needed, preventing their removal and wasting memory.
+OutputStored objects: 1000000
+Explanation: The static list retains references to all the added String objects. If these objects are no longer required, their unnecessary retention can cause a memory leak in a long-running application.Note: This example demonstrates potential memory leakage through object retention. It does not necessarily cause an OutOfMemoryError.Common Causes of Memory LeaksStatic collections that retain unused objects for extended periods.Unbounded caches that store entries without expiration or eviction policies.Event listeners and callbacks that remain registered after they are no longer needed.Improper use of ThreadLocal variables in long-lived threads.Unclosed files, sockets, and database connections can also cause resource leaks. These are distinct from Java heap memory leaks but may contribute to increased memory consumption.Effects of Memory LeaksContinuous retention of unused objects reduces the heap space available for new allocations and can affect application stability.Can increase garbage collection frequency and overhead.May reduce application throughput and responsiveness.Can eventually cause an OutOfMemoryError.Example: Exhausting heap memory through continuous object allocation.
             Java
 
     import java.util.ArrayList;
 import java.util.List;
-
-public class GFG{
-    
+class Geeks{
     public static void main(String[] args){
-        
         List<byte[]> list = new ArrayList<>();
+        while (true){
 
-        while (true) {
-            // Each iteration creates a 1 MB object
+            // Allocate and retain a 1 MiB byte array
             list.add(new byte[1024 * 1024]);
         }
     }
 }
 
-Output:outputExplanation:The program creates 1 MB arrays and stores them in a list. Because the list retains references, the garbage collector cannot free the memory, eventually filling the heap and causing an OutOfMemoryError.Tools to Find Memory LeaksThere are multiple tools that help us to detect memory leaks by showing which object is using the most memory, and the list of such tools are listed below:VisualVM (comes with JDK)Eclipse Memory Analyzer (MAT)Java Mission ControlYourKit Java ProfilerWhat Happens If Memory Keeps Leaking?If our program keep on leaking memory it means the program will use up all the memory as much as it can use. After some time, the program will stop working and will show an error like this:java.lang.OutOfMemoryError: Java heap spaceThis means Java ran out of memory to create new things it needs.How to Avoid Memory Leaks?We can avoid memory leaks by keeping few things in our mind which is listed below:Stop keeing things that we do not need in our program do not initialize unnecessary variables and list items to null.Do not let lists or caches keep growing forever without removing old stuff.It is always recommended to close files and database connections when we are done with them.Memory Management in C vs JavaFeatureCJavaMemory ManagementManualAutomaticAllocation & DeallocationProgrammer must allocate and free memoryHandled by Garbage CollectorMemory Leak RiskHigh if free() is forgottenPossible if references to unused objects are retainedGarbage CollectorNot availableAutomatically finds and frees unused objects
+Output:Explanation: Each iteration allocates a byte array and stores its reference in the list. Since these arrays remain strongly reachable, garbage collection cannot reclaim them during the loop. Eventually, the available heap space becomes insufficient for further allocations.Note: Run this example only in a controlled environment with a limited heap size, such as -Xmx32m. The exact error message and stack trace may vary depending on the JVM and source code line numbers.Tools to Detect Memory LeaksMemory profiling and diagnostic tools help identify increasing heap usage, retained objects, and reference chains that prevent garbage collection.ToolDescriptionVisualVMMonitors heap usage, garbage collection activity, and object allocation.Eclipse Memory Analyzer (MAT)Analyzes heap dumps to identify objects retaining excessive memory.Java Mission Control (JMC)Analyzes Java Flight Recorder (JFR) data to investigate memory and performance issues.JConsoleMonitors JVM memory usage and garbage collection activity.YourKit Java ProfilerProvides memory profiling, heap analysis, and object retention tracking.jcmdProvides JVM diagnostic commands, including heap dump generation.Generating a Heap DumpA heap dump captures information about objects in heap memory and their references. The jcmd utility can generate a heap dump for a running Java application.jcmd <pid> GC.heap_dump heapdump.hprofHere, pid represents the process ID of the running Java application. The generated heap dump can be analyzed using tools such as Eclipse MAT.How to Prevent Memory Leaks in JavaRemove unused elements from collections when they are no longer required.Configure cache size limits, expiration policies, and eviction strategies.Unregister event listeners and callbacks when they are no longer needed.Use ThreadLocal.remove() when thread-local values are no longer required.Use try-with-resources to close files, streams, and database connections automatically.Monitor heap usage and analyze heap dumps when unexpected memory growth occurs.Avoid unnecessary long-lived references to objects.Example: Removing unused objects from a collection.
+            Java
+
+    import java.util.ArrayList;
+import java.util.List;
+class Geeks{
+    public static void main(String[] args){
+        List<String> list = new ArrayList<>();
+        list.add(new String("Java"));
+        list.add(new String("Python"));
+        list.add(new String("C++"));
+        System.out.println("Before clearing: " + list.size());
+
+        // Remove references to all elements
+        list.clear();
+        System.out.println("After clearing: " + list.size());
+    }
+}
+
+OutputBefore clearing: 3
+After clearing: 0
+Explanation: The clear() method removes references to all elements from the list. The dynamically created String objects become eligible for garbage collection if no other references keep them reachable. However, the ArrayList may retain its allocated internal capacity.The trimToSize() method can be used when reducing the ArrayList's unused capacity is necessary.

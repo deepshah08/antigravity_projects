@@ -1,14 +1,12 @@
 # Matcher Class in Java - GeeksforGeeks
 
-Regular Expressions in Java provide a way to match, search, and manipulate text. The Matcher class is part of the java.util.regex package is used to perform matching operations on an input string using a compiled regular expression (Pattern). The Matcher class provides methods to:Check matchesRetrieve match positionsStudy the matching stateReplace matched content
+The Matcher class belongs to the java.util.regex package and performs matching operations on character sequences using a compiled regular expression (Pattern).Supports full and partial matching, searching, and retrieving match positions.Provides methods for extracting captured groups and replacing matched text.Example: Searching for a pattern in a string using the Matcher class.
             Java
 
-    import java.util.regex.*;
-
-public class GFG {
-
-    public static void main(String[] args) {
-
+    import java.util.regex.Pattern;
+import java.util.regex.Matcher;
+public class Geeks{
+    public static void main(String[] args){
         Pattern pattern = Pattern.compile("java");
         Matcher matcher = pattern.matcher("java is java");
         System.out.println(matcher.find());
@@ -16,105 +14,98 @@ public class GFG {
 }
 
 Outputtrue
-Explanation:Pattern.compile("java") creates a regex pattern to search for the word "java".matcher.find() checks whether the pattern occurs anywhere in the string "java is java", so it returns true.Methods of Matcher class:1. Match MethodsMatch methods are used to check whether a pattern matches the input string, either completely or partially.MethodDescriptionmatches()Checks if the entire input matches the patternfind()Finds the next occurrence of the patternlookingAt()Checks if the pattern matches from the beginningExample: Difference between matches(), lookingAt(), and find()
+Explanation: The compile() method creates a regular expression pattern, and matcher() associates it with the input string. The find() method returns true because the input contains a matching subsequence.Class Declarationpublic final class Matcher extends Object    implements MatchResultThe Matcher class does not provide public constructors. A Matcher object is obtained using the matcher() method of the Pattern class.Pattern pattern = Pattern.compile("java");Matcher matcher = pattern.matcher("java is java");Methods of Matcher Class1. Match MethodsThese methods check whether a pattern matches the entire input region, its beginning, or a subsequence within it.MethodDescriptionmatches()Checks whether the entire matcher region matches the pattern.find()Searches for the next matching subsequence.find(int start)Resets the matcher and searches for a match starting at the specified index.lookingAt()Checks whether the pattern matches from the beginning of the matcher region.Example: Difference between matches(), lookingAt(), and find().
             Java
 
     import java.util.regex.*;
-
-public class GFG{
-    
-    public static void main(String[] args) {
-
+public class Geeks{
+    public static void main(String[] args){
         Pattern pattern = Pattern.compile("java");
         Matcher matcher = pattern.matcher("java is java");
+        System.out.println("Matches: " + matcher.matches());
+        System.out.println("Looking at: " + matcher.lookingAt());
 
-        System.out.println(matcher.matches());
-        System.out.println(matcher.lookingAt());
-
-        while (matcher.find()) {
-            System.out.println("Match found");
+        // Reset before searching for all occurrences
+        matcher.reset();
+        while (matcher.find()){
+            System.out.println("Match found at: " + matcher.start());
         }
     }
 }
 
-Outputfalse
-true
-Match found
-Explanation:matches() fails because the entire string is not exactly "java"lookingAt() succeeds as the string starts with "java"find() locates each occurrence of "java"find() can be called multiple timesMatching state is maintained internally2. Index MethodsIndex methods return positional information about the current match in the input string.Method NameDescriptionstart()returns the start index of the previous match.start(int group)returns the start index of the subsequence captured by the given group during the previous match operation.end()returns the offset after the last character is matched.end(int group)returns the offset after the last character of the subsequence captured by the given group during the previous match operation.Example: Retrieving match positions using index methods
+OutputMatches: false
+Looking at: true
+Match found at: 0
+Match found at: 8
+Explanation:matches() returns false because the entire input does not match the pattern.lookingAt() returns true because the input begins with java.reset() resets the matching state.find() locates both occurrences of java at indices 0 and 8.2. Index MethodsIndex methods retrieve the starting and ending positions of a successful match or capturing group. Java uses zero-based indexing, where the starting index is inclusive and the ending index is exclusive.MethodDescriptionstart()Returns the starting index of the match.start(int group)Returns the starting index of the specified capturing group.end()Returns the index immediately after the match.end(int group)Returns the index immediately after the specified capturing group.start(String name)Returns the starting index of a named capturing group.end(String name)Returns the index immediately after a named capturing group.Example: Retrieving match positions.
             Java
 
     import java.util.regex.*;
-
-public class GFG {
-    public static void main(String[] args) {
-
+public class Geeks{
+    public static void main(String[] args){
         Pattern pattern = Pattern.compile("(java)");
         Matcher matcher = pattern.matcher("I love java");
-
-        if (matcher.find()) {
-            System.out.println(matcher.start());
-            System.out.println(matcher.end());
-            System.out.println(matcher.start(1));
-            System.out.println(matcher.end(1));
+        if (matcher.find()){
+            System.out.println("Start: " + matcher.start());
+            System.out.println("End: " + matcher.end());
+            System.out.println("Group Start: " + matcher.start(1));
+            System.out.println("Group End: " + matcher.end(1));
         }
     }
 }
 
-Output7
-11
-7
-11
-Explanation:find() locates the matchstart() returns the index where the match beginsend() returns the index after the match endsGroup-based methods return positions of captured groupsIndexing is zero-based3. Study MethodsStudy methods are used to inspect the state and behavior of the matcher during pattern matching.Method NameDescriptiongroupCount()Returns number of capturing groupsgroup()Returns the matched substringhitEnd()Checks if match reached end of inputrequireEnd()Checks if more input could change the resultExample: Inspecting matcher state using study methods
+OutputStart: 7
+End: 11
+Group Start: 7
+Group End: 11
+Explanation: The start() and end() methods return the inclusive starting index and exclusive ending index, respectively. The group-based methods retrieve the positions of the specified capturing group.Note: These methods require a successful match. Otherwise, they throw IllegalStateException. For a valid capturing group that did not participate in the match, the group-based index methods return -1.3. Group and Match State MethodsThese methods retrieve captured text and inspect the state of a matching operation.MethodDescriptiongroup()Returns the complete matched subsequence.group(int group)Returns the subsequence captured by the specified group.group(String name)Returns the subsequence captured by a named group.groupCount()Returns the number of capturing groups, excluding group zero.hitEnd()Returns true if the matching engine reached the end of the input during the last matching operation.requireEnd()Checks whether additional input could turn a successful match into a failed match.toMatchResult()Returns a snapshot of the current matching result.Example: Retrieving captured groups and inspecting the matching state.
             Java
 
     import java.util.regex.*;
-
-public class GFG {
-    public static void main(String[] args) {
-
+public class Geeks{
+    public static void main(String[] args){
         Pattern pattern = Pattern.compile("(java)(\\d)");
         Matcher matcher = pattern.matcher("java5");
-
-        if (matcher.find()) {
-            System.out.println(matcher.group());
-            System.out.println(matcher.groupCount());
-            System.out.println(matcher.hitEnd());
-            System.out.println(matcher.requireEnd());
+        if (matcher.find()){
+            System.out.println("Match: " + matcher.group());
+            System.out.println("Group 1: " + matcher.group(1));
+            System.out.println("Group 2: " + matcher.group(2));
+            System.out.println("Group Count: " + matcher.groupCount());
+            System.out.println("Hit End: " + matcher.hitEnd());
+            System.out.println("Require End: " + matcher.requireEnd());
         }
     }
 }
 
-Outputjava5
-2
-false
-false
-Explanation:group() returns the complete matchgroupCount() returns number of capturing groupshitEnd() checks if matcher reached input endrequireEnd() checks if more input may affect the matchUseful in stream-based matching4. Replacement Methods: Replacement methods are used to modify the input string based on regex matches.Method NameDescriptionappendReplacement(StringBuffer sb, String replacement)Performs a non-terminal append-and-replace operation.appendTail(StringBuffer sb)Appends the remaining input after the last match.replaceAll(String replacement)Replaces all matching subsequences.replaceFirst(String replacement)Replaces the first matching subsequence.Example: Replacing matched text using Matcher methods
+OutputMatch: java5
+Group 1: java
+Group 2: 5
+Group Count: 2
+Hit End: false
+Require End: false
+Explanation:group() returns the complete matched text.group(1) and group(2) return the captured subsequences.groupCount() returns two capturing groups.hitEnd() returns false because the matching engine does not need to examine beyond the final matched character.requireEnd() returns false because additional input cannot invalidate this successful match.4. Replacement MethodsReplacement methods create modified text by replacing matching subsequences without changing the original input string.MethodDescriptionreplaceAll(String replacement)Replaces all matching subsequences.replaceFirst(String replacement)Replaces the first matching subsequence.appendReplacement(StringBuffer sb, String replacement)Appends unmatched text followed by the replacement text.appendTail(StringBuffer sb)Appends the remaining input after the last replacement.quoteReplacement(String s)Returns a literal replacement string by escaping special replacement characters.Example: Replacing matched text using Matcher methods.
             Java
 
     import java.util.regex.*;
-
-public class GFG {
-    public static void main(String[] args) {
-
+public class Geeks{
+    public static void main(String[] args){
         Pattern pattern = Pattern.compile("java");
         Matcher matcher = pattern.matcher("java is java");
-
         System.out.println(matcher.replaceFirst("Java"));
         System.out.println(matcher.replaceAll("Java"));
-
         matcher.reset();
         StringBuffer sb = new StringBuffer();
 
-        while (matcher.find()) {
+        // Build the replacement result
+        while (matcher.find()){
             matcher.appendReplacement(sb, "Java");
         }
         matcher.appendTail(sb);
-
-        System.out.println(sb.toString());
+        System.out.println(sb);
     }
 }
 
 OutputJava is java
 Java is Java
 Java is Java
-Explanation:replaceFirst() replaces only the first matchreplaceAll() replaces every matchappendReplacement() builds result incrementallyappendTail() appends remaining textMaintains original string structure
+Explanation:replaceFirst() replaces only the first occurrence.replaceAll() replaces every matching occurrence.appendReplacement() builds the replacement result incrementally.appendTail() appends any remaining input.5. Matcher Configuration MethodsMethodDescriptionreset()Resets the matcher and restores the default input region.reset(CharSequence input)Resets the matcher with a new input sequence.pattern()Returns the Pattern associated with the matcher.usePattern(Pattern newPattern)Changes the pattern used by the matcher.region(int start, int end)Restricts matching to the specified input region.regionStart()Returns the starting index of the matcher region.regionEnd()Returns the exclusive ending index of the matcher region.Important PointsMatcher objects are mutable and not thread-safe, whereas Pattern objects are immutable and thread-safe.Capturing groups are numbered starting from 1, while group zero represents the complete match.

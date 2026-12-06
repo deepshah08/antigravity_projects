@@ -1,65 +1,42 @@
 # Inheritance in C++ - GeeksforGeeks
 
-Inheritance is one of the fundamental concepts of Object-Oriented Programming (OOP) that allows a class to acquire the properties and behaviors of another class. It promotes code reusability by enabling new classes to extend existing ones instead of rewriting code.Allows derived classes to reuse members of an existing class. Supports code reusability and hierarchical class design.Example: In the following example, Animal is the base class and Dog, Cat and Cow are derived classes that extend the Animal class. 
+Inheritance  is an Object-Oriented Programming (OOP) concept that allows a class to derive members and behavior from another class. It helps create relationships between classes without duplicating common functionality. A derived class can extend the functionality of its base class. Inheritance supports hierarchical class design and runtime polymorphism.Example: In the following example, Animal is the base class and Dog, Cat and Cow are derived classes that extend the Animal class. 
             C++
 
     #include <iostream>
 using namespace std;
 
-class Animal
-{
-  public:
-    void sound()
-    {
-        cout << "Animal makes a sound" << endl;
+// Base class
+class Animal {
+public:
+    void eat() {
+        cout << "Animal eats" << endl;
     }
 };
 
-class Dog : public Animal
-{
-  public:
-    void sound()
-    {
+// Derived class
+class Dog : public Animal {
+public:
+    void bark() {
         cout << "Dog barks" << endl;
     }
 };
 
-class Cat : public Animal
-{
-  public:
-    void sound()
-    {
-        cout << "Cat meows" << endl;
-    }
-};
-
-class Cow : public Animal
-{
-  public:
-    void sound()
-    {
-        cout << "Cow moos" << endl;
-    }
-};
-
-int main()
-{
+int main() {
     Dog d;
-    d.sound();
 
-    Cat c;
-    c.sound();
+    // Inherited member function
+    d.eat();
 
-    Cow cow;
-    cow.sound();
+    // Derived class member function
+    d.bark();
 
     return 0;
 }
 
-OutputDog barks
-Cat meows
-Cow moos
-Explanation: Animal is the base class, while Dog, Cat, and Cow are derived classes. Each derived class provides its own implementation of sound(), demonstrating how inheritance allows specialized behavior.Syntaxclass ChildClass : public ParentClass{    // Additional fields and methods};Where:DerivedClass is the class inheriting from another class. BaseClass is the class being inherited. accessSpecifier can be public, protected, or private.How Inheritance WorksInheritance establishes a parent-child relationship between classes. The derived class automatically acquires the accessible members of the base class and can also define its own members.Inherits accessible data members and member functions. Can add new members specific to the derived class. Can override inherited virtual functions. Eliminates duplicate code across related classes. Types of Inheritance C++ supports five types of inheritance. 1. Single InheritanceIn single inheritance, a sub-class is derived from only one super class. It inherits the properties and behavior of a single-parent class. Sometimes, it is also known as simple inheritance. Single Inheritance
+OutputAnimal eats
+Dog barks
+Explanation: The Dog class inherits the eat() function from Animal and defines its own bark() function. The Dog object can call both functions, demonstrating member reuse through inheritance.Syntaxclass DerivedClass : accessSpecifier BaseClass {    // Additional members};Where:DerivedClass is the class that inherits from another class.BaseClass is the class being inherited.accessSpecifier can be public, protected, or private.How Inheritance WorksInheritance establishes a parent-child relationship between classes. The derived class automatically acquires the accessible members of the base class and can also define its own members.Inherits accessible data members and member functions. Can add new members specific to the derived class. Can override inherited virtual functions. Eliminates duplicate code across related classes. Types of Inheritance C++ supports five types of inheritance. 1. Single InheritanceIn single inheritance, a sub-class is derived from only one super class. It inherits the properties and behavior of a single-parent class. Sometimes, it is also known as simple inheritance. 
             C++
 
     #include <iostream>
@@ -87,7 +64,7 @@ int main() {
 
 OutputThis is a Vehicle
 This Vehicle is Car
-2. Multiple InheritanceIn Multiple inheritance, one class can have more than one superclass and inherit features from all parent classes.Multiple Inheritance
+ 2. Multiple InheritanceIn Multiple inheritance, one class can have more than one superclass and inherit features from all parent classes.
             C++
 
     #include <iostream>
@@ -134,7 +111,7 @@ int main()
 OutputThis is an AmphibiousVehicle
 This is a WaterVehicle
 This is a LandVehicle
-3. Multilevel InheritanceMultilevel inheritance means a class is derived from another derived class, forming a chain of inheritance.Multilevel Inheritance
+ 3. Multilevel InheritanceMultilevel inheritance means a class is derived from another derived class, forming a chain of inheritance.
             C++
 
     #include <iostream>
@@ -178,51 +155,38 @@ int main()
 OutputThis is a Vehicle
 4 Wheeler Vehicles
 This 4 Wheeler Vehicle is a Car
-4. Hierarchical InheritanceIn hierarchical inheritance, more than one subclass is inherited from a single base class. i.e. more than one derived class is created from a single base class. For example, cars and buses both are vehicle.Hierarchical Inheritance
+ 4. Hierarchical InheritanceIn hierarchical inheritance, more than one subclass is inherited from a single base class. i.e. more than one derived class is created from a single base class. For example, cars and buses both are vehicle.
             C++
 
     #include <iostream>
 using namespace std;
 
-class Vehicle
-{
-  public:
-    Vehicle()
-    {
-        cout << "This is a Vehicle" << endl;
-    }
+class Vehicle {
+public:
+    Vehicle() { cout << "Vehicle" << endl; }
 };
 
-class Car : public Vehicle
-{
-  public:
-    Car()
-    {
-        cout << "This Vehicle is Car" << endl;
-    }
+class Car : public Vehicle {
+public:
+    Car() { cout << "Car" << endl; }
 };
 
-class Bus : public Vehicle
-{
-  public:
-    Bus()
-    {
-        cout << "This Vehicle is Bus" << endl;
-    }
+class Bus : public Vehicle {
+public:
+    Bus() { cout << "Bus" << endl; }
 };
 
-int main()
-{
-    Car obj1;
-    Bus obj2;
+int main() {
+    Car c;
+    Bus b;
     return 0;
 }
 
-OutputThis is a Vehicle
-This Vehicle is Car
-This is a Vehicle
-This Vehicle is Bus
-5. Hybrid InheritanceIn hybrid inheritence when two or more types of inheritance are combined in one program. For example, a class might use multiple inheritance and also be part of a multilevel inheritance chain.Hybrid Inheritance
+OutputVehicle
+Car
+Vehicle
+Bus
+Explanation: The Car and Bus classes inherit from the same base class Vehicle, demonstrating hierarchical inheritance. When an object is created, the base class constructor executes before the derived class constructor. 5. Hybrid InheritanceIn hybrid inheritence when two or more types of inheritance are combined in one program. For example, a class might use multiple inheritance and also be part of a multilevel inheritance chain.
             C++
 
     #include <iostream>
@@ -272,4 +236,4 @@ int main()
 
 OutputThis is a Vehicle
 Fare of Vehicle
-This Vehicle is a Bus with FareDiamond ProblemHybrid inheritance may create the Diamond Problem, where a class inherits the same base class through multiple inheritance paths.Multiple copies of the base class are created. Leads to ambiguity while accessing inherited members. Solved using virtual inheritance.Virtual InheritanceVirtual inheritance ensures that only one shared copy of the common base class exists.Eliminates ambiguity caused by the Diamond Problem. Prevents duplication of base class members. Used together with multiple inheritance.Advantages of Inheritance in C++Inheritance improves software organization by promoting reuse and extensibility.Reduces code duplication through reuse. Simplifies maintenance by centralizing common functionality. Supports hierarchical class organization. Enables runtime polymorphism through virtual functions. Makes applications easier to extend.Limitations of InheritanceAlthough inheritance is powerful, excessive use can make programs difficult to maintain.Creates tight coupling between base and derived classes. Changes in the base class can affect all derived classes. Deep inheritance hierarchies reduce readability. Multiple inheritance may introduce ambiguity. Virtual functions add slight runtime overhead.
+This Vehicle is a Bus with Fare Diamond ProblemHybrid inheritance may create the Diamond Problem, where a class inherits the same base class through multiple inheritance paths.Multiple copies of the base class are created. Leads to ambiguity while accessing inherited members. Solved using virtual inheritance.Virtual InheritanceVirtual inheritance ensures that only one shared copy of the common base class exists.Eliminates ambiguity caused by the Diamond Problem. Prevents duplication of base class members. Used together with multiple inheritance.AdvantagesInheritance improves software organization by promoting reuse and extensibility.Reduces code duplication through reuse. Simplifies maintenance by centralizing common functionality. Supports hierarchical class organization. Enables runtime polymorphism through virtual functions. Makes applications easier to extend.LimitationsAlthough inheritance is powerful, excessive use can make programs difficult to maintain.Creates tight coupling between base and derived classes. Changes in the base class can affect all derived classes. Deep inheritance hierarchies reduce readability. Multiple inheritance may introduce ambiguity. Virtual functions add slight runtime overhead.

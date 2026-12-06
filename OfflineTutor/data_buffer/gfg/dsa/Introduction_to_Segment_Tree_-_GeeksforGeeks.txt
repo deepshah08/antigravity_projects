@@ -1,0 +1,161 @@
+# Introduction to Segment Tree - GeeksforGeeks
+
+A Segment Tree is a tree-based data structure used to store information about segments of an array. It divides the array into smaller segments and stores a value representing each segment in a tree node.It is commonly used to solve problems involving information about array segments.It supports efficient operations on array elements and segments.It can be used to store values such as sums, minimums, maximums, and GCDs, depending on the problem.For example, a segment tree can store the sum of an entire array at its root and the sums of smaller segments in its child nodes.Table of ContentTypes of OperationsStructure of the TreeNumber of Nodes in a Segment TreeArray RepresentationConstructing the segment treeApplicationsAdvantagesDisadvantagesTypes of OperationsThe operations that the segment tree can perform must be binary and associative. We mainly use segment tree for the problems where solution of a larger subarray can be efficiently computed using solutions of its two parts.  Some of the examples of operations are:Finding Range Sum QueriesSearching index with given prefix sumFinding Range Maximum/MinimumCounting frequency of Range Maximum/MinimumFinding Range GCD/LCMFinding Range AND/OR/XORFinding number of zeros in the given range or finding index of Kth zeroStructure of the TreeA Segment Tree works on the principle of Divide and Conquer. It recursively divides an array into smaller segments until each segment contains exactly one element.The structure is built as follows:Initially, the entire array is considered a single segment [0, N - 1].Each segment is divided into two smaller segments using the middle index: mid = l + (r-l)/2The resulting segments are [l, mid] and [mid + 1, r].This division continues recursively until each segment contains only one element.Each segment is represented by a tree node. Nodes representing individual array elements are called leaf nodes.Every internal node has two children, representing the left and right halves of its segment. Number of Nodes in a Segment TreeA Segment Tree containing n array elements has exactly 2 * n - 1 nodes.Leaf nodes = n, because each leaf represents one array element.Internal nodes = n - 1, because every internal node has exactly two children.Therefore,Total Nodes = n + (n - 1) = 2n - 1Array RepresentationA Segment Tree is commonly represented using an array instead of creating separate tree nodes. This representation uses zero-based indexing.The root node is stored at index 0. If a node is stored at index i, its children are stored at:Left Child: 2 * i + 1Right Child: 2 * i + 2Although there are only 2n - 1 real nodes, this indexing scheme can leave unused positions when n is not a power of 2. The deepest level may be only partially filled, but its nodes still sit at large indices.The tree has height h = ⌈log₂ n⌉, so the largest index needed is below 2^(h+1) - 1. This is always less than 4n, so allocating an array of size 4 * n is a safe and simple choice for recursive implementations.Constructing the segment treeTo construct a segment tree, we need to decide two things:What value to store in each node: This depends on the problem definition.What merge operation to use: This determines how the values of child nodes are combined to calculate the value of their parent.For example, if we need to calculate range sums, each node stores the sum of the elements in the segment it represents, and the merge operation is addition.Steps:Start with the entire array segment [0, n - 1].If the segment contains only one element, store that element in the corresponding leaf node.Otherwise, calculate the middle index and divide the segment into two halves.Recursively construct the left and right subtrees.Apply the merge operation to combine the values of both child nodes and store the result in the parent node.Continue until the root node represents the entire array.Consider the array: arr[] = [0, 1, 3, 5, -2, 3]For a range sum Segment Tree:The root represents the entire range [0, 5] and stores the sum 10.Its left child represents [0, 2] and stores the sum 4.Its right child represents [3, 5] and stores the sum 6.The process continues until the leaf nodes represent individual array elements.Thus, each internal node stores the sum of the values represented by its two children.
+            C++
+
+    #include <iostream>
+#include <vector>
+using namespace std;
+
+// Build the segment tree using range sums
+void build(vector<int>& arr, vector<int>& tree,
+           int start, int end, int node) {
+    if (start == end) {
+        tree[node] = arr[start];
+        return;
+    }
+
+    int mid = start + (end - start) / 2;
+
+    build(arr, tree, start, mid, 2 * node + 1);
+    build(arr, tree, mid + 1, end, 2 * node + 2);
+
+    // Merge the child nodes
+    tree[node] = tree[2 * node + 1] + tree[2 * node + 2];
+}
+
+int main() {
+    vector<int> arr = {0, 1, 3, 5, -2, 3};
+    int n = arr.size();
+
+    vector<int> tree(4 * n, 0);
+    build(arr, tree, 0, n - 1, 0);
+
+    cout << "Sum of the entire array: " << tree[0];
+    return 0;
+}
+
+
+            Java
+
+    class GFG {
+
+    // Build the segment tree using range sums
+    static void build(int[] arr, int[] tree,
+                      int start, int end, int node) {
+        if (start == end) {
+            tree[node] = arr[start];
+            return;
+        }
+
+        int mid = start + (end - start) / 2;
+
+        build(arr, tree, start, mid, 2 * node + 1);
+        build(arr, tree, mid + 1, end, 2 * node + 2);
+
+        // Merge the child nodes
+        tree[node] = tree[2 * node + 1] + tree[2 * node + 2];
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {0, 1, 3, 5, -2, 3};
+        int n = arr.length;
+
+        int[] tree = new int[4 * n];
+        build(arr, tree, 0, n - 1, 0);
+
+        System.out.println("Sum of the entire array: " + tree[0]);
+    }
+}
+
+
+            Python
+
+    # Build the segment tree using range sums
+def build(arr, tree, start, end, node):
+    if start == end:
+        tree[node] = arr[start]
+        return
+
+    mid = start + (end - start) // 2
+
+    build(arr, tree, start, mid, 2 * node + 1)
+    build(arr, tree, mid + 1, end, 2 * node + 2)
+
+    # Merge the child nodes
+    tree[node] = tree[2 * node + 1] + tree[2 * node + 2]
+
+
+if __name__ == "__main__":
+    arr = [0, 1, 3, 5, -2, 3]
+    n = len(arr)
+
+    tree = [0] * (4 * n)
+    build(arr, tree, 0, n - 1, 0)
+
+    print("Sum of the entire array:", tree[0])
+
+
+            C#
+
+    using System;
+
+class GFG {
+
+    // Build the segment tree using range sums
+    static void Build(int[] arr, int[] tree,
+                      int start, int end, int node) {
+        if (start == end) {
+            tree[node] = arr[start];
+            return;
+        }
+
+        int mid = start + (end - start) / 2;
+
+        Build(arr, tree, start, mid, 2 * node + 1);
+        Build(arr, tree, mid + 1, end, 2 * node + 2);
+
+        // Merge the child nodes
+        tree[node] = tree[2 * node + 1] + tree[2 * node + 2];
+    }
+
+    static void Main() {
+        int[] arr = {0, 1, 3, 5, -2, 3};
+        int n = arr.Length;
+
+        int[] tree = new int[4 * n];
+        Build(arr, tree, 0, n - 1, 0);
+
+        Console.WriteLine("Sum of the entire array: " + tree[0]);
+    }
+}
+
+
+            JavaScript
+
+    // Build the segment tree using range sums
+function build(arr, tree, start, end, node) {
+    if (start === end) {
+        tree[node] = arr[start];
+        return;
+    }
+
+    let mid = start + Math.floor((end - start) / 2);
+
+    build(arr, tree, start, mid, 2 * node + 1);
+    build(arr, tree, mid + 1, end, 2 * node + 2);
+
+    // Merge the child nodes
+    tree[node] = tree[2 * node + 1] + tree[2 * node + 2];
+}
+
+// Driver code
+let arr = [0, 1, 3, 5, -2, 3];
+let n = arr.length;
+
+let tree = new Array(4 * n).fill(0);
+build(arr, tree, 0, n - 1, 0);
+
+console.log("Sum of the entire array: " + tree[0]);
+
+OutputSum of the entire array: 10Time Complexity: O(n), as each segment tree node is constructed once.Auxiliary Space: O(n) for storing the segment tree. The recursive call stack requires O(log n) space for a balanced tree.Note: This implementation demonstrates construction using range sums. The merge operation can be changed to support other values, such as minimum or maximum, depending on the problem.ApplicationsInterval scheduling: Segment trees can be used to efficiently schedule non-overlapping intervals, such as scheduling appointments or allocating resources.Range-based statistics: Segment trees can be used to compute range-based statistics such as variance, standard deviation, and percentiles.Image processing: Segment trees are used in image processing algorithms to divide an image into segments based on color, texture, or other attributes.AdvantagesEfficient querying: Segment trees can be used to efficiently answer queries about the minimum, maximum, sum, or other aggregate value of a range of elements in an array.Efficient updates: Segment trees can be used to efficiently update a range of elements in an array, such as incrementing or decrementing a range of values.Flexibility: Segment trees can be used to solve a wide variety of problems involving range queries and updates.DisadvantagesComplexity: Segment trees can be complex to implement and maintain, especially for large arrays or high-dimensional data.Time complexity: The time complexity of segment tree operations like build, update, and the query is O(log n) , which is higher than some other data structures like the Fenwick tree.Space complexity: The space complexity of a segment tree is O(4n) which is relatively high.

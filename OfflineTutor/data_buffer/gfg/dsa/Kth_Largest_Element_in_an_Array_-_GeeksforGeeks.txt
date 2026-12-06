@@ -1,6 +1,6 @@
 # Kth Largest Element in an Array - GeeksforGeeks
 
-Given an integer array arr[] of size n elements and a positive integer K, the task is to return the kth largest element in the given array (not the Kth distinct element).Examples:Input:  [1, 23, 12, 9, 30, 2, 50], K = 3Output: 23Input:  [12, 3, 5, 7, 19], K = 2Output: 12Try It YourselfTable of Content[Naive Approach] Using Sorting - O(n log(n)) time and O(1) space[Expected Approach] Using Priority Queue(Min-Heap) - O(n * log(K)) time and O(K) space[QuickSelect] Works Best in Practice - O(n) on average time and O(n) space[Other Approach] Using Counting Sort (Not efficient for large range of elements)[Naive Approach] Using Sorting - O(n log(n)) time and O(1) spaceThe very basic approach is to sort the given array in descending order and return the element at the index K - 1 (zero-based indexing).
+Given an integer array arr[] of size n elements and a positive integer K, the task is to return the kth largest element in the given array (not the Kth distinct element).Examples:Input:  [1, 23, 12, 9, 30, 2, 50], K = 3Output: 23Input:  [12, 3, 5, 7, 19], K = 2Output: 12Try It YourselfTable of Content[Naive Approach] Sorting - O(n log(n)) time and O(1) space[Expected Approach] Priority Queue - O(n * log(K)) time and O(K) space[Works Best in Practice] QuickSelect - O(n) on average time and O(n) space[Other Approach] Counting Sort [Naive Approach] Sorting - O(n log(n)) time and O(1) spaceThe very basic approach is to sort the given array in descending order and return the element at the index k - 1 .
             C++
 
     #include <bits/stdc++.h>
@@ -135,7 +135,7 @@ const arr = [12, 3, 5, 7, 19];
 const K = 2;
 console.log(kthLargest(arr, K));
 
-Output12Time Complexity: O(n log n)Auxiliary Space: O(1) [Expected Approach] Using Priority Queue(Min-Heap) - O(n * log(K)) time and O(K) spaceThe idea is to maintain a min-heap (priority queue) of size K while iterating through the array. This approach ensures that the heap always contains the K largest elements encountered so far. As we add elements to the heap:If the size of the heap exceeds K, we remove the smallest element. This ensures that the heap maintains only the K largest elements.By the end of the process, the top element of the min-heap (which is the smallest of the K largest elements) will be the k-th largest element in the array.
+Output12Time Complexity: O(n log n)Auxiliary Space: O(1) [Expected Approach] Priority Queue - O(n * log(K)) time and O(K) spaceThe idea is to maintain a min-heap (priority queue) of size K while iterating through the array. This approach ensures that the heap always contains the K largest elements encountered so far. As we add elements to the heap:If the size of the heap exceeds K, we remove the smallest element. This ensures that the heap maintains only the K largest elements.By the end of the process, the top element of the min-heap (which is the smallest of the K largest elements) will be the k-th largest element in the array.
             C++
 
     #include <bits/stdc++.h>
@@ -301,7 +301,7 @@ const arr = [12, 3, 5, 7, 19];
 const K = 2;
 console.log(kthLargest(arr, K));
 
-Output12Time Complexity: O(n * log(K)), Each insertion and removal operation in a heap takes O(log(K)), and we perform this operation n times for the array.Auxiliary Space: O(K), The heap stores at most K elements at a time.[QuickSelect] Works Best in Practice - O(n) on average time and O(n) spaceThis is an optimization over method 1, if QuickSort is used as a sorting algorithm in first step. In QuickSort, pick a pivot element, then move the pivot element to its correct position and partition the surrounding array. The idea is, not to do complete quicksort, but stop at the point where pivot itself is k'th largest element. Also, not to recur for both left and right sides of pivot, but recur for one of them according to the position of pivot. Step-by-step approach:Pick a random pivot from the array.Partitioning the array into three parts:leftArr: Elements greater than the pivot.midArr: Elements equal to the pivot.rightArr: Elements less than the pivot.Check if k is smaller than or equal to size of leftArr then search into leftArr.If k is greater than size of leftArr + size of midArr then adjust k and search into rightArr.Otherwise, return the pivot (it’s the k-th largest element)Below is the implementation of the above approach:
+Output12Time Complexity: O(n * log(K)), Each insertion and removal operation in a heap takes O(log(K)), and we perform this operation n times for the array.Auxiliary Space: O(K), The heap stores at most K elements at a time.[Works Best in Practice] QuickSelect - O(n) on average time and O(n) spaceIt does the following changes over standard Quick SortStop at the point where pivot itself is k'th largest element. Do not recur for both left and right sides of pivot, but recur for one of them according to the position of pivot. Step-by-step approach:Step 1: Pick a random pivot from the array and partitioning the array into three parts:leftArr: Elements greater than the pivot.midArr: Elements equal to the pivot. rightArr: Elements less than the pivot.Step 2:  Compare k and size of leftArr and midArrIf k is smaller than or equal to size of leftArr then search into leftArr.If k is greater than size of leftArr + size of midArr then adjust k and search into rightArr.Otherwise, return the pivot (it’s the k-th largest element)
             C++
 
     #include <bits/stdc++.h>
@@ -578,7 +578,7 @@ const arr = [ 12, 3, 5, 7, 19 ];
 const k = 2;
 console.log(KthLargest(arr, k));
 
-Output12Time Complexity: O(n) on average, O(n2) in the worst caseAuxiliary Space: O(n)[Other Approach] Using Counting Sort (Not efficient for large range of elements)Lets suppose the range of the numbers is small and limited between -10^5 and 10^5, then we can take the advantage to use counting sort, we can count the occurrences of each number in this range and then determine the k-th largest element by traversing the counts in reverse order (since we are interested in the largest elements).
+Output12Time Complexity: O(n) on average, O(n2) in the worst caseAuxiliary Space: O(n)[Other Approach] Counting Sort This approach is not efficient for large range of elements Lets suppose the range of the numbers is small and limited between -10^5 and 10^5, then we can take the advantage to use counting sort,We count the occurrences of each number in this range and then find the k-th largest element by traversing the counts in reverse order (since we are interested in the largest elements).
             C++
 
     #include <bits/stdc++.h>

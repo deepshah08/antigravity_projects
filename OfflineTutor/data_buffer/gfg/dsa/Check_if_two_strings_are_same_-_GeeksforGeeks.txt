@@ -1,13 +1,14 @@
 # Check if two strings are same - GeeksforGeeks
 
-Given two strings, check if these two strings are identical(same) or not. Consider case sensitivity.Examples:Input: s1 = "abc", s2 = "abc" Output: Yes Input: s1 = "", s2 = "" Output: Yes Input: s1 = "GeeksforGeeks", s2 = "Geeks" Output: No Try It YourselfTable of ContentUsing (==) in C++/Python/C#, equals in Java and === in JavaScript - O(n) Time and O(1) SpaceUsing String Comparison Functions - O(n) Time and O(1) SpaceWriting your Own Method - O(n) Time and O(1) SpaceUsing (==) in C++/Python/C#, equals in Java and === in JavaScript - O(n) Time and O(1) SpaceThe idea is to use equality operator (==) to compare both strings character by character. If the strings are identical, it prints "Yes", otherwise, it prints "No". 
+Given two strings s1 and s2, determine if they are exactly the same, considering case sensitivity.Examples:Input: s1 = "abc" , s2 = "abc" Output: trueInput: s1 = " " , s2 = " "Output: trueInput: s1 = "geeks", s2 = "Geeks"Output: falseTry It YourselfTable of ContentDirect Equality Check - O(n) Time and O(1) SpaceString Comparison Functions - O(n) Time and O(1) SpaceCharacter-by-Character Comparison - O(n) Time and O(1) SpaceDirect Equality Check - O(n) Time and O(1) SpaceThe idea is to use built-in equality operators or methods to compare two strings. If both strings contain the same characters in the same order, return true; otherwise, return false.C++: Uses the == operator.Java: Uses the equals() method.Python: Uses the == operator.C#: Uses the == operator or String.Equals() method.JavaScript: Uses the === operator.
             C++
 
     #include <iostream>
+#include <string>
 using namespace std;
 
-// Function to compare both strings directly
-bool areStringsSame(string s1, string s2) {
+bool areStringsSame(string &s1, string &s2)
+{
     return s1 == s2;
 }
 
@@ -15,13 +16,8 @@ int main()
 {
     string s1 = "abc";
     string s2 = "abcd";
-  
-    if (areStringsSame(s1, s2)) {
-        cout << "Yes" << endl;
-    }
-    else {
-        cout << "No" << endl;
-    }
+
+    cout << boolalpha << areStringsSame(s1, s2);
 
     return 0;
 }
@@ -29,24 +25,25 @@ int main()
 
             C
 
-    #include <stdio.h>
+    #include <stdbool.h>
+#include <stdio.h>
 #include <string.h>
-#include <stdbool.h>
 
 // Function to compare both strings directly
-bool areStringsSame(const char* s1, const char* s2) {
+bool areStringsSame(const char *s1, const char *s2)
+{
     return strcmp(s1, s2) == 0;
 }
 
-int main() {
-    const char* s1 = "abc";
-    const char* s2 = "abcd";
+int main()
+{
+    char s1[] = "abc";
+    char s2[] = "abcd";
 
-    if (areStringsSame(s1, s2)) {
-        printf("Yes\n");
-    } else {
-        printf("No\n");
-    }
+    if (areStringsSame(s1, s2))
+        printf("true\n");
+    else
+        printf("false\n");
 
     return 0;
 }
@@ -54,22 +51,20 @@ int main() {
 
             Java
 
-    public class GfG {
-    
+    class GFG {
+
     // Function to compare both strings directly
-    public static boolean areStringsSame(String s1, String s2) {
+    static boolean areStringsSame(String s1, String s2)
+    {
         return s1.equals(s2);
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         String s1 = "abc";
         String s2 = "abcd";
 
-        if (areStringsSame(s1, s2)) {
-            System.out.println("Yes");
-        } else {
-            System.out.println("No");
-        }
+        System.out.println(areStringsSame(s1, s2));
     }
 }
 
@@ -80,36 +75,33 @@ int main() {
 def areStringsSame(s1, s2):
     return s1 == s2
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     s1 = "abc"
     s2 = "abcd"
 
-    if areStringsSame(s1, s2):
-        print("Yes")
-    else:
-        print("No")
+    print(str(areStringsSame(s1, s2)).lower())
 
 
             C#
 
     using System;
 
-class GfG {
-    
+class GFG {
+
     // Function to compare both strings directly
-    static bool areStringsSame(string s1, string s2) {
+    static bool areStringsSame(string s1, string s2)
+    {
         return s1 == s2;
     }
 
-    static void Main() {
+    static void Main()
+    {
         string s1 = "abc";
         string s2 = "abcd";
 
-        if (areStringsSame(s1, s2)) {
-            Console.WriteLine("Yes");
-        } else {
-            Console.WriteLine("No");
-        }
+        Console.WriteLine(areStringsSame(s1, s2) ? "true"
+                                                 : "false");
     }
 }
 
@@ -117,43 +109,32 @@ class GfG {
             JavaScript
 
     // Function to compare both strings directly
-function areStringsSame(s1, s2) {
-    return s1 === s2;
-}
+function areStringsSame(s1, s2) { return s1 === s2; }
 
-//Driver Code
-const s1 = "abc";
-const s2 = "abcd";
+// Driver Code
+let s1 = "abc";
+let s2 = "abcd";
 
-// Call the areStringsSame function to compare strings
-if (areStringsSame(s1, s2)) {
-    console.log("Yes");
-} else {
-    console.log("No");
-}
+console.log(areStringsSame(s1, s2));
 
-OutputNo
-Using String Comparison Functions - O(n) Time and O(1) SpaceThe idea is to the direct string comparison function, which compares the strings character by character. If the strings are exactly the same, it returns 0.. If the strings are different,, returns a non-zero value. Based on this result, the program prints "Yes" if the strings match and "No" if they don't. The comparison stops as soon as a mismatch is found or the strings end.
+OutputfalseString Comparison Functions - O(n) Time and O(1) SpaceThe idea is to use built-in string comparison functions that compare strings lexicographically. If the comparison returns zero, return true; otherwise, return false.C: Uses the strcmp() function.C++: Uses the compare() method.Java: Uses the compareTo() method.C#: Uses the String.Compare() method with StringComparison.Ordinal.
             C++
 
     #include <iostream>
+#include <string>
 using namespace std;
 
-// Function to compare two strings using strcmp
-bool areStringsSame(char s1[], char s2[]) {
-    return strcmp(s1, s2) == 0;
+bool areStringsSame(string &s1, string &s2)
+{
+    return s1.compare(s2) == 0;
 }
 
-int main() {
-    char s1[] = "hello";
-    char s2[] = "hello";
+int main()
+{
+    string s1 = "geeks";
+    string s2 = "Geeks";
 
-    // Call the areStringsSame function to compare strings
-    if (areStringsSame(s1, s2)) {
-        cout << "Yes" << endl;
-    } else {
-        cout << "No" << endl;  
-    }
+    cout << boolalpha << areStringsSame(s1, s2);
 
     return 0;
 }
@@ -161,25 +142,21 @@ int main() {
 
             C
 
-    #include <stdio.h>
+    #include <stdbool.h>
+#include <stdio.h>
 #include <string.h>
-#include <stdbool.h>
 
-// Function to compare two strings using strcmp
-bool areStringsSame(char s1[], char s2[]) {
+bool areStringsSame(const char *s1, const char *s2)
+{
     return strcmp(s1, s2) == 0;
 }
 
-int main() {
-    char s1[] = "hello";
-    char s2[] = "hello";
+int main()
+{
+    char s1[] = "geeks";
+    char s2[] = "Geeks";
 
-    // Call the areStringsSame function to compare strings
-    if (areStringsSame(s1, s2)) {
-        printf("Yes\n");
-    } else {
-        printf("No\n");  
-    }
+    printf("%s", areStringsSame(s1, s2) ? "true" : "false");
 
     return 0;
 }
@@ -187,126 +164,80 @@ int main() {
 
             Java
 
-    import java.util.Arrays;
-
-class GfG {
-    
-    // Function to compare two strings using equals
-    public static boolean areStringsSame(String s1, String s2) {
-        return s1.equals(s2);
+    class GFG {
+    static boolean areStringsSame(String s1, String s2)
+    {
+        return s1.compareTo(s2) == 0;
     }
 
-    public static void main(String[] args) {
-        String s1 = "hello";
-        String s2 = "hello";
+    public static void main(String[] args)
+    {
+        String s1 = "geeks";
+        String s2 = "Geeks";
 
-        // Call the areStringsSame function to compare strings
-        if (areStringsSame(s1, s2)) {
-            System.out.println("Yes");
-        } else {
-            System.out.println("No");
-        }
+        System.out.println(areStringsSame(s1, s2));
     }
 }
-
-
-            Python
-
-    # Function to compare two strings using ==
-def areStringsSame(s1, s2):
-    return s1 == s2
-
-
-def main():
-    s1 = "hello"
-    s2 = "hello"
-
-    # Call the areStringsSame function to compare strings
-    if areStringsSame(s1, s2):
-        print("Yes")
-    else:
-        print("No")
-
-
-if __name__ == "__main__":
-    main()
 
 
             C#
 
     using System;
 
-class GfG {
-    
-    // Function to compare two strings using Equals
-    static bool areStringsSame(string s1, string s2) {
-        return s1.Equals(s2);
+class GFG {
+    static bool areStringsSame(string s1, string s2)
+    {
+        return string.Compare(s1, s2,
+                              StringComparison.Ordinal)
+            == 0;
     }
 
-    static void Main() {
-        string s1 = "hello";
-        string s2 = "hello";
+    static void Main()
+    {
+        string s1 = "geeks";
+        string s2 = "Geeks";
 
-        // Call the areStringsSame function to compare strings
-        if (areStringsSame(s1, s2)) {
-            Console.WriteLine("Yes");
-        } else {
-            Console.WriteLine("No");
-        }
+        Console.WriteLine(areStringsSame(s1, s2) ? "true"
+                                                 : "false");
     }
 }
 
-
-            JavaScript
-
-    // Function to compare two strings using localeCompare
-function areStringsSame(s1, s2) {
-    return s1.localeCompare(s2) === 0;
-}
-
-//Driver Code
-let s1 = "hello";
-let s2 = "hello";
-
-// Call the areStringsSame function to compare strings
-if (areStringsSame(s1, s2)) {
-    console.log("Yes");
-} else {
-    console.log("No");
-}
-
-OutputYes
-Writing your Own Method - O(n) Time and O(1) SpaceIf their lengths are the same. If the lengths differ, the strings cannot be identical, so it returns false. Then compares each character of the two strings one by one. If any mismatch is found, it returns false.If no differences are found throughout the comparison, it returns true.
+OutputfalseNote: Python and JavaScript use the equality operators discussed in the previous approach for exact string comparison.Character-by-Character Comparison - O(n) Time and O(1) SpaceThe idea is to compare the lengths of both strings first, followed by their corresponding characters.If the lengths differ, return false.Traverse both strings and compare characters at each index.If any mismatch is found, return false.If all characters match, return true.
             C++
 
     #include <iostream>
+#include <string>
 using namespace std;
 
-bool areStringsEqual(string &s1, string &s2) {
-  
-    // Compare lengths first
-    if (s1.length() != s2.length()) {
+bool areStringsSame(string &s1, string &s2)
+{
+
+    // Compare lengths
+    if (s1.size() != s2.size())
         return false;
-    }
 
     // Compare character by character
-    for (size_t i = 0; i < s1.length(); ++i) {
-        if (s1[i] != s2[i]) {
-            return false; 
-        }
+    for (int i = 0; i < s1.size(); i++)
+    {
+        if (s1[i] != s2[i])
+            return false;
     }
 
-    return true; 
+    return true;
 }
 
-int main() {
+int main()
+{
     string s1 = "hello";
     string s2 = "hello";
 
-    if (areStringsEqual(s1, s2)) {
-        cout << "Yes" << endl; 
-    } else {
-        cout << "No" << endl;  
+    if (areStringsSame(s1, s2))
+    {
+        cout << "true" << endl;
+    }
+    else
+    {
+        cout << "false" << endl;
     }
 
     return 0;
@@ -317,32 +248,35 @@ int main() {
 
     #include <stdio.h>
 #include <string.h>
-#include <stdbool.h>
 
-bool areStringsEqual(const char *s1, const char *s2) {
-    // Compare lengths first
-    if (strlen(s1) != strlen(s2)) {
+int areStringsSame(char *s1, char *s2)
+{
+    // Compare lengths
+    if (strlen(s1) != strlen(s2))
         return 0;
-    }
 
     // Compare character by character
-    for (size_t i = 0; i < strlen(s1); ++i) {
-        if (s1[i] != s2[i]) {
+    for (int i = 0; i < strlen(s1); i++)
+    {
+        if (s1[i] != s2[i])
             return 0;
-        }
     }
 
     return 1;
 }
 
-int main() {
-    const char *s1 = "hello";
-    const char *s2 = "hello";
+int main()
+{
+    char s1[] = "hello";
+    char s2[] = "hello";
 
-    if (areStringsEqual(s1, s2)) {
-        printf("Yes\n");
-    } else {
-        printf("No\n");
+    if (areStringsSame(s1, s2))
+    {
+        printf("true\n");
+    }
+    else
+    {
+        printf("false\n");
     }
 
     return 0;
@@ -351,32 +285,33 @@ int main() {
 
             Java
 
-    public class GfG {
-    public static boolean areStringsEqual(String s1, String s2) {
-        
-        // Compare lengths first
-        if (s1.length() != s2.length()) {
+    public class GFG {
+    public static boolean areStringsSame(String s1,
+                                         String s2)
+    {
+        // Compare lengths
+        if (s1.length() != s2.length())
             return false;
-        }
 
         // Compare character by character
         for (int i = 0; i < s1.length(); i++) {
-            if (s1.charAt(i) != s2.charAt(i)) {
+            if (s1.charAt(i) != s2.charAt(i))
                 return false;
-            }
         }
 
         return true;
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         String s1 = "hello";
         String s2 = "hello";
 
-        if (areStringsEqual(s1, s2)) {
-            System.out.println("Yes");
-        } else {
-            System.out.println("No");
+        if (areStringsSame(s1, s2)) {
+            System.out.println("true");
+        }
+        else {
+            System.out.println("false");
         }
     }
 }
@@ -384,8 +319,8 @@ int main() {
 
             Python
 
-    def are_strings_equal(s1, s2):
-    # Compare lengths first
+    def areStringsSame(s1, s2):
+    # Compare lengths
     if len(s1) != len(s2):
         return False
 
@@ -397,47 +332,77 @@ int main() {
     return True
 
 
-def main():
+if __name__ == '__main__':
     s1 = "hello"
     s2 = "hello"
 
-    if are_strings_equal(s1, s2):
-        print("Yes")
+    if areStringsSame(s1, s2):
+        print("true")
     else:
-        print("No")
+        print("false")
 
 
-if __name__ == "__main__":
-    main()
+            C#
+
+    using System;
+
+public class GFG {
+    public static bool areStringsSame(string s1, string s2)
+    {
+        // Compare lengths
+        if (s1.Length != s2.Length)
+            return false;
+
+        // Compare character by character
+        for (int i = 0; i < s1.Length; i++) {
+            if (s1[i] != s2[i])
+                return false;
+        }
+
+        return true;
+    }
+
+    public static void Main()
+    {
+        string s1 = "hello";
+        string s2 = "hello";
+
+        if (areStringsSame(s1, s2)) {
+            Console.WriteLine("true");
+        }
+        else {
+            Console.WriteLine("false");
+        }
+    }
+}
 
 
             JavaScript
 
-    function areStringsEqual(s1, s2) {
-    
-    // Compare lengths first
-    if (s1.length !== s2.length) {
+    function areStringsSame(s1, s2)
+{
+    // Compare lengths
+    if (s1.length !== s2.length)
         return false;
-    }
 
     // Compare character by character
     for (let i = 0; i < s1.length; i++) {
-        if (s1[i] !== s2[i]) {
+        if (s1[i] !== s2[i])
             return false;
-        }
     }
 
     return true;
 }
 
-//Driver Code
+// Driver Code
 const s1 = "hello";
 const s2 = "hello";
 
-if (areStringsEqual(s1, s2)) {
-    console.log("Yes");
-} else {
-    console.log("No");
+if (areStringsSame(s1, s2)) {
+    console.log("true");
+}
+else {
+    console.log("false");
 }
 
-OutputYes
+Outputtrue

@@ -1,72 +1,48 @@
 # Java BufferedOutputStream Class - GeeksforGeeks
 
-In Java, the BufferedOutputStream class is used to write data to an output stream more efficiently. It adds a buffer to another output stream, reducing the number of I/O operations by temporarily storing data in memory before writing it to the destination (like a file).It belongs to the java.io package and extends the FilterOutputStream class.Class Declarationpublic class BufferedOutputStream extends FilterOutputStreamImproves I/O performance by using a buffer to reduce direct disk access.Data is written to the buffer, and only when the buffer is full (or flushed), it is sent to the underlying output stream.Typically used with FileOutputStream.Helps in writing byte data, such as images, text files, and binary data.ConstructorsBufferedOutputStream(OutputStream out): Creates a buffered output stream with a default buffer size of 8192 bytes.BufferedOutputStream(OutputStream out, int size): Creates a buffered output stream with the specified buffer size.Important MethodsMethodDescriptionvoid write(int b)Writes a single byte to the output stream.void write(byte[] b, int off, int len)Writes a portion of the byte array to the output stream.void flush()Flushes the buffer and forces any buffered output bytes to be written.void close()Closes the stream, flushing it first.Example 1: Writing Data to File using BufferedOutputStream
+The BufferedOutputStream class in Java is used to write bytes efficiently by temporarily storing them in a memory buffer. It belongs to the java.io package and extends the FilterOutputStream class.Reduces the number of write operations on the underlying output stream.Commonly used with FileOutputStream for writing data to files.Example: Writing data to a file using BufferedOutputStream.
             Java
 
     import java.io.*;
+import java.nio.charset.StandardCharsets;
+public class Geeks{
+    public static void main(String[] args){
+        String data = "Hello Geeks";
+        try (BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream("output.txt"))){
+            out.write(data.getBytes(StandardCharsets.UTF_8));
 
-public class BufferedOutputStreamExample {
-    public static void main(String[] args) {
-        String data = "BufferedOutputStream in Java Example";
-
-        try {
-            FileOutputStream fileOut = new FileOutputStream("output.txt");
-            BufferedOutputStream bufferOut = new BufferedOutputStream(fileOut);
-
-            byte[] bytes = data.getBytes();
-            bufferOut.write(bytes);
-
-            bufferOut.close();
-            System.out.println("Data written successfully.");
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (IOException e){
+            System.out.println(e.getMessage());
         }
     }
 }
 
-Output (content of output.txt):BufferedOutputStream in Java ExampleExample 2: Using flush() Method
+Output:Hello GeeksExplanation: The write() method writes bytes through the buffered stream. The try-with-resources statement automatically flushes and closes the stream, ensuring buffered data is passed to the underlying stream.BufferedOutputStream Class Declarationpublic class BufferedOutputStream extends FilterOutputStreamWorking of BufferedOutputStreamBufferedOutputStream wraps an existing output stream and uses an internal byte buffer to reduce repeated write operations. Small write requests are accumulated in the internal buffer.Buffered bytes are written to the underlying stream when space is needed or the stream is flushed or closed.Large byte arrays may bypass the buffer and be written directly to the underlying stream.Constructors of BufferedOutputStreamBufferedOutputStream(OutputStream out) creates a buffered output stream with a default buffer size of 8192 bytes.BufferedOutputStream(OutputStream out, int size) creates a buffered output stream with the specified buffer size.Methods of BufferedOutputStreamMethodDescriptionwrite(int b)Writes the lowest eight bits of the specified integer as a byte.write(byte[] b)Writes all bytes from the specified array.write(byte[] b, int off, int len)Writes len bytes starting from the specified offset.flush()Writes buffered bytes to the underlying stream and flushes it.close()Flushes and closes the stream and its underlying output stream.Example of BufferedOutputStream MethodsThe following program demonstrates writing bytes using a custom buffer size and the flush() method.
             Java
 
     import java.io.*;
+import java.nio.charset.StandardCharsets;
+public class Geeks{
+    public static void main(String[] args){
+        try (BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream("data.txt"), 1024)){
 
-public class FlushExample {
-    public static void main(String[] args) {
-        try {
-            FileOutputStream fileOut = new FileOutputStream("flush.txt");
-            BufferedOutputStream bufferOut = new BufferedOutputStream(fileOut);
+            // Write a single byte
+            out.write('A');
 
-            bufferOut.write("Hello".getBytes());
-            bufferOut.flush();  // ensures data is written immediately
+            // Write a byte array
+            byte[] data = "BCDEF".getBytes(StandardCharsets.UTF_8);
+            out.write(data);
 
-            bufferOut.close();
-            System.out.println("Flush example completed.");
-        } catch (IOException e) {
-            e.printStackTrace();
+            // Write a portion of the array
+            out.write(data, 0, 3);
+
+            // Flush buffered data
+            out.flush();
+
+        } catch (IOException e){
+            System.out.println(e.getMessage());
         }
     }
 }
 
-Output (content of flush.txt):HelloExample 3: Writing Large Data Efficiently
-            Java
-
-    import java.io.*;
-
-public class LargeDataExample {
-    public static void main(String[] args) {
-        try {
-            FileOutputStream fileOut = new FileOutputStream("large.txt");
-            BufferedOutputStream bufferOut = new BufferedOutputStream(fileOut, 8192); // custom buffer size
-
-            for (int i = 0; i < 1000; i++) {
-                bufferOut.write(("Line " + i + "\n").getBytes());
-            }
-
-            bufferOut.close();
-            System.out.println("Large data written successfully.");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-}
-
-Output (content of large.txt, first few lines):Line 0Line 1Line 2...AdvantagesFaster writing performance compared to unbuffered streams.Reduces the number of physical write operations.Allows writing large data efficiently.
+OutputABCDEFBCDExplanation:The constructor creates a buffered stream with a buffer size of 1024 bytes.write('A') writes a single byte.write(data) writes the complete byte array.write(data, 0, 3) writes the first three bytes, BCD.flush() passes any remaining buffered bytes to the underlying stream.Note: The flush() method does not guarantee that data has been physically written to disk, as the operating system may use additional buffering.Advantages of BufferedOutputStreamImproves performance when performing frequent small write operations.Reduces calls to the underlying output stream.Supports configurable buffer sizes based on application requirements.

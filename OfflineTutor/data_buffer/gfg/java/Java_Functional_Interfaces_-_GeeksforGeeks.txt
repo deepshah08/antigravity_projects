@@ -1,51 +1,48 @@
 # Java Functional Interfaces - GeeksforGeeks
 
-A functional interface in Java is an interface that has only one abstract method, making it suitable for use with lambda expressions and method references (introduced in Java 8). Functional interfaces can contain multiple default and static methods.Lambda expressions can implement functional interfaces. Method references can also be used with functional interfaces.
+A functional interface in Java is an interface with exactly one abstract method. It can be implemented using lambda expressions or method references, making it useful for functional programming.Contain multiple default and static methods.It can extend another interface if the resulting interface has only one abstract method.
             Java
 
     public class Geeks {
-  
-    public static void main(String[] args) {
-      
-        // Using lambda expression to implement Runnable
-        new Thread(() -> System.out.println("New thread created")).start();
+    public static void main(String[] args){
+
+        // Pass a lambda expression to Thread
+        new Thread(
+            () -> System.out.println("New thread created"))
+            .start();
     }
 }
 
 OutputNew thread created
-Explanation: Above program demonstrates use of lambda expression with the Runnable functional interface.Runnable has one abstract method run(), so it qualifies as a functional interface.Lambda ()-> System.out.println("New thread created") defines the run() method.new Thread().start() starts a new thread that executes the lambda body Note:  A functional interface can also extend another functional interface. Syntax@FunctionalInterfaceinterface InterfaceName {returnType methodName(parameters);} Rules of Functional InterfacesA functional interface follows these important rules:It must contain exactly one abstract method. It can contain any number of default methods and static methods. Methods inherited from Object, such as toString() or equals(), do not count as abstract methods for determining whether an interface is functional. The @FunctionalInterface annotation is not mandatory. A functional interface can extend another functional interface if the resulting interface still has only one abstract method@FunctionalInterface AnnotationThe @FunctionalInterface annotation tells the compiler that an interface is intended to be a functional interface. It helps detect accidental changes that introduce more than one abstract method.
+Explanation:Runnable has one abstract method, run().The lambda expression provides the implementation of run().The lambda is passed to the Thread constructor, which accepts a Runnable.Calling start() starts a new thread that executes the lambda body.Syntax of Functional Interface@FunctionalInterfaceinterface InterfaceName {returnType methodName(parameters);} The @FunctionalInterface annotation is optional. It instructs the compiler to verify that the interface satisfies the functional interface requirements.Rules of Functional InterfacesA functional interface must have exactly one abstract method, excluding methods matching public methods of Object.It can contain multiple default and static methods.It can inherit methods from other interfaces if they do not introduce additional independent abstract methods.The @FunctionalInterface annotation enables compile-time validation but is not required.Example: Using @FunctionalInterface AnnotationProgram to creates a functional interface to calculate the square of a number.
             Java
 
     @FunctionalInterface
-
-interface Square {
+interface Square{
     int calculate(int x);
 }
 
-class Geeks {
-    public static void main(String args[]) {
-        int a = 5;
+class Geeks{
+    public static void main(String[] args){
 
-        // lambda expression to define the calculate method
-        Square s = (int x) -> x * x;
+        // Implement the interface using a lambda
+        Square square = x -> x * x;
 
-        // parameter passed and return type must be same as defined in the prototype
-        int ans = s.calculate(a);
-        System.out.println(ans);
+        System.out.println(square.calculate(5));
     }
 }
 
 Output25
-Explanation: Square is a functional interface with a single method calculate(int x).A lambda expression (int x) -> x * x is used to implement the calculate method.Lambda takes x as input and returns x * x.Note: @FunctionalInterface annotation is optional but it is a good practice to use. It helps catching the error in early stage by making sure that the interface has only one abstract method.Functional Interfaces Before Java 8Before Java 8, developers had to use anonymous inner classes to provide interface implementations. Here’s how the same Runnable example would look:
+Explanation:Square declares one abstract method, calculate(int x).The lambda expression implements this method.calculate(5) returns 25.Functional Interfaces Before Java 8Functional interfaces existed before Java 8. However, developers commonly used anonymous inner classes to implement them. Java 8 introduced lambda expressions and method references, providing shorter alternatives.Example: Using an Anonymous Inner Class
             Java
 
-    class Geeks {
-    public static void main(String args[]) {
-      
-        // create anonymous inner class object
-        new Thread(new Runnable() {
-            @Override public void run()
-            {
+    class Geeks{
+    public static void main(String[] args){
+
+        // Implement Runnable using an anonymous class
+        new Thread(new Runnable(){
+            @Override
+            public void run(){
                 System.out.println("New thread created");
             }
         }).start();
@@ -53,27 +50,27 @@ Explanation: Square is a functional interface with a single method calculate(int
 }
 
 OutputNew thread created
-Types of Functional InterfacesJava 8 introduced the java.util.function package, which provides several standard functional interfaces designed to work with lambda expressions and method references. Among these, four commonly used functional interfaces are Predicate, Function, Consumer, and Supplier. They are widely used with the Stream API, collections, and lambda-based operations.Functional Interfaces1. Consumer Consumer interface of the functional interface is the one that accepts only one argument. It is used for performing an action, such as printing or logging. There are also functional variants of the Consumer DoubleConsumer, IntConsumer and LongConsumer.Syntax:Consumer<Integer> consumer = (value) -> System.out.println(value);2. Predicate Predicate interface represents a boolean-valued function of one argument. It is commonly used for filtering operations in streams. There are also functional variants of the Predicate IntPredicate, DoublePredicate and LongPredicate. Syntax: public interface Predicate<T> {    boolean test(T t);}The Java predicate functional interface can also be implemented using Lambda expressions. Predicate<Integer> predicate = (value) -> value != null;3. FunctionThe function interface takes one argument and returns a result. It is commonly used for transforming data. Several variations exist:Bi-Function: Takes two arguments and returns a result.Unary Operator: Input and output are of the same type.Binary Operator: Like BiFunction but with same input/output type.Syntax:Function<Integer, Integer> function = (value) -> value * value;4. SupplierSupplier functional interface is also a type of functional interface that does not take any input or argument and yet returns a single output. The different extensions of the Supplier functional interface hold many other suppliers functions like BooleanSupplier, DoubleSupplier, LongSupplier and IntSupplier.Syntax:Supplier<String> supplier = () -> "Hello, World!";Example: Using Predicate Interface to Filter Strings
+The anonymous class implements run() explicitly. A lambda expression provides a shorter implementation for the same functional interface.Types of Functional InterfacesJava 8 introduced the java.util.function package with standard functional interfaces for common operations.Functional InterfaceDescriptionAbstract MethodConsumerAccepts a value and performs an action without returning a result.void accept(T t)PredicateTests a condition and returns a boolean.boolean test(T t)FunctionConverts an input value into a result.R apply(T t)SupplierProvides a value without accepting an argument.T get()Functional InterfacesExample: Using Predicate to Filter StringsThe following program uses the Predicate interface to check whether strings begin with G.
             Java
 
-    import java.util.*;
+    import java.util.Arrays;
+import java.util.List;
 import java.util.function.Predicate;
 
-class Geeks {
-    public static void main(String args[]) {
-      
-        // create a list of strings
-        List<String> n = Arrays.asList("Geek", "GeeksQuiz", "g1", "QA", "Geek2");
+class Geeks{
+    public static void main(String[] args){
 
-        // declare the predicate type as string and use lambda expression to create object
-        Predicate<String> p = (s) -> s.startsWith("G");
+        List<String> names = Arrays.asList(
+            "Geek", "GeeksQuiz", "g1", "QA", "Geek2"
+        );
 
-        // Iterate through the list
-        for (String st : n) {
-          
-            // call the test method
-            if (p.test(st))
-                System.out.println(st);
+        // Check strings starting with G
+        Predicate<String> predicate = s -> s.startsWith("G");
+
+        for (String name : names){
+            if (predicate.test(name)){
+                System.out.println(name);
+            }
         }
     }
 }
@@ -81,4 +78,4 @@ class Geeks {
 OutputGeek
 GeeksQuiz
 Geek2
-Functional Interface vs Normal Interface FeatureFunctional InterfaceNormal InterfaceAbstract methodsExactly oneCan have multipleLambda compatibleYesNo, if it has multiple abstract methods@FunctionalInterfaceCan be usedCannot be used if multiple abstract methods existDefault methodsAllowedAllowedStatic methodsAllowedAllowedMain useLambda and method referencesGeneral abstractionFunctional Interfaces TableFunctional InterfacesDescriptionMethodRunnableIt represents a task that can be executed by a thread.void run()ComparableIt compares two objects for ordering.int compareTo(T o)ActionListenerIt handles an action event in event-driven programming.void actionPerformed(ActionEvent e)CallableIt represents a task that can return a result or throw an exception.V call() throws ExceptionConsumerIt accepts a single input argument and returns no result.void accept(T t)PredicateIt accepts a single argument and returns a boolean result.boolean test(T t)FunctionIt accepts a single argument and returns a result.R apply(T t)SupplierIt does not take any arguments but provides a result.T get()BiConsumerIt accepts two arguments and returns no result.void accept(T t, U u)BiPredicateIt accepts two arguments and returns a boolean result.boolean test(T t, U u)BiFunctionIt accepts two arguments and returns a result.R apply(T t, U u)UnaryOperatorThis is a special case of Function, where input and output types are the same.T apply(T t)BinaryOperatorThis is a special case of BiFunction, where input and output types are the same.T apply(T t1, T t2)
+Explanation:Predicate<String> defines a condition for string values.The lambda expression checks whether a string starts with G.test() evaluates each string and returns a boolean.Matching strings are displayed.Other Common Functional InterfacesApart from the four interfaces discussed above, Java provides several other functional interfaces.InterfaceAbstract MethodRunnablevoid run()CallableV call() throws ExceptionComparableint compareTo(T o)BiConsumervoid accept(T t, U u)BiPredicateboolean test(T t, U u)BiFunctionR apply(T t, U u)UnaryOperatorT apply(T t)BinaryOperatorT apply(T t1, T t2)

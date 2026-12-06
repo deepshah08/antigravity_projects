@@ -1,0 +1,641 @@
+# Check if All Elements Are Present in Another Array - GeeksforGeeks
+
+Given two arrays a[] and b[], check whether every element of b[] is present in a[] with at least the same frequency.Return true if all elements of b[] are present in a[] with the required frequency; otherwise, return false.Examples: Input: a[] = [11, 1, 13, 21, 3, 7], b[] = [11, 3, 7, 1] Output: trueExplanation: All elements of b[] are present in a[] with at least the same frequency.Input: a[]= [1, 2, 3, 4, 5, 6], b = [1, 2, 4] Output: trueExplanation: All elements of b[] are present in a[].Input: a[] = [10, 5, 2, 23, 19], b = [19, 5, 3] Output: falseExplanation: Element 3 is not present in a[].Try It YourselfTable of Content[Naive approach] Nested Loops - O(m*n) Time and O(1) Space[Better Approach] Two Pointer - O(m log m + n log n) Time and O(1) space[Expected Approach] Hashing - O(m + n) Time and O(m) Space[Naive approach] Nested Loops - O(m*n) Time and O(1) SpaceThe idea is use two nested loops, The outer loop picks each element from b[]. Inner loop searches for this element in a[] and check for all elements in b[].
+            C++
+
+    #include <iostream>
+#include <vector>
+using namespace std;
+
+bool isArrayPresent(vector<int> &a, vector<int> &b)
+{
+    // Iterate over each element in the second array
+    int m = a.size(), n = b.size();
+    for (int i = 0; i < n; i++)
+    {
+        bool found = false;
+
+        // Check if the element exists in the first array
+        for (int j = 0; j < m; j++)
+        {
+            if (b[i] == a[j])
+            {
+                found = true;
+                a[j] = -1;
+                break;
+            }
+        }
+
+        // If any element is not found, return false
+        if (!found)
+            return false;
+    }
+
+    // If all elements are found, return true
+    return true;
+}
+
+int main()
+{
+    vector<int> a = {11, 1, 13, 21, 3, 7};
+    vector<int> b = {11, 3, 7, 1};
+
+    if (isArrayPresent(a, b))
+    {
+        cout << "true" << endl;
+    }
+    else
+    {
+        cout << "false" << endl;
+    }
+
+    return 0;
+}
+
+
+            Java
+
+    class GFG {
+    public static boolean isArrayPresent(int[] a, int[] b)
+    {
+        int m = a.length, n = b.length;
+
+        for (int i = 0; i < n; i++) {
+            boolean found = false;
+
+            for (int j = 0; j < m; j++) {
+                if (b[i] == a[j]) {
+                    found = true;
+
+                    // mark as visited
+                    a[j] = -1; 
+                    break;
+                }
+            }
+            // If any element is not found, return false
+            if (!found)
+                return false;
+        }
+        
+        // If all elements are found, return true
+        return true;
+    }
+
+    public static void main(String[] args)
+    {
+        int[] a = {11, 1, 13, 21, 3, 7};
+        int[] b = {11, 3, 7, 1};
+
+        if (isArrayPresent(a, b)) {
+            System.out.println("true");
+        }
+        else {
+            System.out.println("false");
+        }
+    }
+}
+
+
+            Python
+
+    def isArrayPresent(a, b):
+    m, n = len(a), len(b)
+
+    for i in range(n):
+        found = False
+        for j in range(m):
+            if b[i] == a[j]:
+                found = True
+                # mark as visited
+                a[j] = -1  
+                break
+        
+        # If any element is not found, return false    
+        if not found:
+            return False
+
+    # If all elements are found, return true
+    return True
+
+
+if __name__ == '__main__':
+    a = [11, 1, 13, 21, 3, 7]
+    b = [11, 3, 7, 1]
+
+    if isArrayPresent(a, b):
+        print("true")
+    else:
+        print("false")
+
+
+            C#
+
+    using System;
+
+class GFG {
+    public static bool isArrayPresent(int[] a, int[] b)
+    {
+        int m = a.Length, n = b.Length;
+
+        for (int i = 0; i < n; i++) {
+            bool found = false;
+
+            for (int j = 0; j < m; j++) {
+                if (b[i] == a[j]) {
+                    found = true;
+                    // mark as visited
+                    a[j] = -1; 
+                    break;
+                }
+            }
+
+            // If any element is not found, return false
+            if (!found)
+                return false;
+        }
+
+        // If all elements are found, return true
+        return true;
+    }
+
+    public static void Main()
+    {
+        int[] a = {11, 1, 13, 21, 3, 7};
+        int[] b = {11, 3, 7, 1};
+
+        if (isArrayPresent(a, b)) {
+            Console.WriteLine("true");
+        }
+        else {
+            Console.WriteLine("false");
+        }
+    }
+}
+
+
+            JavaScript
+
+    function isArrayPresent(a, b)
+{
+    let m = a.length, n = b.length;
+
+    for (let i = 0; i < n; i++) {
+        let found = false;
+
+        for (let j = 0; j < m; j++) {
+            if (b[i] === a[j]) {
+                found = true;
+
+                // mark as visited
+                a[j] = -1; 
+                break;
+            }
+        }
+
+        // If any element is not found, return false
+        if (!found)
+            return false;
+    }
+
+    // If all elements are found, return true
+    return true;
+}
+
+// Driver Code
+const a = [ 11, 1, 13, 21, 3, 7 ];
+const b = [ 11, 3, 7, 1 ];
+
+if (isArrayPresent(a, b)) {
+    console.log("true");
+}
+else {
+    console.log("false");
+}
+
+Outputtrue
+[Better Approach] Two Pointer - O(m log m + n log n) Time and O(1) spaceThe idea is to sort both arrays and use two pointers to check whether every element of b[] is present in a[] with the required frequency.Sort both arrays in ascending order.Initialize two pointers i and j at the beginning of a[] and b[], respectively.If a[i] is smaller than b[j], increment i to find a matching element.If both elements are equal, increment both pointers.If a[i] is greater than b[j], return false because the required element is missing.If all elements of b[] are matched, return true.
+            C++
+
+    #include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+bool isArrayPresent(vector<int>& a, vector<int>& b) {
+    
+    // Sort both arrays to compare their elements in order.
+    sort(a.begin(), a.end());
+    sort(b.begin(), b.end());
+
+    int m = a.size(), n = b.size();
+    int i = 0, j = 0;
+
+    while (i < m && j < n) {
+        if (a[i] < b[j]) {
+            
+            // Move to the next element in a.
+            i++;
+        }
+        else if (a[i] == b[j]) {
+            
+            // Match the current elements and move both pointers.
+            i++;
+            j++;
+        }
+        else {
+            
+            // The current element of b is not present in a.
+            return false;
+        }
+    }
+
+    // Check whether all elements of b have been matched.
+    return j == n;
+}
+
+int main() {
+    vector<int> a = {11, 1, 13, 21, 3, 7};
+    vector<int> b = {11, 3, 7, 1};
+
+    if (isArrayPresent(a, b))
+        cout << "true\n";
+    else
+        cout << "false\n";
+
+    return 0;
+}
+
+
+            Java
+
+    import java.util.Arrays;
+
+public class GFG {
+    public static boolean isArrayPresent(int[] a, int[] b) {
+        
+        // Sort both arrays to compare their elements in order.
+        Arrays.sort(a);
+        Arrays.sort(b);
+
+        int m = a.length, n = b.length;
+        int i = 0, j = 0;
+
+        while (i < m && j < n) {
+            if (a[i] < b[j]) {
+                
+                // Move to the next element in a.
+                i++;
+            }
+            else if (a[i] == b[j]) {
+                
+                // Match the current elements and move both pointers.
+                i++;
+                j++;
+            }
+            else {
+                
+                // The current element of b is not present in a.
+                return false;
+            }
+        }
+
+        // Check whether all elements of b have been matched.
+        return j == n;
+    }
+
+    public static void main(String[] args) {
+        int[] a = {11, 1, 13, 21, 3, 7};
+        int[] b = {11, 3, 7, 1};
+
+        if (isArrayPresent(a, b))
+            System.out.println("true");
+        else
+            System.out.println("false");
+    }
+}
+
+
+            Python
+
+    def isArrayPresent(a, b):
+    
+    # Sort both arrays to compare their elements in order.
+    a.sort()
+    b.sort()
+
+    m = len(a)
+    n = len(b)
+    i = 0
+    j = 0
+
+    while i < m and j < n:
+        if a[i] < b[j]:
+            
+            # Move to the next element in a.
+            i += 1
+        elif a[i] == b[j]:
+            
+            # Match the current elements and move both pointers.
+            i += 1
+            j += 1
+        else:
+            
+            # The current element of b is not present in a.
+            return False
+
+    # Check whether all elements of b have been matched.
+    return j == n
+
+if __name__ == '__main__':
+    a = [11, 1, 13, 21, 3, 7]
+    b = [11, 3, 7, 1]
+
+    if isArrayPresent(a, b):
+        print('true')
+    else:
+        print('false')
+
+
+            C#
+
+    using System;
+
+public class GFG
+{
+    public static bool isArrayPresent(int[] a, int[] b)
+    {
+        // Sort both arrays to compare their elements in order.
+        Array.Sort(a);
+        Array.Sort(b);
+
+        int m = a.Length, n = b.Length;
+        int i = 0, j = 0;
+
+        while (i < m && j < n)
+        {
+            if (a[i] < b[j])
+            {
+                // Move to the next element in a.
+                i++;
+            }
+            else if (a[i] == b[j])
+            {
+                // Match the current elements and move both pointers.
+                i++;
+                j++;
+            }
+            else
+            {
+                // The current element of b is not present in a.
+                return false;
+            }
+        }
+
+        // Check whether all elements of b have been matched.
+        return j == n;
+    }
+
+    public static void Main()
+    {
+        int[] a = { 11, 1, 13, 21, 3, 7 };
+        int[] b = { 11, 3, 7, 1 };
+
+        Console.WriteLine(isArrayPresent(a, b) ? "true" : "false");
+    }
+}
+
+
+            JavaScript
+
+    function isArrayPresent(a, b) {
+    
+    // Sort both arrays to compare their elements in order.
+    a.sort((x, y) => x - y);
+    b.sort((x, y) => x - y);
+
+    let m = a.length, n = b.length;
+    let i = 0, j = 0;
+
+    while (i < m && j < n) {
+        if (a[i] < b[j]) {
+            // Move to the next element in a.
+            i++;
+        } else if (a[i] == b[j]) {
+            // Match the current elements and move both pointers.
+            i++;
+            j++;
+        } else {
+            // The current element of b is not present in a.
+            return false;
+        }
+    }
+
+    // Check whether all elements of b have been matched.
+    return j == n;
+}
+
+let a = [11, 1, 13, 21, 3, 7];
+let b = [11, 3, 7, 1];
+
+if (isArrayPresent(a, b))
+    console.log('true');
+else
+    console.log('false');
+
+Outputtrue
+[Expected Approach] Hashing - O(m + n) Time and O(m) SpaceThe idea is to use a Hash Map or Dictionary to store the frequency of each element in a[] and then check if element of b[] is present in the map.Create a HashMap to store the frequency of each element in a[].Traverse a[] and increment the frequency of each element in the HashMap.Traverse b[] and check whether each element exists in the HashMap with a positive frequency.If an element is missing or its frequency becomes zero, return false.Otherwise, decrease its frequency by one.If all elements of b[] are processed successfully, return true.
+            C++
+
+    #include <bits/stdc++.h>
+using namespace std;
+
+bool isArrayPresent(vector<int>& a, vector<int>& b) {
+    unordered_map<int, int> freq;
+
+    // Store the frequency of elements in a[].
+    for (int num : a) {
+        freq[num]++;
+    }
+
+    // Check the frequency of each element in b[].
+    for (int num : b) {
+        if (freq[num] == 0) {
+            return false;
+        }
+
+        // Decrease the frequency after matching.
+        freq[num]--;
+    }
+
+    return true;
+}
+
+int main() {
+    vector<int> a = {11, 7, 1, 13, 21, 3, 7, 3};
+    vector<int> b = {11, 3, 7, 1, 7};
+
+    if (isArrayPresent(a, b)) {
+        cout << "true";
+    }
+    else {
+        cout << "false";
+    }
+
+    return 0;
+}
+
+
+            Java
+
+    import java.util.HashMap;
+import java.util.ArrayList;
+
+public class GFG {
+    public static boolean isArrayPresent(int[] a, int[] b) {
+        HashMap<Integer, Integer> freq = new HashMap<>();
+
+        // Store the frequency of elements in a[].
+        for (int num : a) {
+            freq.put(num, freq.getOrDefault(num, 0) + 1);
+        }
+
+        // Check the frequency of each element in b[].
+        for (int num : b) {
+            if (freq.getOrDefault(num, 0) == 0) {
+                return false;
+            }
+
+            // Decrease the frequency after matching.
+            freq.put(num, freq.get(num) - 1);
+        }
+
+        return true;
+    }
+
+    public static void main(String[] args) {
+        int[] a = {11, 7, 1, 13, 21, 3, 7, 3};
+        int[] b = {11, 3, 7, 1, 7};
+
+        if (isArrayPresent(a, b)) {
+            System.out.println("true");
+        } else {
+            System.out.println("false");
+        }
+    }
+}
+
+
+            Python
+
+    def isArrayPresent(a, b):
+    freq = {}
+
+    # Store the frequency of elements in a[].
+    for num in a:
+        if num in freq:
+            freq[num] += 1
+        else:
+            freq[num] = 1
+
+    # Check the frequency of each element in b[].
+    for num in b:
+        if num not in freq or freq[num] == 0:
+            return False
+
+        # Decrease the frequency after matching.
+        freq[num] -= 1
+
+    return True
+
+if __name__ == '__main__':
+    a = [11, 7, 1, 13, 21, 3, 7, 3]
+    b = [11, 3, 7, 1, 7]
+
+    if isArrayPresent(a, b):
+        print('true')
+    else:
+        print('false')
+
+
+            C#
+
+    using System;
+using System.Collections.Generic;
+
+public class GFG {
+    public static bool isArrayPresent(int[] a, int[] b) {
+        Dictionary<int, int> freq = new Dictionary<int, int>();
+
+        // Store the frequency of elements in a[].
+        foreach (int num in a) {
+            if (freq.ContainsKey(num)) {
+                freq[num]++;
+            } else {
+                freq[num] = 1;
+            }
+        }
+
+        // Check the frequency of each element in b[].
+        foreach (int num in b) {
+            if (!freq.ContainsKey(num) || freq[num] == 0) {
+                return false;
+            }
+
+            // Decrease the frequency after matching.
+            freq[num]--;
+        }
+
+        return true;
+    }
+
+    public static void Main() {
+        int[] a = {11, 7, 1, 13, 21, 3, 7, 3};
+        int[] b = {11, 3, 7, 1, 7};
+
+        if (isArrayPresent(a, b)) {
+            Console.WriteLine("true");
+        } else {
+            Console.WriteLine("false");
+        }
+    }
+}
+
+
+            JavaScript
+
+    function isArrayPresent(a, b) {
+    let freq = new Map();
+
+    // Store the frequency of elements in a[].
+    for (let num of a) {
+        if (freq.has(num)) {
+            freq.set(num, freq.get(num) + 1);
+        } else {
+            freq.set(num, 1);
+        }
+    }
+
+    // Check the frequency of each element in b[].
+    for (let num of b) {
+        if (!freq.has(num) || freq.get(num) === 0) {
+            return false;
+        }
+
+        // Decrease the frequency after matching.
+        freq.set(num, freq.get(num) - 1);
+    }
+
+    return true;
+}
+
+// Driver code
+let a = [11, 7, 1, 13, 21, 3, 7, 3];
+let b = [11, 3, 7, 1, 7];
+
+if (isArrayPresent(a, b)) {
+    console.log('true');
+} else {
+    console.log('false');
+}
+
+Outputtrue

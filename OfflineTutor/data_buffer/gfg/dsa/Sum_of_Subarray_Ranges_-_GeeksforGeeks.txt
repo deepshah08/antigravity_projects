@@ -1,25 +1,28 @@
 # Sum of Subarray Ranges - GeeksforGeeks
 
-Given an integer array arr[], the range of a subarray is defined as the difference between the largest and smallest elements within that subarray. Find the sum of the ranges of all possible subarrays of the array.Examples:Input: arr[] = [1, 2, 3]Output: 4Explanation: All possible subarrays and their ranges are:[1] → 1 - 1 = 0[2] → 2 - 2 = 0[3] → 3 - 3 = 0[1, 2] → 2 - 1 = 1[2, 3] → 3 - 2 = 1[1, 2, 3] → 3 - 1 = 2Sum of all ranges = 0 + 0 + 0 + 1 + 1 + 2 = 4Input: arr[] = [-32, 0, -2, 72]Output: 318Explanation: All possible subarrays and their ranges are:[-32] → -32 - (-32) = 0[-32, 0] → 0 - (-32) = 32[-32, 0, -2] → 0 - (-32) = 32[-32, 0, -2, 72] → 72 - (-32) = 104[0] → 0 - 0 = 0[0, -2] → 0 - (-2) = 2[0, -2, 72] → 72 - (-2) = 74[-2] → -2 - (-2) = 0[-2, 72] → 72 - (-2) = 74[72] → 72 - 72 = 0Sum of all ranges = 0 + 32 + 32 + 104 + 0 + 2 + 74 + 0 + 74 + 0 = 318Table of Content[Naive Approach] Computing in all subarray - O(n^2) Time and O(1) Space[Expected Approach] Contribution of Each Element using Monotonic Stacks[Naive Approach] Computing in all subarray - O(n2) Time and O(1) SpaceThe idea is to generate all possible subarrays of the given array using two nested loops. For each subarray, we traverse through its elements to find the minimum and maximum values. Once these are identified, we calculate the difference between them, which gives the range of that subarray. We then add up the ranges of all subarrays to get the final result.
+Given an integer array arr[], find the sum of the ranges of all its subarrays, where the range of a subarray is the difference between its maximum and minimum elements.Examples:Input: arr[] = [1, 2, 3]Output: 4Explanation: All possible subarrays and their ranges are:[1] -> 1 - 1 = 0[2] -> 2 - 2 = 0[3] -> 3 - 3 = 0[1, 2] -> 2 - 1 = 1[2, 3] -> 3 - 2 = 1[1, 2, 3] -> 3 - 1 = 2Sum of all ranges = 0 + 0 + 0 + 1 + 1 + 2 = 4.Input: arr[] = [-32, 0, -2, 72]Output: 318Explanation: All possible subarrays and their ranges are:[-32] -> -32 - (-32) = 0[-32, 0] -> 0 - (-32) = 32[-32, 0, -2] -> 0 - (-32) = 32[-32, 0, -2, 72] -> 72 - (-32) = 104[0] -> 0 - 0 = 0[0, -2] -> 0 - (-2) = 2[0, -2, 72] -> 72 - (-2) = 74[-2] -> -2 - (-2) = 0[-2, 72] -> 72 - (-2) = 74[72] -> 72 - 72 = 0Sum of all ranges = 0 + 32 + 32 + 104 + 0 + 2 + 74 + 0 + 74 + 0 = 318.Try It YourselfTable of Content[Naive Approach] Compute for All Subarrays - O(n ^ 2) Time and O(1) Space[Expected Approach] Contribution of Each using Monotonic Stacks - O(n) Time and O(n) Space[Naive Approach] Compute for All Subarrays - O(n ^ 2) Time and O(1) SpaceThe idea is to generate all possible subarrays of the given array using two nested loops.Update the minimum and maximum values as we extend each subarray.Calculate the range by subtracting the minimum from the maximum and add this range to result.
             C++
 
-    #include <iostream>
+    #include <climits>
+#include <iostream>
 #include <vector>
-#include <climits>
 using namespace std;
 
-int subarrayRanges(vector<int>& arr) {
+int subarrayRanges(vector<int> &arr)
+{
     int n = arr.size();
     int totalSum = 0;
 
     // generate all subarrays using two nested loops
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++)
+    {
         int currentMin = INT_MAX;
         int currentMax = INT_MIN;
 
         // extend subarray from index i to j
-        for (int j = i; j < n; j++) {
-            
+        for (int j = i; j < n; j++)
+        {
+
             // update currentMin and currentMax
             // for this subarray
             currentMin = min(currentMin, arr[j]);
@@ -32,7 +35,8 @@ int subarrayRanges(vector<int>& arr) {
     return totalSum;
 }
 
-int main() {
+int main()
+{
     vector<int> arr = {1, 2, 3};
     cout << subarrayRanges(arr) << endl;
     return 0;
@@ -41,9 +45,10 @@ int main() {
 
             Java
 
-    class GfG {
+    class GFG {
 
-    static int subarrayRanges(int[] arr) {
+    static int subarrayRanges(int[] arr)
+    {
         int n = arr.length;
         int totalSum = 0;
 
@@ -67,8 +72,9 @@ int main() {
         return totalSum;
     }
 
-    public static void main(String[] args) {
-        int[] arr = {1, 2, 3};
+    public static void main(String[] args)
+    {
+        int[] arr = { 1, 2, 3 };
         System.out.println(subarrayRanges(arr));
     }
 }
@@ -107,9 +113,10 @@ if __name__ == "__main__":
 
     using System;
 
-class GfG {
+class GFG {
 
-    static int subarrayRanges(int[] arr) {
+    static int subarrayRanges(int[] arr)
+    {
         int n = arr.Length;
         int totalSum = 0;
 
@@ -134,8 +141,9 @@ class GfG {
     }
 
     // Driver Code
-    public static void Main(string[] args) {
-        int[] arr = {1, 2, 3};
+    public static void Main(string[] args)
+    {
+        int[] arr = { 1, 2, 3 };
         Console.WriteLine(subarrayRanges(arr));
     }
 }
@@ -143,7 +151,8 @@ class GfG {
 
             JavaScript
 
-    function subarrayRanges(arr) {
+    function subarrayRanges(arr)
+{
     let n = arr.length;
     let totalSum = 0;
 
@@ -168,19 +177,20 @@ class GfG {
 }
 
 // Driver Code
-let arr = [1, 2, 3];
+let arr = [ 1, 2, 3 ];
 console.log(subarrayRanges(arr));
 
 Output4
-[Expected Approach] Contribution of Each Element using Monotonic StacksInstead of calculating the min and max for each subarray individually, we calculate how much each element contributes to the sum of ranges.For each element in the array:Find the number of subarrays where it is the maximum.Find the number of subarrays where it is the minimum.The contribution of an element to the total sum is: contribution = (count as max - count as min) * element valueSum all contributions of every element to get the final answer.To efficiently find next/previous greater and next/previous smaller elements, we use monotonic stacks. 
+[Expected Approach] Contribution of Each using Monotonic Stacks - O(n) Time and O(n) SpaceInstead of calculating the min and max for each subarray individually, we calculate how much each element contributes to the sum of ranges.For each element in the array:Find the number of subarrays where it contributes as the minimum using leftMin[i] * rightMin[i].Find the number of subarrays where it contributes as the maximum using leftMax[i] * rightMax[i].Calculate the contribution of each element using (leftMax[i] * rightMax[i] - leftMin[i] * rightMin[i]) * arr[i].Sum the contributions of all elements to obtain the final answer.To efficiently find the previous and next smaller or greater elements, we use monotonic stacks. Strict and non-strict comparisons are used for opposite boundaries to avoid double-counting subarrays with duplicate elements.
             C++
 
     #include <iostream>
-#include <vector>
 #include <stack>
+#include <vector>
 using namespace std;
 
-int subarrayRanges(vector<int>& arr) {
+int subarrayRanges(vector<int> &arr)
+{
     int n = arr.size();
     vector<int> leftMin(n), rightMin(n);
     vector<int> leftMax(n), rightMax(n);
@@ -188,42 +198,54 @@ int subarrayRanges(vector<int>& arr) {
     stack<int> st;
 
     // previous Smaller Element (leftMin)
-    for (int i = 0; i < n; i++) {
-        while (!st.empty() && arr[st.top()] > arr[i]) st.pop();
+    for (int i = 0; i < n; i++)
+    {
+        while (!st.empty() && arr[st.top()] > arr[i])
+            st.pop();
         leftMin[i] = st.empty() ? i + 1 : i - st.top();
         st.push(i);
     }
 
-    while (!st.empty()) st.pop();
+    while (!st.empty())
+        st.pop();
 
     // next Smaller Element (rightMin)
-    for (int i = n - 1; i >= 0; i--) {
-        while (!st.empty() && arr[st.top()] >= arr[i]) st.pop();
+    for (int i = n - 1; i >= 0; i--)
+    {
+        while (!st.empty() && arr[st.top()] >= arr[i])
+            st.pop();
         rightMin[i] = st.empty() ? n - i : st.top() - i;
         st.push(i);
     }
 
-    while (!st.empty()) st.pop();
+    while (!st.empty())
+        st.pop();
 
     // previous Greater Element (leftMax)
-    for (int i = 0; i < n; i++) {
-        while (!st.empty() && arr[st.top()] < arr[i]) st.pop();
+    for (int i = 0; i < n; i++)
+    {
+        while (!st.empty() && arr[st.top()] < arr[i])
+            st.pop();
         leftMax[i] = st.empty() ? i + 1 : i - st.top();
         st.push(i);
     }
 
-    while (!st.empty()) st.pop();
+    while (!st.empty())
+        st.pop();
 
     // next Greater Element (rightMax)
-    for (int i = n - 1; i >= 0; i--) {
-        while (!st.empty() && arr[st.top()] <= arr[i]) st.pop();
+    for (int i = n - 1; i >= 0; i--)
+    {
+        while (!st.empty() && arr[st.top()] <= arr[i])
+            st.pop();
         rightMax[i] = st.empty() ? n - i : st.top() - i;
         st.push(i);
     }
 
     // calculate total contribution
     int totalSum = 0;
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++)
+    {
         int maxContri = leftMax[i] * rightMax[i] * arr[i];
         int minContri = leftMin[i] * rightMin[i] * arr[i];
         totalSum += (maxContri - minContri);
@@ -232,7 +254,8 @@ int subarrayRanges(vector<int>& arr) {
     return totalSum;
 }
 
-int main() {
+int main()
+{
     vector<int> arr = {1, 2, 3};
     cout << subarrayRanges(arr) << endl;
     return 0;
@@ -243,9 +266,10 @@ int main() {
 
     import java.util.Stack;
 
-class GfG {
+class GFG {
 
-    static int subarrayRanges(int[] arr) {
+    static int subarrayRanges(int[] arr)
+    {
         int n = arr.length;
         int[] leftMin = new int[n], rightMin = new int[n];
         int[] leftMax = new int[n], rightMax = new int[n];
@@ -253,8 +277,10 @@ class GfG {
 
         // previous Smaller Element (leftMin)
         for (int i = 0; i < n; i++) {
-            while (!st.isEmpty() && arr[st.peek()] > arr[i]) st.pop();
-            leftMin[i] = st.isEmpty() ? i + 1 : i - st.peek();
+            while (!st.isEmpty() && arr[st.peek()] > arr[i])
+                st.pop();
+            leftMin[i]
+                = st.isEmpty() ? i + 1 : i - st.peek();
             st.push(i);
         }
 
@@ -262,8 +288,11 @@ class GfG {
 
         // next Smaller Element (rightMin)
         for (int i = n - 1; i >= 0; i--) {
-            while (!st.isEmpty() && arr[st.peek()] >= arr[i]) st.pop();
-            rightMin[i] = st.isEmpty() ? n - i : st.peek() - i;
+            while (!st.isEmpty()
+                   && arr[st.peek()] >= arr[i])
+                st.pop();
+            rightMin[i]
+                = st.isEmpty() ? n - i : st.peek() - i;
             st.push(i);
         }
 
@@ -271,8 +300,10 @@ class GfG {
 
         // previous Greater Element (leftMax)
         for (int i = 0; i < n; i++) {
-            while (!st.isEmpty() && arr[st.peek()] < arr[i]) st.pop();
-            leftMax[i] = st.isEmpty() ? i + 1 : i - st.peek();
+            while (!st.isEmpty() && arr[st.peek()] < arr[i])
+                st.pop();
+            leftMax[i]
+                = st.isEmpty() ? i + 1 : i - st.peek();
             st.push(i);
         }
 
@@ -280,24 +311,30 @@ class GfG {
 
         // next Greater Element (rightMax)
         for (int i = n - 1; i >= 0; i--) {
-            while (!st.isEmpty() && arr[st.peek()] <= arr[i]) st.pop();
-            rightMax[i] = st.isEmpty() ? n - i : st.peek() - i;
+            while (!st.isEmpty()
+                   && arr[st.peek()] <= arr[i])
+                st.pop();
+            rightMax[i]
+                = st.isEmpty() ? n - i : st.peek() - i;
             st.push(i);
         }
 
         // calculate total contribution
         int totalSum = 0;
         for (int i = 0; i < n; i++) {
-            int maxContri = leftMax[i] * rightMax[i] * arr[i];
-            int minContri = leftMin[i] * rightMin[i] * arr[i];
+            int maxContri
+                = leftMax[i] * rightMax[i] * arr[i];
+            int minContri
+                = leftMin[i] * rightMin[i] * arr[i];
             totalSum += (maxContri - minContri);
         }
 
         return totalSum;
     }
 
-    public static void main(String[] args) {
-        int[] arr = {1, 2, 3};
+    public static void main(String[] args)
+    {
+        int[] arr = { 1, 2, 3 };
         System.out.println(subarrayRanges(arr));
     }
 }
@@ -366,9 +403,10 @@ if __name__ == "__main__":
     using System;
 using System.Collections.Generic;
 
-class GfG {
+class GFG {
 
-    static int subarrayRanges(int[] arr) {
+    static int subarrayRanges(int[] arr)
+    {
         int n = arr.Length;
         int[] leftMin = new int[n], rightMin = new int[n];
         int[] leftMax = new int[n], rightMax = new int[n];
@@ -376,8 +414,10 @@ class GfG {
 
         // previous Smaller Element (leftMin)
         for (int i = 0; i < n; i++) {
-            while (st.Count > 0 && arr[st.Peek()] > arr[i]) st.Pop();
-            leftMin[i] = st.Count == 0 ? i + 1 : i - st.Peek();
+            while (st.Count > 0 && arr[st.Peek()] > arr[i])
+                st.Pop();
+            leftMin[i]
+                = st.Count == 0 ? i + 1 : i - st.Peek();
             st.Push(i);
         }
 
@@ -385,8 +425,10 @@ class GfG {
 
         // next Smaller Element (rightMin)
         for (int i = n - 1; i >= 0; i--) {
-            while (st.Count > 0 && arr[st.Peek()] >= arr[i]) st.Pop();
-            rightMin[i] = st.Count == 0 ? n - i : st.Peek() - i;
+            while (st.Count > 0 && arr[st.Peek()] >= arr[i])
+                st.Pop();
+            rightMin[i]
+                = st.Count == 0 ? n - i : st.Peek() - i;
             st.Push(i);
         }
 
@@ -394,8 +436,10 @@ class GfG {
 
         // previous Greater Element (leftMax)
         for (int i = 0; i < n; i++) {
-            while (st.Count > 0 && arr[st.Peek()] < arr[i]) st.Pop();
-            leftMax[i] = st.Count == 0 ? i + 1 : i - st.Peek();
+            while (st.Count > 0 && arr[st.Peek()] < arr[i])
+                st.Pop();
+            leftMax[i]
+                = st.Count == 0 ? i + 1 : i - st.Peek();
             st.Push(i);
         }
 
@@ -403,24 +447,29 @@ class GfG {
 
         // next Greater Element (rightMax)
         for (int i = n - 1; i >= 0; i--) {
-            while (st.Count > 0 && arr[st.Peek()] <= arr[i]) st.Pop();
-            rightMax[i] = st.Count == 0 ? n - i : st.Peek() - i;
+            while (st.Count > 0 && arr[st.Peek()] <= arr[i])
+                st.Pop();
+            rightMax[i]
+                = st.Count == 0 ? n - i : st.Peek() - i;
             st.Push(i);
         }
 
         // calculate total contribution
         int totalSum = 0;
         for (int i = 0; i < n; i++) {
-            int maxContri = leftMax[i] * rightMax[i] * arr[i];
-            int minContri = leftMin[i] * rightMin[i] * arr[i];
+            int maxContri
+                = leftMax[i] * rightMax[i] * arr[i];
+            int minContri
+                = leftMin[i] * rightMin[i] * arr[i];
             totalSum += (maxContri - minContri);
         }
 
         return totalSum;
     }
 
-    public static void Main(string[] args) {
-        int[] arr = {1, 2, 3};
+    public static void Main(string[] args)
+    {
+        int[] arr = { 1, 2, 3 };
         Console.WriteLine(subarrayRanges(arr));
     }
 }
@@ -428,7 +477,8 @@ class GfG {
 
             JavaScript
 
-    function subarrayRanges(arr) {
+    function subarrayRanges(arr)
+{
     let n = arr.length;
     let leftMin = new Array(n), rightMin = new Array(n);
     let leftMax = new Array(n), rightMax = new Array(n);
@@ -436,8 +486,12 @@ class GfG {
 
     // previous Smaller Element (leftMin)
     for (let i = 0; i < n; i++) {
-        while (st.length > 0 && arr[st[st.length - 1]] > arr[i]) st.pop();
-        leftMin[i] = st.length === 0 ? i + 1 : i - st[st.length - 1];
+        while (st.length > 0
+               && arr[st[st.length - 1]] > arr[i])
+            st.pop();
+        leftMin[i] = st.length === 0
+                         ? i + 1
+                         : i - st[st.length - 1];
         st.push(i);
     }
 
@@ -445,8 +499,12 @@ class GfG {
 
     // next Smaller Element (rightMin)
     for (let i = n - 1; i >= 0; i--) {
-        while (st.length > 0 && arr[st[st.length - 1]] >= arr[i]) st.pop();
-        rightMin[i] = st.length === 0 ? n - i : st[st.length - 1] - i;
+        while (st.length > 0
+               && arr[st[st.length - 1]] >= arr[i])
+            st.pop();
+        rightMin[i] = st.length === 0
+                          ? n - i
+                          : st[st.length - 1] - i;
         st.push(i);
     }
 
@@ -454,8 +512,12 @@ class GfG {
 
     // previous Greater Element (leftMax)
     for (let i = 0; i < n; i++) {
-        while (st.length > 0 && arr[st[st.length - 1]] < arr[i]) st.pop();
-        leftMax[i] = st.length === 0 ? i + 1 : i - st[st.length - 1];
+        while (st.length > 0
+               && arr[st[st.length - 1]] < arr[i])
+            st.pop();
+        leftMax[i] = st.length === 0
+                         ? i + 1
+                         : i - st[st.length - 1];
         st.push(i);
     }
 
@@ -463,8 +525,12 @@ class GfG {
 
     // next Greater Element (rightMax)
     for (let i = n - 1; i >= 0; i--) {
-        while (st.length > 0 && arr[st[st.length - 1]] <= arr[i]) st.pop();
-        rightMax[i] = st.length === 0 ? n - i : st[st.length - 1] - i;
+        while (st.length > 0
+               && arr[st[st.length - 1]] <= arr[i])
+            st.pop();
+        rightMax[i] = st.length === 0
+                          ? n - i
+                          : st[st.length - 1] - i;
         st.push(i);
     }
 
@@ -480,8 +546,7 @@ class GfG {
 }
 
 // Driver Code
-let arr = [1, 2, 3];
+let arr = [ 1, 2, 3 ];
 console.log(subarrayRanges(arr));
 
 Output4
-Time Complexity: O(n), each element is pushed and popped from the stack at most once.Auxiliary Space: O(n), for the stacks used to compute next/previous greater and smaller elements.

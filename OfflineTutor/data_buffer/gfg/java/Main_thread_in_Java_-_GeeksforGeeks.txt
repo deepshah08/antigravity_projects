@@ -1,80 +1,58 @@
 # Main thread in Java - GeeksforGeeks
 
-When a Java application starts, execution typically begins on an initial thread commonly called the main thread. This thread executes the application's launchable main() method and can create additional threads during program execution.The main thread can be accessed using Thread.currentThread().Its default name in a typical Java application is main.Additional threads can be created from the main thread or from other threads. Above diagram shows how the JVM creates and manages multiple threads during program execution. The main thread starts child threads, while the JVM also runs daemon threads such as the Garbage Collector in the background.How the Main Thread WorksThe main thread is created automatically when a Java program starts. Developers do not need to create it explicitly. The currently executing thread can be obtained using:Thread.currentThread();This method returns a reference to the thread that is currently executing the code. For a normal Java application, calling it inside main() generally returns the main thread.Accessing and Modifying the Main ThreadThe following example demonstrates how to:Access the main thread.Read and change its name.Read and change its priority.Create a child thread.Observe priority inheritance.
+The main thread is the initial thread that typically executes the main() method when a Java application starts. It can create and start additional threads during program execution.Its default name is main and its normal priority is 5.The JVM typically continues running until all started non-daemon threads terminate, unless explicit shutdown occurs. The JVM manages application threads along with background threads that perform tasks such as garbage collection.Accessing the Main ThreadThe Thread.currentThread() method returns a reference to the currently executing thread.Syntax:Thread t = Thread.currentThread();Example: Accessing and modifying the main thread.
             Java
 
-    public class Test {
-
-    public static void main(String[] args) {
-
-        // Getting reference to the main thread
+    class Geeks{
+    public static void main(String[] args){
         Thread t = Thread.currentThread();
 
-        System.out.println("Current thread: " + t.getName());
+        System.out.println("Name: " + t.getName());
+        System.out.println("Priority: " + t.getPriority());
 
-        // Changing the name of the main thread
         t.setName("Geeks");
-        System.out.println("After name change: " + t.getName());
-
-        // Getting and changing main thread priority
-        System.out.println("Main thread priority: " + t.getPriority());
-
         t.setPriority(Thread.MAX_PRIORITY);
-        System.out.println("Main thread new priority: " + t.getPriority());
 
-        for (int i = 0; i < 5; i++) {
-            System.out.println("Main thread");
-        }
-
-        // Creating a child thread
-        Thread ct = new Thread() {
-            @Override
-            public void run() {
-                for (int i = 0; i < 5; i++) {
-                    System.out.println("Child thread");
-                }
-            }
-        };
-
-        // Child thread initially inherits the creator's priority
-        System.out.println("Child thread priority: " + ct.getPriority());
-
-        ct.setPriority(Thread.MIN_PRIORITY);
-        System.out.println("Child thread new priority: " + ct.getPriority());
-
-        // Starting the child thread
-        ct.start();
+        System.out.println("New name: " + t.getName());
+        System.out.println("New priority: " + t.getPriority());
     }
 }
 
-OutputCurrent thread: mainAfter name change: GeeksMain thread priority: 5Main thread new priority: 10Main threadMain threadMain threadMain threadMain threadChild thread priority: 10Child thread new priority: 1Child threadChild threadChild threadChild threadChild threadExplanationThread.currentThread() returns the thread currently executing the code.getName() returns the thread name.setName() changes the thread name.getPriority() returns the current thread priority.setPriority() changes the thread priority.A newly created thread normally inherits the priority of the thread that creates it.start() begins execution of the child thread and causes its run() method to execute on a separate thread.Relationship Between main() Method and Main ThreadThe main() method serves as the entry point for applications launched using the standard Java launcher. The selected initial class is loaded and initialized before its launchable main() method is invoked.The traditional entry point is public static void main(String[] args).Since Java 25, the launch protocol also supports certain instance main() methods and main() methods without parameters, so the traditional declaration is no longer the only supported form.Deadlock Using Main ThreadEven a single main thread can cause deadlock if it waits for itself.
+OutputName: main
+Priority: 5
+New name: Geeks
+New priority: 10
+Explanation: The program retrieves the main thread and modifies its name and priority using setName() and setPriority().Creating a Thread from the Main ThreadThe main thread can create additional threads to execute tasks concurrently. A newly created platform thread normally inherits the priority of its creating thread.
             Java
 
-    public class GFG {
+    class Geeks{
+    public static void main(String[] args){
+        Thread.currentThread().setPriority(8);
 
-  public static void main(String[] args) {
+        Thread t = new Thread(() ->{
+            System.out.println("Child thread executing");
+        });
 
-    // Try block to check for exceptions
-    try {
-
-      // Print statement
-      System.out.println("Entering into Deadlock");
-
-      // Joining the current thread
-      Thread.currentThread().join();
-
-      // This statement will never execute
-      System.out.println("This statement will never execute");
+        System.out.println("Child priority: " + t.getPriority());
+        t.start();
     }
-
-    // Catch block to handle the exceptions
-    catch (InterruptedException e) {
-
-      // Display the exception along with line number
-      // using printStackTrace() method
-      e.printStackTrace();
-    }
-  }
 }
 
-Output: Explanation: Thread.currentThread().join() tells the main thread to wait for itself to die.The thread waits indefinitely, causing a deadlock.Any code after join() will never execute.Important Methods Used with the Main ThreadMethodDescriptionThread.currentThread()Returns the currently executing threadgetName()Returns the name of the threadsetName()Changes the thread namegetPriority()Returns the thread prioritysetPriority()Changes the thread prioritystart()Starts a new threadjoin()Waits for another thread to terminateisAlive()Checks whether a thread is still running
+OutputChild priority: 8
+Child thread executing
+Explanation: The new platform thread inherits the main thread's priority. The start() method begins its execution independently.Thread priority does not guarantee execution order. Refer to Multithreading in Java to learn more.Main Thread Vs main() MethodMain Threadmain() MethodRepresents a thread of execution.Serves as the application entry point.Executes application code.Defines the initial code to execute.Can create additional threads.Can contain statements to create threads.Has properties such as name and priority.Follows Java's application launch requirements.Note: Java 25 also supports certain instance main() methods and parameterless main() methods.Deadlock in the Main ThreadA main thread can become indefinitely blocked if it calls join() on itself.
+            Java
+
+    class Geeks{
+    public static void main(String[] args)
+            throws InterruptedException{
+
+        System.out.println("Entering deadlock");
+
+        Thread.currentThread().join();
+
+        System.out.println("Execution completed");
+    }
+}
+
+Output: Entering DeadlockExplanation: The main thread waits for its own termination, preventing further execution unless the wait is interrupted.Important Thread MethodsMethodDescriptioncurrentThread()Returns the currently executing thread.getName()Returns the thread name.setName()Changes the thread name.getPriority()Returns the thread priority.setPriority()Changes the priority of a platform thread.start()Starts a thread.join()Waits for a thread to terminate.isAlive()Checks whether a thread has started and not yet terminated.Related Article:Thread Class in Java.Deadlock in Java.

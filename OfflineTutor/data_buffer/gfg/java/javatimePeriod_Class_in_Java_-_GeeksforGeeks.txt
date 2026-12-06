@@ -1,68 +1,119 @@
 # java.time.Period Class in Java - GeeksforGeeks
 
-The Period class in the java.time package, introduced in Java 8, represents a date-based amount of time in terms of years, months, and days. It is commonly used to calculate the difference between two dates or to add and subtract date-based values from a date.Represents a period using years, months, and days. Immutable and thread-safe. Useful for date calculations such as age, subscription duration, and project timelines.Example: Calculate Difference Between Two Dates
+The Period class belongs to the java.time package and represents a date-based amount of time in years, months, and days. Introduced in Java 8, it is used to calculate differences between dates and perform date-based arithmetic.It is immutable and thread-safe.Supports calendar-based calculations such as ages, subscription periods, and project timelines.Example: Calculate Difference Between Two Dates
             Java
 
     import java.time.LocalDate;
 import java.time.Period;
-
-public class Geeks {
-
-    public static void main(String[] args) {
-
+public class Geeks{
+    public static void main(String[] args){
         LocalDate start = LocalDate.of(2022, 1, 1);
         LocalDate end = LocalDate.of(2025, 7, 9);
-
         Period period = Period.between(start, end);
-
-        System.out.println("Years : " + period.getYears());
+        System.out.println("Years: " + period.getYears());
         System.out.println("Months: " + period.getMonths());
-        System.out.println("Days  : " + period.getDays());
+        System.out.println("Days: " + period.getDays());
     }
 }
 
 OutputYears : 3
 Months: 6
 Days  : 8
-Explanation: The between() method calculates the difference between two dates and returns it as a Period object containing years, months, and days.Syntaxpublic final class Period  extends Object  implements ChronoPeriod, SerializableThe Period class cannot be extended because it is declared as final.How to Create a PeriodA Period object can be created using several factory methods provided by the class.1. Using Period.of()The of() method creates a period using years, months, and days.Period period = Period.of(2, 5, 10);System.out.println(period);Output:P2Y5M10DHere:P indicates a period.2Y means 2 years.5M means 5 months.10D means 10 days.2. Using Period.ofYears()The Period.ofYears() method creates a period containing only a specified number of years.Period period = Period.ofYears(3);System.out.println(period);Output:P3YUse: Use Period.ofYears() when the period needs to be represented only in years.3. Using Period.ofMonths()The Period.ofMonths() method creates a period containing only a specified number of months.Period period = Period.ofMonths(6);System.out.println(period);Output:P6MUse: Use Period.ofMonths() when the date-based duration is expressed only in months.4. Using Period.ofWeeks()The Period.ofWeeks() method creates a period by converting the specified number of weeks into daysPeriod period = Period.ofWeeks(2);System.out.println(period);Output:P14DUse: Use Period.ofWeeks() when the required period is given in weeks. The weeks are stored internally as days.Adding and Subtracting Period ValuesThe Period class provides methods such as plus(), minus(), plusDays(), minusMonths(), and minusYears() to modify date-based values.Since Period is immutable, these methods return a new Period object instead of modifying the existing one.
+Explanation: The between() method calculates the period between two LocalDate objects. The getYears(), getMonths(), and getDays() methods retrieve the individual components.SyntaxClass Declarationpublic final class Period extends Object    implements ChronoPeriod, SerializableThe Period class implements the ChronoPeriod and Serializable interfaces. It is declared as final, which means it cannot be extended.Creating Period ObjectsThe Period class does not provide public constructors. Objects are created using static factory methods such as of(), ofYears(), ofMonths(), ofWeeks(), ofDays(), and parse().Example: Creating Period objects using different factory methods.
             Java
 
     import java.time.Period;
 
-public class Geeks {
+public class Geeks{
+    public static void main(String[] args){
 
-    public static void main(String[] args) {
+        // Create a period using years, months and days
+        System.out.println(Period.of(2, 5, 10));
 
-        // Create a period of 6 months
-        Period p1 = Period.ofMonths(6);
+        // Create periods using individual units
+        System.out.println(Period.ofYears(3));
+        System.out.println(Period.ofMonths(6));
+        System.out.println(Period.ofWeeks(2));
+        System.out.println(Period.ofDays(24));
 
-        // Subtract 2 months
-        Period p2 = p1.minus(Period.ofMonths(2));
-
-        System.out.println(p2);
+        // Parse a period string
+        System.out.println(Period.parse("P1Y3M5D"));
     }
 }
 
-OutputP4M
-Explanation: Period.ofMonths(6) creates a period of 6 months. The minus() method subtracts 2 months and returns a new period of 4 months.Adding a Period to a DateA Period can be added to a date using methods such as addTo() or LocalDate.plus().Example: Using ofDays() and addTo()
+OutputP2Y5M10D
+P3Y
+P6M
+P14D
+P24D
+P1Y3M5D
+Explanation:of() creates a period using years, months, and days.ofYears(), ofMonths(), and ofDays() create periods using individual units.ofWeeks() converts the specified number of weeks into days.parse() creates a Period object from an ISO-8601 period string.Commonly Used Methods of Period ClassThe Period class provides methods for creating objects, accessing components, performing arithmetic operations, and adjusting dates.1. Period Creation MethodsMethodDescriptionbetween(LocalDate start, LocalDate end)Returns the period between two dates.of(int years, int months, int days)Creates a period using years, months, and days.ofYears(int years)Creates a period using years.ofMonths(int months)Creates a period using months.ofWeeks(int weeks)Creates a period by converting weeks into days.ofDays(int days)Creates a period using days.parse(CharSequence text)Parses an ISO-8601 period string.from(TemporalAmount amount)Obtains a Period from a compatible temporal amount.2. Period Access MethodsMethodDescriptiongetYears()Returns the years component.getMonths()Returns the months component.getDays()Returns the days component.get(TemporalUnit unit)Returns the value of the specified supported unit.getUnits()Returns the supported units: years, months, and days.getChronology()Returns the ISO chronology.toTotalMonths()Converts the years and months components into total months, excluding days.3. Period Modification MethodsMethodDescriptionplus(TemporalAmount amount)Adds a compatible temporal amount.plusYears(long years)Adds the specified years.plusMonths(long months)Adds the specified months.plusDays(long days)Adds the specified days.minus(TemporalAmount amount)Subtracts a compatible temporal amount.minusYears(long years)Subtracts the specified years.minusMonths(long months)Subtracts the specified months.minusDays(long days)Subtracts the specified days.withYears(int years)Returns a period with the specified years component.withMonths(int months)Returns a period with the specified months component.withDays(int days)Returns a period with the specified days component.multipliedBy(int scalar)Multiplies each component by the specified value.negated()Negates each component of the period.normalized()Normalizes the years and months components without changing days.4. Validation and Date Adjustment MethodsMethodDescriptionisZero()Checks whether all components are zero.isNegative()Checks whether any component is negative.addTo(Temporal temporal)Adds the period to a compatible temporal object.subtractFrom(Temporal temporal)Subtracts the period from a compatible temporal object.equals(Object obj)Checks whether two Period objects have equal components.hashCode()Returns the hash code of the period.toString()Returns the ISO-8601 string representation.Examples of Period Class1. Adding and Subtracting Period ValuesThe Period class provides arithmetic methods such as plusMonths() and minusDays() to perform calculations on individual components.Arithmetic operations do not modify the original Period object.Years and months are not automatically normalized during arithmetic operations.
             Java
 
-    import java.time.*;
-import java.time.temporal.Temporal;
+    import java.time.Period;
+public class Geeks{
+    public static void main(String[] args){
+        Period period = Period.of(1, 6, 10);
+        System.out.println("Original: " + period);
+        
+        // Add months
+        System.out.println("Added: " + period.plusMonths(3));
 
-public class Geeks {
+        // Subtract days
+        System.out.println("Subtracted: " + period.minusDays(5));
 
-    public static void main(String[] args) {
-
-        // Create a period of 24 days
-        Period period = Period.ofDays(24);
-
-        // Add the period to the current date
-        Temporal result = period.addTo(LocalDate.now());
-
-        System.out.println(result);
+        // Normalize years and months
+        System.out.println("Normalized: " + period.plusMonths(8).normalized());
+        System.out.println("Total Months: " + period.toTotalMonths());
     }
 }
 
-Output2026-08-02
-Explanation: The ofDays(24) method creates a period of 24 days. The addTo() method adds this period to the current date and returns the updated date. Advantages of Period ClassRepresents date-based durations using years, months, and days. Simplifies date calculations between two dates. Immutable and thread-safe. Provides convenient methods for adding and subtracting date-based values. Integrates seamlessly with other classes in the java.time API.Commonly Used Methods of PeriodMethodDescriptionbetween(LocalDate start, LocalDate end)Returns the period between two dates in years, months, and days.of(int years, int months, int days)Creates a Period with the specified years, months, and days.ofYears(int years)Creates a Period representing the specified number of years.ofMonths(int months)Creates a Period representing the specified number of months.ofWeeks(int weeks)Creates a Period representing the specified number of weeks.ofDays(int days)Creates a Period representing the specified number of days.getYears()Returns the number of years in the period.getMonths()Returns the number of months in the period.getDays()Returns the number of days in the period.plusDays(long days)Returns a copy of the period with the specified days added.plusMonths(long months)Returns a copy with the specified months added.plusYears(long years)Returns a copy with the specified years added.minusDays(long days)Returns a copy with the specified days subtracted.minusMonths(long months)Returns a copy with the specified months subtracted.minusYears(long years)Returns a copy with the specified years subtracted.isZero()Checks whether all units in the period are zero.isNegative()Checks whether any unit in the period is negative.toTotalMonths()Returns the total number of years and months expressed in months.parse(CharSequence text)Creates a Period by parsing an ISO-8601 period string.
+OutputOriginal: P1Y6M10D
+Added: P1Y9M10D
+Subtracted: P1Y6M5D
+Normalized: P2Y2M10D
+Total Months: 18
+Explanation:plusMonths() adds three months to the original period.minusDays() subtracts five days.normalized() converts excess months into years.toTotalMonths() calculates the combined years and months as a total number of months.2. Adding and Subtracting a Period from a DateThe normalized() method converts excess months into years while keeping the days component unchanged.Uses 12 months as equivalent to one year.Does not convert days into months because calendar months have different lengths.
+            Java
+
+    import java.time.LocalDate;
+import java.time.Period;
+public class Geeks{
+    public static void main(String[] args){
+        LocalDate date = LocalDate.of(2026, 7, 9);
+        Period period = Period.ofDays(24);
+        System.out.println("Original Date: " + date);
+
+        // Add period to date
+        System.out.println("Updated Date: " + date.plus(period));
+
+        // Subtract period from date
+        System.out.println("Previous Date: " + date.minus(period));
+    }
+}
+
+OutputOriginal Date: 2026-07-09
+Updated Date: 2026-08-02
+Previous Date: 2026-06-15
+Explanation: The plus() method adds 24 days to the specified date, while the minus() method subtracts 24 days. Alternatively, the Period class provides addTo() and subtractFrom() methods.3. Checking Zero and Negative PeriodsThe Period class provides isZero() and isNegative() to examine the values of its components.isZero() returns true when all three components are zero.isNegative() returns true when at least one component is negative.Example: Checking different Period values.
+            Java
+
+    import java.time.Period;
+
+public class Geeks{
+    public static void main(String[] args){
+
+        Period p1 = Period.ZERO;
+        Period p2 = Period.ofDays(-10);
+        Period p3 = Period.ofMonths(5);
+
+        System.out.println("Is Zero: " + p1.isZero());
+        System.out.println("Is Negative: " + p2.isNegative());
+        System.out.println("Is Negative: " + p3.isNegative());
+    }
+}
+
+OutputIs Zero: true
+Is Negative: true
+Is Negative: false
+Period Vs DurationBoth Period and Duration belong to the Java Date and Time API, but they represent different amounts of time.FeaturePeriodDurationRepresentationDate-basedTime-basedUnitsYears, months, and daysSeconds and nanosecondsCommon UsageAge and calendar calculationsExecution time and time intervalsFactory MethodPeriod.ofDays(2)Duration.ofHours(48)ISO-8601 FormatP2DPT48H

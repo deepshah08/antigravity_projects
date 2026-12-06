@@ -1,87 +1,62 @@
 # Java Reader Class - GeeksforGeeks
 
-The Reader class in Java is an abstract class for reading character streams. Its subclasses (FileReader, BufferedReader) provide implementations, with read() being the main method to read characters.It implements the Readable interface that defines the read(CharBuffer cb) method.It implements the Closeable interface that defines the close() method to release resources.ReaderDeclaration of Reader ClassDeclaration of Reader class is given below:public abstract class Reader implements Readable, Closeable Example: Read a text file character by character using the Reader class.
+The Reader class in Java is an abstract class in the java.io package used for reading character streams. Its subclasses provide implementations for reading text from files, arrays, strings, and other sources.Implements the Readable interface to support character reading.Implements the Closeable interface to support resource cleanup.Example: Reading a text file character by character using the Reader class.Create a file named example1.txt in the working directory with the following content:Content of example1.txt
             Java
 
     import java.io.*;
+public class Geeks{
+    public static void main(String[] args){
+        try (Reader r = new FileReader("example1.txt")){
+            int data;
 
-public class Geeks {
-
-    public static void main(String[] args)
-    {
-        try {
-          
-            // Create a FileReader object which is a subclass of Reader
-            Reader r = new FileReader("example1.txt");
-
-            // Read one character at a time from the file
-            int data = r.read();
-            while (data != -1) {
-              
-                // Convert the int to char and print
-                System.out.print((char)data);
-                data = r.read();
+            // Read characters until the end of the file
+            while ((data = r.read()) != -1){
+                System.out.print((char) data);
             }
-
-            // Close the reader
-            r.close();
-        }
-        catch (Exception ex) {
-          System.out.println("An error occurred: " + ex.getMessage());
+        } catch (IOException e){
+            System.out.println(e.getMessage());
         }
     }
 }
 
-Output :outputNote: To ensure the program runs correctly, create a file named example1.txt in the working directory. Add the following content to the file, or you can add any text.Hello welcome to Geeks for GeeksSave the file and run the program. The program will read and display the contents of example1.txt as output.Constructors of Reader ClassThere are two constructors used with Java Reader Class as mentioned below:protected Reader():Creates a new character-stream reader whose critical sections will synchronize on the reader itself.protected Reader(Object lock): Creates a new character-stream reader whose critical sections will synchronize on the given object.Methods of Java Reader Class MethodDescriptionabstract void close()Closes the stream and releases resources.void mark(int readAheadLimit)Marks the current position in the stream.boolean markSupported()Checks if mark/reset operations are supported.int read()Reads a single character from the stream. Returns -1 if the end is reached.int read(char[] cbuf)Reads multiple characters into an array.abstract int read(char[] cbuf, int off, int len)Reads a portion of the array starting at offset off for length len.int read(CharBuffer target)Reads characters into a CharBuffer object.void reset()Resets the stream to the most recent mark position.long skip(long n)Skips the specified number of characters.Example: The below program demonstrate the working of various functionalities of the Reader class in Java.
+Output:Hello welcome to Geeks for GeeksExplanation: The FileReader object reads characters from the file using read() until it returns -1, indicating the end of the stream. The try-with-resources statement automatically closes the reader.Hierarchy of Reader Class Declaration of Reader Classpublic abstract class Reader implements Readable, CloseableSince Reader is an abstract class, it cannot be instantiated directly. Its subclasses, such as FileReader and BufferedReader, are used to create reader objects.Constructors of Reader ClassThe Reader class provides two protected constructors.Reader() creates a reader that uses itself as the synchronization lock.Reader(Object lock) creates a reader that uses the specified object as the synchronization lock.Methods of Reader ClassMethodDescriptionclose()Closes the stream and releases associated resources.read()Reads a single character or returns -1 at the end of the stream.read(char[] cbuf)Reads characters into an array.read(char[] cbuf, int off, int len)Reads up to len characters into an array starting at offset off.read(CharBuffer target)Reads characters into a CharBuffer.mark(int readAheadLimit)Marks the current stream position, if supported.markSupported()Checks whether marking is supported.reset()Resets the stream to a previous position, if supported.skip(long n)Skips characters and returns the actual number skipped.ready()Checks whether the stream is ready for reading without blocking.transferTo(Writer out)Transfers remaining characters to a Writer.nullReader()Returns a reader containing no characters.of(CharSequence cs)Creates a reader from a character sequence.readAllAsString()Returns the remaining content as a String.readAllLines()Returns the remaining lines as an unmodifiable list.Example of Reader Class MethodsThe following program uses StringReader to demonstrate common Reader methods without requiring an external file.
             Java
 
     import java.io.*;
-import java.nio.CharBuffer;
-import java.util.Arrays;
+public class Geeks{
+    public static void main(String[] args) throws IOException{
+        try (Reader r = new StringReader("Hello Geeks")){
 
-public class Geeks {
-    public static void main(String[] args)
-        throws IOException
-    {
+            // Check whether the stream is ready
+            System.out.println("Ready: " + r.ready());
 
-        // Open a file reader
-        Reader r = new FileReader("file.txt");
-        PrintStream out = System.out;
-
-        // Create a character array and CharBuffer
-        char[] buffer = new char[10];
-        CharBuffer charBuffer = CharBuffer.wrap(buffer);
-
-        // Check if the reader supports marking
-        if (r.markSupported()) {
-            r.mark(100); // Mark the current position
-            out.println("mark method is supported");
-        }
-
-        // Skip 5 characters in the stream
-        r.skip(5);
-
-        // Check if the stream is ready to read
-        if (r.ready()) {
-            // Read 10 characters into the buffer
-            r.read(buffer, 0, 10);
-            out.println("Buffer after reading 10 chars: "
-                        + Arrays.toString(buffer));
-
-            // Read characters into the CharBuffer
-            r.read(charBuffer);
-            out.println(
-                "CharBuffer contents: "
-                + Arrays.toString(charBuffer.array()));
+            // Mark the current position
+            r.mark(20);
 
             // Read a single character
-            out.println("Next character: "
-                        + (char)r.read());
-        }
+            System.out.println("Character: " + (char) r.read());
 
-        // Close the reader
-        r.close();
+            // Return to the marked position
+            r.reset();
+
+            // Read characters into an array
+            char[] buffer = new char[5];
+            int count = r.read(buffer);
+
+            System.out.println("Buffer: " + new String(buffer, 0, count));
+
+            // Skip the space
+            r.skip(1);
+
+            // Read the remaining characters
+            while ((count = r.read()) != -1){
+                System.out.print((char) count);
+            }
+        }
     }
 }
 
-Output:OutputImplementation of Reader ClassesSome of the implementations of Reader classes in Java are mentioned below:BufferedReaderCharArrayReaderFilterReaderInputStreamReaderPipedReaderStringReader
+OutputReady: true
+Character: H
+Buffer: Hello
+GeeksExplanation:ready() checks whether the reader is ready for reading.mark() saves the current position, and reset() returns to that position.read() reads individual characters or stores multiple characters in an array.skip(1) skips the space between Hello and Geeks.Subclasses of Reader ClassThe Reader class provides different subclasses for reading characters from various sources.ClassDescriptionFileReaderReads characters from files.BufferedReaderBuffers characters for efficient reading and supports reading entire lines.CharArrayReaderReads characters from a character array.FilterReaderProvides a base class for filtering character streams.InputStreamReaderDecodes byte streams into character streams.PipedReaderReads characters from a connected PipedWriter.StringReaderReads characters from a String.

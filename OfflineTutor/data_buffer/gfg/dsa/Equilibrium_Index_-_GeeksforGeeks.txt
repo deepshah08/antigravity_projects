@@ -1,24 +1,26 @@
 # Equilibrium Index - GeeksforGeeks
 
-Given an array arr[] of size n, find an equilibrium index (if any) or -1 if no equilibrium index exists. The equilibrium index of an array is an index such that the sum of all elements at lower indexes equals the sum of all elements at higher indexes. When the index is at the start of the array, the left sum is 0, and when it's at the end, the right sum is 0. Note: If multiple equilibrium indices exist, return the first one encountered from left to right.Examples: Input: arr[] = [1, 2, 0, 3]Output: 2Explanation: The sum on the left of index 2 is 1 + 2 = 3 and sum on the right of index 2 is 3.Input: arr[] = [1, 1, 1, 1]Output: -1 Explanation: There is no equilibrium index in the array.Input: arr[] = [-7, 1, 5, 2, -4, 3, 0]Output: 3Explanation: The sum on the left of index 3 is -7 + 1 + 5 = -1 and sum on the right of index 3 is -4 + 3 + 0 = -1.Try It YourselfTable of Content[Naive Approach] Using Nested Loop - O(n^2) Time and O(1) Space[Better Approach] Prefix Sum and Suffix Sum Array - O(n) Time and O(n) Space[Expected Approach] Running Prefix Sum and Suffix Sum - O(n) Time and O(1) Space[Naive Approach] Using Nested Loop - O(n2) Time and O(1) SpaceThe most basic idea is to use nested loops. The outer loop iterates through all the indices one by one. Consider it as equilibrium index. The inner loop finds out whether index i is equilibrium index or not, by checking if left side sum = right side sum.
+Given an array of integers arr[], the task is to find the first equilibrium point in the array.The equilibrium point in an array is an index (0-based indexing) such that the sum of all elements before that index is the same as the sum of elements after it. Return -1 if no such point exists. Examples: Input: arr[] = [1, 2, 0, 3]Output: 2 Explanation: The sum of left of index 2 is 1 + 2 = 3 and sum on right of index 2 is 3.Input: arr[] = [1, 1, 1, 1]Output: -1Explanation: There is no equilibrium index in the array.Input: arr[] = [-7, 1, 5, 2, -4, 3, 0]Output: 3Explanation: The sum of left of index 3 is -7 + 1 + 5 = -1 and sum on right of index 3 is -4 + 3 + 0 = -1.Try It YourselfTable of Content[Naive Approach] Nested Loop - O(n ^ 2) Time and O(1) Space[Better Approach] Prefix Sum and Suffix Sum Array - O(n) Time and O(n) Space[Expected Approach] Running Prefix Sum and Suffix Sum - O(n) Time and O(1) Space[Naive Approach] Nested Loop - O(n ^ 2) Time and O(1) SpaceThe idea is to use nested loops to find the equilibrium index.For each index, calculate the left and right sums.Return the index if both sums are equal, otherwise continue.Return -1 if no such index exists.
             C++
 
     #include <iostream>
 #include <vector>
 using namespace std;
 
-int findEquilibrium(vector<int>& arr) {
+int findEquilibrium(vector<int> &arr)
+{
 
     // Check for indexes one by one until
-    // an equilibrium index is found 
-    for (int i = 0; i < arr.size(); ++i) {
-      
-      	// Get left sum 
+    // an equilibrium index is found
+    for (int i = 0; i < arr.size(); ++i)
+    {
+
+        // Get left sum
         int leftSum = 0;
         for (int j = 0; j < i; j++)
             leftSum += arr[j];
 
-        // Get right sum 
+        // Get right sum
         int rightSum = 0;
         for (int j = i + 1; j < arr.size(); j++)
             rightSum += arr[j];
@@ -27,13 +29,13 @@ int findEquilibrium(vector<int>& arr) {
         if (leftSum == rightSum)
             return i;
     }
-    
+
     return -1;
 }
 
-int main() {
+int main()
+{
     vector<int> arr = {-7, 1, 5, 2, -4, 3, 0};
-
     cout << findEquilibrium(arr);
     return 0;
 }
@@ -43,12 +45,14 @@ int main() {
 
     #include <stdio.h>
 
-int findEquilibrium(int arr[], int n) {
-  
+int findEquilibrium(int arr[], int n)
+{
+
     // Check for indexes one by one until
-    // an equilibrium index is found 
-    for (int i = 0; i < n; ++i) {
-        
+    // an equilibrium index is found
+    for (int i = 0; i < n; ++i)
+    {
+
         // Get left sum
         int leftSum = 0;
         for (int j = 0; j < i; j++)
@@ -59,15 +63,16 @@ int findEquilibrium(int arr[], int n) {
         for (int j = i + 1; j < n; j++)
             rightSum += arr[j];
 
-       // Check the condition
+        // Check the condition
         if (leftSum == rightSum)
             return i;
     }
-    
+
     return -1;
 }
 
-int main() {
+int main()
+{
     int arr[] = {-7, 1, 5, 2, -4, 3, 0};
     int n = sizeof(arr) / sizeof(arr[0]);
 
@@ -78,11 +83,12 @@ int main() {
 
             Java
 
-    class GfG {
-    static int findEquilibrium(int[] arr) {
-      
+    class GFG {
+    static int findEquilibrium(int[] arr)
+    {
+
         // Check for indexes one by one until
-        // an equilibrium index is found 
+        // an equilibrium index is found
         for (int i = 0; i < arr.length; ++i) {
             // Get left sum
             int leftSum = 0;
@@ -94,16 +100,17 @@ int main() {
             for (int j = i + 1; j < arr.length; j++)
                 rightSum += arr[j];
 
-        	// Check the condition
+            // Check the condition
             if (leftSum == rightSum)
                 return i;
         }
-        
+
         return -1;
     }
 
-    public static void main(String[] args) {
-        int[] arr = {-7, 1, 5, 2, -4, 3, 0};
+    public static void main(String[] args)
+    {
+        int[] arr = { -7, 1, 5, 2, -4, 3, 0 };
         System.out.println(findEquilibrium(arr));
     }
 }
@@ -139,13 +146,14 @@ if __name__ == '__main__':
     using System;
 using System.Collections.Generic;
 
-class GfG {
-    static int findEquilibrium(int[] arr) {
-      
+class GFG {
+    static int findEquilibrium(int[] arr)
+    {
+
         // Check for indexes one by one until
-        // an equilibrium index is found 
+        // an equilibrium index is found
         for (int i = 0; i < arr.Length; ++i) {
-            
+
             // Get left sum
             int leftSum = 0;
             for (int j = 0; j < i; j++)
@@ -156,7 +164,7 @@ class GfG {
             for (int j = i + 1; j < arr.Length; j++)
                 rightSum += arr[j];
 
-        	// Check the condition
+            // Check the condition
             if (leftSum == rightSum)
                 return i;
         }
@@ -164,8 +172,9 @@ class GfG {
         return -1;
     }
 
-    static void Main() {
-        int[] arr = {-7, 1, 5, 2, -4, 3, 0};
+    static void Main()
+    {
+        int[] arr = { -7, 1, 5, 2, -4, 3, 0 };
 
         Console.WriteLine(findEquilibrium(arr));
     }
@@ -174,10 +183,11 @@ class GfG {
 
             JavaScript
 
-    function findEquilibrium(arr) {
+    function findEquilibrium(arr)
+{
 
     // Check for indexes one by one until
-    // an equilibrium index is found 
+    // an equilibrium index is found
     for (let i = 0; i < arr.length; ++i) {
         // Get left sum
         let leftSum = 0;
@@ -198,21 +208,22 @@ class GfG {
 }
 
 // Driver code
-let arr = [-7, 1, 5, 2, -4, 3, 0];
+let arr = [ -7, 1, 5, 2, -4, 3, 0 ];
 console.log(findEquilibrium(arr));
 
-Output3[Better Approach] Prefix Sum and Suffix Sum Array - O(n) Time and O(n) SpaceThe idea is to remove the need of inner loop. Instead of calculating the left side sum and right side sum each time, precompute the prefix sum array and suffix sum array, and simply access this in O(1) time. So for each index i, we can check if prefixSum[i - 1] = suffixSum[i + 1] but to avoid unnecessary boundary checks we can also check if prefixSum[i] = suffixSum[i].  
+Output3[Better Approach] Prefix Sum and Suffix Sum Array - O(n) Time and O(n) SpaceThe idea is to precompute prefix and suffix sums to avoid calculating the left and right sums repeatedly.Create prefix and suffix sum arrays.For each index i, check if pref[i] == suff[i].Return the matching index, or -1 if none exists.Since both sums include the current element, no separate boundary checks are needed.
             C++
 
     #include <iostream>
 #include <vector>
 using namespace std;
 
-int findEquilibrium(vector<int>& arr) {
+int findEquilibrium(vector<int> &arr)
+{
     int n = arr.size();
-  
+
     vector<int> pref(n, 0);
-  	vector<int> suff(n, 0);
+    vector<int> suff(n, 0);
 
     // Initialize the ends of prefix
     // and suffix array
@@ -224,20 +235,22 @@ int findEquilibrium(vector<int>& arr) {
         pref[i] = pref[i - 1] + arr[i];
 
     // Calculating suffix sum for all indices
-    for (int i = n - 2; i >= 0; i--) 
+    for (int i = n - 2; i >= 0; i--)
         suff[i] = suff[i + 1] + arr[i];
 
-    // Checking if prefix sum 
+    // Checking if prefix sum
     // is equal to suffix sum
-    for (int i = 0; i < n; i++) {
-        if (pref[i] == suff[i]) 
+    for (int i = 0; i < n; i++)
+    {
+        if (pref[i] == suff[i])
             return i;
     }
-    
+
     return -1;
 }
 
-int main() {
+int main()
+{
     vector<int> arr = {-7, 1, 5, 2, -4, 3, 0};
     cout << findEquilibrium(arr) << "\n";
     return 0;
@@ -248,26 +261,28 @@ int main() {
 
     #include <stdio.h>
 
-int findEquilibrium(int arr[], int n) {
+int findEquilibrium(int arr[], int n)
+{
     int pref[n];
     int suff[n];
 
-    // Initialize the ends of prefix 
+    // Initialize the ends of prefix
     // and suffix array
     pref[0] = arr[0];
     suff[n - 1] = arr[n - 1];
 
     // Calculate prefix sum for all indices
-    for (int i = 1; i < n; i++) 
+    for (int i = 1; i < n; i++)
         pref[i] = pref[i - 1] + arr[i];
 
     // Calculating suffix sum for all indices
-    for (int i = n - 2; i >= 0; i--) 
+    for (int i = n - 2; i >= 0; i--)
         suff[i] = suff[i + 1] + arr[i];
 
-    // Checking if prefix sum 
+    // Checking if prefix sum
     // is equal to suffix sum
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++)
+    {
         if (pref[i] == suff[i])
             return i;
     }
@@ -275,7 +290,8 @@ int findEquilibrium(int arr[], int n) {
     return -1;
 }
 
-int main() {
+int main()
+{
     int arr[] = {-7, 1, 5, 2, -4, 3, 0};
     int n = sizeof(arr) / sizeof(arr[0]);
 
@@ -286,8 +302,9 @@ int main() {
 
             Java
 
-    class GfG {
-    static int findEquilibrium(int[] arr) {
+    class GFG {
+    static int findEquilibrium(int[] arr)
+    {
         int n = arr.length;
 
         int[] pref = new int[n];
@@ -299,25 +316,26 @@ int main() {
         suff[n - 1] = arr[n - 1];
 
         // Calculate prefix sum for all indices
-        for (int i = 1; i < n; i++) 
+        for (int i = 1; i < n; i++)
             pref[i] = pref[i - 1] + arr[i];
 
         // Calculating suffix sum for all indices
-        for (int i = n - 2; i >= 0; i--) 
+        for (int i = n - 2; i >= 0; i--)
             suff[i] = suff[i + 1] + arr[i];
 
-        // Checking if prefix sum 
+        // Checking if prefix sum
         // is equal to suffix sum
         for (int i = 0; i < n; i++) {
-            if (pref[i] == suff[i]) 
+            if (pref[i] == suff[i])
                 return i;
         }
 
         return -1;
     }
 
-    public static void main(String[] args) {
-        int[] arr = {-7, 1, 5, 2, -4, 3, 0};
+    public static void main(String[] args)
+    {
+        int[] arr = { -7, 1, 5, 2, -4, 3, 0 };
 
         System.out.println(findEquilibrium(arr));
     }
@@ -345,14 +363,15 @@ int main() {
     for i in range(n - 2, -1, -1):
         suff[i] = suff[i + 1] + arr[i]
 
-    # Checking if prefix sum 
+    # Checking if prefix sum
     # is equal to suffix sum
     for i in range(n):
         if pref[i] == suff[i]:
             return i
 
     return -1
-  
+
+
 if __name__ == "__main__":
     arr = [-7, 1, 5, 2, -4, 3, 0]
 
@@ -362,8 +381,10 @@ if __name__ == "__main__":
             C#
 
     using System;
-class GfG {
-    static int findEquilibrium(int[] arr) {
+
+class GFG {
+    static int findEquilibrium(int[] arr)
+    {
         int n = arr.Length;
 
         int[] pref = new int[n];
@@ -375,25 +396,26 @@ class GfG {
         suff[n - 1] = arr[n - 1];
 
         // Calculate prefix sum for all indices
-        for (int i = 1; i < n; i++) 
+        for (int i = 1; i < n; i++)
             pref[i] = pref[i - 1] + arr[i];
 
         // Calculating suffix sum for all indices
-        for (int i = n - 2; i >= 0; i--) 
+        for (int i = n - 2; i >= 0; i--)
             suff[i] = suff[i + 1] + arr[i];
 
-        // Checking if prefix sum 
+        // Checking if prefix sum
         // is equal to suffix sum
         for (int i = 0; i < n; i++) {
-            if (pref[i] == suff[i]) 
+            if (pref[i] == suff[i])
                 return i;
         }
-        
+
         return -1;
     }
 
-    static void Main() {
-        int[] arr = {-7, 1, 5, 2, -4, 3, 0};
+    static void Main()
+    {
+        int[] arr = { -7, 1, 5, 2, -4, 3, 0 };
 
         Console.WriteLine(findEquilibrium(arr));
     }
@@ -402,7 +424,8 @@ class GfG {
 
             JavaScript
 
-    function findEquilibrium(arr) {
+    function findEquilibrium(arr)
+{
     const n = arr.length;
 
     const pref = new Array(n).fill(0);
@@ -414,17 +437,17 @@ class GfG {
     suff[n - 1] = arr[n - 1];
 
     // Calculate prefix sum for all indices
-    for (let i = 1; i < n; i++) 
+    for (let i = 1; i < n; i++)
         pref[i] = pref[i - 1] + arr[i];
 
     // Calculating suffix sum for all indices
-    for (let i = n - 2; i >= 0; i--) 
+    for (let i = n - 2; i >= 0; i--)
         suff[i] = suff[i + 1] + arr[i];
 
-    // Checking if prefix sum 
+    // Checking if prefix sum
     // is equal to suffix sum
     for (let i = 0; i < n; i++) {
-        if (pref[i] === suff[i]) 
+        if (pref[i] === suff[i])
             return i;
     }
 
@@ -432,42 +455,47 @@ class GfG {
 }
 
 // Driver Code
-const arr = [-7, 1, 5, 2, -4, 3, 0];
+const arr = [ -7, 1, 5, 2, -4, 3, 0 ];
 console.log(findEquilibrium(arr));
 
 Output3
-[Expected Approach] Running Prefix Sum and Suffix Sum - O(n) Time and O(1) SpaceNow the above prefix sum array and suffix sum array approach can be further optimized in terms of space, by using prefix sum and suffix sum variables. The idea is that instead of storing the prefix sum and suffix sum for each element in an array, we can simply use the fact that Sum(arr[0 : pivot - 1]) + arr[pivot] + Sum(arr[pivot + 1: n - 1]) = totalSumso, Sum(arr[pivot + 1: n - 1])  = totalSum - Sum(arr[0 : pivot - 1]) - arr[pivot]  .Here, pivot refers to the index that we are currently checking for the equilibrium index.
+[Expected Approach] Running Prefix Sum and Suffix Sum - O(n) Time and O(1) SpaceThe idea is to optimize space by maintaining a running prefix sum and calculating the suffix sum using the total sum.suffixSum = totalSum - prefixSum - arr[i]If both sums are equal, return the current index.Otherwise, update the prefix sum and continue.Return -1 if no such index exists.
             C++
 
     #include <iostream>
 #include <vector>
 using namespace std;
 
-int equilibriumPoint(vector<int>& arr) {
+int findEquilibrium(vector<int> &arr)
+{
     int prefSum = 0, total = 0;
 
     // Calculate the array sum
-    for (int ele: arr) {
+    for (int ele : arr)
+    {
         total += ele;
     }
 
     // Iterate pivot over all the elements
     // of the array and till prefSum != suffSum
-    for (int pivot = 0; pivot < arr.size(); pivot++) {
-      	int suffSum = total - prefSum - arr[pivot];
-      	if (prefSum == suffSum) {
-          	return pivot;
+    for (int pivot = 0; pivot < arr.size(); pivot++)
+    {
+        int suffSum = total - prefSum - arr[pivot];
+        if (prefSum == suffSum)
+        {
+            return pivot;
         }
-      	prefSum += arr[pivot];
+        prefSum += arr[pivot];
     }
 
     return -1;
 }
 
-int main() {
-    vector<int> arr = { 1, 7, 3, 6, 5, 6 };
+int main()
+{
+    vector<int> arr = {1, 7, 3, 6, 5, 6};
 
-    cout << equilibriumPoint(arr) << endl;
+    cout << findEquilibrium(arr) << endl;
     return 0;
 }
 
@@ -476,7 +504,7 @@ int main() {
 
     #include <stdio.h>
 
-int equilibriumPoint(int arr[], int n) {
+int findEquilibrium(int arr[], int n) {
     int prefSum = 0, total = 0;
 
     // Calculate the array sum
@@ -501,15 +529,16 @@ int main() {
     int arr[] = {1, 7, 3, 6, 5, 6};
     int n = sizeof(arr) / sizeof(arr[0]);
 
-    printf("%d\n", equilibriumPoint(arr, n));
+    printf("%d\n", findEquilibrium(arr, n));
     return 0;
 }
 
 
             Java
 
-    class GfG {
-    static int equilibriumPoint(int[] arr) {
+    class GFG {
+    static int findEquilibrium(int[] arr)
+    {
         int prefSum = 0, total = 0;
 
         // Calculate the array sum
@@ -526,21 +555,22 @@ int main() {
             }
             prefSum += arr[pivot];
         }
-        
+
         return -1;
     }
 
-    public static void main(String[] args) {
-        int[] arr = {1, 7, 3, 6, 5, 6};
+    public static void main(String[] args)
+    {
+        int[] arr = { 1, 7, 3, 6, 5, 6 };
 
-        System.out.println(equilibriumPoint(arr));
+        System.out.println(findEquilibrium(arr));
     }
 }
 
 
             Python
 
-    def equilibriumPoint(arr):
+    def findEquilibrium(arr):
     prefSum = 0
     total = sum(arr)
 
@@ -557,21 +587,21 @@ int main() {
 if __name__ == "__main__":
     arr = [1, 7, 3, 6, 5, 6]
 
-    result = equilibriumPoint(arr)
+    result = findEquilibrium(arr)
     print(result)
 
 
             C#
 
     using System;
-class GfG {
-    static int equilibriumPoint(int[] arr) {
+
+class GFG {
+    static int findEquilibrium(int[] arr)
+    {
         int prefSum = 0, total = 0;
 
         // Calculate the array sum
-        foreach (int ele in arr) {
-            total += ele;
-        }
+        foreach(int ele in arr) { total += ele; }
 
         // Iterate pivot over all the elements
         // of the array and till prefSum != suffSum
@@ -582,21 +612,23 @@ class GfG {
             }
             prefSum += arr[pivot];
         }
-        
+
         return -1;
     }
 
-    static void Main(string[] args) {
-        int[] arr = {1, 7, 3, 6, 5, 6};
+    static void Main(string[] args)
+    {
+        int[] arr = { 1, 7, 3, 6, 5, 6 };
 
-        Console.WriteLine(equilibriumPoint(arr));
+        Console.WriteLine(findEquilibrium(arr));
     }
 }
 
 
             JavaScript
 
-    function equilibriumPoint(arr) {
+    function findEquilibrium(arr)
+{
     let prefSum = 0;
     let total = arr.reduce((sum, ele) => sum + ele, 0);
 
@@ -614,7 +646,7 @@ class GfG {
 }
 
 // Driver code
-const arr = [1, 7, 3, 6, 5, 6];
-console.log(equilibriumPoint(arr));
+const arr = [ 1, 7, 3, 6, 5, 6 ];
+console.log(findEquilibrium(arr));
 
 Output3

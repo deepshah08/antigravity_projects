@@ -22,7 +22,7 @@ Variable Arguments (Varargs) allow a method to accept zero or more arguments of 
 
 Outputgeek1 geek2 
 geek1 geek2 geek3 
-Explanation: The String... n parameter accepts a variable number of String arguments. Inside the method, the arguments are accessed as an array using a for-each loop.Syntax of VarargsreturnType methodName(dataType... parameterName) {    // Method body}For example, int... a is treated as an int[] inside the method. Individual arguments can be accessed using array indexing, and the total number of arguments can be obtained using a.length.Working of VarargsWhen a method is called with individual varargs arguments, the compiler groups them into an array and passes it to the method. An existing array of the appropriate type can also be passed directly.Example: Passing different numbers of integer arguments.
+Explanation: The String... n parameter accepts a variable number of String arguments. Inside the method, the arguments are accessed as an array using a for-each loop.Syntax of VarargsreturnType methodName(dataType... parameterName) {    // Method body}For example, int... a is treated as an int[] inside the method. Individual arguments can be accessed using array indexing, and the total number of arguments can be obtained using a.length.Working of VarargsWhen a method is called with individual varargs arguments, the compiler groups them into an array and passes it to the method.Calling the method without varargs arguments creates an empty array.An existing array of the appropriate type can also be passed directly.Example: Passing individual arguments and an existing array to a varargs method.
             Java
 
     class Geeks{
@@ -30,9 +30,10 @@ Explanation: The String... n parameter accepts a variable number of String argum
     static void fun(int... a){
         System.out.println("Number of arguments: " + a.length);
 
-        for (int i : a){
+        for (int i : a) {
             System.out.print(i + " ");
         }
+
         System.out.println();
     }
 
@@ -41,6 +42,10 @@ Explanation: The String... n parameter accepts a variable number of String argum
         fun(100);
         fun(1, 2, 3, 4);
         fun();
+
+        // Passing an existing array
+        int[] arr = {10, 20, 30};
+        fun(arr);
     }
 }
 
@@ -48,7 +53,34 @@ OutputNumber of arguments: 1
 100 
 Number of arguments: 4
 1 2 3 4 
-Number of arguments: 0Explanation:fun(100) receives an array containing one element.fun(1, 2, 3, 4) receives an array containing four elements.fun() receives an empty array.Varargs with Other ParametersA method can contain regular parameters along with a varargs parameter. The regular parameters receive their corresponding arguments, while the remaining arguments are grouped into an array.Example: Using a regular String parameter with integer varargs.
+Number of arguments: 0
+
+Number of arguments: 3
+10 20 30 
+Explanation:fun(100) receives an array containing one element.fun(1, 2, 3, 4) receives an array containing four elements.fun() receives an empty array.fun(arr) receives the existing array directly without creating a new varargs array.Ambiguity in Varargs Method OverloadingOverloading methods with different varargs parameter types may cause ambiguity when called without arguments. The compiler cannot select a method if multiple overloads are equally applicable.
+            Java
+
+    class Geeks{
+
+    static void fun(int... a){
+        System.out.println("Integer arguments");
+    }
+
+    static void fun(String... a){
+        System.out.println("String arguments");
+    }
+
+    public static void main(String[] args){
+
+        fun(10, 20);
+        fun("Java", "Python");
+
+        // Ambiguous method call
+        fun();
+    }
+}
+
+Output:Compilation error: reference to fun is ambiguousExplanation: The fun() call matches both overloaded methods because both accept zero arguments. Neither overload is more specific than the other, resulting in a compile-time ambiguity error.Varargs with Other ParametersA method can contain regular parameters along with a varargs parameter. The regular parameters receive their corresponding arguments, while the remaining arguments are grouped into an array.Example: Using a regular String parameter with integer varargs.
             Java
 
     class Geeks{

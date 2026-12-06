@@ -1,78 +1,64 @@
 # Java FileDescriptor Class - GeeksforGeeks
 
-The java.io.FileDescriptor class represents an underlying operating-system resource associated with an open file, socket, or other I/O resource. It provides a low-level connection between Java I/O streams and native system resources.Used internally by Java I/O classes to represent open I/O resources.Provides methods to check whether a file descriptor is valid and to synchronize buffered data with the underlying device.
+The FileDescriptor class in Java represents a handle to an underlying operating system resource, such as an open file or socket. It belongs to the java.io package and connects Java I/O streams to native system resources.Provides methods to check descriptor validity and synchronize data with the underlying device.Provides predefined descriptors for standard input, output, and error streams.Example: Accessing and checking a file descriptor using FileOutputStream.
             Java
 
     import java.io.*;
 
-public class Main {
-    public static void main(String[] args) throws Exception {
-        FileOutputStream fos = new FileOutputStream("demo.txt");
-        FileDescriptor fd = fos.getFD();
+public class Geeks{
+    public static void main(String[] args) throws IOException{
 
-        System.out.println("Is FileDescriptor valid? " + fd.valid());
-        fos.close();
+        try (FileOutputStream fos = new FileOutputStream("demo.txt")){
+
+            // Get the file descriptor
+            FileDescriptor fd = fos.getFD();
+
+            // Check descriptor validity
+            System.out.println("Is valid: " + fd.valid());
+        }
     }
 }
 
-OutputIs FileDescriptor valid? true
-Explanation: The FileDescriptor object is obtained from a FileOutputStream and valid() method checks whether the descriptor is connected to an open file. Since the file is open, the output is true.Class Declarationpublic final class FileDescriptor extends ObjectThe main practical use for a file descriptor is to create a FileInputStream or FileOutputStream to contain it.Applications should not create their own file descriptors.ConstructorCreates a new, empty file descriptor object that represents an underlying operating system file handle.Syntax:FileDescriptor fd = new FileDescriptor();Common FileDescriptor ObjectsFileDescriptor.in: Represents the standard input (keyboard)FileDescriptor.out: Represents the standard output (console)FileDescriptor.err: Represents the standard error (error output)MethodsThe FileDescriptor class provides the following commonly used methods:void sync(): Forces buffered data associated with the file descriptor to be written to the underlying storage device.boolean valid(): Checks whether the FileDescriptor object is valid. It returns true if the descriptor represents an open file, socket, or another active I/O resource; otherwise, it returns false.Method Example1. sync() MethodEnsures that all buffered data is written to the underlying storage device.This method forces synchronization between system buffers and the physical device.Syntax:public void sync()Return: voidException: SyncFailedException - This is exception is thrown if there is no guarantee of synchronization of buffers with the device. 
+OutputIs valid: true
+Explanation: FileOutputStream opens or creates the file demo.txt.getFD() retrieves the file descriptor associated with the stream.valid() returns true because the descriptor is associated with an open file.Class Declarationpublic final class FileDescriptor extends ObjectThe FileDescriptor class is final, so it cannot be extended. Applications typically obtain file descriptors from existing streams instead of creating them directly.Constructor of FileDescriptor ClassThe FileDescriptor class provides a single public constructor.FileDescriptor fd = new FileDescriptor();It creates an initially invalid file descriptor that is not associated with an open operating system resource.Standard FileDescriptor ObjectsThe FileDescriptor class provides three predefined static fields.FileDescriptor.in represents the standard input stream.FileDescriptor.out	represents the standard output stream.FileDescriptor.err	represents the standard error stream.Methods of FileDescriptor ClassMethodDescriptionboolean valid()Checks whether the descriptor represents a valid, open I/O resource.void sync()Synchronizes modified data and attributes associated with the descriptor with the underlying device.The sync() method throws SyncFailedException if synchronization cannot be guaranteed.Example: Program to demonstrates both valid() and sync() methods.
             Java
 
     import java.io.*;
+import java.nio.charset.StandardCharsets;
+public class Geeks{
+    public static void main(String[] args) throws IOException{
+        FileDescriptor fd;
+        try (FileOutputStream fos = new FileOutputStream("demo.txt")){
+            fd = fos.getFD();
+            System.out.println("Before closing: " + fd.valid());
 
-public class FileDescriptorSync {
-    public static void main(String[] args) throws Exception {
-        FileOutputStream fos = new FileOutputStream("syncDemo.txt");
-        FileDescriptor fd = fos.getFD();
+            // Write data to the file
+            fos.write("Hello Geeks".getBytes(StandardCharsets.UTF_8));
 
-        fos.write("GeeksForGeeks FileDescriptor Example".getBytes());
-        fd.sync();  // Ensures data is written to disk
-
-        System.out.println("Data synchronized successfully.");
-        fos.close();
+            // Synchronize data with the device
+            fd.sync();
+            System.out.println("Data synchronized successfully.");
+        }
+        System.out.println("After closing: " + fd.valid());
     }
 }
 
-OutputIs FileDescriptor valid? true
-Is FileDescriptor valid after close? false
-2. valid() Method Checks whether the FileDescriptor object is currently valid. It returns true if the descriptor is associated with an open file or socket.Syntax:public boolean valid()Return: true if the FileDescriptor object is valid else, false
+OutputBefore closing: true
+Data synchronized successfully.
+After closing: false
+Explanation:getFD() retrieves the descriptor associated with the open file.valid() returns true while the descriptor is valid.sync() synchronizes data associated with the descriptor with the underlying device.Closing FileOutputStream invalidates its file descriptor.Note: If a BufferedOutputStream is used, call flush() before sync() to ensure that data held in the Java buffer reaches the underlying streamExample: Standard file descriptors can be used to create streams for standard input, output, and error.
             Java
 
-    import java.io.*;
-
-public class FileDescriptorValidity {
-    public static void main(String[] args) throws Exception {
-        FileOutputStream fos = new FileOutputStream("example.txt");
-        FileDescriptor fd = fos.getFD();
-
-        System.out.println("Is FileDescriptor valid? " + fd.valid());
-
-        fos.close();
-        System.out.println("Is FileDescriptor valid after close? " + fd.valid());
+    import java.io.FileDescriptor;
+public class Geeks{
+    public static void main(String[] args){
+        System.out.println("Standard Input: " + FileDescriptor.in.valid());
+        System.out.println("Standard Output: " + FileDescriptor.out.valid());
+        System.out.println("Standard Error: " + FileDescriptor.err.valid());
     }
 }
 
-OutputData synchronized successfully.
-Example:  with Standard FileDescriptors
-            Java
-
-    import java.io.*;
-
-public class StandardFileDescriptors {
-    public static void main(String[] args) throws Exception {
-        FileInputStream fis = new FileInputStream(FileDescriptor.in);
-        FileOutputStream fos = new FileOutputStream(FileDescriptor.out);
-        FileOutputStream fes = new FileOutputStream(FileDescriptor.err);
-
-        fos.write("Enter something: ".getBytes());
-        int data = fis.read();
-        fes.write(("You entered: " + (char)data + "\n").getBytes());
-
-        fis.close();
-        fos.close();
-        fes.close();
-    }
-}
-
-Output:Enter something: AYou entered: A
+OutputStandard Input: true
+Standard Output: true
+Standard Error: true
+Explanation: The valid() method checks whether the predefined standard input, output, and error descriptors are valid. All results are printed through standard output.Note: Avoid closing streams associated with standard file descriptors when they are still required by the application.

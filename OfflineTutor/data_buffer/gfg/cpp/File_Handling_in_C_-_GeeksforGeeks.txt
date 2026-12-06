@@ -1,81 +1,140 @@
 # File Handling in C++ - GeeksforGeeks
 
-File handling in C++ refers to reading data from and writing data to files such as .txt, .csv, and binary files. It allows programs to store and retrieve data from secondary storage even after the program terminates.Data stored only in a program's memory is lost when the program ends, while data written to a file can persist on secondary storage such as an HDD or SSD.C++ provides file stream classes such as ifstream, ofstream, and fstream for performing file operations.These classes are provided by the <fstream> header.Opening a FileBefore reading from or writing to a file, we need to open it. Opening a file creates a connection between the program and the file; it does not load the entire file into memory. Data is transferred when read or write operations are performed.In C++, a file can be opened by creating a file stream object using ifstream, ofstream, or fstream.fstream file("filename.ext", mode);where,file is the name of the file stream object.filename.ext specifies the file to be opened.mode specifies how the file will be accessed.File Opening ModesFile opening modes specify how a file is opened and how the program can interact with it.ModeDescriptionios::inFile open for reading. If file does not exists, the open operation fails.ios::outFile open for writing: the internal stream buffer supports output operations.ios::binaryOperations are performed in binary mode rather than text.ios::ateThe output position starts at the end of the file.ios::appAll output operations happen at the end of the file, appending to its existing contents.ios::truncAny contents that existed in the file before it is open are discarded.For Example, if we want to open the file for reading, we use the following opening mode:fstream filein("file.txt", ios::in);Similarly, if we want to open the file for writing, we use the following:fstream fileout("file.txt", ios::out);These modes can also be combined using OR operator (|). For example, you can open the file stream in both read and write mode as shown:fstream str("file.txt", ios::in | ios::out);If the file opened in write mode does not exists, a new file is created. But if the file opened in read mode doesn't exists, then no new file is created, and an exception is thrownOther File StreamsC++ provides three commonly used file stream classes:ifstream: Used for input operations, such as reading data from a file.ofstream: Used for output operations, such as writing data to a file.fstream: Used for both input and output operations.For example, an input file can be opened using ifstream:ifstream filein("file.txt");Similarly, for output:ofstream fileout("file.txt");Write Data to FileOnce the file is opened in the write mode using either fstream or ofstream, we can perform the write operation in similar way as with cout using << operator.
+File handling allows programs to read, write, and manage data stored in files such as .txt, .csv, and binary files. It enables data to remain available after the program terminates.Data written to files can persist on storage devices such as HDDs and SSDs.C++ provides the ifstream, ofstream, and fstream classes through the <fstream> header.Opening a FileBefore reading or writing data, a program must open the file using a file stream. Opening a file associates it with a stream object without loading the entire file into memory.Syntax:fstream file("filename.ext", mode);Here:fstream is the file stream class.file is the name of the stream object.filename.ext specifies the file to open.mode specifies the operations allowed on the file.Example: Opening a file and writing text to it.
             C++
 
-    #include <bits/stdc++.h>
+    #include <iostream>
+#include <fstream>
 using namespace std;
 
-int main() {
-
-    // Open a file
-    ofstream file("GFG.txt");
+int main(){
     
-    // Write the string to the file
+    // Open file for writing
+    ofstream file("GFG.txt");
+
+    // Check whether the file opened
+    if (!file.is_open()){
+        cerr << "Unable to open file";
+        return 1;
+    }
+
+    // Write data
     file << "Welcome to GeeksforGeeks.";
 
-    return 0;
-}
+    // Close the file
+    file.close();
 
-GFG.textRead Data from FileOnce the file is opened in read mode using either fstream or ifstream, we can perform the read operation in a similar way as with cin using the >> operator.
-            C++
-
-    #include <bits/stdc++.h>
-using namespace std;
-
-int main()
-{
-
-    // Open a file in read mode
-    ifstream file("GFG.txt");
-    string s;
-
-    // Read string from the file
-    file >> s;
-
-    cout << "Read String: " << s;
+    cout << "File created successfully";
 
     return 0;
 }
 
-OutputRead String: WelcomeThis has same problem as cin. The input is only taken until the first whitespace character. To avoid this, we can use the getline() function as shown:
+OutputFile created successfullyExplanation:ofstream opens or creates GFG.txt for writing.is_open() checks whether the file was opened.The insertion operator << writes text to the file.close() closes the stream and releases its associated file resource.Note: The message confirms that the file opened and the program reached the end of the example. Production code should also check whether writing and closing succeeded.File Opening ModesFile opening modes specify how a file is opened and how the program can interact with it.ModeDescriptionios::inFile open for reading. If file does not exists, the open operation fails.ios::outFile open for writing: the internal stream buffer supports output operations.ios::binaryOperations are performed in binary mode rather than text.ios::ateThe output position starts at the end of the file.ios::appAll output operations happen at the end of the file, appending to its existing contents.ios::truncAny contents that existed in the file before it is open are discarded.Examples of file opening modes:// Open a file for readingfstream fileIn("file.txt", ios::in);// Open a file for writingfstream fileOut("output.txt", ios::out);// Open a file for both reading and writingfstream fileBoth("data.txt", ios::in | ios::out);// Open a file for appendingofstream fileAppend("log.txt", ios::app);Important Pointsifstream opens files for input by default, while ofstream opens files for output by default.Opening an ofstream normally truncates an existing file unless a mode such as ios::app is used.fstream opened with ios::in | ios::out generally requires the file to exist and preserves its contents.File-opening failures normally set the stream's failure state rather than throwing an exception. Exceptions can be enabled explicitly.Types of File Streams in C++C++ provides three commonly used file stream classes through the <fstream> header.File StreamPurposeExampleifstreamReads data from files.ifstream file("data.txt");ofstreamWrites data to files.ofstream file("data.txt");fstreamSupports both reading and writing.fstream file("data.txt", ios::in \| ios::out);Writing Data to a FileThe ofstream class writes data to a file using the insertion operator (<<), similar to cout.Example: Writing text to a file.
             C++
 
-    #include <bits/stdc++.h>
+    #include <iostream>
+#include <fstream>
 using namespace std;
 
-int main()
-{
+int main(){
+    
+    // Open file for writing
+    ofstream file("GFG.txt");
 
-    // Open a file in read mode
-    ifstream file("GFG.txt");
-    string s;
+    if (!file){
+        cerr << "Error opening file";
+        return 1;
+    }
 
-    // Read string from the file
-    getline(file, s);
+    // Write text to the file
+    file << "Welcome to GeeksforGeeks.";
 
-    cout << "Read String: " << s;
+    // Close and check for errors
+    file.close();
+
+    if (!file){
+        cerr << "Error writing file";
+        return 1;
+    }
+
+    cout << "Data written successfully";
 
     return 0;
 }
 
-OutputRead String: Welcome to GeeksforGeeks.Closing the FileClosing the file means closing the associated stream and free the resources that we being used. It is important to close the file after you are done with it, especially in the long running programs to avoid memory leaks, data loss, etc.In C++, the files are closed using the close() member function that is present in all file streams.
+OutputData written successfullyFile Content — GFG.txt:Welcome to GeeksforGeeks.GFG.textExplanation:ofstream creates or opens GFG.txt for writing.The << operator writes the specified text to the file.close() closes the file, and the subsequent state check detects reported write or close failures.Reading Data from a FileThe ifstream class reads data from files. The extraction operator (>>) reads formatted input, while getline() reads an entire line.1. Reading Using >> OperatorThe extraction operator reads text until it encounters whitespace.Example: Reading the first word from GFG.txt.
             C++
 
-    #include <bits/stdc++.h>
+    #include <iostream>
+#include <fstream>
+#include <string>
 using namespace std;
 
-int main()
-{
-
-    // Open a file in read mode
+int main(){
     ifstream file("GFG.txt");
-    string s;
 
-    // Read string from the file
-    getline(file, s);
+    if (!file){
+        cerr << "Error opening file";
+        return 1;
+    }
 
-    cout << "Read String: " << s;
+    string text;
+
+    // Read the first word
+    if (file >> text) {
+        cout << "Read String: " << text;
+    }
+
+    return 0;
+}
+
+OutputRead String: WelcomeExplanation:ifstream opens the existing file for reading.The >> operator reads characters until whitespace is encountered.Only "Welcome" is extracted from "Welcome to GeeksforGeeks.".2. Reading Using getline()The getline() function reads a complete line, including spaces, until it encounters a newline or the end of the file.Example: Reading an entire line from GFG.txt.
+            C++
+
+    #include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+int main(){
+    ifstream file("GFG.txt");
+
+    if (!file){
+        cerr << "Error opening file";
+        return 1;
+    }
+
+    string text;
+
+    // Read a complete line
+    if (getline(file, text)){
+        cout << "Read String: " << text;
+    }
+
+    return 0;
+}
+
+OutputRead String: Welcome to GeeksforGeeks.Explanation:getline() reads the complete line into text.Unlike >>, it preserves spaces between words.The condition checks whether the extraction succeeded.Note: These reading examples assume that GFG.txt contains the text created in the preceding writing example.Closing a FileClosing a file releases the associated file resource and flushes pending output as part of closing an output stream. The close() member function explicitly closes an open file stream.Syntax:file.close();Example: Reading a file and closing it explicitly.
+            C++
+
+    #include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+int main(){
+    ifstream file("GFG.txt");
+
+    if (!file){
+        cerr << "Error opening file";
+        return 1;
+    }
+
+    string text;
+
+    if (getline(file, text)){
+        cout << "Read String: " << text << endl;
+    }
 
     // Close the file
     file.close();
@@ -83,17 +142,19 @@ int main()
     return 0;
 }
 
-OutputRead String: Welcome to GeeksforGeeks.Errors in File HandlingMany different types of errors can occur in file handling such as file not found, disk full, etc. Our programs should expect common errors and should be able to handle them properly. Following are some common errors that can occur during file handling:File Open FailureThere can be cases in which the file is not opened due to various reasons such as it doesn't exists, or the program does not have permission to open it, etc. In this case, we can use the is_open() member function of the file stream classes to check whether the file is opened sucessfullly or not.
+OutputRead String: Welcome to GeeksforGeeks.Explanation:ifstream opens the file and getline() reads its contents.close() explicitly closes the associated stream.Note: File streams automatically close their files when their objects are destroyed. Explicit closing is useful when a file needs to be released before the stream object goes out of scope or when a close failure must be checked.Error Handling in C++ File OperationsFile operations can fail because of missing files, incorrect permissions, unsupported operations, or storage problems. Programs should check the stream state to handle these situations.1. File Opening FailureThe is_open() method checks whether a stream is associated with an open file.Example: Handling a missing input file.
             C++
 
-    #include <bits/stdc++.h>
+    #include <iostream>
+#include <fstream>
 using namespace std;
 
-int main() {
-    fstream file("nonexistent_file.txt", ios::in);
+int main(){
+    
+    // Attempt to open a file
+    ifstream file("nonexistent_file.txt");
 
-    // Check if the file is opened
-    if (!file.is_open()) {
+    if (!file.is_open()){
         cerr << "Error: Unable to open file!" << endl;
         return 1;
     }
@@ -102,151 +163,177 @@ int main() {
     return 0;
 }
 
-OutputError: Unable to open file!Failure to Read/Write DataAnother common error is failure to read or write data for reasons such as incorrect mode, etc. In this case, we can validate operations after each read/write attempt. For example, reading using getline() can be validated as shows:
+Output (if the file does not exist)Error: Unable to open file!Explanation:ifstream attempts to open the specified file.If opening fails, is_open() returns false.The program displays an error message and exits.2. Failure to Read or Write DataReading and writing operations can fail when the stream is in an invalid state or the requested operation is not permitted.Example: Attempting to read from a file opened only for writing.
             C++
 
-    #include <bits/stdc++.h>
+    #include <iostream>
+#include <fstream>
+#include <string>
 using namespace std;
 
-int main() {
+int main(){
+    
+    // Open file for output only
     fstream file("GFG.txt", ios::out);
 
-    if (!file.is_open()) {
+    if (!file.is_open()){
         cerr << "Error: Unable to open file!" << endl;
         return 1;
     }
+
     string line;
-    
-    // Checking if getline() read successfully or not
-    if (!getline(file, line))
+
+    // Attempt to read from an output-only stream
+    if (!getline(file, line)){
         cerr << "Error: Failed to read data" << endl;
+    }
 
     file.close();
     return 0;
 }
 
-OutputError: Failed to read dataEnd-of-File (EOF) ErrorTrying to read beyond the end of the file can cause an EOF error. This can happen when you don't check for the end of the file before reading. We can check for EOF using eof() member function.
+OutputError: Failed to read dataExplanation:ios::out opens the file for output operations.getline() attempts an input operation on the output-only file stream.The read fails, and the condition detects the unsuccessful operation.Note: Use ios::in for reading and ios::out for writing. When both operations are required, use ios::in | ios::out with an appropriate fstream configuration.3. End-of-File (EOF) HandlingEnd-of-file indicates that no more data is available for reading. The eof() method checks whether the stream's EOF state has been set.Example: Reading all lines and checking for EOF.
             C++
 
-    #include <bits/stdc++.h>
+    #include <iostream>
+#include <fstream>
+#include <string>
 using namespace std;
 
-int main()
-{
+int main(){
     ifstream file("GFG.txt");
 
-    if (!file.is_open())
-    {
-        cerr << "Error: Unable to open file!" << endl;
+    if (!file){
+        cerr << "Error: Unable to open file!";
         return 1;
     }
+
     string line;
-    while (getline(file, line))
+
+    // Read lines until extraction fails
+    while (getline(file, line)){
         cout << line << endl;
+    }
 
-    // Check for eof
-    if (file.eof())
-        cout << "Reached end of file." << endl;
-    else
+    // Check why reading stopped
+    if (file.bad()){
         cerr << "Error: File reading failed!" << endl;
+        return 1;
+    }
 
-    file.close();
+    if (file.eof()){
+        cout << "Reached end of file." << endl;
+    } else{
+        cerr << "Error: File reading failed!" << endl;
+        return 1;
+    }
+
     return 0;
 }
 
-OutputReached end of file.Notice that we have also validated the read operation before checking EOF as getline() will only return nullptr even if the read fails due to any reason.Handling Binary FilesIn C++, we can also handle binary files, which store data in raw format. To read and write binary data, must use the ios::binary flag when creating/opening a binary file.Write into Binary FileTo write data to a binary file, we first need to open or create the file in ios::binary mode.
+OutputWelcome to GeeksforGeeks.Reached end of file.Explanation:getline() reads each line while extraction succeeds.After the final read attempt reaches EOF, the stream's eofbit is set.eof() distinguishes normal end-of-file from other extraction failures.Note: Do not use while (!file.eof()) as the main reading condition. Instead, test each read operation directly. getline() returns a stream reference, which can be tested in a condition; it does not return nullptr.Handling Binary FilesBinary files store data as sequences of bytes. C++ provides the write() and read() methods for writing and reading binary data.The ios::binary mode disables text-mode translations where the platform distinguishes text and binary file handling.1. Writing to a Binary FileTo write binary data, open the file with ios::binary and use the write() method.Syntax:file.write(data, size);Here, data is a pointer to the bytes to write, and size specifies the number of bytes.
             C++
 
-    #include <cstring>
+    #include <iostream>
 #include <fstream>
-#include <iostream>
+#include <string>
+#include <cstdint>
 using namespace std;
 
-int main()
-{
+int main(){
     string str = "Welcome to GeeksForGeeks";
 
-    // Open a binary file for writing
+    // Open binary file for writing
     ofstream file("fileBin.bin", ios::binary);
 
-    // Check if the file is open
-    if (!file)
-    {
-        cerr << "Error opening the file for writing.";
+    if (!file){
+        cerr << "Error opening file";
         return 1;
     }
 
-    // Write the length of the string (size) to file first
-    size_t strLength = str.length();
-    file.write(reinterpret_cast<const char *>(&strLength), sizeof(strLength));
+    // Store string length as a 32-bit integer
+    uint32_t length = static_cast<uint32_t>(str.size());
 
-    // Write the string to the binary file
-    file.write(str.c_str(), strLength);
+    file.write(reinterpret_cast<const char*>(&length),
+               sizeof(length));
 
-    // Close the file
+    // Write string characters
+    file.write(str.data(), length);
+
     file.close();
+
+    if (!file){
+        cerr << "Error writing binary file";
+        return 1;
+    }
+
+    cout << "Binary file written successfully";
 
     return 0;
 }
 
-OutputBinary FileReading from Binary FileJust as we open a file in binary mode to write data, to read data from a binary file, we must open the file in read mode using ios::in.Syntax:fstream fileInstance("fileName.bin", ios::in| ios::binary);
+OutputBinary FileExplanation:ofstream opens fileBin.bin in binary mode.The program writes the string length as a 32-bit unsigned integer.write() then stores the string's bytes without adding a null terminator.The file is closed, and the stream state is checked.Reading from Binary FileJust as we open a file in binary mode to write data, to read data from a binary file, we must open the file in read mode using ios::in.Syntax:file.read(buffer, size);
             C++
 
-    #include <cstring>
+    #include <iostream>
 #include <fstream>
-#include <iostream>
+#include <string>
+#include <cstdint>
 using namespace std;
 
-int main()
-{
-    string str;
+int main(){
+    ifstream file("fileBin.bin", ios::binary);
 
-    // Open the binary file for reading
-    fstream file("fileBin.bin", ios::in | ios::binary);
-
-    // Check if the file is open
-    if (!file)
-    {
-        cerr << "Error opening the file for reading.";
+    if (!file){
+        cerr << "Error opening file";
         return 1;
     }
 
-    // Read the length of the string (size) from the file
-    size_t strLength;
-    file.read(reinterpret_cast<char *>(&strLength), sizeof(strLength));
+    // Read the stored string length
+    uint32_t length = 0;
 
-    // Allocate memory for the string and read the data
-    char *buffer = new char[strLength + 1]; // +1 for the null-terminator
-    file.read(buffer, strLength);
+    if (!file.read(reinterpret_cast<char*>(&length),
+                   sizeof(length))) {
+        cerr << "Error reading string length";
+        return 1;
+    }
 
-    // Null-terminate the string
-    buffer[strLength] = '\0';
+    // Reject unreasonably large lengths
+    const uint32_t MAX_LENGTH = 1024 * 1024;
 
-    // Convert the buffer to a string
-    str = buffer;
+    if (length > MAX_LENGTH){
+        cerr << "Invalid string length";
+        return 1;
+    }
 
-    // Print file data
+    // Allocate storage for the string
+    string str(length, '\0');
+
+    // Read the string data
+    if (length > 0 &&
+        !file.read(&str[0], length)){
+        cerr << "Error reading string data";
+        return 1;
+    }
+
     cout << "File Data: " << str;
-    delete[] buffer;
-    file.close();
 
     return 0;
 }
 
-OutputFile Data: Welcome to GeeksForGeeksHandling Large Files and Measuring PerformanceWhen working with large files, loading the entire file into memory can consume significant memory. C++ allows files to be processed in smaller chunks using a buffer. Functions can organize the file-processing operations, while arrays and pointers can be used to access and process the buffered data. The <chrono> library can be used to measure the elapsed time required to read and process the file.Functions can separate file opening, reading, processing, and closing operations.Arrays can be used as fixed-size buffers to read large files in chunks.Pointers can be used to access data stored in the buffer.Counters can track the number of bytes and lines processed.std::chrono can measure the elapsed time for file reading and processing.
+OutputFile Data: Welcome to GeeksForGeeksExplanation:ifstream opens the existing binary file for reading.The first read() retrieves the stored string length.The program validates the length before allocating memory.The next read() loads the specified number of bytes into the string.The stored text is displayed using cout.Handling Large Files and Measuring PerformanceLarge files can consume significant memory if their entire contents are loaded at once. C++ allows programs to process files in smaller chunks using fixed-size buffers.Functions can organize file-reading and processing operations.Arrays store data temporarily in fixed-size chunks.Pointers allow access to individual bytes in a buffer.Counters track the number of bytes and lines processed.The <chrono> library measures elapsed processing time.Example: Reading a large file in chunks and measuring its processing time.
             C++
 
     #include <iostream>
 #include <fstream>
 #include <chrono>
-
+#include <string>
 using namespace std;
 
-void processFile(const string& filename)
-{
+void processFile(const string& filename){
     ifstream file(filename, ios::binary);
 
-    if (!file) {
+    if (!file){
         cerr << "Error: Unable to open file." << endl;
         return;
     }
@@ -257,40 +344,80 @@ void processFile(const string& filename)
     size_t totalBytes = 0;
     size_t totalLines = 0;
 
+    char lastChar = '\0';
+
+    // Start measuring time
     auto start = chrono::steady_clock::now();
 
-    while (file.read(buffer, BUFFER_SIZE) || file.gcount() > 0) {
-        size_t bytesRead = static_cast<size_t>(file.gcount());
+    while (file.read(buffer, BUFFER_SIZE) ||
+           file.gcount() > 0){
+
+        size_t bytesRead =
+            static_cast<size_t>(file.gcount());
 
         totalBytes += bytesRead;
 
-        // Pointer points to the beginning of the buffer
-        char* ptr = buffer;
+        // Pointer to the buffer
+        const char* ptr = buffer;
 
-        // Process the buffer using the pointer
+        // Count newline characters
         for (size_t i = 0; i < bytesRead; i++) {
             if (*(ptr + i) == '\n') {
                 totalLines++;
             }
         }
+
+        lastChar = buffer[bytesRead - 1];
+    }
+
+    if (file.bad() || !file.eof()){
+        cerr << "Error: File reading failed." << endl;
+        return;
+    }
+
+    // Count the final line without a newline
+    if (totalBytes > 0 && lastChar != '\n'){
+        totalLines++;
     }
 
     auto end = chrono::steady_clock::now();
 
     chrono::duration<double> elapsed = end - start;
 
-    file.close();
-
     cout << "Total Bytes: " << totalBytes << endl;
     cout << "Total Lines: " << totalLines << endl;
-    cout << "Time Taken: " << elapsed.count() << " seconds" << endl;
+    cout << "Time Taken: " << elapsed.count()
+         << " seconds" << endl;
 }
 
-int main()
-{
+int main(){
+    
+    // Create a sample input file
+    ofstream sample("large_file.txt", ios::binary);
+
+    if (!sample){
+        cerr << "Error creating sample file";
+        return 1;
+    }
+
+    sample << "Hello World\n";
+    sample << "GeeksforGeeks\n";
+    sample << "C++ File Handling";
+
+    sample.close();
+
+    if (!sample){
+        cerr << "Error writing sample file";
+        return 1;
+    }
+
+    // Process the file
     processFile("large_file.txt");
 
     return 0;
 }
 
-ExplanationThe processFile() function handles the file-reading and processing operation. The file is read in 8 KB chunks using the buffer array, so the entire file does not need to be loaded into memory at once.The ptr pointer points to the beginning of the buffer. The expression *(ptr + i) accesses each byte through pointer arithmetic and is used to check for newline characters.The program maintains totalBytes and totalLines to count the amount of data processed. chrono::steady_clock records the start and end times, and their difference gives the elapsed time for reading and processing the file.
+OutputTotal Bytes: 43
+Total Lines: 3
+Time Taken: 6.171e-06 seconds
+Explanation:processFile() opens the file in binary mode and reads its contents using an 8192-byte buffer.file.read() retrieves data in chunks, while gcount() returns the number of bytes actually read.The pointer ptr accesses individual bytes to count newline characters.totalBytes tracks the number of bytes, while totalLines tracks complete lines, including a final non-empty line without a newline.chrono::steady_clock measures the elapsed time taken to read and process the file.Note: This example uses O(1) additional memory because its buffer size is fixed, regardless of the input file size. The timing measures file reading and processing, not file creation.

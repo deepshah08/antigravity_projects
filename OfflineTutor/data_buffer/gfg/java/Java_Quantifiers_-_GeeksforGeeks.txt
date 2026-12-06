@@ -1,71 +1,46 @@
 # Java Quantifiers - GeeksforGeeks
 
-Java Quantifiers are special symbols in Regular Expressions (Regex) that specify how many times a character, character class, or group can occur in a pattern. They make regex more powerful and flexible for tasks such as input validation, searching, parsing, and text manipulation.Control the number of occurrences of a pattern. Work with characters, character classes, and groups.
+Quantifiers in Java regular expressions (Regex) specify how many times a character, character class, or group can occur in a pattern.Support exact, minimum, maximum, and unlimited repetitions.Control matching behavior through greedy, reluctant, and possessive quantifiers.
             Java
 
-    public class GFG {
-
-    public static void main(String[] args) {
-
+    public class Geeks{
+    public static void main(String[] args){
         String input = "0007";
-        System.out.println(input.matches("0*\\d")); 
+        System.out.println(input.matches("0*\\d"));
     }
 }
 
 Outputtrue
-Explanation: 0* matches zero or more occurrences of 0, while \d represents a digit. Therefore, "0007" matches the pattern.Common Quantifier Symbols Used in JavaThese symbols specify how many times a character, character class, or group can occur in a regular expression. They represent the basic quantifier symbols, while their matching behavior can be Greedy, Reluctant, or Possessive.X* –> Zero or more occurrences of XX? –> Zero or one occurrence of XX+ –> One or more occurrences of XX{n} –> Exactly n occurrences of XX{n,} –> At least n occurrences of XX{n,m} –> Between n and m occurrences of X (inclusive)Here, X can represent a character, character class, or group.For example:a{3}matches:aaaTypes of Quantifiers in Java Regex1. Greedy QuantifierGreedy quantifiers try to match as much input as possible while still allowing the complete regular expression to match. This is the default behavior of quantifiers in Java.Common greedy quantifiers include:*+?{n}{n,}{n,m}
+Explanation: 0* matches zero or more zeros, while \d matches a single digit from 0 to 9 by default. Therefore, "0007" matches the entire pattern.Common QuantifiersQuantifierDescriptionExampleX*Zero or more occurrencesa*X+One or more occurrencesa+X?Zero or one occurrencea?X{n}Exactly n occurrencesa{3}X{n,}At least n occurrencesa{2,}X{n,m}Between n and m occurrences, inclusivea{2,4}Here, X represents a character, character class, or group.Types of QuantifiersQuantifiers are classified into three types based on their matching and backtracking behavior.Greedy Quantifiers: Greedy quantifiers initially match as much input as possible and backtrack when necessary to satisfy the remaining pattern. This is the default quantifier behavior in Java.Reluctant Quantifiers: Reluctant quantifiers, also called lazy quantifiers, initially match as little input as possible and expand the match when required. They are formed by appending ? to a basic quantifier.Possessive Quantifiers: Possessive quantifiers match as much input as possible without giving up consumed characters through backtracking. They are formed by appending + to a basic quantifier.Example: Comparing greedy, reluctant, and possessive quantifiers.
             Java
 
-    import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
-public class GFG {
-    public static void main(String[] args) {
-
+    import java.util.regex.Pattern;
+import java.util.regex.Matcher;
+public class Geeks{
+    public static void main(String[] args){
         String input = "<b>Java</b><b>Regex</b>";
 
-        Pattern pattern = Pattern.compile("<b>.*</b>");
-        Matcher matcher = pattern.matcher(input);
-
-        while (matcher.find()) {
-            System.out.println(matcher.group());
+        // Greedy matching
+        Matcher greedy = Pattern.compile("<b>.*</b>").matcher(input);
+        while (greedy.find()){
+            System.out.println("Greedy: " + greedy.group());
         }
-    }
-}
 
-Output<b>Java</b><b>Regex</b>
-Explanation The .* part is greedy. It consumes as many characters as possible before allowing the final </b> in the pattern to match. Therefore, the regex matches from the first <b> to the last </b>2. Reluctant QuantifiersReluctant quantifiers, also called lazy quantifiers, try to match as little input as possible while still allowing the complete regex to match. They are created by adding ? after a quantifier.Examples include:*?+???{n}?{n,}?{n,m}?
-            Java
-
-    import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
-public class GFG {
-    public static void main(String[] args) {
-
-        String input = "<b>Java</b><b>Regex</b>";
-
-        Pattern pattern = Pattern.compile("<b>.*?</b>");
-        Matcher matcher = pattern.matcher(input);
-
-        while (matcher.find()) {
-            System.out.println(matcher.group());
+        // Reluctant matching
+        Matcher reluctant = Pattern.compile("<b>.*?</b>").matcher(input);
+        while (reluctant.find()){
+            System.out.println("Reluctant: " + reluctant.group());
         }
+
+        // Greedy and possessive matching
+        System.out.println("Greedy: " + "aaaa".matches("a+a"));
+        System.out.println("Possessive: " + "aaaa".matches("a++a"));
     }
 }
 
-Output<b>Java</b>
-<b>Regex</b>
-Explanation: The .*? part is reluctant. Instead of consuming as much text as possible, it consumes only the minimum number of characters needed to reach the next </b>.So the matches are:<b>Java</b><b>Regex</b>instead of:<b>Java</b><b>Regex</b>3. Possessive QuantifierPossessive quantifiers try to match as much input as possible and do not backtrack. They are created by adding + after a quantifier.Examples include:*+++?+{n}+{n,}+{n,m}+
-            Java
-
-    public class GFG {
-    public static void main(String[] args) {
-
-        System.out.println("aaaa".matches("a+a"));
-        System.out.println("aaaa".matches("a++a"));
-    }
-}
-
-Outputfalse
-Explanation: a+a returns true because the greedy a+ can backtrack and leave one a for the final a in the pattern. a++a returns false because the possessive a++ consumes all characters and does not allow backtracking.Greedy vs Reluctant vs Possessive QuantifiersAspectGreedy QuantifiersReluctant (Lazy) QuantifiersPossessive QuantifiersMatching BehaviourMatches as much as possible while still allowing the overall matchMatches as little as possible to satisfy the patternMatches as much as possible without giving up charactersBacktrackingAllows backtrackingAllows backtrackingDoes not allow backtrackingSyntax / UsageDefault quantifiers (*, +, {m,n})Append ? after the quantifier (*?, +?, {m,n}?)Append + after the quantifier (*+, ++, {m,n}+)Control Over MatchingLeast control (default behavior)Highest control over minimal matchingStrictest control, no backtrackingPerformanceCan be slower due to backtrackingCan be slower due to frequent backtrackingOften faster, but may cause match failureCommon Use CaseGeneral-purpose matchingPrecise or minimal matching scenariosPerformance-critical patterns where backtracking is unnecessaryAdvantages of Java QuantifiersSimplify Regular Expressions by reducing repetitive pattern definitions. Control Repetition using exact, minimum, maximum, or unlimited occurrences. Improve Pattern Matching for complex text and input formats. Support Input Validation for emails, phone numbers, passwords, and IDs. Enhance Readability by making regex patterns shorter and easier to understand. Optimize Performance with possessive quantifiers by avoiding unnecessary backtracking.
+OutputGreedy: <b>Java</b><b>Regex</b>
+Reluctant: <b>Java</b>
+Reluctant: <b>Regex</b>
+Greedy: true
+Possessive: false
+Explanation:.* consumes as much text as possible before backtracking to match the last closing tag..*? consumes only enough text to match the nearest closing tag, producing two separate matches.a+a succeeds because a+ backtracks and leaves one character for the final a.a++a fails because a++ consumes all four characters without releasing any for the final a.Greedy Vs Reluctant vs Possessive QuantifiersOccurrencesGreedyReluctantPossessiveZero or moreX*X*?X*+One or moreX+X+?X++Zero or oneX?X??X?+Exactly nX{n}X{n}?X{n}+At least nX{n,}X{n,}?X{n,}+Between n and mX{n,m}X{n,m}?X{n,m}+Initial repetitionMaximum possibleMinimum requiredMaximum possibleQuantifier backtrackingAllowedAllowedNot allowedNote: Possessive quantifiers can improve performance by avoiding unnecessary backtracking. However, they may cause a match to fail where greedy or reluctant quantifiers would succeed.

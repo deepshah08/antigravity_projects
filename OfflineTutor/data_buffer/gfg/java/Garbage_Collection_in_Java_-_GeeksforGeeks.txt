@@ -1,137 +1,100 @@
 # Garbage Collection in Java - GeeksforGeeks
 
-Garbage Collection (GC) in Java is an automatic memory management process performed by the JVM. It helps in removing unused and unreachable objects from heap memory, which improves memory utilization and application performance. Java developers do not need to manually free memory because the JVM automatically handles object cleanup.Helps prevent memory leaks and improves memory management. Managed internally by the Java Virtual Machine (JVM).Working of Garbage CollectionObject Creation : Objects are created in the heap memory when a program runs.Reference Checking: The garbage collector checks whether objects are still referenced by the program.Identify Unreachable Objects: Objects without any active reference become unreachable and eligible for garbage collection.Memory Cleanup: The JVM removes unreachable objects and frees heap memory automatically.Reuse of Memory: Freed memory can now be reused for creating new objects.Types of Garbage CollectionJava Garbage Collection is mainly divided into two types based on the memory area cleaned by the JVM.1. Minor Garbage CollectionMinor Garbage Collection occurs in the Young Generation of heap memory. It removes short-lived and unreachable objects that are recently created.Works on Young Generation memory. Faster compared to Major GC. Removes temporary objects quickly. 2. Major or Full Garbage CollectionMajor Garbage Collection occurs in the Old Generation of heap memory. It removes long-lived objects that are no longer referenced.Works on Old Generation memory. Slower than Minor GC. Cleans long-lived unused objects.Key Concepts on Garbage CollectionUnreachable ObjectsAn object becomes unreachable if it does not contain any reference to it.Integer i = new Integer(4); // the new Integer object is reachable  via the reference in 'i'  i = null; // the Integer object is no longer reachable. Making Objects Eligible for GCAn object is said to be eligible for garbage collection if it is unreachable.  There are generally four ways to make an object eligible for garbage collection.Nullifying the reference variable (obj = null).Re-assigning the reference variable (obj = new Object()).An object created inside the method (eligible after method execution).Island of Isolation (Objects that are isolated and not referenced by any reachable objects).Requesting Garbage CollectionOnce an object is eligible for garbage collection, it may not be destroyed immediately. The garbage collector runs at the JVM's discretion and you cannot predict when it will occur.We can also request the JVM to run the garbage collector. There are two ways to do it: first, using System.gc(), and second, using Runtime.getRuntime().gc().Using System.gc(): This static method requests the JVM to perform garbage collection.Using Runtime.getRuntime().gc(): This method also requests garbage collection through the Runtime class.System.gc();  // OR  Runtime.getRuntime().gc();  The finalize() Method (Deprecated)The finalize() method is a legacy method of the Object class that was historically intended to perform cleanup before an object was reclaimed by garbage collection. However, finalization is not guaranteed or timely, so it should not be relied upon for resource cleanup.@Overrideprotected void finalize() throws Throwable {    System.out.println("Cleanup requested...");}Note:finalize() was deprecated in Java 9 and should not be used in modern Java applications.There is no guarantee that finalize() will execute before an object is reclaimed or before the JVM terminates.Its unpredictable execution and performance implications make it unsuitable for reliable resource management.Prefer try-with-resources for resources implementing AutoCloseable, or use explicit cleanup methods where appropriate.Employee Management System Using Garbage Collection ConceptProblem Statement: To understand object eligibility for garbage collection, consider the following employee management example.This is the actual task you were given at the company: Write a program to create a class called Employee having the following data members. An ID for storing unique id allocated to every employee.  Name of employee. Age of an employee.Also, provide the following methods:A parameterized constructor to initialize name and age. The ID should be initialized in this constructor.A method show() to display ID, name and age.A method showNextId() to display the ID of the next employee.Common Beginner Approach (Without Garbage Collection)A common implementation assigns employee IDs using a static counter. However, this approach does not reclaim IDs when objects become unreachable.
+Garbage Collection (GC) in Java is an automatic memory management process in which the JVM reclaims heap memory occupied by unreachable objects. The reclaimed memory becomes available for new object allocations.Eliminates the need for manual object memory deallocation.The timing and frequency of garbage collection depend on the JVM and the selected garbage collector.Example: Making an object eligible for garbage collection.
             Java
 
-    class Employee {
-   
-    private int ID;
-    private String name;
-    private int age;
-    private static int nextId = 1;
-    // it is made static because it is keep common among all and shared by all objects
-   
-    public Employee(String name, int age) {
-        this.name = name;
-        this.age = age;
-        this.ID = nextId++;
-    }
-  
-    public void show()
-    {
-        System.out.println("Id=" + ID + "\nName=" + name
-                           + "\nAge=" + age);
-    }
-  
-    public void showNextId()
-    {
-        System.out.println("Next employee id will be="
-                           + nextId);
+    class Geeks{
+    public static void main(String[] args){
+        Object obj = new Object();
+
+        // Remove the object reference
+        obj = null;
+        System.out.println("Object is eligible for garbage collection.");
     }
 }
- 
-class UseEmployee {
+
+OutputObject is eligible for garbage collection.
+Explanation: Assigning null removes the reference held by obj. Since no other references keep the object reachable, it becomes eligible for garbage collection.Working of Garbage CollectionObjects are allocated in heap memory during program execution.The garbage collector identifies reachable objects by tracing references from garbage collection roots (GC roots), such as references associated with active threads and static fields.Unreachable objects become eligible for garbage collection.The garbage collector reclaims memory occupied by unreachable objects.Reclaimed memory becomes available for new object allocations.Types of Garbage CollectionIn generational garbage collectors, collection events can be classified according to the heap areas involved.1. Minor Garbage CollectionMinor GC collects unreachable objects from the Young Generation.Primarily reclaims memory occupied by short-lived objects.Surviving objects may remain in the Young Generation or be promoted to the Old Generation.Generally involves shorter pauses than Full GC in traditional generational collectors.2. Major Garbage CollectionMajor GC generally refers to garbage collection involving the Old Generation.Reclaims memory occupied by unreachable old-generation objects.May require more work than Minor GC.3. Full Garbage CollectionFull GC generally involves collecting the entire Java heap, including the Young and Old Generations.Reclaims unreachable objects across the heap.Can cause longer application pauses, depending on the collector.Note: Minor, Major, and Full GC terminology varies across garbage collectors. Major GC and Full GC are not necessarily the same.Making Objects Eligible for Garbage CollectionAn object becomes eligible for garbage collection when it is no longer reachable. The following are common ways objects become unreachable.Assigning null to a reference can make an object unreachable if no other references keep it reachable.Reassigning a reference can make the previously referenced object unreachable.Objects created inside a method may become unreachable after its execution if their references have not escaped.Objects forming an island of isolation reference each other but cannot be reached from any GC root.Example: Different ways objects become eligible for garbage collection.
+            Java
+
+    class Geeks{
+    Geeks ref;
+    static void createObject(){
+        Geeks obj = new Geeks();
+    }
+    public static void main(String[] args){
+
+        // Nullifying a reference
+        Geeks obj1 = new Geeks();
+        obj1 = null;
+
+        // Reassigning a reference
+        Geeks obj2 = new Geeks();
+        obj2 = new Geeks();
+
+        // Creating a local object
+        createObject();
+
+        // Island of isolation
+        Geeks a = new Geeks();
+        Geeks b = new Geeks();
+        a.ref = b;
+        b.ref = a;
+        a = null;
+        b = null;
+    }
+}
+
+Output:No console outputExplanation:Assigning null to obj1 removes its reference.Reassigning obj2 leaves the original object unreachable.The object created inside createObject() becomes unreachable after the method completes.Objects referenced by a and b form an isolated cycle after both external references are removed.Requesting Garbage CollectionJava provides two methods to request garbage collection:System.gc() requests garbage collection through the System class.Runtime.getRuntime().gc() requests garbage collection through the Runtime class.Syntax:System.gc();// ORRuntime.getRuntime().gc();Both methods request the same operation. Neither guarantees immediate garbage collection or reclamation of a particular object.The finalize() Method (Deprecated)The finalize() method of the Object class was historically used to perform cleanup before an object's memory was reclaimed.Syntax:@Overrideprotected void finalize() throws Throwable{    System.out.println("Cleanup requested...");}Deprecated in Java 9 and deprecated for removal in Java 18.Its execution is not guaranteed.Prefer try-with-resources or explicit cleanup methods for resource management.Finalization should not be used in modern Java applications.Garbage Collection in an Employee Management SystemConsider an Employee class that assigns a unique ID to each employee using a static counter. Garbage collection can reclaim unreachable Employee objects, but it does not automatically reset or reuse their IDs.
+            Java
+
+    class Employee{
+    private final int id;
+    private final String name;
+    private final int age;
+    private static int nextId = 1;
+    Employee(String name, int age){
+        this.name = name;
+        this.age = age;
+        this.id = nextId++;
+    }
+    void show(){
+        System.out.println("Id: " + id);
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+    }
+    static void showNextId(){
+        System.out.println("Next employee ID: " + nextId);
+    }
+}
+public class Geeks{
     public static void main(String[] args) {
-      
-        Employee E = new Employee("GFG1", 56);
-        Employee F = new Employee("GFG2", 45);
-        Employee G = new Employee("GFG3", 25);
-        E.show();
-        F.show();
-        G.show();
-        E.showNextId();
-        F.showNextId();
-        G.showNextId();
- 
-        { // It is sub block to keep all those interns.
-            Employee X = new Employee("GFG4", 23);
-            Employee Y = new Employee("GFG5", 21);
-            X.show();
-            Y.show();
-            X.showNextId();
-            Y.showNextId();
-        }
-          // Output of this line
-        E.showNextId(); 
-// nextId becomes 6 because IDs are assigned when objects are created.
-// Garbage Collection does not automatically reclaim or reuse IDs.
+        Employee e1 = new Employee("GFG1", 56);
+        Employee e2 = new Employee("GFG2", 45);
+        e1.show();
+        e2.show();
+        Employee.showNextId();
+
+        // Remove the reference to the first employee
+        e1 = null;
+
+        // Request garbage collection
+        System.gc();
+        Employee e3 = new Employee("GFG3", 25);
+        e3.show();
+        Employee.showNextId();
     }
 }
 
-Output:Id=1Name=GFG1Age=56Id=2Name=GFG2Age=45Id=3Name=GFG3Age=25Next employee id will be=4Next employee id will be=4Next employee id will be=4Id=4Name=GFG4Age=23Id=5Name=GFG5Age=21Next employee id will be=6Next employee id will be=6Next employee id will be=6Note: Garbage collection only frees memory of unreachable objects. It does not modify the static nextId counter, so collected employee IDs are not automatically reused.Modern Approach Using Cleaner API (Without finalize())Since finalize() and runFinalization() are deprecated, the proper way is to use the Cleaner API introduced in Java 9. Cleaner allows us to run a cleanup task automatically when the object becomes unreachable.
-            Java
-
-    import java.lang.ref.Cleaner;
-
-class Employee {
-
-    private int ID;
-    private String name;
-    private int age;
-
-    private static int nextId = 1;
-    private static final Cleaner cleaner = Cleaner.create();
-
-    private final Cleaner.Cleanable cleanable;
-
-    // Cleanup task to run when employee becomes unreachable
-    private static class State implements Runnable {
-        @Override public void run() { Employee.nextId--; }
-    }
-
-    public Employee(String name, int age)
-    {
-        this.name = name;
-        this.age = age;
-        this.ID = nextId++;
-
-        // Register cleaner to decrement ID on GC
-        cleanable = cleaner.register(this, new State());
-    }
-
-    public void show()
-    {
-        System.out.println("Id = " + ID + "\nName = " + name
-                           + "\nAge = " + age);
-    }
-
-    public void showNextId()
-    {
-        System.out.println("Next employee id will be = "
-                           + nextId);
-    }
-}
-
-public class UseEmployee {
-
-    public static void main(String[] args)
-    {
-
-        Employee E = new Employee("GFG1", 56);
-        Employee F = new Employee("GFG2", 45);
-        Employee G = new Employee("GFG3", 25);
-
-        E.showNextId(); // 4
-
-        { // Interns block
-            Employee X = new Employee("GFG4", 23);
-            Employee Y = new Employee("GFG5", 21);
-
-            X = null;
-            Y = null;
-            System.gc(); // Request GC
-        }
-
-        // Let cleaner run
-        try {
-            Thread.sleep(10);
-        }
-        catch (Exception e) {
-        }
-
-        E.showNextId(); // Correct: 4
-    }
-}
-
-OutputNext employee id will be = 4
-Next employee id will be = 4
+OutputId: 1
+Name: GFG1
+Age: 56
+Id: 2
+Name: GFG2
+Age: 45
+Next employee ID: 3
+Id: 3
+Name: GFG3
+Age: 25
+Next employee ID: 4
+Explanation:The static nextId counter assigns sequential IDs to Employee objects in this single-threaded example.Assigning null to e1 makes the first Employee object eligible for garbage collection.Garbage collection does not modify the nextId counter.The third employee receives ID 3 regardless of whether garbage collection has occurred.

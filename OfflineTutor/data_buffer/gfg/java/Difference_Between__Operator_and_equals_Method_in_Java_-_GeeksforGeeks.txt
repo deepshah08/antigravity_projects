@@ -1,19 +1,22 @@
 # Difference Between  == Operator and equals() Method in Java - GeeksforGeeks
 
-In Java, the equals() method and the == operator are used to compare objects. The main difference is that string equals() method compares the content equality of two strings while the == operator compares the reference or memory location of objects in a heap, whether they point to the same location or not.equals() can be overridden to define custom equality.For String objects, equals() is generally preferred for content comparison.
+The == operator and equals() method are used to compare values and objects. The == operator compares primitive values or object references, whereas the equals() method compares the logical equality of objects based on its implementation.== checks whether two object references point to the same object.equals() compares object contents when the class overrides the method.String overrides equals() to compare character sequences instead of references.Example: Comparing Strings Using == and equals()
             Java
 
-    public class Geeks {
-    public static void main(String[] args) {
-      
+    public class Geeks{
+    public static void main(String[] args){
+
         String s1 = "HELLO";
         String s2 = "HELLO";
-        String s3 =  new String("HELLO");
+        String s3 = new String("HELLO");
 
+        // Comparing object references
         System.out.println(s1 == s2);
-        System.out.println(s1 == s3); 
+        System.out.println(s1 == s3);
+
+        // Comparing string contents
         System.out.println(s1.equals(s2));
-        System.out.println(s1.equals(s3)); 
+        System.out.println(s1.equals(s3));
     }
 }
 
@@ -21,22 +24,22 @@ Outputtrue
 false
 true
 true
-Explanation: When we use the == operator for s1 and s2 comparison, the result is true as both have the same addresses in the String constant pool.Equality Operator(==)The == operator is used to compare primitive values and object references. For primitive data types, it checks whether the values are equal. For objects, it checks whether both references point to the same object in memory.Compares memory references for objects. Returns a boolean value (true or false).
+Explanation:s1 and s2 refer to the same String Pool object, so s1 == s2 returns true.s1 and s3 refer to different objects because new String() creates a new object, so s1 == s3 returns false.equals() compares the character sequences, so both comparisons return true.Equality Operator (==)The == operator compares primitive values directly and checks reference equality when used with objects.For primitive data types, it checks whether two values are equal.For objects, it checks whether both references point to the same object.It returns a boolean value (true or false).Example 1: Comparing Primitive Values
             Java
 
-    class Geeks {
-    public static void main(String[] args) {
-        
-      	// integer-type
+    public class Geeks{
+    public static void main(String[] args){
+
+        // Comparing integer values
         System.out.println(10 == 20);
 
-        // char-type
+        // Comparing character values
         System.out.println('a' == 'b');
 
-        // char and double type
+        // Comparing char and double values
         System.out.println('a' == 97.0);
 
-        // boolean type
+        // Comparing boolean values
         System.out.println(true == true);
     }
 }
@@ -45,50 +48,48 @@ Outputfalse
 false
 true
 true
-Example 2: If we apply == for object types then, there should be compatibility between argument types (either child to parent or parent to child or same type). Otherwise, we will get a compile-time error. 
+Explanation:10 == 20 returns false because the values are different.a == b returns false because the characters are different.a == 97.0 returns true because the character 'a' has the numeric value 97.true == true returns true because both boolean values are equal.Example 2: Comparing Object References
             Java
 
-    class Geeks {
-    public static void main(String[] args) {
-      
+    public class Geeks{
+    public static void main(String[] args){
+
         Thread t = new Thread();
         Object o = new Object();
         String s = new String("GEEKS");
 
         System.out.println(t == o);
         System.out.println(o == s);
-      
-        // uncomment the below print 
-        // statement to see the error.
-       // System.out.println(t==s);  
+
+        // Compile-time error because Thread and String
+        // are unrelated types
+        // System.out.println(t == s);
     }
 }
 
 Outputfalse
 false
-equals() MethodThe equals() method is defined in the Object class and is used to compare the logical equality of two objects. Many Java classes such as String, Integer, and ArrayList override this method to compare object contents instead of memory references.Widely used for comparing String and wrapper objects. Provides logical equality instead of reference equality.
+Explanation:t == o returns false because the references point to different objects.o == s returns false for the same reason.t == s causes a compile-time error because Thread and String are unrelated reference types.equals() MethodThe equals() method is defined in the Object class and is used to compare the logical equality of objects. By default, Object.equals() compares object references, but classes can override it to compare their contents.For example, the String class overrides equals() to compare the actual character sequences.Compares object contents when the class provides an appropriate implementation.Returns true if the objects are considered equal.Can be overridden to define custom equality for user-defined classes.Example: Using equals() Method
             Java
 
     public class Geeks {
     public static void main(String[] args) {
-        
-      	// Create two new Thread objects
+
+        // Creating Thread objects
         Thread t1 = new Thread();
         Thread t2 = new Thread();
-        
-      	// Assign t3 to reference same
-      	// Thread object as t1
         Thread t3 = t1;
 
-        // Create two String Objects with
-      	// Same content
+        // Creating String objects
         String s1 = new String("GEEKS");
         String s2 = new String("GEEKS");
 
+        // Comparing references
         System.out.println(t1 == t3);
         System.out.println(t1 == t2);
         System.out.println(s1 == s2);
 
+        // Comparing objects using equals()
         System.out.println(t1.equals(t2));
         System.out.println(s1.equals(s2));
     }
@@ -99,4 +100,4 @@ false
 false
 false
 true
-== Operator Vs equals() MethodFeature== Operatorequals() MethodPurposeCompares primitive values or object referencesCompares the contents (logical equality) of objectsUsed WithPrimitive types and objectsObjects onlyObject ComparisonChecks whether references point to the same objectChecks whether object contents are equalPrimitive ComparisonCompares actual valuesNot applicableReturn TypebooleanbooleanCan be OverriddenNoYesDefault BehaviorCompares memory referencesObject.equals() compares references unless overriddenString ComparisonCompares referencesCompares character sequencesMemory CheckYes (for objects)NoBest Use CaseChecking reference equalityChecking logical/content equality
+Explanation:t1 == t3 returns true because both references point to the same Thread object.t1 == t2 returns false because they refer to different objects.s1 == s2 returns false because two separate String objects are created.t1.equals(t2) returns false because Thread does not override equals() to compare thread contents.s1.equals(s2) returns true because String overrides equals() to compare character sequences.Related Article:String Constant Pool in JavaString equals() Method in JavaEquality Operator in Java

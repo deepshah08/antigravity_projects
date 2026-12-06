@@ -1,246 +1,171 @@
 # Object Class in Java - GeeksforGeeks
 
-The Object class is the root class of the Java class hierarchy. Every Java class directly or indirectly inherits from the Object class.Belongs to the java.lang package and is automatically available in every Java program.Provides common methods such as toString(), equals(), hashCode(), and getClass().Allows objects of different classes to share a common base type.Example: Using toString() and hashCode()
+The Object class is the root of the Java class hierarchy and belongs to the java.lang package. Every Java class, except Object itself, directly or indirectly inherits from it.Provides common methods for object comparison, representation, copying, and thread coordination.Allows objects of different classes to be accessed through a common reference type.Example: Using Object class methods to retrieve object information.
             Java
 
     class Person{
-    
-    String n;  
-
-    // Constructor
-    public Person(String n) {
-        this.n = n;
-    }
-
-    // Override toString() for a 
-    // custom string representation
-    @Override
-    public String toString() {
-        return "Person{name:'" + n + "'}";
-    }
-
-    public static void main(String[] args) {
-      
-        Person p = new Person("Geek");
-      
-        // Custom string representation
-        System.out.println(p.toString());
-      
-        // Default hash code value
-        System.out.println(p.hashCode()); 
-    }
-}
-
-OutputPerson{name:'Geek'}
-321001045
-Explanation: In the above example, we override the toString() method to provide a custom string representation of the Person class and use the hashCode() method to display the default hash code value of the object.Object Class MethodsObject class provides multiple methods which are as follows:1. toString() MethodtoString() provides a String representation of an object and is used to convert an object to a String. 
-            Java
-
-    class Student{
-    
-    String name = "Vishnu";
-    int age = 21;
+    String name = "Geek";
 
     @Override
     public String toString(){
-        
-        return "Student{name='" + name + "', age=" + age + "}";
+        return "Person{name='" + name + "'}";
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args){
+        Person p = new Person();
+
+        // Display object representation
+        System.out.println(p.toString());
+
+        // Display runtime class name
+        System.out.println(p.getClass().getName());
+    }
+}
+
+OutputPerson{name='Geek'}
+Person
+Explanation:The Person class implicitly inherits from the Object class.The overridden toString() method provides a readable representation of the object.The getClass() method returns the runtime class of the object.Object Class DeclarationThe Object class is declared in the java.lang package and does not need to be explicitly imported.public class ObjectWhen a class does not explicitly extend another class, it implicitly extends Object.class Student{    // Implicitly extends Object}The above declaration is equivalent to:class Student extends Object {}Object Class MethodsThe Object class provides methods for accessing object information, defining equality, creating copies, and coordinating threads.1. toString() MethodThe toString() method returns a string representation of an object. Its default implementation contains the class name followed by @ and the hexadecimal representation of its hash code.
+            Java
+
+    class Student{
+    String name = "Vishnu";
+    int age = 21;
+    @Override
+    public String toString(){
+        return "Student{name='" + name + "', age=" + age + "}";
+    }
+    public static void main(String[] args){
         Student s = new Student();
-        
-         // Calls overridden toString()
-        System.out.println(s.toString()); 
+        System.out.println(s);
     }
 }
 
 OutputStudent{name='Vishnu', age=21}
-Explanation: Overridden toString() prints a custom readable string for the object2. hashCode() MethodhashCode() method returns the hash value of an object (not its memory address). Used heavily in hash-based collections like HashMap, HashSet, etc. 
+Explanation: Overriding toString() provides a readable representation of the Student object. The println() method automatically invokes it for a non-null object.2. equals() and hashCode() MethodsThe equals() and hashCode() methods work together to define object equality and support hash-based collections.equals() checks object identity by default but can be overridden to compare object data.hashCode() returns an integer hash value, not necessarily the object's memory address.Equal objects must have identical hash codes, but objects with identical hash codes are not necessarily equal.
             Java
 
-    class Employee{
-    
-    int id = 101;
-
+    import java.util.Objects;
+class Book{
+    private final String title;
+    Book(String title){
+        this.title = title;
+    }
     @Override
-    public int hashCode(){
-        
-        return id * 31;   // Simple custom hash
-    }
-
-    public static void main(String[] args) {
-        Employee e = new Employee();
-        System.out.println(e.hashCode());
-    }
-}
-
-Output3131
-Explanation: hashCode() returns an integer value used in hashing-based collections like HashMap. If two objects are equal, they must produce the same hash code.3. equals(Object obj) MethodThe equals(Object obj) method compares the current object with another object for equality. By default, Object.equals() compares object references, but it can be overridden to define equality based on object data.
-            Java
-
-    class Book {
-
-    String title;
-
-    Book(String title) { this.title = title; }
-
-    @Override public boolean equals(Object obj)
-    {
-
-        // Same object reference
-        if (this == obj) {
+    public boolean equals(Object obj){
+        if (this == obj){
             return true;
         }
-
-        // Check for null and incompatible type
-        if (!(obj instanceof Book)) {
+        if (obj == null || getClass() != obj.getClass()){
             return false;
         }
-
-        Book b = (Book)obj;
-        return this.title.equals(b.title);
+        Book b = (Book) obj;
+        return Objects.equals(title, b.title);
     }
-
-    public static void main(String[] args)
-    {
+    @Override
+    public int hashCode(){
+        return Objects.hashCode(title);
+    }
+    public static void main(String[] args){
         Book b1 = new Book("Java");
         Book b2 = new Book("Java");
-
-        System.out.println(b1.equals(b2));
+        System.out.println("Equal: " + b1.equals(b2));
+        System.out.println("Hash Code 1: " + b1.hashCode());
+        System.out.println("Hash Code 2: " + b2.hashCode());
     }
 }
 
-Outputtrue
-Explanation: The overridden equals() method first checks whether both references point to the same object and then verifies that obj is a Book before casting. It compares the title values to determine whether the two Book objects are equal.4. getClass() methodgetClass() method returns the class object of "this" object and is used to get the actual runtime class of the object.
+OutputEqual: true
+Hash Code 1: 2301506
+Hash Code 2: 2301506
+Explanation: The overridden equals() method compares the book titles. The hashCode() method generates a hash code based on the same field, ensuring that equal Book objects produce identical hash codes.3. equals(Object obj) Method3. getClass() MethodThe getClass() method returns a Class object representing the runtime class of an object.
             Java
 
-    public class Geeks{
-    
-    public static void main(String[] args)
-    {
-        Object o = new String("GeeksForGeeks");
-        Class c = o.getClass();
-        System.out.println("Class of Object o is: "
-                           + c.getName());
+    class Geeks{
+    public static void main(String[] args){
+        Object obj = "GeeksforGeeks";
+        Class<?> c = obj.getClass();
+        System.out.println("Runtime Class: " + c.getName());
     }
 }
 
-OutputClass of Object o is: java.lang.String
-Explanation: The getClass() method is used to print the runtime class of the "o" object.5. finalize() methodfinalize() method is invoked by the Garbage Collector just before an object is destroyed. It runs when the object has no remaining references. You can override finalize() to release system resources and perform clean up, but its use is discouraged in modern Java.
-            Java
-
-    public class Geeks {
-    public static void main(String[] args) {
-      
-        Geeks t = new Geeks();
-        System.out.println(t.hashCode());
-
-        t = null;
-
-        // calling garbage collector
-        System.gc();
-
-        System.out.println("end");
-    }
-
-    @Override protected void finalize()
-    {
-        System.out.println("finalize method called");
-    }
-}
-
-Output1510467688
-end
-finalize method called
-Explanation: The finalize() method is called just before the object is garbage collected.6. clone() method clone() method creates and returns a new object that is a copy of the current object.
+OutputRuntime Class: java.lang.String
+Explanation: Although obj is declared as an Object reference, it refers to a String object. Therefore, getClass() returns the String class.4. clone() MethodThe clone() method creates a copy of an object. The default Object implementation performs a shallow copy, where primitive values and object references are copied.4. getClass() methodgetClass() method creates a copy of an object. The default implementation provided by the Object class performs a shallow copy of its fields.Copies primitive values and object references rather than recursively copying referenced objects.Requires the object's class to implement the Cloneable interface when using Object.clone().
             Java
 
     class Student implements Cloneable{
-    
     int id = 1;
     String name = "Vishnu";
 
     @Override
-    public Object clone() throws CloneNotSupportedException{
-        
-        return super.clone();  // shallow copy
+    public Student clone() throws CloneNotSupportedException{
+        return (Student) super.clone();
     }
-
-    public static void main(String[] args) throws Exception{
-        
-        Student s1 = new Student();
-        Student s2 = (Student) s1.clone();
-
-        System.out.println(s1.name); // Vishnu
-        System.out.println(s2.name); // Vishnu
-    }
-}
-
-OutputVishnu
-Vishnu
-Explanation: clone() creates a copy of the current object (shallow copy by default). Class must implement Cloneable or else it throws CloneNotSupportedException.7. Concurrency Methods: wait(), notify(), and notifyAll()The Object class provides wait(), notify(), and notifyAll() methods for coordination between threads that use the same object's monitor.wait(): Causes the current thread to wait until it is notified, interrupted, or otherwise resumes according to the method variant used.notify(): Wakes up one thread waiting on the same object's monitor.notifyAll(): Wakes up all threads waiting on the same object's monitor.These methods must be used while the current thread owns the object's monitor, typically inside a synchronized block or method.
-            Java
-
-    class SharedResource {
-
-    private boolean available = false;
-
-    synchronized void waitForResource() {
-        try {
-            while (!available) {
-                System.out.println(Thread.currentThread().getName()+ " is waiting...");
-                wait();
-            }
-
-            System.out.println(Thread.currentThread().getName()+ " resumed.");
-        }
-        catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    synchronized void makeResourceAvailable() { 
-        available = true;
-
-        System.out.println("Resource is available.");
-
-        // Wakes up one waiting thread
-        notify();
-    }
-
-    synchronized void wakeAllThreads() {
-
-        // Wakes up all waiting threads
-        notifyAll();
-    }
-}
-
-public class Geeks {
 
     public static void main(String[] args)
-        throws InterruptedException
-    {
+            throws CloneNotSupportedException{
 
-        SharedResource resource = new SharedResource();
+        Student s1 = new Student();
 
-        Thread t1 = new Thread(resource::waitForResource,"Thread-1");
+        // Create a copy of the object
+        Student s2 = s1.clone();
 
-        t1.start();
+        System.out.println("Original: " + s1.name);
+        System.out.println("Cloned: " + s2.name);
 
-        // Ensure Thread-1 starts waiting
-        Thread.sleep(500);
-
-        resource.makeResourceAvailable();
-
-        t1.join();
-
-        // Demonstrates notifyAll()
-        resource.wakeAllThreads();
+        // Compare object references
+        System.out.println("Same Object: " + (s1 == s2));
     }
 }
 
-OutputThread-1 is waiting...
-Resource is available.
-Thread-1 resumed.
-Explanation: wait() causes Thread-1 to wait and releases the object's monitor. The notify() method wakes one thread waiting on the same monitor. The notifyAll() method wakes all waiting threads; in this example, no threads remain waiting when it is called.
+OutputOriginal: Vishnu
+Cloned: Vishnu
+Same Object: false
+Explanation:Cloneable indicates that the class supports cloning through Object.clone().super.clone() creates a shallow copy of the Student object.Both objects contain the same field values but have different identities.Note: The Cloneable interface is a marker interface and does not declare a clone() method. The default Object.clone() implementation throws CloneNotSupportedException if the object's class does not implement Cloneable.5. wait(), notify(), and notifyAll() MethodsThese methods support inter-thread communication between threads sharing the same object's monitor.MethodDescriptionwait()Suspends the current thread and releases the object's monitor while waiting.notify()Wakes one thread waiting on the object's monitor.notifyAll()Wakes all threads waiting on the object's monitor.Example: Coordinating two threads using wait() and notifyAll().
+            Java
+
+    class Geeks{
+
+    private static final Object lock = new Object();
+    private static boolean ready = false;
+
+    public static void main(String[] args)
+            throws InterruptedException{
+
+        Thread worker = new Thread(() ->{
+
+            synchronized (lock){
+                try{
+
+                    // Wait until the condition becomes true
+                    while (!ready){
+                        lock.wait();
+                    }
+
+                    System.out.println("Worker thread resumed");
+
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        });
+
+        worker.start();
+
+        synchronized (lock){
+
+            // Update the condition
+            ready = true;
+
+            System.out.println("Main thread sends notification");
+
+            // Notify waiting threads
+            lock.notifyAll();
+        }
+
+        worker.join();
+    }
+}
+
+OutputMain thread sends notification
+Worker thread resumed
+Explanation:The lock object provides a shared monitor for both threads.If ready is false, the worker thread calls wait() and releases the monitor.The main thread updates ready and calls notifyAll().The worker thread proceeds after acquiring the monitor and confirming that ready is true.6. finalize() Method (Deprecated)The finalize() method was historically used to perform cleanup before an unreachable object was reclaimed by the garbage collector.Its execution and timing are not guaranteed.It was deprecated in Java 9 and deprecated for removal in Java 18.Important Points About Object ClassThe Object class is the root of the Java class hierarchy.An Object reference can hold a reference to any Java class instance or array.Methods such as toString(), equals(), and hashCode() can be overridden to provide class-specific behavior.Methods such as getClass(), wait(), notify(), and notifyAll() are final and cannot be overridden.

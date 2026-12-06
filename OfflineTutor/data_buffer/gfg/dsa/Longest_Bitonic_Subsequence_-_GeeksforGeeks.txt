@@ -1,13 +1,14 @@
 # Longest Bitonic Subsequence - GeeksforGeeks
 
-Given an array arr[] containing n positive integers,  find the length of the longest bitonic subsequence. A subsequence of numbers is called bitonic if it is first strictly increasing, then strictly decreasing.Note: Only strictly increasing (no decreasing part) or a strictly decreasing sequence should not be considered as a bitonic sequence.Examples:Input: arr[] = [1, 2, 5, 3, 2]Output: 5Explanation: The sequence [1, 2, 5] is increasing and the sequence [3, 2] is decreasing so merging both we will get length 5.Input: arr[] = [1, 11, 2, 10, 4, 5, 2, 1]Output: 6Explanation: The bitonic sequence [1, 2, 10, 4, 2, 1] has length 6.Try It YourselfTable of Content[Naive Approach] Generate All Subsequences - O(2^n x n) Time and O(n) Space[Better Approach] Dynamic Programming - O(n ^ 2) Time and O(n) Space[Expected Approach] LIS/LDS Using Binary Search - O(n log n) Time and O(n) Space[Naive Approach] Generate All Subsequences - O(2^n x n) Time and O(n) SpaceThe idea is that Generate every possible subsequence and check whether it is bitonic. For every subsequence:Find the point where the sequence changes from increasing to decreasing.Ensure the increasing part is strictly increasing.Ensure the decreasing part is strictly decreasing.Ensure both parts are non-empty.This approach is mainly useful for understanding the problem and for very small arrays.
+Given an array arr[] containing n positive integers,  find the length of the longest bitonic subsequence. A subsequence of numbers is called bitonic if it is first strictly increasing, then strictly decreasing.Note: Only strictly increasing (no decreasing part) or a strictly decreasing sequence should not be considered as a bitonic sequence.Examples:Input: arr[] = [1, 2, 5, 3, 2]Output: 5Explanation: The sequence [1, 2, 5] is increasing and the sequence [3, 2] is decreasing so merging both we will get length 5.Input: arr[] = [1, 11, 2, 10, 4, 5, 2, 1]Output: 6Explanation: The bitonic sequence [1, 2, 10, 4, 2, 1] has length 6.Try It YourselfTable of Content[Naive Approach] Generate All Subsequences - O(2 ^ n * n) Time and O(n) Space[Better Approach] Dynamic Programming - O(n ^ 2) Time and O(n) Space[Expected Approach] LIS/LDS Using Binary Search - O(n log n) Time and O(n) Space[Naive Approach] Generate All Subsequences - O(2 ^ n * n) Time and O(n) SpaceThe idea is that Generate every possible subsequence and check whether it is bitonic. For every subsequence:Find the point where the sequence changes from increasing to decreasing.Ensure the increasing part is strictly increasing.Ensure the decreasing part is strictly decreasing.Ensure both parts are non-empty.This approach is mainly useful for understanding the problem and for very small arrays.
             C++
 
     #include <iostream>
 #include <vector>
 using namespace std;
 
-bool isBitonic(const vector<int>& seq) {
+bool isBitonic(const vector<int> &seq)
+{
     int n = seq.size();
 
     if (n < 3)
@@ -16,7 +17,8 @@ bool isBitonic(const vector<int>& seq) {
     int i = 1;
 
     // Strictly increasing part.
-    while (i < n && seq[i] > seq[i - 1]) {
+    while (i < n && seq[i] > seq[i - 1])
+    {
         i++;
     }
 
@@ -25,27 +27,33 @@ bool isBitonic(const vector<int>& seq) {
         return false;
 
     // Strictly decreasing part.
-    while (i < n && seq[i] < seq[i - 1]) {
+    while (i < n && seq[i] < seq[i - 1])
+    {
         i++;
     }
 
     return i == n;
 }
 
-int longestBitonicSequence(vector<int>& arr) {
+int longestBitonic(vector<int> &arr)
+{
     int n = arr.size();
     int maxLen = 0;
 
-    for (int mask = 0; mask < (1 << n); mask++) {
+    for (int mask = 0; mask < (1 << n); mask++)
+    {
         vector<int> seq;
 
-        for (int i = 0; i < n; i++) {
-            if (mask & (1 << i)) {
+        for (int i = 0; i < n; i++)
+        {
+            if (mask & (1 << i))
+            {
                 seq.push_back(arr[i]);
             }
         }
 
-        if (isBitonic(seq)) {
+        if (isBitonic(seq))
+        {
             maxLen = max(maxLen, (int)seq.size());
         }
     }
@@ -53,12 +61,13 @@ int longestBitonicSequence(vector<int>& arr) {
     return maxLen;
 }
 
-int main() {
+int main()
+{
     vector<int> arr1 = {1, 2, 5, 3, 2};
-    cout << longestBitonicSequence(arr1) << endl;
+    cout << longestBitonic(arr1) << endl;
 
     vector<int> arr2 = {1, 11, 2, 10, 4, 5, 2, 1};
-    cout << longestBitonicSequence(arr2) << endl;
+    cout << longestBitonic(arr2) << endl;
 
     return 0;
 }
@@ -67,7 +76,8 @@ int main() {
             Java
 
     class GFG {
-    static boolean isBitonic(int[] seq, int size) {
+    static boolean isBitonic(int[] seq, int size)
+    {
         if (size < 3)
             return false;
 
@@ -90,7 +100,8 @@ int main() {
         return i == size;
     }
 
-    static int longestBitonicSequence(int[] arr) {
+    static int longestBitonic(int[] arr)
+    {
         int n = arr.length;
         int maxLen = 0;
 
@@ -99,7 +110,7 @@ int main() {
             int size = 0;
 
             for (int i = 0; i < n; i++) {
-                if ((mask & (1 << i)) != 0) {
+                if ((mask & (1 << i))!= 0) {
                     seq[size++] = arr[i];
                 }
             }
@@ -112,12 +123,13 @@ int main() {
         return maxLen;
     }
 
-    public static void main(String[] args) {
-        int[] arr1 = {1, 2, 5, 3, 2};
-        System.out.println(longestBitonicSequence(arr1));
+    public static void main(String[] args)
+    {
+        int[] arr1 = { 1, 2, 5, 3, 2 };
+        System.out.println(longestBitonic(arr1));
 
-        int[] arr2 = {1, 11, 2, 10, 4, 5, 2, 1};
-        System.out.println(longestBitonicSequence(arr2));
+        int[] arr2 = { 1, 11, 2, 10, 4, 5, 2, 1 };
+        System.out.println(longestBitonic(arr2));
     }
 }
 
@@ -147,7 +159,7 @@ int main() {
     return i == n
 
 
-def longestBitonicSequence(arr: list[int]) -> int:
+def longestBitonic(arr: list[int]) -> int:
     n = len(arr)
     max_len = 0
 
@@ -165,10 +177,10 @@ def longestBitonicSequence(arr: list[int]) -> int:
 
 if __name__ == "__main__":
     arr1 = [1, 2, 5, 3, 2]
-    print(longestBitonicSequence(arr1))
+    print(longestBitonic(arr1))
     
     arr2 = [1, 11, 2, 10, 4, 5, 2, 1]
-    print(longestBitonicSequence(arr2))
+    print(longestBitonic(arr2))
 
 
             C#
@@ -176,8 +188,7 @@ if __name__ == "__main__":
     using System;
 using System.Collections.Generic;
 
-class GFG
-{
+class GFG {
     static bool IsBitonic(List<int> seq)
     {
         int n = seq.Count;
@@ -188,8 +199,7 @@ class GFG
         int i = 1;
 
         // Strictly increasing part.
-        while (i < n && seq[i] > seq[i - 1])
-        {
+        while (i < n && seq[i] > seq[i - 1]) {
             i++;
         }
 
@@ -198,33 +208,28 @@ class GFG
             return false;
 
         // Strictly decreasing part.
-        while (i < n && seq[i] < seq[i - 1])
-        {
+        while (i < n && seq[i] < seq[i - 1]) {
             i++;
         }
 
         return i == n;
     }
 
-    static int longestBitonicSequence(int[] arr)
+    static int longestBitonic(int[] arr)
     {
         int n = arr.Length;
         int maxLen = 0;
 
-        for (int mask = 0; mask < (1 << n); mask++)
-        {
+        for (int mask = 0; mask < (1 << n); mask++) {
             List<int> seq = new List<int>();
 
-            for (int i = 0; i < n; i++)
-            {
-                if ((mask & (1 << i)) != 0)
-                {
+            for (int i = 0; i < n; i++) {
+                if ((mask & (1 << i))!= 0) {
                     seq.Add(arr[i]);
                 }
             }
 
-            if (IsBitonic(seq))
-            {
+            if (IsBitonic(seq)) {
                 maxLen = Math.Max(maxLen, seq.Count);
             }
         }
@@ -235,19 +240,18 @@ class GFG
     public static void Main()
     {
         int[] arr1 = { 1, 2, 5, 3, 2 };
-        Console.WriteLine(longestBitonicSequence(arr1));
+        Console.WriteLine(longestBitonic(arr1));
 
         int[] arr2 = { 1, 11, 2, 10, 4, 5, 2, 1 };
-        Console.WriteLine(longestBitonicSequence(arr2));
+        Console.WriteLine(longestBitonic(arr2));
     }
 }
 
 
             JavaScript
 
-    'use strict';
-
-function isBitonic(seq) {
+    function isBitonic(seq)
+{
     const n = seq.length;
 
     if (n < 3)
@@ -276,7 +280,8 @@ function isBitonic(seq) {
  * @param {number[]} arr
  * @return {number}
  */
-function longestBitonicSequence(arr) {
+function longestBitonic(arr)
+{
     const n = arr.length;
     let maxLen = 0;
 
@@ -298,23 +303,24 @@ function longestBitonicSequence(arr) {
 }
 
 // Driver Code
-const arr1 = [1, 2, 5, 3, 2];
-console.log(longestBitonicSequence(arr1));
+const arr1 = [ 1, 2, 5, 3, 2 ];
+console.log(longestBitonic(arr1));
 
-const arr2 = [1, 11, 2, 10, 4, 5, 2, 1];
-console.log(longestBitonicSequence(arr2));
+const arr2 = [ 1, 11, 2, 10, 4, 5, 2, 1 ];
+console.log(longestBitonic(arr2));
 
 Output5
 6
 [Better Approach] Dynamic Programming - O(n ^ 2) Time and O(n) SpaceFor every index i, calculate:lis[i] = length of the longest strictly increasing subsequence ending at i.lds[i] = length of the longest strictly decreasing subsequence starting at i.If i is the peak, then: lis[i] + lds[i] - 1 gives the length of the bitonic subsequence having arr[i] as its peak.We only consider indices where: lis[i] > 1 && lds[i] > 1, because both the increasing and decreasing parts must exist.
             C++
 
-    #include <iostream>
+    #include <algorithm>
+#include <iostream>
 #include <vector>
-#include <algorithm>
 using namespace std;
 
-int longestBitonicSequence(vector<int>& arr) {
+int longestBitonic(vector<int> &arr)
+{
     int n = arr.size();
 
     if (n < 3)
@@ -324,18 +330,24 @@ int longestBitonicSequence(vector<int>& arr) {
     vector<int> lds(n, 1);
 
     // Compute LIS ending at every index.
-    for (int i = 0; i < n; i++) {
-        for (int j = 0; j < i; j++) {
-            if (arr[j] < arr[i]) {
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < i; j++)
+        {
+            if (arr[j] < arr[i])
+            {
                 lis[i] = max(lis[i], lis[j] + 1);
             }
         }
     }
 
     // Compute LDS starting at every index.
-    for (int i = n - 1; i >= 0; i--) {
-        for (int j = i + 1; j < n; j++) {
-            if (arr[j] < arr[i]) {
+    for (int i = n - 1; i >= 0; i--)
+    {
+        for (int j = i + 1; j < n; j++)
+        {
+            if (arr[j] < arr[i])
+            {
                 lds[i] = max(lds[i], lds[j] + 1);
             }
         }
@@ -343,9 +355,11 @@ int longestBitonicSequence(vector<int>& arr) {
 
     int maxLen = 0;
 
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++)
+    {
         // Both increasing and decreasing parts must exist.
-        if (lis[i] > 1 && lds[i] > 1) {
+        if (lis[i] > 1 && lds[i] > 1)
+        {
             maxLen = max(maxLen, lis[i] + lds[i] - 1);
         }
     }
@@ -353,12 +367,13 @@ int longestBitonicSequence(vector<int>& arr) {
     return maxLen;
 }
 
-int main() {
+int main()
+{
     vector<int> arr1 = {1, 2, 5, 3, 2};
-    cout << longestBitonicSequence(arr1) << endl;
+    cout << longestBitonic(arr1) << endl;
 
     vector<int> arr2 = {1, 11, 2, 10, 4, 5, 2, 1};
-    cout << longestBitonicSequence(arr2) << endl;
+    cout << longestBitonic(arr2) << endl;
 
     return 0;
 }
@@ -367,7 +382,8 @@ int main() {
             Java
 
     class GFG {
-    static int longestBitonicSequence(int[] arr) {
+    static int longestBitonic(int[] arr)
+    {
         int n = arr.length;
 
         if (n < 3)
@@ -402,28 +418,31 @@ int main() {
         int maxLen = 0;
 
         for (int i = 0; i < n; i++) {
-            // Both increasing and decreasing parts must exist.
+            // Both increasing and decreasing parts must
+            // exist.
             if (lis[i] > 1 && lds[i] > 1) {
-                maxLen = Math.max(maxLen, lis[i] + lds[i] - 1);
+                maxLen
+                    = Math.max(maxLen, lis[i] + lds[i] - 1);
             }
         }
 
         return maxLen;
     }
 
-    public static void main(String[] args) {
-        int[] arr1 = {1, 2, 5, 3, 2};
-        System.out.println(longestBitonicSequence(arr1));
+    public static void main(String[] args)
+    {
+        int[] arr1 = { 1, 2, 5, 3, 2 };
+        System.out.println(longestBitonic(arr1));
 
-        int[] arr2 = {1, 11, 2, 10, 4, 5, 2, 1};
-        System.out.println(longestBitonicSequence(arr2));
+        int[] arr2 = { 1, 11, 2, 10, 4, 5, 2, 1 };
+        System.out.println(longestBitonic(arr2));
     }
 }
 
 
             Python
 
-    def longestBitonicSequence(arr: list[int]) -> int:
+    def longestBitonic(arr: list[int]) -> int:
     n = len(arr)
 
     if n < 3:
@@ -456,19 +475,18 @@ int main() {
 
 if __name__ == "__main__":
     arr1 = [1, 2, 5, 3, 2]
-    print(longestBitonicSequence(arr1))
+    print(longestBitonic(arr1))
     
     arr2 = [1, 11, 2, 10, 4, 5, 2, 1]
-    print(longestBitonicSequence(arr2))
+    print(longestBitonic(arr2))
 
 
             C#
 
     using System;
 
-class GFG
-{
-    static int longestBitonicSequence(int[] arr)
+class GFG {
+    static int longestBitonic(int[] arr)
     {
         int n = arr.Length;
 
@@ -478,31 +496,24 @@ class GFG
         int[] lis = new int[n];
         int[] lds = new int[n];
 
-        for (int i = 0; i < n; i++)
-        {
+        for (int i = 0; i < n; i++) {
             lis[i] = 1;
             lds[i] = 1;
         }
 
         // Compute LIS ending at every index.
-        for (int i = 0; i < n; i++)
-        {
-            for (int j = 0; j < i; j++)
-            {
-                if (arr[j] < arr[i])
-                {
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < i; j++) {
+                if (arr[j] < arr[i]) {
                     lis[i] = Math.Max(lis[i], lis[j] + 1);
                 }
             }
         }
 
         // Compute LDS starting at every index.
-        for (int i = n - 1; i >= 0; i--)
-        {
-            for (int j = i + 1; j < n; j++)
-            {
-                if (arr[j] < arr[i])
-                {
+        for (int i = n - 1; i >= 0; i--) {
+            for (int j = i + 1; j < n; j++) {
+                if (arr[j] < arr[i]) {
                     lds[i] = Math.Max(lds[i], lds[j] + 1);
                 }
             }
@@ -510,12 +521,12 @@ class GFG
 
         int maxLen = 0;
 
-        for (int i = 0; i < n; i++)
-        {
-            // Both increasing and decreasing parts must exist.
-            if (lis[i] > 1 && lds[i] > 1)
-            {
-                maxLen = Math.Max(maxLen, lis[i] + lds[i] - 1);
+        for (int i = 0; i < n; i++) {
+            // Both increasing and decreasing parts must
+            // exist.
+            if (lis[i] > 1 && lds[i] > 1) {
+                maxLen
+                    = Math.Max(maxLen, lis[i] + lds[i] - 1);
             }
         }
 
@@ -525,23 +536,17 @@ class GFG
     public static void Main()
     {
         int[] arr1 = { 1, 2, 5, 3, 2 };
-        Console.WriteLine(longestBitonicSequence(arr1));
+        Console.WriteLine(longestBitonic(arr1));
 
         int[] arr2 = { 1, 11, 2, 10, 4, 5, 2, 1 };
-        Console.WriteLine(longestBitonicSequence(arr2));
+        Console.WriteLine(longestBitonic(arr2));
     }
 }
 
 
             JavaScript
 
-    'use strict';
-
-/*
- * @param {number[]} arr
- * @return {number}
- */
-function longestBitonicSequence(arr) {
+    function longestBitonic(arr) {
     const n = arr.length;
 
     if (n < 3)
@@ -580,13 +585,12 @@ function longestBitonicSequence(arr) {
     return maxLen;
 }
 
-
 // Driver Code
-const arr1 = [1, 2, 5, 3, 2];
-console.log(longestBitonicSequence(arr1));
+const arr1 = [ 1, 2, 5, 3, 2 ];
+console.log(longestBitonic(arr1));
 
-const arr2 = [1, 11, 2, 10, 4, 5, 2, 1];
-console.log(longestBitonicSequence(arr2));
+const arr2 = [ 1, 11, 2, 10, 4, 5, 2, 1 ];
+console.log(longestBitonic(arr2));
 
 Output5
 6
@@ -598,7 +602,7 @@ Output5
 #include <algorithm>
 using namespace std;
 
-int longestBitonicSequence(vector<int> &arr) {
+int longestBitonic(vector<int> &arr) {
     int n = arr.size();
 
     if (n < 3)
@@ -662,11 +666,11 @@ int longestBitonicSequence(vector<int> &arr) {
 
 int main() {
     vector<int> arr1 = {1, 2, 5, 3, 2};
-    cout << longestBitonicSequence(arr1) << endl;
+    cout << longestBitonic(arr1) << endl;
     // Output: 5
 
     vector<int> arr2 = {1, 11, 2, 10, 4, 5, 2, 1};
-    cout << longestBitonicSequence(arr2) << endl;
+    cout << longestBitonic(arr2) << endl;
     // Output: 6
 
     return 0;
@@ -676,7 +680,7 @@ int main() {
             Java
 
     class GFG {
-    static int longestBitonicSequence(int[] arr) {
+    static int longestBitonic(int[] arr) {
         int n = arr.length;
 
         if (n < 3)
@@ -757,11 +761,11 @@ int main() {
 
     public static void main(String[] args) {
         int[] arr1 = {1, 2, 5, 3, 2};
-        System.out.println(longestBitonicSequence(arr1));
+        System.out.println(longestBitonic(arr1));
         // Output: 5
 
         int[] arr2 = {1, 11, 2, 10, 4, 5, 2, 1};
-        System.out.println(longestBitonicSequence(arr2));
+        System.out.println(longestBitonic(arr2));
         // Output: 6
     }
 }
@@ -772,7 +776,7 @@ int main() {
     from bisect import bisect_left
 
 
-def longestBitonicSequence(arr: list[int]) -> int:
+def longestBitonic(arr: list[int]) -> int:
     n = len(arr)
 
     if n < 3:
@@ -826,11 +830,11 @@ def longestBitonicSequence(arr: list[int]) -> int:
 
 if __name__ == "__main__":
     arr1 = [1, 2, 5, 3, 2]
-    print(longestBitonicSequence(arr1))
+    print(longestBitonic(arr1))
     # Output: 5
     
     arr2 = [1, 11, 2, 10, 4, 5, 2, 1]
-    print(longestBitonicSequence(arr2))
+    print(longestBitonic(arr2))
     # Output: 6
 
 
@@ -840,7 +844,7 @@ if __name__ == "__main__":
 
 class GFG
 {
-    static int longestBitonicSequence(int[] arr)
+    static int longestBitonic(int[] arr)
     {
         int n = arr.Length;
 
@@ -931,11 +935,11 @@ class GFG
     public static void Main()
     {
         int[] arr1 = { 1, 2, 5, 3, 2 };
-        Console.WriteLine(longestBitonicSequence(arr1));
+        Console.WriteLine(longestBitonic(arr1));
         // Output: 5
 
         int[] arr2 = { 1, 11, 2, 10, 4, 5, 2, 1 };
-        Console.WriteLine(longestBitonicSequence(arr2));
+        Console.WriteLine(longestBitonic(arr2));
         // Output: 6
     }
 }
@@ -943,13 +947,7 @@ class GFG
 
             JavaScript
 
-    'use strict';
-
-/*
- * @param {number[]} arr
- * @return {number}
- */
-function longestBitonicSequence(arr) {
+    function longestBitonic(arr) {
     const n = arr.length;
 
     if (n < 3)
@@ -1024,14 +1022,13 @@ function lowerBound(arr, target) {
     return low;
 }
 
-
 // Driver Code
 const arr1 = [1, 2, 5, 3, 2];
-console.log(longestBitonicSequence(arr1));
+console.log(longestBitonic(arr1));
 // Output: 5
 
 const arr2 = [1, 11, 2, 10, 4, 5, 2, 1];
-console.log(longestBitonicSequence(arr2));
+console.log(longestBitonic(arr2));
 // Output: 6
 
 Output5

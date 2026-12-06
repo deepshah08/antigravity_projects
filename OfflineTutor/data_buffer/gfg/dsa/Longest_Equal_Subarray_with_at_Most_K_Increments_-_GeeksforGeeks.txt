@@ -1,18 +1,21 @@
 # Longest Equal Subarray with at Most K Increments - GeeksforGeeks
 
-Longest Equal Subarray with at Most K IncrementsLongest Equal Subarray with at Most K IncrementsGiven an array arr[] and an integer k, find the maximum length subarray whose elements can be made equal using at most k increments. An element can be incremented multiple times, but the total number of increments must not exceed k.Examples:Input: arr[] = [2, 4, 8, 5, 9, 6], k = 6Output: 3Explanation: Subarray [8, 5, 9] can be changed to [9, 9, 9] with 5 increments, which is within the limit k = 6.Input: arr[] = [2, 2, 4], k = 10Output: 3Explanation: Entire array can be made [4, 4, 4] using 4 increments, well within the allowed k = 10.Input: arr[] = [1, 2, 3, 4], k = 2Output: 2Explanation: Subarrays [1, 2], [2, 3], and [3, 4] can each be converted into equal elements using 1 increment.Table of Content[Naive Approach] Generate and Check All Subarrays - O(n^3) Time and O(1) Space[Expected Approach] Sliding Window with Deque - O(n) Time and O(n) Space[Naive Approach] Generate and Check All Subarrays - O(n^3) Time and O(1) SpaceGenerate all possible subarrays and  for each subarray, find its maximum element as the target and calculate the total increments required. If the required increments do not exceed k, update the maximum length.Initialize maxLength as 1 to store the answer.Use two loops to generate all subarrays [i...j].For each subarray, find its max element as the target.Compute total increments needed to match this target.If increments ≤ k, update maxLength.Return the final max length.
+Given an array arr[] of positive integers and an integer k, find the maximum length of a contiguous subarray whose elements can be made equal using at most k increments.In one operation, you can increment any element of the array by 1.An element can be incremented multiple times, but the total number of operations must not exceed k.Note: You can only increase the elements, not decrease them.Examples:Input: arr[] = [2, 4, 8, 5, 9, 6], k = 6Output: 3Explanation: The subarray [8, 5, 9] can be converted into [9, 9, 9] using 5 increments. Hence, the maximum possible length is 3.Input: arr[] = [2, 2, 4], k = 10Output: 3Explanation: The entire array can be converted into [4, 4, 4] using 4 increments.Input: arr[] = [1, 2, 3, 4], k = 2Output: 2Explanation: The subarray [1, 2] can be converted into [2, 2] using 1 increment. No subarray of length 3 can be made equal within 2 increments.Try It YourselfTable of Content[Naive Approach] Check All Subarrays - O(n ^ 3) Time and O(1) Space[Expected Approach] Sliding Window with Monotonic Deque – O(n) Time and O(n) Space[Naive Approach] Check All Subarrays - O(n ^ 3) Time and O(1) SpaceThe idea is to generate all possible subarrays and calculate the increments required to make every element equal to the maximum element in each subarray.Find the maximum element in each subarray and calculate the total increments required.If the increments do not exceed k, update the maximum subarray length.Working of Approach:Initialize maxLength as 1 to store the answer.Use two loops to generate all subarrays [i...j].For each subarray, find its max element as the target.Compute total increments needed to match this target.If increments ≤ k, update maxLength.Return the final max length.
             C++
 
-    #include <iostream>
+    #include <algorithm>
+#include <iostream>
 #include <vector>
-#include <algorithm>
 using namespace std;
 
 // Calculate increments to make subarray equal to target
-int getIncrements(vector<int>& arr, int left, int right, int target) {
+int getIncrements(vector<int> &arr, int left, int right, int target)
+{
     int total = 0;
-    for (int i = left; i <= right; i++) {
-        if (arr[i] < target) {
+    for (int i = left; i <= right; i++)
+    {
+        if (arr[i] < target)
+        {
             total += target - arr[i];
         }
     }
@@ -20,31 +23,37 @@ int getIncrements(vector<int>& arr, int left, int right, int target) {
 }
 
 // Find maximum element in subarray
-int getMax(vector<int>& arr, int left, int right) {
+int getMax(vector<int> &arr, int left, int right)
+{
     int maxValue = arr[left];
-    for (int i = left + 1; i <= right; i++) {
+    for (int i = left + 1; i <= right; i++)
+    {
         maxValue = max(maxValue, arr[i]);
     }
     return maxValue;
 }
 
 // Return maximum valid subarray length
-int maxEqualSubarrayLength(vector<int>& arr, int k) {
+int longestEqualK(vector<int> &arr, int k)
+{
     int n = arr.size();
     int maxLength = 1;
 
     // Try all possible subarrays
-    for (int i = 0; i < n; i++) {
-        for (int j = i; j < n; j++) {
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = i; j < n; j++)
+        {
 
             // Find max element in current subarray manually
             int maxElem = getMax(arr, i, j);
-            
+
             // Calculate how many increments are needed
             int increments = getIncrements(arr, i, j, maxElem);
 
             // Check if it's within allowed limit
-            if (increments <= k) {
+            if (increments <= k)
+            {
                 maxLength = max(maxLength, j - i + 1);
             }
         }
@@ -53,11 +62,12 @@ int maxEqualSubarrayLength(vector<int>& arr, int k) {
     return maxLength;
 }
 
-int main() {
+int main()
+{
     vector<int> arr = {2, 4, 8, 5, 9, 6};
     int k = 6;
 
-    cout << maxEqualSubarrayLength(arr, k) << endl;
+    cout << longestEqualK(arr, k) << endl;
     return 0;
 }
 
@@ -66,10 +76,12 @@ int main() {
 
     import java.util.*;
 
-class GfG {
+class GFG {
 
     // Calculate increments to make subarray equal to target
-    static int getIncrements(int[] arr, int left, int right, int target) {
+    static int getIncrements(int[] arr, int left, int right,
+                             int target)
+    {
         int total = 0;
         for (int i = left; i <= right; i++) {
             if (arr[i] < target) {
@@ -80,7 +92,8 @@ class GfG {
     }
 
     // Find maximum element in subarray
-    static int getMax(int[] arr, int left, int right) {
+    static int getMax(int[] arr, int left, int right)
+    {
         int maxValue = arr[left];
         for (int i = left + 1; i <= right; i++) {
             maxValue = Math.max(maxValue, arr[i]);
@@ -89,7 +102,8 @@ class GfG {
     }
 
     // Return maximum valid subarray length
-    static int maxEqualSubarrayLength(int[] arr, int k) {
+    static int longestEqualK(int[] arr, int k)
+    {
         int n = arr.length;
         int maxLength = 1;
 
@@ -97,15 +111,18 @@ class GfG {
         for (int i = 0; i < n; i++) {
             for (int j = i; j < n; j++) {
 
-                // Find max element in current subarray manually
+                // Find max element in current subarray
+                // manually
                 int maxElem = getMax(arr, i, j);
 
                 // Calculate how many increments are needed
-                int increments = getIncrements(arr, i, j, maxElem);
+                int increments
+                    = getIncrements(arr, i, j, maxElem);
 
                 // Check if it's within allowed limit
                 if (increments <= k) {
-                    maxLength = Math.max(maxLength, j - i + 1);
+                    maxLength
+                        = Math.max(maxLength, j - i + 1);
                 }
             }
         }
@@ -113,11 +130,12 @@ class GfG {
         return maxLength;
     }
 
-    public static void main(String[] args) {
-        int[] arr = {2, 4, 8, 5, 9, 6};
+    public static void main(String[] args)
+    {
+        int[] arr = { 2, 4, 8, 5, 9, 6 };
         int k = 6;
 
-        System.out.println(maxEqualSubarrayLength(arr, k));
+        System.out.println(longestEqualK(arr, k));
     }
 }
 
@@ -133,6 +151,8 @@ def getIncrements(arr, left, right, target):
     return total
 
 # Find maximum element in subarray
+
+
 def getMax(arr, left, right):
     maxValue = arr[left]
     for i in range(left + 1, right + 1):
@@ -140,7 +160,9 @@ def getMax(arr, left, right):
     return maxValue
 
 # Return maximum valid subarray length
-def maxEqualSubarrayLength(arr, k):
+
+
+def longestEqualK(arr, k):
     n = len(arr)
     maxLength = 1
 
@@ -160,21 +182,24 @@ def maxEqualSubarrayLength(arr, k):
 
     return maxLength
 
+
 if __name__ == "__main__":
     arr = [2, 4, 8, 5, 9, 6]
     k = 6
 
-    print(maxEqualSubarrayLength(arr, k))
+    print(longestEqualK(arr, k))
 
 
             C#
 
     using System;
 
-class GfG {
+class GFG {
 
     // Calculate increments to make subarray equal to target
-    static int getIncrements(int[] arr, int left, int right, int target) {
+    static int getIncrements(int[] arr, int left, int right,
+                             int target)
+    {
         int total = 0;
         for (int i = left; i <= right; i++) {
             if (arr[i] < target) {
@@ -185,7 +210,8 @@ class GfG {
     }
 
     // Find maximum element in subarray
-    static int getMax(int[] arr, int left, int right) {
+    static int getMax(int[] arr, int left, int right)
+    {
         int maxValue = arr[left];
         for (int i = left + 1; i <= right; i++) {
             maxValue = Math.Max(maxValue, arr[i]);
@@ -194,7 +220,8 @@ class GfG {
     }
 
     // Return maximum valid subarray length
-    static int maxEqualSubarrayLength(int[] arr, int k) {
+    static int longestEqualK(int[] arr, int k)
+    {
         int n = arr.Length;
         int maxLength = 1;
 
@@ -202,15 +229,18 @@ class GfG {
         for (int i = 0; i < n; i++) {
             for (int j = i; j < n; j++) {
 
-                // Find max element in current subarray manually
+                // Find max element in current subarray
+                // manually
                 int maxElem = getMax(arr, i, j);
 
                 // Calculate how many increments are needed
-                int increments = getIncrements(arr, i, j, maxElem);
+                int increments
+                    = getIncrements(arr, i, j, maxElem);
 
                 // Check if it's within allowed limit
                 if (increments <= k) {
-                    maxLength = Math.Max(maxLength, j - i + 1);
+                    maxLength
+                        = Math.Max(maxLength, j - i + 1);
                 }
             }
         }
@@ -218,11 +248,12 @@ class GfG {
         return maxLength;
     }
 
-    static void Main() {
-        int[] arr = {2, 4, 8, 5, 9, 6};
+    static void Main()
+    {
+        int[] arr = { 2, 4, 8, 5, 9, 6 };
         int k = 6;
 
-        Console.WriteLine(maxEqualSubarrayLength(arr, k));
+        Console.WriteLine(longestEqualK(arr, k));
     }
 }
 
@@ -230,7 +261,8 @@ class GfG {
             JavaScript
 
     // Calculate increments to make subarray equal to target
-function getIncrements(arr, left, right, target) {
+function getIncrements(arr, left, right, target)
+{
     let total = 0;
     for (let i = left; i <= right; i++) {
         if (arr[i] < target) {
@@ -241,7 +273,8 @@ function getIncrements(arr, left, right, target) {
 }
 
 // Find maximum element in subarray
-function getMax(arr, left, right) {
+function getMax(arr, left, right)
+{
     let maxValue = arr[left];
     for (let i = left + 1; i <= right; i++) {
         maxValue = Math.max(maxValue, arr[i]);
@@ -250,7 +283,8 @@ function getMax(arr, left, right) {
 }
 
 // Return maximum valid subarray length
-function maxEqualSubarrayLength(arr, k) {
+function longestEqualK(arr, k)
+{
     let n = arr.length;
     let maxLength = 1;
 
@@ -262,7 +296,8 @@ function maxEqualSubarrayLength(arr, k) {
             let maxElem = getMax(arr, i, j);
 
             // Calculate how many increments are needed
-            let increments = getIncrements(arr, i, j, maxElem);
+            let increments
+                = getIncrements(arr, i, j, maxElem);
 
             // Check if it's within allowed limit
             if (increments <= k) {
@@ -275,42 +310,50 @@ function maxEqualSubarrayLength(arr, k) {
 }
 
 // Driver Code
-let arr = [2, 4, 8, 5, 9, 6];
+let arr = [ 2, 4, 8, 5, 9, 6 ];
 let k = 6;
-
-console.log(maxEqualSubarrayLength(arr, k));
+console.log(longestEqualK(arr, k));
 
 Output3
-[Expected Approach] Sliding Window with Deque - O(n) Time and O(n) SpaceThe idea is based on the fact that if we maintain sum of elements and max in a window, then we can count the number of increments in O(1) time using  maxElement * windowSize - windowSum. So we maintain a sliding window with these parameters. To track the maximum of every window size, we use a monotonic (decreasing order) deque.Use two pointers (left, right) to maintain a sliding window and keep track of the sum.Maintain a monotonic decreasing deque to get the maximum element.Compute cost = maxElement * window_size - sum.If cost exceeds k, shrink the window from the left and update the deque.Track and return the maximum valid window length.
+[Expected Approach] Sliding Window with Monotonic Deque – O(n) Time and O(n) SpaceThe idea is to use a sliding window to find the longest subarray that can be made equal to its maximum element using at most k increments.Maintain a running sum and a monotonic decreasing deque to track the maximum element in the current window.Calculate the required increments using maxElement * windowSize - sum. If the cost exceeds k, shrink the window from the left.Working of Approach:Initialize left and right pointers to maintain the sliding window.Expand the window by moving right and add the current element to the running sum.Remove smaller elements from the back of the deque and insert the current index to maintain the maximum element at the front.Calculate the required increments using the maximum element, window size, and running sum.If the required increments exceed k, shrink the window from the left, update the sum, and remove the outgoing index from the deque if necessary.Update the maximum valid window length and return the result.
             C++
 
-    #include <iostream>
-#include <vector>
+    #include <algorithm>
 #include <deque>
+#include <iostream>
+#include <vector>
 using namespace std;
 
-int maxEqualSubarrayLength(vector<int>& arr, int k) {
+int longestEqualK(vector<int> &arr, int k)
+{
+    int n = arr.size();
     int left = 0, maxLength = 0;
     long long sum = 0;
 
     deque<int> dq;
 
-    for (int right = 0; right < arr.size(); right++) {
+    for (int right = 0; right < n; right++)
+    {
         sum += arr[right];
 
-        // Maintain decreasing deque
-        while (!dq.empty() && dq.back() < arr[right]) {
+        // Maintain decreasing order of elements
+        while (!dq.empty() && arr[dq.back()] <= arr[right])
+        {
             dq.pop_back();
         }
-        dq.push_back(arr[right]);
 
-        // Shrink window if cost > k
-        while ((long long)dq.front() * (right - left + 1) - sum > k) {
+        dq.push_back(right);
+
+        // Shrink window if increments exceed k
+        while (1LL * arr[dq.front()] * (right - left + 1) - sum > k)
+        {
             sum -= arr[left];
 
-            if (arr[left] == dq.front()) {
+            if (dq.front() == left)
+            {
                 dq.pop_front();
             }
+
             left++;
         }
 
@@ -320,11 +363,11 @@ int maxEqualSubarrayLength(vector<int>& arr, int k) {
     return maxLength;
 }
 
-int main() {
-    vector<int> arr = {2, 4, 8, 5, 9, 6};
+int main()
+{
+    vector<int> arr = {2, 4, 1, 6};
     int k = 6;
-
-    cout << maxEqualSubarrayLength(arr, k) << endl;
+    cout << longestEqualK(arr, k) << endl;
     return 0;
 }
 
@@ -333,8 +376,9 @@ int main() {
 
     import java.util.*;
 
-public class GFG {
-    static int maxEqualSubarrayLength(int[] arr, int k) {
+class GFG {
+    static int longestEqualK(int[] arr, int k)
+    {
         int left = 0, maxLength = 0;
         long sum = 0;
 
@@ -343,34 +387,37 @@ public class GFG {
         for (int right = 0; right < arr.length; right++) {
             sum += arr[right];
 
-            // Maintain decreasing deque
-            while (!dq.isEmpty() && dq.peekLast() < arr[right]) {
+            while (!dq.isEmpty()
+                   && arr[dq.peekLast()] <= arr[right])
                 dq.pollLast();
-            }
-            dq.offerLast(arr[right]);
 
-            // Check if window is valid
-            while ((long)dq.peekFirst() * (right - left + 1) - sum > k) {
+            dq.offerLast(right);
+
+            while ((long)arr[dq.peekFirst()]
+                           * (right - left + 1)
+                       - sum
+                   > k) {
                 sum -= arr[left];
 
-                if (arr[left] == dq.peekFirst()) {
+                if (dq.peekFirst() == left)
                     dq.pollFirst();
-                }
+
                 left++;
             }
 
-            // Update maxLength
-            maxLength = Math.max(maxLength, right - left + 1);
+            maxLength
+                = Math.max(maxLength, right - left + 1);
         }
 
         return maxLength;
     }
 
-    public static void main(String[] args) {
-        int[] arr = {2, 4, 8, 5, 9, 6};
+    public static void main(String[] args)
+    {
+        int[] arr = { 2, 4, 1, 6 };
         int k = 6;
 
-        System.out.println(maxEqualSubarrayLength(arr, k));
+        System.out.println(longestEqualK(arr, k));
     }
 }
 
@@ -379,39 +426,40 @@ public class GFG {
 
     from collections import deque
 
-def maxEqualSubarrayLength(arr, k):
+def longestEqualK(arr, k):
+    n = len(arr)
     left = 0
     maxLength = 0
     sum = 0
 
     dq = deque()
 
-    for right in range(len(arr)):
+    for right in range(n):
         sum += arr[right]
 
-        # Maintain decreasing deque
-        while dq and dq[-1] < arr[right]:
+        # Maintain decreasing order of elements
+        while dq and arr[dq[-1]] <= arr[right]:
             dq.pop()
-        dq.append(arr[right])
 
-        # Shrink window if cost > k
-        while (dq[0] * (right - left + 1) - sum > k):
+        dq.append(right)
+
+        # Shrink window if increments exceed k
+        while arr[dq[0]] * (right - left + 1) - sum > k:
             sum -= arr[left]
 
-            if arr[left] == dq[0]:
+            if dq[0] == left:
                 dq.popleft()
+
             left += 1
 
         maxLength = max(maxLength, right - left + 1)
 
     return maxLength
 
-
 if __name__ == '__main__':
-    arr = [2, 4, 8, 5, 9, 6]
+    arr = [2, 4, 1, 6]
     k = 6
-
-    print(maxEqualSubarrayLength(arr, k))
+    print(longestEqualK(arr, k))
 
 
             C#
@@ -419,8 +467,9 @@ if __name__ == '__main__':
     using System;
 using System.Collections.Generic;
 
-class GfG {
-    static int maxEqualSubarrayLength(int[] arr, int k) {
+class GFG {
+    static int longestEqualK(int[] arr, int k)
+    {
         int left = 0, maxLength = 0;
         long sum = 0;
 
@@ -429,61 +478,70 @@ class GfG {
         for (int right = 0; right < arr.Length; right++) {
             sum += arr[right];
 
-            // Maintain decreasing deque
-            while (dq.Count > 0 && dq.Last.Value < arr[right]) {
+            while (dq.Count > 0
+                   && arr[dq.Last.Value] <= arr[right])
                 dq.RemoveLast();
-            }
-            dq.AddLast(arr[right]);
 
-            // Shrink window if cost > k
-            while ((long)dq.First.Value * (right - left + 1) - sum > k) {
+            dq.AddLast(right);
+
+            while ((long)arr[dq.First.Value]
+                           * (right - left + 1)
+                       - sum
+                   > k) {
                 sum -= arr[left];
 
-                if (arr[left] == dq.First.Value) {
+                if (dq.First.Value == left)
                     dq.RemoveFirst();
-                }
+
                 left++;
             }
 
-            maxLength = Math.Max(maxLength, right - left + 1);
+            maxLength
+                = Math.Max(maxLength, right - left + 1);
         }
 
         return maxLength;
     }
 
-    static void Main() {
-        int[] arr = {2, 4, 8, 5, 9, 6};
+    static void Main()
+    {
+        int[] arr = { 2, 4, 1, 6 };
         int k = 6;
 
-        Console.WriteLine(maxEqualSubarrayLength(arr, k));
+        Console.WriteLine(longestEqualK(arr, k));
     }
 }
 
 
             JavaScript
 
-    function maxEqualSubarrayLength(arr, k) {
+    function longestEqualK(arr, k)
+{
+    let n = arr.length;
     let left = 0, maxLength = 0;
     let sum = 0;
 
     let dq = [];
 
-    for (let right = 0; right < arr.length; right++) {
+    for (let right = 0; right < n; right++) {
         sum += arr[right];
 
-        // Maintain decreasing deque
-        while (dq.length && dq[dq.length - 1] < arr[right]) {
+        // Maintain decreasing order of elements
+        while (dq.length > 0
+               && arr[dq[dq.length - 1]] <= arr[right]) {
             dq.pop();
         }
-        dq.push(arr[right]);
 
-        // Shrink window if cost > k
-        while (dq[0] * (right - left + 1) - sum > k) {
+        dq.push(right);
+
+        // Shrink window if increments exceed k
+        while (arr[dq[0]] * (right - left + 1) - sum > k) {
             sum -= arr[left];
 
-            if (arr[left] === dq[0]) {
+            if (dq[0] === left) {
                 dq.shift();
             }
+
             left++;
         }
 
@@ -494,9 +552,8 @@ class GfG {
 }
 
 // Driver Code
-const arr = [2, 4, 8, 5, 9, 6];
-const k = 6;
-
-console.log(maxEqualSubarrayLength(arr, k));
+let arr = [ 2, 4, 1, 6 ];
+let k = 6;
+console.log(longestEqualK(arr, k));
 
 Output3

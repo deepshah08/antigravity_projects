@@ -5,12 +5,11 @@ Reading a file involves opening the file, retrieving its contents, and closing i
 
     #include <stdio.h>
 
-int main()
-{
+int main(){
     FILE *fp = fopen("file.txt", "r");
-    char ch;
+    int ch;
 
-    if (fp == NULL) {
+    if (fp == NULL){
         printf("Unable to open file.");
         return 1;
     }
@@ -23,7 +22,7 @@ int main()
     return 0;
 }
 
-OutputGeeksforGeeksExplanation: The program opens the file in read mode, reads one character at a time using fgetc(), displays it, and finally closes the file.Steps to Read a FileReading a file generally involves the following steps:1. Open the FileUse the fopen() function in read mode ("r") to open the file.FILE *fp = fopen("file.txt", "r");2. Read the DataRead the file using one of the available input functions.fgetc() - Reads one character. fgets() - Reads one line. fscanf() - Reads formatted data. fread() - Reads binary data. 3. Close the FileAfter reading is complete, close the file using fclose().fclose(fp);Methods to Read a FileC provides several functions for reading data from a file.FunctionReadsSuitable Forfgetc()CharacterCharacter-by-character processingfgets()Line/StringReading text files line by linefscanf()Formatted inputStructured text filesfread()Binary blocksBinary filesAssume that the file.txt (file to read) contains the following data: 1. Reading a File Using fgetc()The fgetc() function reads one character at a time from a file. It returns the next character on success and EOF when the end of the file is reached.Use it when:Reading files character by character. Processing text one character at a time. Counting or filtering specific characters.Syntaxint fgetc(FILE *stream);
+OutputGeeksforGeeksExplanation: The program opens the file in read mode, reads one character at a time using fgetc(), displays it, and finally closes the file.Steps to Read a FileReading a file generally involves the following steps:1. Open the FileUse the fopen() function in read mode ("r") to open the file.FILE *fp = fopen("file.txt", "r");2. Read the DataRead the file using one of the available input functions.fgetc() - Reads one character. fgets() - Reads one line. fscanf() - Reads formatted data. fread() - Reads binary data. 3. Close the FileAfter reading is complete, close the file using fclose().fclose(fp);Methods to Read a FileC provides several functions for reading data from a file.FunctionReadsSuitable Forfgetc()CharacterCharacter-by-character processingfgets()Line/StringReading text files line by linefscanf()Formatted inputStructured text filesfread()Binary blocksBinary filesAssume that the file.txt (file to read) contains the following data: 1. Reading a File Using fgetc()The fgetc() function reads one character at a time from a file. It returns the next character as an int on success and EOF when the end of the file is reached or a reading error occurs.Use it when:Reading files character by character. Processing text one character at a time. Counting or filtering specific characters.Syntaxint fgetc(FILE *stream);
             C++
 
     #include <stdio.h>
@@ -86,7 +85,7 @@ int main()
         return 1;
     }
 
-    while (fscanf(fp, "%s %d", name, &age) == 2)
+    while (fscanf(fp, "%49s %d", name, &age) == 2)
         printf("Name: %s  Age: %d\n", name, age);
 
     fclose(fp);
@@ -99,54 +98,52 @@ OutputName: Raman  Age: 12Name: Kunal  Age: 25Name: Vikas  Age: 6Explanation: Th
 
     #include <stdio.h>
 
-struct Student {
-    int roll;
-    char name[30];
-};
-
-int main()
-{
-    FILE *fp = fopen("student.dat", "rb");
-    struct Stude#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-struct Course {
-     int price;
+struct Course{
+    int price;
     char cname[100];
 };
 
-int main() {
-
-    // Open binary file in read  mode
-  	FILE *ptr = fopen("file.bin", "rb");
-  
-  	// Structure variable to
-  	// store the  file data
-    struct Course fileData;
-  
- 	// Start reading the data using fread
-    while (fread(&fileData, sizeof(struct 
-                 Course), 1, ptr)) {
-        printf("Course Name = %s Price = %d\n", 
-            fileData.cname, fileData.price);
-    }
+int main(void){
     
-  	fclose(ptr);
-  	return 0;
-}nt s;
+    const struct Course sample ={
+        .price = 6000,
+        .cname = "Data Structures and Algorithms - Self Paced"
+    };
 
+    FILE *fp = fopen("file.bin", "wb");
     if (fp == NULL) {
-        printf("Unable to open file.");
+        perror("Could not open file.bin for writing");
         return 1;
     }
 
-    while (fread(&s, sizeof(struct Student), 1, fp))
-        printf("%d %s\n", s.roll, s.name);
+    // Write one sample record to the binary file.
+    size_t records_written = fwrite(&sample, sizeof sample, 1, fp);
+    int close_status = fclose(fp);
 
+    if (records_written != 1 || close_status == EOF){
+        fprintf(stderr, "Could not write the course record.\n");
+        return 1;
+    }
+
+    fp = fopen("file.bin", "rb");
+    if (fp == NULL) {
+        perror("Could not open file.bin for reading");
+        return 1;
+    }
+
+    // Read one complete record before accessing its fields.
+    struct Course course;
+    size_t records_read = fread(&course, sizeof course, 1, fp);
     fclose(fp);
 
+    if (records_read != 1){
+        fprintf(stderr, "Could not read the course record.\n");
+        return 1;
+    }
+
+    printf("Course Name = %s Price = %d\n", course.cname, course.price);
     return 0;
 }
 
-OutputCourse Name = Data Structures and Algorithms - Self Paced Price = 6000The binary file could look like this:
+OutputCourse Name = Data Structures and Algorithms - Self Paced Price = 6000
+The binary file could look like this:

@@ -1,63 +1,29 @@
 # Java Memory Management - GeeksforGeeks
 
-Java Memory Management is the process by which the Java Virtual Machine (JVM) allocates and manages memory during program execution. It automatically handles memory allocation and deallocation, reducing the need for manual memory management.Prevents memory leaks and reduces manual memory handling. Uses Garbage Collection to remove unused objects automatically. Divides memory into different runtime areas for efficient execution. JVM Memory StructureThe JVM divides memory into several runtime data areas. Some areas are common for the entire JVM, while others are created separately for each thread.JVM Language ClassesComponents of JVM Memory StructureClass LoaderLoads Java .class files into JVM memory. Converts bytecode into a format understandable by JVM. Dynamically loads classes when required during execution. JVM Memory AreaJVM memory is divided into different runtime areas: Method AreaStores class-level information such as metadata, methods, and static variables. Shared among all threads. Created when JVM starts. Heap MemoryStores objects and instance variables. Shared by all threads in the application. Garbage Collector removes unused objects from heap memory.  JVM StacksEach thread has its own stack memory. Stores local variables, method calls, and partial results. Memory is automatically released after method execution.  PC Registers (Program Counter Registers)Stores the address of the currently executing instruction. Each thread has a separate PC register.  Native Method StacksStores information for native methods written in languages like C or C++. Used when Java interacts with native libraries. Example: Program to demonstrate how java variables are stored in the different memory areas
+Memory management in Java is the process of allocating, organizing, and reclaiming memory during program execution. The Java Virtual Machine (JVM) manages memory through different runtime data areas and garbage collection.Automatically allocates memory for objects and manages method execution.Reclaims memory occupied by unreachable objects through garbage collection.JVM Memory StructureThe JVM defines five runtime data areas. The heap and method area are shared among threads, while JVM stacks and PC registers are maintained separately for each thread. Native method stacks are also per-thread when provided by the JVM implementation. JVM Architecture and Memory StructureComponents of JVM Memory StructureClass LoaderLoads compiled class files into the JVM when required.Works with the JVM to support class linking and initialization.JVM Runtime Data AreasMethod AreaThe method area stores per-class structures required during program execution.Stores runtime constant pools, field and method information, and method code.Shared among all threads and created when the JVM starts.Its physical memory organization depends on the JVM implementation.Heap MemoryThe heap is the runtime memory area from which memory for objects and arrays is allocated.Shared among all threads.Stores objects containing their instance fields.Garbage collection reclaims memory occupied by unreachable objects.JVM StacksEach thread has its own JVM stack that contains stack frames for method execution.A new frame is created when a method is invoked.Each frame contains local variables, an operand stack, and information required for method execution.The frame is removed when the method completes.PC Registers (Program Counter Registers)Each thread has its own PC register.Holds the address of the currently executing JVM instruction for a non-native method.Its value is undefined when the thread executes a native method.Native Method StacksSupport the execution of native methods written in languages such as C or C++.Are associated with individual threads when provided by the JVM implementation.Example: Understanding JVM Memory Areas
             Java
 
-    import java.io.*;
+    class Geeks{
 
-class Geeks {
-  
-    // static variables are stored in the Method Area
+    // Class-level field
     static int v = 100;
 
-    // instance variables are stored in the Heap
+    // Instance field
     int i = 10;
+    public void display(){
 
-    public void Display()
-    {
-        // local variables are stored in the Stack
+        // Local variable
         int s = 20;
-
-        System.out.println(v);
-        System.out.println(s);
-    }
-}
-
-public class Main {
-    public static void main(String[] args) {
-        Geeks g = new Geeks();
-      
-        // Calling the Display method
-        g.Display();
-    }
-}
-
-Output100
-20
-Note: Static variables are stored in the Method Area.Instance variables are stored in the Heap.Local variables are stored in the stack.Execution EngineExecutes the bytecode loaded into memory. Converts bytecode into machine-level instructions. Includes components like Interpreter and JIT Compiler. Native Method Interface (JNI)Acts as a bridge between Java code and native applications. Allows Java programs to call C/C++ libraries. Native Method LibrariesContains native libraries (.dll or .so files). Used by JNI for executing native methods. Example: Understanding JVM Memory AreasThe following program demonstrates the relationship between class-level data, objects, and method execution. 
-            Java
-
-    class Geeks {
-
-    static int v = 100;
-
-    int i = 10;
-
-    public void display() {
-        int s = 20;
-
         System.out.println(v);
         System.out.println(i);
         System.out.println(s);
     }
 }
+public class Main{
+    public static void main(String[] args){
 
-public class Main {
-
-    public static void main(String[] args) {
-
+        // Create an object
         Geeks g = new Geeks();
-
         g.display();
     }
 }
@@ -65,4 +31,4 @@ public class Main {
 Output100
 10
 20
-Explanationv is a static field associated with the Geeks class. g is a local reference variable in the main() method's stack frame. new Geeks() creates a Geeks object, generally on the heap. i is an instance field belonging to that object. s is a local variable belonging to the display() method's stack frame. When display() finishes, its stack frame is removed.  How Memory Is Managed During Program ExecutionDuring execution:The Class Loader loads required classes. Class metadata is stored in the appropriate runtime area. Objects and arrays are allocated in the heap. Method calls create stack frames for the executing thread. The Execution Engine executes the bytecode. The Garbage Collector reclaims memory occupied by unreachable objects. Heap vs Stack HeapStackStores objects and instance variables.Stores method calls and local variables.Larger but slower.Smaller but faster.Random access.LIFO (Last-In-First-Out).Allocation is manual (using 'new' keyword), but deallocation is automatic.Allocation and deallocation both are automatic.Long-lived.Short-lived (method duration).Shared among all threads (needs synchronization).Each thread has its own stack (thread safe).
+Explanation:v is a static field associated with the Geeks class.new Geeks() creates an object that contains the instance field i.g is a local reference variable in the main() method's stack frame.s is a local variable in the display() method's stack frame.When display() completes, its stack frame is removed.Note: Static fields are associated with their declaring class. Their physical storage depends on the JVM implementation. JVM optimizations can also eliminate certain object allocations.Execution EngineThe Execution Engine executes the bytecode loaded into the JVM.The interpreter executes bytecode instructions.The JIT compiler converts frequently executed bytecode into native machine code.The garbage collector reclaims memory occupied by unreachable objects.Java Native Interface (JNI)Acts as a bridge between Java code and native code.Allows Java programs to interact with native libraries written in languages such as C and C++. Native Method LibrariesContain platform-specific code required for native method execution.Include shared library files such as .dll on Windows and .so on Linux. How Memory Is Managed During Program ExecutionThe Class Loader loads the required class files.Class-related structures are maintained in the method area.Objects and arrays are allocated from the heap.Method invocations create stack frames for the executing thread.The Execution Engine executes bytecode through interpretation or compilation.The garbage collector reclaims memory occupied by unreachable objects.Heap vs Stack Memory FeatureHeapStackStorageObjects and arraysMethod frames, local variables, and intermediate resultsSharingShared among threadsSeparate for each threadAllocationManaged by the JVM during object and array creationManaged during method invocationDeallocationManaged through garbage collectionFrames are removed when methods completeLifetimeDepends on object reachability and garbage collectionDepends on method executionOrganizationDepends on the JVM and garbage collector implementationFrames follow LIFO orderMemory ErrorOutOfMemoryErrorStackOverflowError or OutOfMemoryError

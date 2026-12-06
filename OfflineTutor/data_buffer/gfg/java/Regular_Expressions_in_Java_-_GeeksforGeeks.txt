@@ -1,63 +1,125 @@
 # Regular Expressions in Java - GeeksforGeeks
 
-Regular Expressions (Regex) in Java are a sequence of characters used to define a search pattern for text processing tasks. They help in efficiently matching, searching, and manipulating strings based on specific rules.Used for validating input formats like email, phone numbers, and passwordsHelps in searching and extracting specific patterns from large text dataSupports powerful text manipulation operations such as find and replaceClasses in java.util.regex packageIn Java, regular expressions are supported through the java.util.regex package, which mainly consists of the following classes:Pattern: Defines the regular expression.Matcher: Used to perform operations such as matching, searching and replacing.PatternSyntaxException: Indicates a syntax error in the regular expression.Pattern ClassThe Pattern class compiles regex strings into pattern objects.Methodscompile(String regex): Compiles a regex.matcher(CharSequence input): Creates a matcher to search a string.matches(String regex, CharSequence input): Checks full-string match.split(CharSequence input): Splits input based on the pattern.
+Regular expressions (Regex) in Java define search patterns for matching, searching, and manipulating text. Java provides built-in support for regular expressions through the java.util.regex package.Used to validate input formats such as email addresses and phone numbers.Supports searching, extracting, splitting, and replacing text.Example: Checking whether a string contains only digits.
             Java
 
     import java.util.regex.Pattern;
-
-class PatternExample {
+class Geeks{
     public static void main(String[] args){
-        System.out.println(Pattern.matches("geeks.*", "geeksforgeeks")); // true
-        System.out.println(Pattern.matches("geeks[0-9]+", "geeks12s"));   // false
+        String text = "12345";
+        boolean result = Pattern.matches("\\d+", text);
+        System.out.println(result);
+    }
+}
+
+Outputtrue
+Explanation: The \d+ pattern matches one or more digits. The Pattern.matches() method returns true because the entire string contains only digits. The double backslash (\\) is required to represent a backslash in a Java string literal.Classes and Interfaces in java.util.regex PackageThe java.util.regex package provides classes and interfaces for working with regular expressions.Classes and Interface of the java.util.regex PackagePattern represents a compiled regular expression.Matcher performs matching, searching, and replacement operations.PatternSyntaxException indicates a syntax error in a regular expression.MatchResult is an interface that provides access to the results of a matching operation.Pattern ClassThe Pattern class represents a compiled regular expression that can be reused to perform matching operations on different inputs.Commonly Used MethodsMethodDescriptioncompile(String regex)Compiles a regular expression into a Pattern object.matcher(CharSequence input)Creates a Matcher for the specified input.matches(String regex, CharSequence input)Checks whether the entire input matches the pattern.split(CharSequence input)Splits the input around pattern matches.pattern()Returns the original regular expression.flags()Returns the matching flags of the pattern.Example: Matching strings using the Pattern class.
+            Java
+
+    import java.util.regex.Pattern;
+class Geeks{
+    public static void main(String[] args){
+        System.out.println(Pattern.matches("geeks.*", "geeksforgeeks"));
+        System.out.println(Pattern.matches("geeks[0-9]+", "geeks12s"));
     }
 }
 
 Outputtrue
 false
-Matcher ClassThe Matcher class performs matching operations for input strings.Key Methods:find(): Searches for pattern occurrences.start() / end(): Returns start and end indices of a match.group() / groupCount(): Retrieves matched subsequences.matches(): Checks if the entire input matches the pattern.
+Explanation: The first pattern matches a string beginning with geeks, followed by zero or more characters other than line terminators by default. The second pattern requires one or more digits after geeks, so the trailing letter s causes the match to fail.Matcher ClassThe Matcher class interprets a compiled pattern and performs matching operations on the specified input.Commonly Used MethodsMethodDescriptionfind()Searches for the next matching subsequence.start()Returns the starting index of the match.end()Returns the index immediately after the match.group()Returns the matched subsequence.groupCount()Returns the number of capturing groups in the pattern, excluding group zero.matches()Checks whether the entire matcher region matches the pattern.lookingAt()Checks whether the pattern matches from the beginning of the matcher region.replaceAll(String replacement)Replaces all matching subsequences.replaceFirst(String replacement)Replaces the first matching subsequence.reset()Resets the matcher.Example: Searching for multiple occurrences of a pattern.
             Java
 
-    import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
-class MatcherExample {
-    public static void main(String[] args) {
+    import java.util.regex.Pattern;
+import java.util.regex.Matcher;
+class Geeks{
+    public static void main(String[] args){
         Pattern p = Pattern.compile("geeks");
         Matcher m = p.matcher("geeksforgeeks.org");
-
-        while (m.find()) {
-            System.out.println("Pattern found from " + m.start() + " to " + (m.end() - 1));
+        while (m.find()){
+            System.out.println("Match: " + m.group());
+            System.out.println("Start: " + m.start());
+            System.out.println("End: " + m.end());
         }
     }
 }
 
-Output:Pattern found from 0 to 4Pattern found from 8 to 12Regex Character Classes[xyz]: Matches x, y, or z[^xyz]: Matches any character except x, y, or z[a-zA-Z]: Matches any character in the specified range[a-f[m-t]]: Union of ranges a–f and m–t[a-z && [^m-p]]: Intersection of a–z excluding m–p
+OutputMatch: geeks
+Start: 0
+End: 5
+Match: geeks
+Start: 8
+End: 13
+Explanation:compile() creates a reusable pattern.matcher() associates the pattern with the input string.find() searches for successive matches.group() returns the matched text.start() and end() return the inclusive starting index and exclusive ending index, respectively.Regex Character ClassesCharacter classes define a set of characters that can match a single character in the input.Character ClassDescription[xyz]Matches x, y, or z.[^xyz]Matches any character except x, y, or z.[a-z]Matches lowercase English letters.[a-zA-Z]Matches uppercase or lowercase English letters.[0-9]Matches an ASCII digit.[a-f[m-t]]Matches characters from either range a–f or m–t.[a-z&&[^m-p]]Matches lowercase English letters excluding m–p.Regex QuantifiersQuantifiers specify how many times the preceding character, group, or pattern element can occur.QuantifierDescriptionExampleMatching ValuesX?Zero or one occurrence.a?"", "a"X+One or more occurrences.a+"a", "aa"X*Zero or more occurrences.a*"", "a", "aa"X{n}Exactly n occurrences.a{3}"aaa"X{n,}At least n occurrences.a{2,}"aa", "aaa"X{n,m}Between n and m occurrences.a{2,4}"aa", "aaa", "aaaa"Common Regex MetacharactersJava supports predefined character classes and boundary matchers that simplify regular expression patterns.MetacharacterDescription.Matches any character except line terminators by default.\dMatches a digit, [0-9] by default.\DMatches a non-digit character.\sMatches ASCII whitespace characters by default.\SMatches characters other than ASCII whitespace by default.\wMatches a word character, [a-zA-Z0-9_] by default.\WMatches a non-word character.\bMatches a word boundary.\BMatches a position that is not a word boundary.^Matches the beginning of the input by default.$Matches the end of the input or before a final line terminator by default.|Matches either of the alternative patterns.()Groups pattern elements and captures the matched subsequence.Note: The behavior of certain metacharacters and predefined character classes can change when matching flags such as DOTALL, MULTILINE, and UNICODE_CHARACTER_CLASS are enabled.Examples of Regular Expressions in Java1. Matching Character Classes and Quantifiers
             Java
 
     import java.util.regex.Pattern;
+class Geeks{
+    public static void main(String[] args){
 
-class CharClassExample {
-    public static void main(String[] args) {
-        System.out.println(Pattern.matches("[a-z]", "g"));      // true
-        System.out.println(Pattern.matches("[a-zA-Z]", "Gfg")); // false
+        // Match a single lowercase letter
+        System.out.println(Pattern.matches("[a-z]", "g"));
+
+        // Match one or more letters
+        System.out.println(Pattern.matches("[a-zA-Z]+", "Gfg"));
+
+        // Match exactly four digits
+        System.out.println(Pattern.matches("\\d{4}", "1234"));
+        System.out.println(Pattern.matches("\\d{4}", "123"));
+
+        // Match one or more non-digit characters
+        System.out.println(Pattern.matches("\\D+", "Gfg"));
     }
 }
 
-Regex Quantifiers / MetacharactersQuantifierMeaningExample MatchesX?Appears 0 or 1 time"a?" -> "", "a"X+Appears 1 or more times"a+" -> "a", "aa"X*Appears 0 or more times"a*" -> "", "a", "aa"X{n}Appears exactly n times"a{3}" -> "aaa"X{n,}Appears at least n times"a{2,}" -> "aa", "aaa"X{n,m}Appears between n and m times"a{2,4}" -> "aa", "aaa", "aaaa"Example: Using quantifiers with Pattern.matches()
+Outputtrue
+true
+true
+false
+true
+Explanation:[a-z] matches a single lowercase English letter.[a-zA-Z]+ matches one or more English letters.\d{4} matches exactly four digits.\D+ matches one or more non-digit characters.2. Searching, Replacing and Splitting TextRegular expressions can extract matching text, replace matched subsequences, and split strings.
             Java
 
-    System.out.println(Pattern.matches("\\d{4}", "1234")); // true
-System.out.println(Pattern.matches("\\d{4}", "123"));  // false
-System.out.println(Pattern.matches("[a-z]+", "hello")); // true
-System.out.println(Pattern.matches("[a-z]+", ""));      // false
-System.out.println(Pattern.matches("a*", "aaaa"));      // true
+    import java.util.regex.Pattern;
+import java.util.regex.Matcher;
+import java.util.Arrays;
+class Geeks{
+    public static void main(String[] args){
+        String text = "Java 123 Python 456";
+        Pattern p = Pattern.compile("\\d+");
+        Matcher m = p.matcher(text);
 
-Common Regex Patterns in Java. : Any character\d : Digit [0-9]\D : Non-digit\s : Whitespace\S : Non-whitespace\w : Word character [a-zA-Z0-9_]\W : Non-word character\b : Word boundary\B : Non-word boundary
+        // Extract numbers
+        while (m.find()){
+            System.out.println("Number: " + m.group());
+        }
+
+        // Replace numbers
+        System.out.println("Replaced: " + m.replaceAll("#"));
+
+        // Split using whitespace
+        String[] words = text.split("\\s+");
+        System.out.println(Arrays.toString(words));
+    }
+}
+
+OutputNumber: 123
+Number: 456
+Replaced: Java # Python #
+[Java, 123, Python, 456]
+Explanation: The find() and group() methods extract numbers from the string. The replaceAll() method replaces matching numbers with #, while the split() method separates the string using whitespace.PatternSyntaxExceptionThe PatternSyntaxException class represents an unchecked exception thrown when a regular expression contains invalid syntax.
             Java
 
-    System.out.println(Pattern.matches("\\d+", "1234")); // true
-System.out.println(Pattern.matches("\\D+", "1234")); // false
-System.out.println(Pattern.matches("\\D+", "Gfg"));  // true
-System.out.println(Pattern.matches("\\S+", "gfg"));  // true
+    import java.util.regex.Pattern;
+import java.util.regex.PatternSyntaxException;
+class Geeks{
+    public static void main(String[] args){
+        try{
+            Pattern.compile("[a-z");
+        } catch (PatternSyntaxException e){
+            System.out.println("Invalid regular expression");
+        }
+    }
+}
 
-Important NotesUse Pattern.compile() to create a regex pattern.Use matcher() on a Pattern to perform matches.Pattern.matches() validates the whole string, while Matcher.find() searches for multiple occurrences.Regex can split text, validate input, and extract data efficiently in Java.
+OutputInvalid regular expression
+Explanation: The pattern contains an unclosed character class, causing Pattern.compile() to throw a PatternSyntaxException.Important PointsPattern objects are immutable and thread-safe, while Matcher objects are not thread-safe.Pattern.matches() checks the entire input, while Matcher.matches() checks the entire matcher region.Matcher.find() searches for matching subsequences within the matcher region.Backslashes in regular expressions must be escaped when written in Java string literals.Reuse compiled Pattern objects for repeated matching operations.
