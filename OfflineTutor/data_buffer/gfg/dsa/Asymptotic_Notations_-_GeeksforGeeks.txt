@@ -1,0 +1,128 @@
+# Asymptotic Notations - GeeksforGeeks
+
+Asymptotic notations are mathematical notations used to represent the order of growth of a function. There are mainly three popular ones: Big O, Theta (Θ) and Omega (Ω). Big O (O): Exact or upper bound on order of growthTheta (Θ): Exact order of growth.Omega (Ω): Exact or lower bound on order of growthOverview of Asymptotic NotationsThese notations provide a concise way to express the behavior of an algorithm's time or space as the input size approaches infinity.Rather than comparing algorithms directly, asymptotic analysis focuses on understanding the relative growth rates of algorithms' complexities.Enable comparisons of algorithms' efficiency by abstracting away machine-specific constants and implementation details.For simple functions, we can ignore the constants and lower order terms and directly find the exact order of growth.c1*n + c2 -> order of growth is nc1*n² + c2*log n + c3 -> order of growth is n ^ 2So for such functions, Theta is enough. Then why do we need Big O and Omega? Let's understand it with an example.Understanding Need of Different Notations with Linear Search ExampleGiven an array and an element x, return the index of x if it is present, otherwise return -1.
+            C++
+
+    #include <bits/stdc++.h>
+using namespace std;
+
+int search(int arr[], int n, int x)
+{
+    for (int i = 0; i < n; i++)
+        if (arr[i] == x)
+            return i;
+    return -1;
+}
+
+int main()
+{
+    int arr[] = {10, 5, 30, 40, 80};
+    int n = 5;
+    cout << search(arr, n, 10) << endl;
+    cout << search(arr, n, 75);
+    return 0;
+}
+
+
+            C
+
+    #include <stdio.h>
+
+int search(int arr[], int n, int x)
+{
+    for (int i = 0; i < n; i++)
+        if (arr[i] == x)
+            return i;
+    return -1;
+}
+
+int main()
+{
+    int arr[] = {10, 5, 30, 40, 80};
+    int n = 5;
+    printf("%d\n", search(arr, n, 10));
+    printf("%d", search(arr, n, 75));
+    return 0;
+}
+
+
+            Java
+
+    import java.io.*;
+
+public class GFG {
+    static int search(int[] arr, int n, int x)
+    {
+        for (int i = 0; i < n; i++)
+            if (arr[i] == x)
+                return i;
+        return -1;
+    }
+
+    public static void main(String[] args)
+    {
+        int[] arr = { 10, 5, 30, 40, 80 };
+        int n = 5;
+        System.out.println(search(arr, n, 10));
+        System.out.println(search(arr, n, 75));
+    }
+}
+
+
+            Python
+
+    def search(arr, n, x):
+    for i in range(n):
+        if arr[i] == x:
+            return i
+    return -1
+
+
+if __name__ == "__main__":
+    arr = [10, 5, 30, 40, 80]
+    n = 5
+    print(search(arr, n, 10))
+    print(search(arr, n, 75))
+
+
+            C#
+
+    using System;
+
+class GFG {
+    static int search(int[] arr, int n, int x)
+    {
+        for (int i = 0; i < n; i++)
+            if (arr[i] == x)
+                return i;
+        return -1;
+    }
+
+    static void Main()
+    {
+        int[] arr = { 10, 5, 30, 40, 80 };
+        int n = 5;
+        Console.WriteLine(search(arr, n, 10));
+        Console.WriteLine(search(arr, n, 75));
+    }
+}
+
+
+            JavaScript
+
+    function search(arr, n, x)
+{
+    for (let i = 0; i < n; i++)
+        if (arr[i] === x)
+            return i;
+    return -1;
+}
+
+// Driver code
+let arr = [ 10, 5, 30, 40, 80 ];
+let n = 5;
+console.log(search(arr, n, 10));
+console.log(search(arr, n, 75));
+
+Output0
+-1The time taken depends on where the element is present:Best case: element is at the first position (e.g. searching 10). The function returns immediately, so it takes constant time.Worst case: element is not present (e.g. searching 75). The function traverses the whole array and then returns -1, so it takes linear time.Now the problem is, how do we describe this algorithm in one line? If we want to talk about all the cases we have to say, "constant time in the best case and linear time in the worst case." This is where Big O and Omega help us.Big O Notation:  If we don't want to evaluate every case and only care about the worst case, we say that linear search takes O(n) time. Mathematically, c1*n + c2 can also be written as O(n²), O(n³), and so on, because any order of growth higher than n is also an upper bound. But we always try to write the tightest one.Theta Notation: For linear search, we can't describe the time in one line using Theta, because the best case and worst case are different. If we use Theta, we have to mention the case: linear search takes Θ(n) in the worst case, since the element is not present and we traverse the whole array.Omega Notation: Omega is the opposite of Big O. It represents a lower bound, so Ω(1) means the algorithm takes either constant time or anything higher than constant. For linear search, the best case is constant, so we can write the time complexity as Ω(1). This covers all the cases, since every case takes constant time or more. Mathematically, c1*n + c2 can be written as both Ω(n) (exact) and Ω(1) (lower bound).Note: Both O(1) and Θ(1) represent constant time.Which One Should We Use?Most of the time we are interested in either the exact bound or the upper bound of an algorithm. Because of that:Big O and Theta are used the most.Omega is rarely used in the analysis of algorithms as we rarely care about a lower bound on time taken.

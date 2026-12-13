@@ -1,0 +1,89 @@
+# Cursor in Java - GeeksforGeeks
+
+A cursor in Java is an object used to traverse elements of a collection one by one. It provides different ways to access, remove, or modify collection elements during iteration.Java provides three main cursors: Enumeration, Iterator, and ListIterator.Each cursor supports different traversal directions and element modification operations.Types of cursorJava provides three types of cursors based on the collection being traversed and the operations supported.java-cursor1. Enumeration CursorEnumeration is a legacy interface introduced before the Collections Framework in JDK 1.2. It is mainly used with older collection classes such as Vector and Hashtable.Declaration:public interface Enumeration<E>Important Methods:boolean hasMoreElements(): Checks whether more elements are available.E nextElement(): Returns the next element.
+            Java
+
+    import java.util.*;
+class GFG{
+    public static void main(String[] args){
+        Vector<Integer> v = new Vector<>();
+        v.add(10);
+        v.add(20);
+        v.add(30);
+        Enumeration<Integer> e = v.elements();
+        while (e.hasMoreElements()) {
+            System.out.println(e.nextElement());
+        }
+    }
+}
+
+Output10
+20
+30
+Explanation: The elements() method returns an Enumeration object that traverses the Vector elements in forward order.Note: Enumeration supports forward traversal but does not provide methods to add, remove, or replace elements.2. Iterator CursorIterator is an interface introduced in JDK 1.2 as part of the Collections Framework. It is used to traverse elements of collections such as ArrayList, HashSet, and LinkedList.Declaration:public interface Iterator<E>Important Methods:boolean hasNext(): Checks whether another element is available.E next(): Returns the next element.void remove(): Removes the last element returned by next(), if supported.void forEachRemaining(Consumer<? super E> action): Performs the given action on the remaining elements.
+            Java
+
+    import java.util.*;
+class GFG{
+    public static void main(String[] args){
+        List<String> names = new ArrayList<>();
+        names.add("Alice");
+        names.add("Bob");
+        names.add("Charlie");
+        Iterator<String> itr = names.iterator();
+        while (itr.hasNext()){
+            String name = itr.next();
+            System.out.println(name);
+            if (name.equals("Bob")){
+                itr.remove();
+            }
+        }
+        System.out.println("After removal: " + names);
+    }
+}
+
+OutputAlice
+Bob
+Charlie
+After removal: [Alice, Charlie]
+Explanation: The Iterator traverses the list in forward order. Its remove() method removes Bob safely during iteration without directly modifying the collection.Note: Iterator supports forward traversal and optional removal. It does not provide methods to add or replace elements.3. ListIterator CursorListIterator is a bidirectional cursor introduced in JDK 1.2. It is used only with List implementations such as ArrayList and LinkedList.Declaration:public interface ListIterator<E> extends Iterator<E>Important Methods:boolean hasNext(): Checks whether the next element exists.E next(): Returns the next element.boolean hasPrevious(): Checks whether the previous element exists.E previous(): Returns the previous element.void remove(): Removes the last returned element, if supported.void add(E e): Inserts an element at the current position, if supported.void set(E e): Replaces the last returned element, if supported.
+            Java
+
+    import java.util.*;
+class GFG{
+    public static void main(String[] args){
+        List<String> list = new ArrayList<>();
+        list.add("Java");
+        list.add("Python");
+        list.add("C++");
+        ListIterator<String> li = list.listIterator();
+
+        // Forward traversal
+        while (li.hasNext()){
+            System.out.println(li.next());
+        }
+
+        // Backward traversal
+        while (li.hasPrevious()){
+            System.out.println(li.previous());
+        }
+
+        // Replace an element
+        li = list.listIterator();
+        while (li.hasNext()) {
+            if (li.next().equals("Python")){
+                li.set("Kotlin");
+            }
+        }
+        System.out.println("Modified List: " + list);
+    }
+}
+
+OutputJava
+Python
+C++
+C++
+Python
+Java
+Modified List: [Java, Kotlin, C++]
+Explanation: ListIterator traverses the list in both directions. Its set() method replaces Python with Kotlin during iteration.Note: ListIterator supports forward and backward traversal and provides optional methods to add, remove, and replace elements.Difference Between Enumeration, Iterator, and ListIteratorFeatureEnumerationIteratorListIteratorIntroducedBefore JDK 1.2JDK 1.2JDK 1.2Applicable CollectionsMainly legacy collectionsCollection implementationsList implementations onlyTraversal DirectionForwardForwardForward and backwardObject Creationelements()iterator()listIterator()Element RemovalNot supportedSupported through remove()Supported through remove()Element AdditionNot supportedNot supportedSupported through add()Element ReplacementNot supportedNot supportedSupported through set()Index InformationNot supportedNot supportedAvailable through nextIndex() and previousIndex()

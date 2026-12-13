@@ -1,19 +1,24 @@
 # Remove all occurrences of a character in a string - GeeksforGeeks
 
-Given a string and a character, remove all the occurrences of the character in the string.Examples: Input : s = "geeksforgeeks"        c = 'e'Output : s = "gksforgks"Input : s = "geeksforgeeks"        c = 'g'Output : s = "eeksforeeks"Input : s = "geeksforgeeks"        c = 'k'Output : s = "geesforgees"Try It YourselfTable of Content[Approach 1] Using Built-In Method - O(n) Time and O(1) Space[Approach 2] Writing Your Own Method - O(n) Time and O(1) Space[Approach 1] Using Built-In Method - O(n) Time and O(1) SpaceThis approach uses the built-in Replace() function. It directly replaces all occurrences of the given character with an empty string (""), effectively removing them from the original string.
+Given a string s and a character c, the task is to remove all occurrences of the given character from the string.Examples: Input: s = "geeksforgeeks", c = 'e'Output: "gksforgks"Explanation: All four occurrences of 'e' are removed from the string.Input: s = "geeksforgeeks", c = 'g'Output: "eeksforeeks"Explanation: Both occurrences of 'g' are removed from the string.Try It YourselfTable of ContentBuilt-In Method - O(n) Time and O(1) SpaceTwo Pointers - O(n) Time and O(1) SpaceBuilt-In Method - O(n) Time and O(1) SpaceThe idea is to use built-in string manipulation functions to remove all occurrences of a given character while preserving the relative order of the remaining characters.Built-in Methods in Different Programming LanguagesC++ uses remove() with erase() to remove all occurrences of the character in place.Java uses replace() to replace all occurrences of the character with an empty string.Python uses replace() to return a new string without the specified character.C# uses Replace() to replace all occurrences of the character with an empty string.JavaScript uses replaceAll() to remove all occurrences of the specified character.
             C++
 
     #include <algorithm>
 #include <iostream>
+#include <string>
 using namespace std;
 
-int main() {
-    string s = "ababca";
-    char c = 'a';
-  
-    // Remove all occurrences of 'c' from 's'
+void removeCharacter(string &s, char c)
+{
+    // Remove all occurrences of character c
     s.erase(remove(s.begin(), s.end(), c), s.end());
+}
 
+int main()
+{
+    string s = "geeksforgeeks";
+    char c = 'g';
+    removeCharacter(s, c);
     cout << s;
     return 0;
 }
@@ -21,16 +26,25 @@ int main() {
 
             Java
 
-    import java.util.*;
+    public class GFG {
+    public static void removeCharacter(StringBuilder s, char c) {
+        int j = 0;
 
-public class Gfg {
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) != c) {
+                s.setCharAt(j++, s.charAt(i));
+            }
+        }
+
+        // Remove extra characters
+        s.setLength(j);
+    }
+
     public static void main(String[] args) {
-        String s = "ababca";
-        char c = 'a';
-        
-        // Remove all occurrences of 'c' from 's'
-        s = s.replace(String.valueOf(c), "");
+        StringBuilder s = new StringBuilder("geeksforgeeks");
+        char c = 'g';
 
+        removeCharacter(s, c);
         System.out.println(s);
     }
 }
@@ -38,32 +52,37 @@ public class Gfg {
 
             Python
 
-    def main():
-    s = "ababca"
-    c = 'a'
-
-    # Remove all occurrences of 'c' from 's'
-    s = s.replace(c, '')
-
-    print(s)
+    def removeCharacter(s, c):
+    
+    # Remove all occurrences of character c
+    return s.replace(c, '')
 
 
 if __name__ == "__main__":
-    main()
+    s = "geeksforgeeks"
+    c = 'g'
+    s = removeCharacter(s, c)
+
+    print(s)
 
 
             C#
 
     using System;
+using System.Text;
 
-class Gfg {
-    static void Main() {
-        string s = "ababca";
-        char c = 'a';
+public class GFG {
+    
+    // Remove all occurrences of character c
+    public static void removeCharacter(StringBuilder s, char c) {
+        s.Replace(c.ToString(), "");
+    }
 
-        // Remove all occurrences of 'c' from 's'
-        s = s.Replace(c.ToString(), "");
+    public static void Main() {
+        StringBuilder s = new StringBuilder("geeksforgeeks");
+        char c = 'g';
 
+        removeCharacter(s, c);
         Console.WriteLine(s);
     }
 }
@@ -71,37 +90,47 @@ class Gfg {
 
             JavaScript
 
-    let s = "ababca";
-let c = 'a';
+    function removeCharacter(s, c) {
+    
+    // Remove all occurrences of character c
+    s = s.replaceAll(c, "");
+    return s;
+}
 
-// Remove all occurrences of 'c' from 's'
-s = s.split(c).join('');
-
+// Driver Code
+let s = "geeksforgeeks";
+let c = "g";
+s = removeCharacter(s, c);
 console.log(s);
 
-Outputbbc[Approach 2] Writing Your Own Method - O(n) Time and O(1) SpaceThis approach iterates through the string and retains only the characters that are not equal to the given character by shifting them toward the beginning of the string. After processing all characters, the string is resized to remove the leftover characters at the end.
+OutputeeksforeeksTwo Pointers - O(n) Time and O(1) SpaceThe idea is to traverse the string and move characters that do not match the given character to the beginning. Finally, resize the string to remove the extra characters at the end.
             C++
 
     #include <iostream>
+#include <string>
 using namespace std;
 
-void removeChar(string &s, char c) {
+void removeCharacter(string &s, char c)
+{
 
     int j = 0;
-    for (int i = 0; i < s.size(); i++) {
-        if (s[i] != c) {
-            s[j++] = s[i]; 
+    for (int i = 0; i < s.size(); i++)
+    {
+        if (s[i] != c)
+        {
+            s[j++] = s[i];
         }
     }
-  
-    // Resize string to remove the 
+
+    // Resize string to remove the
     // extra characters
-    s.resize(j);  
+    s.resize(j);
 }
 
-int main() {
+int main()
+{
     string s = "geeksforgeeks";
-    removeChar(s, 'g');
+    removeCharacter(s, 'g');
     cout << s;
     return 0;
 }
@@ -109,84 +138,76 @@ int main() {
 
             Java
 
-    import java.util.*;
-public class GFG {
-
-    public static String removechar(String word, char ch)
+    public class GFG {
+    public static void removeCharacter(StringBuilder s,
+                                       char c)
     {
-        StringBuilder s = new StringBuilder(word);
+        int j = 0;
         for (int i = 0; i < s.length(); i++) {
-            if (s.charAt(i) == ch) {
-                s.deleteCharAt(i);
-                i--;
+            if (s.charAt(i) != c) {
+                s.setCharAt(j++, s.charAt(i));
             }
         }
-
-        return s.toString();
+        // Resize string to remove the extra characters
+        s.setLength(j);
     }
-
-    // driver's code
-    public static void main(String args[])
+    public static void main(String[] args)
     {
-        String word = "geeksforgeeks";
-        char ch = 'e';
-        System.out.println(removechar(word, ch));
+        StringBuilder s
+            = new StringBuilder("geeksforgeeks");
+        removeCharacter(s, 'g');
+        System.out.println(s);
     }
 }
 
 
             Python
 
-    def removeChar(s, c):
-
+    def removeCharacter(s, c):
     j = 0
-    s_list = list(s)
-
-    for i in range(len(s_list)):
-        if s_list[i] != c:
-            s_list[j] = s_list[i]
+    s = list(s)
+    for i in range(len(s)):
+        if s[i]!= c:
+            s[j] = s[i]
             j += 1
-
-    # Resize string to remove the 
-    # extra characters
-    return ''.join(s_list[:j])
-
-
-def main():
-    s = "geeksforgeeks"
-    s = removeChar(s, 'g')
-    print(s)
-
+    # Resize string to remove the extra characters
+    s = ''.join(s[:j])
+    return s
 
 if __name__ == "__main__":
-    main()
+    s = "ababca"
+    c = 'a'
+    s = removeCharacter(s, c)
+
+    print(s)
 
 
             C#
 
     using System;
+using System.Text;
 
 class GFG {
-
-    static void removeChar(ref string s, char c) {
-
+    static void removeCharacter(StringBuilder s, char c)
+    {
         int j = 0;
-        char[] arr = s.ToCharArray();
 
-        for (int i = 0; i < arr.Length; i++) {
-            if (arr[i] != c) {
-                arr[j++] = arr[i];
+        for (int i = 0; i < s.Length; i++) {
+            if (s[i] != c) {
+                s[j++] = s[i];
             }
         }
 
-        // Resize string to remove the 
-        // extra characters
-        s = new string(arr, 0, j);
+        // Resize string to remove the extra characters
+        s.Length = j;
     }
 
-    static void Main() {
-        string s = "geeksforgeeks";
-        removeChar(ref s, 'g');
+    static void Main()
+    {
+        StringBuilder s
+            = new StringBuilder("geeksforgeeks");
+
+        removeCharacter(s, 'g');
         Console.WriteLine(s);
     }
 }
@@ -194,9 +215,8 @@ class GFG {
 
             JavaScript
 
-    function removeChar(s, c) {
-
-    let arr = s.split('');
+    function removeCharacter(s, c) {
+    let arr = s.split("");
     let j = 0;
 
     for (let i = 0; i < arr.length; i++) {
@@ -205,18 +225,16 @@ class GFG {
         }
     }
 
-    // Resize string to remove the 
-    // extra characters
-    return arr.slice(0, j).join('');
+    // Remove extra characters
+    arr.length = j;
+
+    return arr.join("");
 }
 
-//Driver Code
-function main() {
-    let s = "geeksforgeeks";
-    s = removeChar(s, 'g');
-    console.log(s);
-}
+// Driver Code
+let s = "geeksforgeeks";
+let c = "g";
 
-main();
+console.log(removeCharacter(s, c));
 
 Outputeeksforeeks

@@ -1,14 +1,11 @@
 # Distinct Substrings in a String - GeeksforGeeks
 
-Given a string s, we need to find the total number of non-empty distinct substrings that can be formed from the string.A substring is a contiguous sequence of characters within the string.Examples: Input : s = "abcd" Output : 10Explanation: All Distinct Substrings are ["abc", "ab", "a", "bcd", "bc", "b", "cd", "c", "d", "abcd"] Input : s = "aaa"Output : 3Explanation: All Distinct Substrings are ["aaa", "aa", "a"]Try It YourselfTable of Content[Naive Approach] Generate All Substrings - O(n^3) Time and O(n^3) Space[Expected Approach] Trie Data Structure - O(n^2) Time and O(n^2) Space[Naive Approach] Generate All Substrings - O(n^3) Time and O(n^3) SpaceThe idea is simple, we generate all substrings of the given string and store them in a set, which automatically handles duplicates and ensures only unique substrings are kept. The size of the set at the end gives the number of distinct substrings.
+Given a string s, we need to find the total number of non-empty distinct substrings that can be formed from the string. A substring is a contiguous sequence of characters within the string.Examples: Input : s = "abcd" Output : 10Explanation: All Distinct Substrings are ["abc", "ab", "a", "bcd", "bc", "b", "cd", "c", "d", "abcd"] Input : s = "aaa"Output : 3Explanation: All Distinct Substrings are ["aaa", "aa", "a"]Try It YourselfTable of Content[Naive Approach] Generate All Substrings - O(n^3) Time and O(n^3) Space[Expected Approach] Trie Data Structure - O(n^2) Time and O(n^2) Space[Naive Approach] Generate All Substrings - O(n^3) Time and O(n^3) SpaceGenerate all substrings of the given string and store them in a set, which automatically handles duplicates and ensures only unique substrings are kept. The size of the set at the end gives the number of distinct substrings.
             C++
 
-    //Driver Code Starts
-#include <iostream>
+    #include <iostream>
 #include<vector>
 using namespace std;
-//Driver Code Ends
-
 
 int countSubs(string &s)
 {
@@ -24,12 +21,10 @@ int countSubs(string &s)
             st.insert(temp);
         }
     }
-    //return distinct substrings
+    
     return st.size();
 }
 
-
-//Driver Code Starts
 int main()
 {
     string s = "abcd";
@@ -37,19 +32,14 @@ int main()
     return 0;
 }
 
-//Driver Code Ends
-
 
             Java
 
-    //Driver Code Starts
-import java.util.Arrays;
+    import java.util.Arrays;
 import java.util.Set;
 import java.util.HashSet;
 
 public class GFG {
-//Driver Code Ends
-
 
     static int countSubs(String s)
     {
@@ -64,19 +54,15 @@ public class GFG {
                 st.add(temp.toString());
             }
         }
-        // return distinct substrings
+        
         return st.size();
     }
-
-//Driver Code Starts
 
     public static void main(String[] args) {
         String s = "abcd";
         System.out.println(countSubs(s));
     }
 }
-
-//Driver Code Ends
 
 
             Python
@@ -97,26 +83,19 @@ public class GFG {
     return len(st)
 
 
-#Driver Code Starts
-
 if __name__ == "__main__":
     s = "abcd"
     print(countSubs(s))
 
-#Driver Code Ends
-
 
             C#
 
-    //Driver Code Starts
-using System;
+    using System;
 using System.Collections.Generic;
 using System.Text;
 
 class GFG
 {
-//Driver Code Ends
-
     static int countSubs(string s)
     {
         // To store distinct substrings
@@ -130,11 +109,9 @@ class GFG
                 st.Add(temp.ToString());
             }
         }
-        // return distinct substrings
+        
         return st.Count;
     }
-
-//Driver Code Starts
 
     static void Main()
     {
@@ -142,8 +119,6 @@ class GFG
         Console.WriteLine(countSubs(s));
     }
 }
-
-//Driver Code Ends
 
 
             JavaScript
@@ -161,28 +136,21 @@ class GFG
             st.add(temp.join(""));
         }
     }
-    // return distinct substrings
+    
     return st.size;
 }
 
-
-//Driver Code Starts
 
 //Driver Cpde
 const s = "abcd";
 console.log(countSubs(s));
 
-//Driver Code Ends
-
-Output10[Expected Approach] Trie Data Structure - O(n^2) Time and O(n^2) SpaceIn the previous approach, we handled duplicate substrings using hashing, but that becomes time-consuming. To overcome this, we use a Trie and insert each substring of the string into it, allowing us to store only unique substrings efficiently.We traverse the string and consider every possible starting index to insert all substrings into the Trie. We maintain a counter to keep track of the number of distinct substrings.For each character, if the corresponding child node does not exist, we create a new node and increment the counter, as this represents a new distinct substring.If the child node already exists, we move to that node without incrementing the counter, since the substring has already been encountered.After processing all starting indices, the counter gives the total number of distinct substrings.
+Output10[Expected Approach] Trie Data Structure - O(n^2) Time and O(n^2) SpaceUse a Trie and insert each substring of the string into it, allowing to store only unique substrings efficiently.We traverse the string and consider every possible starting index to insert all substrings into the Trie. We maintain a counter to keep track of the number of distinct substrings.For each character, if the corresponding child node does not exist, we create a new node and increment the counter, as this represents a new distinct substring.If the child node already exists, we move to that node without incrementing the counter, since the substring has already been encountered.After processing all starting indices, the counter gives the total number of distinct substrings.
             C++
 
-    //Driver Code Starts
-#include<iostream>
+    #include<iostream>
 #include<vector>
 using namespace std;
-//Driver Code Ends
-
 
 class TrieNode {
 public:
@@ -222,8 +190,6 @@ int countSubs(string &s)
     }
 
     return count;
-
-//Driver Code Starts
 }
 
 int main()
@@ -235,15 +201,11 @@ int main()
 
     return 0;
 }
-//Driver Code Ends
 
 
             Java
 
-    //Driver Code Starts
-import java.util.Arrays;
-
-//Driver Code Ends
+    import java.util.Arrays;
 
 class TrieNode {
     boolean isWord;
@@ -285,16 +247,12 @@ public class GFG {
           return count;
     }
 
-//Driver Code Starts
-
     public static void main(String[] args) {
         String s = "abcd";
         int count = countSubs(s);
         System.out.println(count);
     }
 }
-
-//Driver Code Ends
 
 
             Python
@@ -326,20 +284,14 @@ def countSubs(s):
     return count
 
 
-#Driver Code Starts
-
 if __name__ == "__main__":
     s = input().strip()
     print(countSubs(s))
-#Driver Code Ends
 
 
             C#
 
-    //Driver Code Starts
-using System;
-
-//Driver Code Ends
+    using System;
 
 class TrieNode
 {
@@ -384,8 +336,6 @@ class GFG
 
 
     return count;
-
-//Driver Code Starts
     }
 
     static void Main()
@@ -395,8 +345,6 @@ class GFG
         Console.WriteLine(count);
     }
 }
-
-//Driver Code Ends
 
 
             JavaScript
@@ -433,13 +381,9 @@ function countSubs(s) {
     return count;
 }
 
-
-//Driver Code Starts
 // Driver code
 let s = "abcd";
 let count = countSubs(s);
 console.log(count);
-
-//Driver Code Ends
 
 Output10

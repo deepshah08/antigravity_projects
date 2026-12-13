@@ -1,141 +1,71 @@
 # java.time.LocalDateTime Class in Java - GeeksforGeeks
 
-The LocalDateTime class, available in the java.time package, represents a date and time without timezone information. Introduced in Java 8, it combines the features of LocalDate and LocalTime into a single immutable and thread-safe class. Does not store timezone or UTC offset.  Immutable and thread-safe.  Supports date and time arithmetic.Syntaxpublic final class LocalDateTime extends Object      implements Temporal,       TemporalAdjuster,        ChronoLocalDateTime<LocalDate>,         SerializableCommonly Used Methods of LocalDateTimeMethodDescriptionformat() It is used to format this date-time using the specified formatter.get() It is used to get the value of the specified field from this date-time as an int.minusMinutes()Returns a copy of this LocalDateTime with the specified number of minutes subtracted.minusYears()Returns a copy of this LocalDateTime with the specified number of years subtracted.minusDays()Returns a copy of this LocalDateTime with the specified number of days subtracted.now()It is used to obtain the current date-time from the system clock in the default time zone.plusHours()Returns a copy of this LocalDateTime with the specified number of hours added.plusYears()Returns a copy of this LocalDateTime with the specified number of years added.plusDays()Returns a copy of this LocalDateTime with the specified number of days added.ApproachImport the required classes from the java.time package. Create a LocalDateTime object using methods such as now() or of(). Perform operations such as adding, subtracting, formatting, or parsing date-time values. Display the result using System.out.println().Examples: Program to illustrate LocalDateTime Class of java.time package
-            Java
-
-      // Importing LocalDateTime class from java.time package
-import java.time.LocalDateTime;
-
-// Main class for LocalDateTime
-public class GFG {
-
-    // Main driver method
-    public static void main(String[] args)
-    {
-        // Creating an object of LocalDateTime class
-        // in the main() method
-        LocalDateTime now = LocalDateTime.now();
-
-        // Print statement
-        System.out.println(now);
-
-        // Adding 1 year, 1 month, 1 week and 1 day
-        LocalDateTime localDateTime1 = now.plusYears(1)
-                                           .plusMonths(1)
-                                           .plusWeeks(1)
-                                           .plusDays(1);
-        // Print statement
-        System.out.println(localDateTime1);
-
-        // Subtracting 1 year, 1 month, 1 week and 1 day
-        LocalDateTime localDateTime2
-            = localDateTime1.minusYears(1)
-                  .minusMonths(1)
-                  .minusWeeks(1)
-                  .minusDays(1);
-        // Print statement
-        System.out.println(localDateTime2);
-
-        // Adding 1 hour, 1 minute, 1 second and 100
-        // nanoseconds
-        LocalDateTime localDateTime3
-            = localDateTime2.plusHours(1)
-                  .plusMinutes(1)
-                  .plusSeconds(1)
-                  .plusNanos(100);
-        // Print statement
-        System.out.println(localDateTime3);
-
-        // Subtracting 1 hour, 1 minute, 1 second and 100
-        // nanoseconds
-        LocalDateTime localDateTime4
-            = localDateTime3.minusHours(1)
-                  .minusMinutes(1)
-                  .minusSeconds(1)
-                  .minusNanos(100);
-        // Print statement
-        System.out.println(localDateTime4);
-    }
-}
-
-Explanation: This example demonstrates how to get the current date and time using now() and modify it using the plus() and minus() methods.Output:Example: Creating a specified time
-            Java
-
-    import java.time.*;
-import java.time.format.*;
-
-// main class 
-class GFG {
-
-    // Main driver method
-    public static void main(String[] args)
-    {
-
-        // Milliseconds
-        LocalDateTime localDateTime1 = LocalDateTime.of(
-            2021, 04, 24, 14, 33, 48, 123456789);
-        // Print statement
-        System.out.println(localDateTime1);
-
-        // Month
-        LocalDateTime localDateTime2 = LocalDateTime.of(
-            2021, Month.APRIL, 24, 14, 33, 48, 123456789);
-        // Print statement
-        System.out.println(localDateTime2);
-
-        // Seconds
-        LocalDateTime localDateTime3 = LocalDateTime.of(
-            2021, Month.APRIL, 24, 14, 33, 48);
-        // Print statement
-        System.out.println(localDateTime3);
-
-        // Minutes
-        LocalDateTime localDateTime4 = LocalDateTime.of(
-            2021, Month.APRIL, 24, 14, 33);
-        // Print statement
-        System.out.println(localDateTime4);
-
-        // Local date + Local time
-        LocalDate date = LocalDate.of(2021, 04, 24);
-        LocalTime time = LocalTime.of(10, 34);
-
-        LocalDateTime localDateTime5
-            = LocalDateTime.of(date, time);
-        // Print statement
-        System.out.println(localDateTime5);
-    }
-}
-
-Explanation: This example demonstrates different ways to create a LocalDateTime object using the of() method with specific date and time values.Output:Example 3: Format LocalDateTime to stringTo format a local time to the desired string representation, use the LocalDateTime.format(DateTimeFormatter) method.
+The LocalDateTime class in Java represents a date and time without time-zone or UTC offset information. Introduced in Java 8, it belongs to the java.time package and combines the features of LocalDate and LocalTime.Immutable and thread-safe, making it suitable for concurrent applications.Supports date-time arithmetic, comparison, parsing, and formatting.Example: Creating and modifying a LocalDateTime object.
             Java
 
     import java.time.LocalDateTime;
-import java.time.format.*;
-import java.util.*;
-
-// Main class
-class GFG {
-
-    // Main driver method
-    public static void main(String[] args)
-    {
-
-        // Creating an object of DateTimeFormatter class
-        DateTimeFormatter formatter
-            = DateTimeFormatter.ofPattern(
-                "yyyy-MM-dd HH:mm:ss a");
-
-        // Creating an object of LocalDateTime class
-        // and getting local date and time using now()
-        // method
-        LocalDateTime now = LocalDateTime.now();
-
-        // Formatting LocalDateTime to string
-        String dateTimeString = now.format(formatter);
-
-        // Print and Display
-        System.out.println(dateTimeString);
+public class Geeks{
+    public static void main(String[] args){
+        LocalDateTime dt = LocalDateTime.of(2026, 7, 9, 10, 30);
+        System.out.println("Date and Time: " + dt);
+        System.out.println("Updated Time: " + dt.plusHours(2));
+        System.out.println("Updated Date: " + dt.plusDays(5));
     }
 }
 
-Explanation: This example demonstrates how to format a LocalDateTime object into a custom string using the DateTimeFormatter class.Output:Note: In order to parse a string to LocalDateTime, convert time in a string to a local time instance, the LocalDateTime class has two overloaded parse() methods.parse(CharSequence text)parse(CharSequence text, DateTimeFormatter formatter)
+OutputDate and Time: 2026-07-09T10:30
+Updated Time: 2026-07-09T12:30
+Updated Date: 2026-07-14T10:30
+Explanation: The of() method creates a LocalDateTime object with the specified date and time. The plusHours() and plusDays() methods return updated values without modifying the original object.Class Declarationpublic final class LocalDateTime extends Object    implements Temporal, TemporalAdjuster,               ChronoLocalDateTime<LocalDate>, SerializableCreating LocalDateTime ObjectsThe LocalDateTime class does not provide public constructors. Objects are created using static factory methods.// Get the current date and timeLocalDateTime dt1 = LocalDateTime.now();// Create a specific date and timeLocalDateTime dt2 = LocalDateTime.of(2026, 7, 9, 10, 30);// Parse a date-time stringLocalDateTime dt3 = LocalDateTime.parse("2026-07-09T10:30");// Combine LocalDate and LocalTimeLocalDate date = LocalDate.of(2026, 7, 9);LocalTime time = LocalTime.of(10, 30);LocalDateTime dt4 = LocalDateTime.of(date, time);Commonly Used Methods of LocalDateTime1. Date-Time Creation MethodsMethodDescriptionnow()Returns the current date and time using the system's default time zone.now(ZoneId zone)Returns the current date and time in the specified time zone.of(year, month, day, hour, minute)Creates a date-time using the specified values.of(LocalDate date, LocalTime time)Combines LocalDate and LocalTime objects.parse(CharSequence text)Parses an ISO-formatted date-time string.parse(CharSequence text, DateTimeFormatter formatter)Parses a date-time string using the specified formatter.from(TemporalAccessor temporal)Obtains a LocalDateTime from a temporal object.2. Date-Time Access MethodsMethodDescriptiongetYear()Returns the year.getMonth()Returns the month as a Month enum.getMonthValue()Returns the month as an integer from 1 to 12.getDayOfMonth()Returns the day of the month.getDayOfWeek()Returns the day of the week as a DayOfWeek enum.getDayOfYear()Returns the day of the year.getHour()Returns the hour of the day.getMinute()Returns the minute of the hour.getSecond()Returns the second of the minute.getNano()Returns the nanosecond of the second.get(TemporalField field)Returns the specified field value as an int.getLong(TemporalField field)Returns the specified field value as a long.3. Date-Time Modification MethodsMethodDescriptionplusYears(long years)Adds the specified number of years.plusMonths(long months)Adds the specified number of months.plusWeeks(long weeks)Adds the specified number of weeks.plusDays(long days)Adds the specified number of days.plusHours(long hours)Adds the specified number of hours.plusMinutes(long minutes)Adds the specified number of minutes.plusSeconds(long seconds)Adds the specified number of seconds.plusNanos(long nanos)Adds the specified number of nanoseconds.minusYears(long years)Subtracts the specified number of years.minusMonths(long months)Subtracts the specified number of months.minusWeeks(long weeks)Subtracts the specified number of weeks.minusDays(long days)Subtracts the specified number of days.minusHours(long hours)Subtracts the specified number of hours.minusMinutes(long minutes)Subtracts the specified number of minutes.minusSeconds(long seconds)Subtracts the specified number of seconds.minusNanos(long nanos)Subtracts the specified number of nanoseconds.withYear(int year)Returns a date-time with the specified year.withMonth(int month)Returns a date-time with the specified month.withDayOfMonth(int day)Returns a date-time with the specified day of the month.withHour(int hour)Returns a date-time with the specified hour.withMinute(int minute)Returns a date-time with the specified minute.4. Date-Time Comparison MethodsMethodDescriptionisBefore(ChronoLocalDateTime\ other)Checks whether the date-time is before another date-time.isAfter(ChronoLocalDateTime\ other)Checks whether the date-time is after another date-time.isEqual(ChronoLocalDateTime\ other)Checks whether both represent the same local date-time on the local timeline.equals(Object obj)Checks whether another object is an equal LocalDateTime.compareTo(ChronoLocalDateTime\ other)Compares two date-time values.5. Formatting and Conversion MethodsMethodDescriptionformat(DateTimeFormatter formatter)Formats the date-time using the specified formatter.toLocalDate()Extracts the date as a LocalDate object.toLocalTime()Extracts the time as a LocalTime object.atZone(ZoneId zone)Combines the date-time with a time zone to create a ZonedDateTime.atOffset(ZoneOffset offset)Combines the date-time with a UTC offset to create an OffsetDateTime.toInstant(ZoneOffset offset)Converts the date-time into an Instant using the specified offset.toString()Returns the date-time in ISO-8601 format.Examples of LocalDateTime Class1. Modifying and Comparing Date-TimeThe LocalDateTime class provides methods to perform date-time arithmetic and compare different date-time values.
+            Java
+
+    import java.time.LocalDateTime;
+public class Geeks{
+    public static void main(String[] args){
+        LocalDateTime dt = LocalDateTime.of(2026, 7, 9, 23, 30);
+        System.out.println("Original: " + dt);
+
+        // Add days
+        System.out.println("After 5 Days: " + dt.plusDays(5));
+
+        // Subtract months
+        System.out.println("Before 1 Month: " + dt.minusMonths(1));
+
+        // Add hours across midnight
+        System.out.println("After 2 Hours: " + dt.plusHours(2));
+
+        // Compare date-time values
+        LocalDateTime other = LocalDateTime.of(2026, 7, 15, 10, 30);
+        System.out.println("Is Before: " + dt.isBefore(other));
+    }
+}
+
+OutputOriginal: 2026-07-09T23:30
+After 5 Days: 2026-07-14T23:30
+Before 1 Month: 2026-06-09T23:30
+After 2 Hours: 2026-07-10T01:30
+Is Before: true
+Explanation:plusDays() and minusMonths() perform date arithmetic.plusHours() adds two hours and adjusts the date when crossing midnight.isBefore() compares the original date-time with another date-time.2. Formatting and Parsing Date-TimeThe DateTimeFormatter class supports converting LocalDateTime objects into formatted strings and parsing strings into date-time objects.
+            Java
+
+    import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+public class Geeks{
+    public static void main(String[] args){
+        LocalDateTime dt = LocalDateTime.of(2026, 7, 9, 14, 30);
+        DateTimeFormatter formatter =DateTimeFormatter.ofPattern("dd-MM-yyyy hh:mm a",Locale.ENGLISH);
+
+        // Format date-time
+        String formatted = dt.format(formatter);
+        System.out.println("Formatted: " + formatted);
+
+        // Parse formatted string
+        LocalDateTime parsed =LocalDateTime.parse(formatted, formatter);
+        System.out.println("Parsed: " + parsed);
+    }
+}
+
+OutputFormatted: 09-07-2026 02:30 PM
+Parsed: 2026-07-09T14:30
+Explanation: The format() method converts the date-time into the specified string format, while parse() reconstructs a LocalDateTime object using the same formatter.Applications of LocalDateTimeManaging local appointment and meeting schedules.Representing event dates and timings.Storing local reservation and booking details.Representing date-time values that do not require time-zone information.

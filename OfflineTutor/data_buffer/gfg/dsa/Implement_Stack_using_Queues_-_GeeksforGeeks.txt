@@ -1,64 +1,261 @@
 # Implement Stack using Queues - GeeksforGeeks
 
-Implement a stack using queue(s). Only queue operations are allowed to perform stack operations. The stack should support the following operations:push(x): Insert element x onto the top of the stack.pop(): Remove the element from the top of the stack. If the stack is empty, do nothing.top(): Return the element at the top of the stack. If the stack is empty, return -1.size(): Return the number of elements in the stack.Try It YourselfTable of ContentUsing Two Queue - Push in O(n) and Pop() in O(1)Using Two Queue - Push in O(1) and Pop() in O(n)Using Single Queue - Push in O(n) and Pop() in O(1)Using Two Queue - Push in O(n) and Pop() in O(1)We will be using two queues (q1 and q2) to implement the stack operations.The main idea is to always keep the newly inserted element at the front of q1, so that both pop() and top() can directly access it. Queue q2 acts as a helper to rearrange elements during push().Push OperationEnqueue the new element x into q2.Move all elements from q1 into q2, one by one.Swap the names of q1 and q2. After the swap, q1 contains the updated stack order with the newest element at the front.Pop OperationIf q1 is empty, the stack is empty (underflow condition).Otherwise, dequeue from the front of q1, which represents the top of the stack.Find the Top ElementIf q1 is empty, return -1.Otherwise, return the front element of q1, since it represents the current top of the stack.Find the Size of the StackSimply return the number of elements in q1, which tracks the current stack size.
+Implement a stack using queue(s). Only queue operations are allowed to perform stack operations. The stack should support the following operations:push(x): Insert element x onto the top of the stack.pop(): Remove the element from the top of the stack. If the stack is empty, do nothing.top(): Return the element at the top of the stack. If the stack is empty, return -1.size(): Return the number of elements in the stack.Try It YourselfTable of ContentTwo Queue - Push in O(n) and Pop() in O(1)Two Queue - Push in O(1) and Pop() in O(n)Single Queue - Push in O(n) and Pop() in O(1)Two Queue - Push in O(n) and Pop() in O(1)We will be using two queues (q1 and q2) to implement the stack operations.The main idea is to always keep the newly inserted element at the front of q1, so that both pop() and top() can directly access it. Queue q2 acts as a helper to rearrange elements during push().Push OperationEnqueue the new element x into q2.Move all elements from q1 into q2, one by one.Swap the names of q1 and q2. After the swap, q1 contains the updated stack order with the newest element at the front.Pop OperationIf q1 is empty, the stack is empty (underflow condition).Otherwise, dequeue from the front of q1, which represents the top of the stack.Find the Top ElementIf q1 is empty, return -1.Otherwise, return the front element of q1, since it represents the current top of the stack.Find the Size of the StackSimply return the number of elements in q1, which tracks the current stack size.
             C++
 
-    #include <iostream>
+    #include <algorithm>
+#include <iostream>
 #include <queue>
+#include <vector>
 using namespace std;
 
-class myStack {
-    
+class MyStack
+{
+  public:
     queue<int> q1, q2;
 
-public:
-    void push(int x) {
-        
-        // Push x first in empty q2
-        q2.push(x);
+    // Insert an element in O(1) time.
+    void push(int x)
+    {
+        q1.push(x);
+    }
 
-        // Push all the remaining
-        // elements in q1 to q2.
-        while (!q1.empty()) {
+    // Remove the top element in O(n) time.
+    void pop()
+    {
+        if (q1.empty())
+            return;
+
+        // Move all elements except the last one to q2.
+        while (q1.size() > 1)
+        {
             q2.push(q1.front());
             q1.pop();
         }
 
-        // swap the names of two queues
+        q1.pop();
         swap(q1, q2);
     }
 
-    void pop()
-    {
-        // if no elements are there in q1
-        if (q1.empty())
-            return;
-        q1.pop();
-    }
-
+    // Return the top element in O(n) time.
     int top()
     {
         if (q1.empty())
             return -1;
-        return q1.front();
+
+        // Move all elements except the last one to q2.
+        while (q1.size() > 1)
+        {
+            q2.push(q1.front());
+            q1.pop();
+        }
+
+        int temp = q1.front();
+        q1.pop();
+        q2.push(temp);
+        swap(q1, q2);
+
+        return temp;
     }
 
-    int size() { return q1.size(); }
+    // Return the current stack size in O(1) time.
+    int size()
+    {
+        return q1.size();
+    }
 };
 
-int main() {
-    myStack st;
+int main()
+{
+    MyStack st;
+    vector<int> result;
+
     st.push(1);
     st.push(2);
     st.push(3);
 
-    cout << st.top() << endl;
+    result.push_back(st.top());
     st.pop();
-    cout << st.top() << endl;
-    st.pop();
-    cout << st.top() << endl;
 
-    cout << st.size() << endl;
+    result.push_back(st.top());
+    st.pop();
+
+    result.push_back(st.top());
+    result.push_back(st.size());
+
+    cout << "[";
+
+    for (int i = 0; i < result.size(); i++)
+    {
+        if (i > 0)
+            cout << ", ";
+
+        cout << result[i];
+    }
+
+    cout << "]" << endl;
+
+    return 0;
+}
+
+
+            C
+
+    #include <stdbool.h>
+#include <stdio.h>
+
+#define MAX_SIZE 100
+
+// Standard Queue structure
+typedef struct
+{
+    int arr[MAX_SIZE];
+    int front;
+    int rear;
+} Queue;
+
+void initQueue(Queue *q)
+{
+    q->front = 0;
+    q->rear = -1;
+}
+
+bool isEmpty(Queue *q)
+{
+    return q->front > q->rear;
+}
+
+int qSize(Queue *q)
+{
+    if (isEmpty(q))
+        return 0;
+
+    return q->rear - q->front + 1;
+}
+
+void enqueue(Queue *q, int x)
+{
+    if (q->rear < MAX_SIZE - 1)
+        q->arr[++q->rear] = x;
+}
+
+int dequeue(Queue *q)
+{
+    if (isEmpty(q))
+        return -1;
+
+    return q->arr[q->front++];
+}
+
+int peek(Queue *q)
+{
+    if (isEmpty(q))
+        return -1;
+
+    return q->arr[q->front];
+}
+
+// Stack representation using two queues
+typedef struct
+{
+    Queue q1;
+    Queue q2;
+} MyStack;
+
+void initStack(MyStack *st)
+{
+    initQueue(&st->q1);
+    initQueue(&st->q2);
+}
+
+// Insert an element in O(1) time
+void push(MyStack *st, int x)
+{
+    enqueue(&st->q1, x);
+}
+
+// Remove the top element in O(n) time
+void pop(MyStack *st)
+{
+    if (isEmpty(&st->q1))
+        return;
+
+    // Move all elements except the last one to q2.
+    while (qSize(&st->q1) > 1)
+    {
+        enqueue(&st->q2, dequeue(&st->q1));
+    }
+
+    dequeue(&st->q1);
+
+    // Swap q1 and q2.
+    Queue temp = st->q1;
+    st->q1 = st->q2;
+    st->q2 = temp;
+}
+
+// Return the top element in O(n) time
+int top(MyStack *st)
+{
+    if (isEmpty(&st->q1))
+        return -1;
+
+    // Move all elements except the last one to q2.
+    while (qSize(&st->q1) > 1)
+    {
+        enqueue(&st->q2, dequeue(&st->q1));
+    }
+
+    // Save the last element and move it to q2.
+    int temp = dequeue(&st->q1);
+    enqueue(&st->q2, temp);
+
+    // Swap q1 and q2.
+    Queue swapTemp = st->q1;
+    st->q1 = st->q2;
+    st->q2 = swapTemp;
+
+    return temp;
+}
+
+// Return the current stack size in O(1) time
+int size(MyStack *st)
+{
+    return qSize(&st->q1);
+}
+
+int main()
+{
+    MyStack st;
+    initStack(&st);
+
+    push(&st, 1);
+    push(&st, 2);
+    push(&st, 3);
+
+    int result[4];
+
+    result[0] = top(&st);
+    pop(&st);
+
+    result[1] = top(&st);
+    pop(&st);
+
+    result[2] = top(&st);
+    result[3] = size(&st);
+
+    printf("[");
+
+    for (int i = 0; i < 4; i++)
+    {
+        if (i > 0)
+            printf(", ");
+
+        printf("%d", result[i]);
+    }
+
+    printf("]\n");
+
     return 0;
 }
 
@@ -68,58 +265,89 @@ int main() {
     import java.util.LinkedList;
 import java.util.Queue;
 
-class myStack {
-    
+class MyStack {
     Queue<Integer> q1 = new LinkedList<>();
     Queue<Integer> q2 = new LinkedList<>();
-    
-    public void push(int x) {
-        // Push x first in empty q2
-        q2.add(x);
-        
-        // Push all the remaining
-        // elements in q1 to q2.
-        while (!q1.isEmpty()) {
-            q2.add(q1.peek());
-            q1.remove();
+
+    // Insert an element in O(1) time.
+    void push(int x) {
+        q1.add(x);
+    }
+
+    // Remove the top element in O(n) time.
+    void pop() {
+        if (q1.isEmpty())
+            return;
+
+        // Move all elements except the last one to q2.
+        while (q1.size() > 1) {
+            q2.add(q1.remove());
         }
-        
-        // swap the names of two queues
+
+        q1.remove();
+
+        // Swap q1 and q2.
+        Queue<Integer> temp = q1;
+        q1 = q2;
+        q2 = temp;
+    }
+
+    // Return the top element in O(n) time.
+    int top() {
+        if (q1.isEmpty())
+            return -1;
+
+        // Move all elements except the last one to q2.
+        while (q1.size() > 1) {
+            q2.add(q1.remove());
+        }
+
+        // Save the top element and move it to q2.
+        int temp = q1.remove();
+        q2.add(temp);
+
+        // Swap q1 and q2.
         Queue<Integer> t = q1;
         q1 = q2;
         q2 = t;
+
+        return temp;
     }
-    
-    public void pop() {
-        // if no elements are there in q1
-        if (q1.isEmpty())
-            return;
-        q1.remove();
+
+    // Return the current stack size in O(1) time.
+    int size() {
+        return q1.size();
     }
-    
-    public int top() {
-        if (q1.isEmpty())
-            return -1;
-        return q1.peek();
-    }
-    
-    public int size() { return q1.size(); }
 }
 
 public class GFG {
     public static void main(String[] args) {
-        myStack st = new myStack();
+        MyStack st = new MyStack();
         st.push(1);
         st.push(2);
         st.push(3);
-      
-        System.out.println(st.top());
+
+        int[] result = new int[4];
+
+        result[0] = st.top();
         st.pop();
-        System.out.println(st.top());
+
+        result[1] = st.top();
         st.pop();
-        System.out.println(st.top());
-        
-        System.out.println(st.size());
+
+        result[2] = st.top();
+        result[3] = st.size();
+
+        System.out.print("[");
+
+        for (int i = 0; i < result.length; i++) {
+            if (i > 0)
+                System.out.print(", ");
+
+            System.out.print(result[i]);
+        }
+
+        System.out.println("]");
     }
 }
 
@@ -128,52 +356,79 @@ public class GFG {
 
     from collections import deque
 
-class myStack:
-    
+
+class MyStack:
     def __init__(self):
         self.q1 = deque()
         self.q2 = deque()
-        
+
+    # Insert an element in O(1) time.
     def push(self, x):
-        # Push x first in empty q2
-        self.q2.append(x)
-        
-        # Push all the remaining
-        # elements in q1 to q2.
-        while len(self.q1) != 0:
-            self.q2.append(self.q1[0])
-            self.q1.popleft()
-        
-        # swap the names of two queues
-        self.q1, self.q2 = self.q2, self.q1
-        
+        self.q1.append(x)
+
+    # Remove the top element in O(n) time.
     def pop(self):
-        # if no elements are there in q1
-        if len(self.q1) == 0:
+        if not self.q1:
             return
+
+        # Move all elements except the last one to q2.
+        while len(self.q1) > 1:
+            self.q2.append(self.q1.popleft())
+
         self.q1.popleft()
-        
+
+        # Swap q1 and q2.
+        self.q1, self.q2 = self.q2, self.q1
+
+    # Return the top element in O(n) time.
     def top(self):
-        if len(self.q1) == 0:
+        if not self.q1:
             return -1
-        return self.q1[0]
-        
+
+        # Move all elements except the last one to q2.
+        while len(self.q1) > 1:
+            self.q2.append(self.q1.popleft())
+
+        # Save the top element and move it to q2.
+        temp = self.q1.popleft()
+        self.q2.append(temp)
+
+        # Swap q1 and q2.
+        self.q1, self.q2 = self.q2, self.q1
+
+        return temp
+
+    # Return the current stack size in O(1) time.
     def size(self):
         return len(self.q1)
 
-if __name__ == '__main__':
-    st = myStack()
+
+if __name__ == "__main__":
+    st = MyStack()
     st.push(1)
     st.push(2)
     st.push(3)
-    
-    print(st.top())
+
+    result = []
+
+    result.append(st.top())
     st.pop()
-    print(st.top())
+
+    result.append(st.top())
     st.pop()
-    print(st.top())
-    
-    print(st.size())
+
+    result.append(st.top())
+    result.append(st.size())
+
+    print("[", end="")
+
+    for i in range(len(result)):
+        if i > 0:
+            print(", ", end="")
+
+        print(result[i], end="")
+
+    print("]")
 
 
             C#
@@ -181,189 +436,427 @@ if __name__ == '__main__':
     using System;
 using System.Collections.Generic;
 
-public class myStack {
-    
-    Queue<int> q1 = new Queue<int>();
-    Queue<int> q2 = new Queue<int>();
-    
+class MyStack {
+    private Queue<int> q1 = new Queue<int>();
+    private Queue<int> q2 = new Queue<int>();
+
+    // Insert an element in O(1) time.
     public void push(int x) {
-        
-        // Push x first in empty q2
-        q2.Enqueue(x);
-        
-        // Push all the remaining
-        // elements in q1 to q2.
-        while (q1.Count > 0) {
-            q2.Enqueue(q1.Peek());
-            q1.Dequeue();
-        }
-        
-        // swap the names of two queues
-        Queue<int> t = q1;
-        q1 = q2;
-        q2 = t;
+        q1.Enqueue(x);
     }
-    
+
+    // Remove the top element in O(n) time.
     public void pop() {
-        
-        // if no elements are there in q1
         if (q1.Count == 0)
             return;
+
+        // Move all elements except the last one to q2.
+        while (q1.Count > 1) {
+            q2.Enqueue(q1.Dequeue());
+        }
+
         q1.Dequeue();
+
+        // Swap q1 and q2.
+        var temp = q1;
+        q1 = q2;
+        q2 = temp;
     }
-    
+
+    // Return the top element in O(n) time.
     public int top() {
         if (q1.Count == 0)
             return -1;
-        return q1.Peek();
+
+        // Move all elements except the last one to q2.
+        while (q1.Count > 1) {
+            q2.Enqueue(q1.Dequeue());
+        }
+
+        // Save the top element and move it to q2.
+        int temp = q1.Dequeue();
+        q2.Enqueue(temp);
+
+        // Swap q1 and q2.
+        var t = q1;
+        q1 = q2;
+        q2 = t;
+
+        return temp;
     }
-    
-    public int size() { return q1.Count; }
+
+    // Return the current stack size in O(1) time.
+    public int size() {
+        return q1.Count;
+    }
 }
 
 class GFG {
     public static void Main() {
-        myStack st = new myStack();
+        MyStack st = new MyStack();
         st.push(1);
         st.push(2);
         st.push(3);
-        
-        Console.WriteLine(st.top());
+
+        List<int> result = new List<int>();
+
+        result.Add(st.top());
         st.pop();
-        Console.WriteLine(st.top());
+
+        result.Add(st.top());
         st.pop();
-        Console.WriteLine(st.top());
-        
-        Console.WriteLine(st.size());
+
+        result.Add(st.top());
+        result.Add(st.size());
+
+        Console.Write("[");
+
+        for (int i = 0; i < result.Count; i++) {
+            if (i > 0)
+                Console.Write(", ");
+
+            Console.Write(result[i]);
+        }
+
+        Console.WriteLine("]");
     }
 }
 
 
             JavaScript
 
-    class myStack {
-    
+    class MyStack {
     constructor() {
         this.q1 = [];
         this.q2 = [];
     }
-    
+
+    // Insert an element in O(1) time.
     push(x) {
-        // Push x first in empty q2
-        this.q2.push(x);
-        
-        // Push all the remaining
-        // elements in q1 to q2.
-        while (this.q1.length > 0) {
-            this.q2.push(this.q1[0]);
-            this.q1.shift();
-        }
-        
-        // swap the names of two queues
-        let t = this.q1;
-        this.q1 = this.q2;
-        this.q2 = t;
+        this.q1.push(x);
     }
-    
+
+    // Remove the top element in O(n) time.
     pop() {
-        // if no elements are there in q1
         if (this.q1.length === 0)
             return;
+
+        // Move all elements except the last one to q2.
+        while (this.q1.length > 1) {
+            this.q2.push(this.q1.shift());
+        }
+
         this.q1.shift();
+
+        // Swap q1 and q2.
+        [this.q1, this.q2] = [this.q2, this.q1];
     }
-    
+
+    // Return the top element in O(n) time.
     top() {
         if (this.q1.length === 0)
             return -1;
-        return this.q1[0];
+
+        // Move all elements except the last one to q2.
+        while (this.q1.length > 1) {
+            this.q2.push(this.q1.shift());
+        }
+
+        // Save the top element and move it to q2.
+        const temp = this.q1.shift();
+        this.q2.push(temp);
+
+        // Swap q1 and q2.
+        [this.q1, this.q2] = [this.q2, this.q1];
+
+        return temp;
     }
-    
-    size() { return this.q1.length; }
+
+    // Return the current stack size in O(1) time.
+    size() {
+        return this.q1.length;
+    }
 }
 
-// Driver code
-let st = new myStack();
+// Driver Code
+const st = new MyStack();
 st.push(1);
 st.push(2);
 st.push(3);
 
-console.log(st.top());
-st.pop();
-console.log(st.top());
-st.pop();
-console.log(st.top());
+const result = [];
 
-console.log(st.size());
+result.push(st.top());
+st.pop();
 
-Output3
-2
-1
-1
-Time Complexity:push operation: O(n), as every new element must be inserted first into q2, then all elements from q1 are moved to q2.pop operation: O(1), since the top element is always at the front of q1.top operation: O(1), because the top can be accessed directly from the front of q1.size operation: O(1), as size is tracked by the queue.Auxiliary Space: O(n)Using Two Queue - Push in O(1) and Pop() in O(n)We are implementing a stack using two queues (q1 and q2). The idea is to make the push(x) operation simple, and adjust the order during pop() and top() so that the stack behavior (Last-In-First-Out) is preserved.Push OperationThe element x is simply enqueued into q1. This keeps push() efficient.Pop OperationIf q1 is empty, the stack is empty (underflow condition). Otherwise, move elements from q1 to q2 until only one element is left in q1.Remove this last element from q1 (which represents the top of the stack).Swap the names of q1 and q2 so that q1 again holds the current stack elements.Find the Top ElementIf q1 is empty, return -1.Otherwise, move elements from q1 to q2 until only one element is left.Store this last element (the top of the stack), then move it to q2 instead of discarding it.Swap q1 and q2 to restore order.Return the stored element.Find the Size of the StackReturn the number of elements currently in q1, which represents the size of the stack.
+result.push(st.top());
+st.pop();
+
+result.push(st.top());
+result.push(st.size());
+
+process.stdout.write("[");
+
+for (let i = 0; i < result.length; i++) {
+    if (i > 0)
+        process.stdout.write(", ");
+
+    process.stdout.write(String(result[i]));
+}
+
+console.log("]");
+
+Output[3, 2, 1, 1]
+Time Complexity:push operation: O(n), as every new element must be inserted first into q2, then all elements from q1 are moved to q2.pop operation: O(1), since the top element is always at the front of q1.top operation: O(1), because the top can be accessed directly from the front of q1.size operation: O(1), as size is tracked by the queue.Auxiliary Space: O(n)Two Queue - Push in O(1) and Pop() in O(n)We are implementing a stackusing two queues (q1 and q2). The idea is to make the push(x) operation simple, and adjust the order during pop() and top() so that the stack behavior (Last-In-First-Out) is preserved.Push OperationThe element x is simply enqueued into q1. This keeps push() efficient.Pop OperationIf q1 is empty, the stack is empty (underflow condition). Otherwise, move elements from q1 to q2 until only one element is left in q1.Remove this last element from q1 (which represents the top of the stack).Swap the names of q1 and q2 so that q1 again holds the current stack elements.Find the Top ElementIf q1 is empty, return -1.Otherwise, move elements from q1 to q2 until only one element is left.Store this last element (the top of the stack), then move it to q2 instead of discarding it.Swap q1 and q2 to restore order.Return the stored element.Find the Size of the StackReturn the number of elements currently in q1, which represents the size of the stack.
             C++
 
-    #include <iostream>
+    #include <algorithm>
+#include <iostream>
 #include <queue>
+#include <vector>
 using namespace std;
 
-class myStack {
+class MyStack
+{
+  public:
     queue<int> q1, q2;
-
-public:
-
-    // insert element
-    void push(int x) {
+    void push(int x)
+    {
         q1.push(x);
     }
 
-    // remove top element
-    void pop() {
+    void pop()
+    {
         if (q1.empty())
             return;
 
-        while (q1.size() != 1) {
+        while (q1.size() > 1)
+        {
             q2.push(q1.front());
             q1.pop();
         }
+
         q1.pop();
         swap(q1, q2);
     }
 
-    // return top element
-    int top() {
+    int top()
+    {
         if (q1.empty())
             return -1;
 
-        while (q1.size() != 1) {
+        while (q1.size() > 1)
+        {
             q2.push(q1.front());
             q1.pop();
         }
-        
+
         int temp = q1.front();
         q1.pop();
         q2.push(temp);
         swap(q1, q2);
+
         return temp;
     }
 
-    // return current size
-    int size() {
+    int size()
+    {
         return q1.size();
     }
 };
 
-int main() {
-    myStack st;
+int main()
+{
+    MyStack st;
+    vector<int> result;
+
     st.push(1);
     st.push(2);
     st.push(3);
 
-    cout << st.top() << endl;
+    result.push_back(st.top());
     st.pop();
-    cout << st.top() << endl;
+
+    result.push_back(st.top());
     st.pop();
-    cout << st.top() << endl;
-    cout << st.size() << endl;
+
+    result.push_back(st.top());
+    result.push_back(st.size());
+
+    cout << "[";
+
+    for (int i = 0; i < result.size(); i++)
+    {
+        if (i > 0)
+            cout << ", ";
+
+        cout << result[i];
+    }
+
+    cout << "]" << endl;
+
+    return 0;
+}
+
+
+            C
+
+    #include <stdbool.h>
+#include <stdio.h>
+
+#define MAX_SIZE 100
+
+// Standard Queue structure
+typedef struct
+{
+    int arr[MAX_SIZE];
+    int front;
+    int rear;
+} Queue;
+
+void initQueue(Queue *q)
+{
+    q->front = 0;
+    q->rear = -1;
+}
+
+bool isEmpty(Queue *q)
+{
+    return q->front > q->rear;
+}
+
+int qSize(Queue *q)
+{
+    if (isEmpty(q))
+        return 0;
+    return (q->rear - q->front + 1);
+}
+
+void enqueue(Queue *q, int x)
+{
+    if (q->rear < MAX_SIZE - 1)
+    {
+        q->arr[++q->rear] = x;
+    }
+}
+
+int dequeue(Queue *q)
+{
+    if (isEmpty(q))
+        return -1;
+    return q->arr[q->front++];
+}
+
+int peek(Queue *q)
+{
+    if (isEmpty(q))
+        return -1;
+    return q->arr[q->front];
+}
+
+// Stack representation using two queues
+typedef struct
+{
+    Queue q1;
+    Queue q2;
+} MyStack;
+
+void initStack(MyStack *st)
+{
+    initQueue(&st->q1);
+    initQueue(&st->q2);
+}
+
+// Insert element (O(1))
+void push(MyStack *st, int x)
+{
+    enqueue(&st->q1, x);
+}
+
+// Remove top element (O(n))
+void pop(MyStack *st)
+{
+    if (isEmpty(&st->q1))
+        return;
+
+    // Move elements from q1 to q2 until 1 element remains
+    while (qSize(&st->q1)!= 1)
+    {
+        enqueue(&st->q2, peek(&st->q1));
+        dequeue(&st->q1);
+    }
+
+    // Remove the last remaining element (the top of the stack)
+    dequeue(&st->q1);
+
+    // Swap q1 and q2
+    Queue temp = st->q1;
+    st->q1 = st->q2;
+    st->q2 = temp;
+}
+
+// Return top element (O(n))
+int top(MyStack *st)
+{
+    if (isEmpty(&st->q1))
+        return -1;
+
+    // Move elements from q1 to q2 until 1 element remains
+    while (qSize(&st->q1)!= 1)
+    {
+        enqueue(&st->q2, peek(&st->q1));
+        dequeue(&st->q1);
+    }
+
+    // Get the top element
+    int temp = peek(&st->q1);
+    dequeue(&st->q1);
+    enqueue(&st->q2, temp);
+
+    // Swap q1 and q2
+    Queue swapTemp = st->q1;
+    st->q1 = st->q2;
+    st->q2 = swapTemp;
+
+    return temp;
+}
+
+// Return current size
+int size(MyStack *st)
+{
+    return qSize(&st->q1);
+}
+
+int main() {
+    MyStack st;
+
+    initStack(&st);
+
+    push(&st, 1);
+    push(&st, 2);
+    push(&st, 3);
+
+    int result[4];
+
+    result[0] = top(&st);
+    pop(&st);
+
+    result[1] = top(&st);
+    pop(&st);
+
+    result[2] = top(&st);
+    result[3] = size(&st);
+
+    printf("[");
+
+    for (int i = 0; i < 4; i++) {
+        if (i > 0)
+            printf(", ");
+
+        printf("%d", result[i]);
+    }
+
+    printf("]\n");
 
     return 0;
 }
@@ -374,21 +867,20 @@ int main() {
     import java.util.LinkedList;
 import java.util.Queue;
 
-class myStack {
+class MyStack {
     Queue<Integer> q1 = new LinkedList<>();
     Queue<Integer> q2 = new LinkedList<>();
 
     // insert element
-    void push(int x) {
-        q1.add(x);
-    }
+    void push(int x) { q1.add(x); }
 
     // remove top element
-    void pop() {
+    void pop()
+    {
         if (q1.isEmpty())
             return;
 
-        while (q1.size() != 1) {
+        while (q1.size()!= 1) {
             q2.add(q1.peek());
             q1.remove();
         }
@@ -399,11 +891,12 @@ class myStack {
     }
 
     // return top element
-    int top() {
+    int top()
+    {
         if (q1.isEmpty())
             return -1;
 
-        while (q1.size() != 1) {
+        while (q1.size()!= 1) {
             q2.add(q1.peek());
             q1.remove();
         }
@@ -417,24 +910,37 @@ class myStack {
     }
 
     // return current size
-    int size() {
-        return q1.size();
-    }
+    int size() { return q1.size(); }
 }
 
 public class GFG {
     public static void main(String[] args) {
-        myStack st = new myStack();
+        MyStack st = new MyStack();
         st.push(1);
         st.push(2);
         st.push(3);
 
-        System.out.println(st.top());
+        int[] result = new int[4];
+
+        result[0] = st.top();
         st.pop();
-        System.out.println(st.top());
+
+        result[1] = st.top();
         st.pop();
-        System.out.println(st.top());
-        System.out.println(st.size());
+
+        result[2] = st.top();
+        result[3] = st.size();
+
+        System.out.print("[");
+
+        for (int i = 0; i < result.length; i++) {
+            if (i > 0)
+                System.out.print(", ");
+
+            System.out.print(result[i]);
+        }
+
+        System.out.println("]");
     }
 }
 
@@ -443,7 +949,8 @@ public class GFG {
 
     from collections import deque
 
-class myStack:
+
+class MyStack:
     def __init__(self):
         self.q1 = deque()
         self.q2 = deque()
@@ -457,7 +964,7 @@ class myStack:
         if not self.q1:
             return
 
-        while len(self.q1) != 1:
+        while len(self.q1)!= 1:
             self.q2.append(self.q1.popleft())
         self.q1.popleft()
         self.q1, self.q2 = self.q2, self.q1
@@ -467,7 +974,7 @@ class myStack:
         if not self.q1:
             return -1
 
-        while len(self.q1) != 1:
+        while len(self.q1)!= 1:
             self.q2.append(self.q1.popleft())
         temp = self.q1.popleft()
         self.q2.append(temp)
@@ -478,18 +985,33 @@ class myStack:
     def size(self):
         return len(self.q1)
 
-if __name__ == '__main__':
-    st = myStack()
+
+if __name__ == "__main__":
+    st = MyStack()
     st.push(1)
     st.push(2)
     st.push(3)
 
-    print(st.top())
+    result = []
+
+    result.append(st.top())
     st.pop()
-    print(st.top())
+
+    result.append(st.top())
     st.pop()
-    print(st.top())
-    print(st.size())
+
+    result.append(st.top())
+    result.append(st.size())
+
+    print("[", end="")
+
+    for i in range(len(result)):
+        if i > 0:
+            print(", ", end="")
+
+        print(result[i], end="")
+
+    print("]")
 
 
             C#
@@ -497,21 +1019,20 @@ if __name__ == '__main__':
     using System;
 using System.Collections.Generic;
 
-class myStack {
+class MyStack {
     Queue<int> q1 = new Queue<int>();
     Queue<int> q2 = new Queue<int>();
 
     // insert element
-    public void push(int x) {
-        q1.Enqueue(x);
-    }
+    public void push(int x) { q1.Enqueue(x); }
 
     // remove top element
-    public void pop() {
+    public void pop()
+    {
         if (q1.Count == 0)
             return;
 
-        while (q1.Count != 1) {
+        while (q1.Count!= 1) {
             q2.Enqueue(q1.Dequeue());
         }
         q1.Dequeue();
@@ -521,11 +1042,12 @@ class myStack {
     }
 
     // return top element
-    public int top() {
+    public int top()
+    {
         if (q1.Count == 0)
             return -1;
 
-        while (q1.Count != 1) {
+        while (q1.Count!= 1) {
             q2.Enqueue(q1.Dequeue());
         }
         int temp = q1.Dequeue();
@@ -537,102 +1059,124 @@ class myStack {
     }
 
     // return current size
-    public int size() {
-        return q1.Count;
-    }
+    public int size() { return q1.Count; }
 }
 
 class GFG {
-    static void Main() {
-        myStack st = new myStack();
+    public static void Main() {
+        MyStack st = new MyStack();
         st.push(1);
         st.push(2);
         st.push(3);
 
-        Console.WriteLine(st.top());
+        List<int> result = new List<int>();
+
+        result.Add(st.top());
         st.pop();
-        Console.WriteLine(st.top());
+
+        result.Add(st.top());
         st.pop();
-        Console.WriteLine(st.top());
-        Console.WriteLine(st.size());
+
+        result.Add(st.top());
+        result.Add(st.size());
+
+        Console.Write("[");
+
+        for (int i = 0; i < result.Count; i++) {
+            if (i > 0)
+                Console.Write(", ");
+
+            Console.Write(result[i]);
+        }
+
+        Console.WriteLine("]");
     }
 }
 
 
             JavaScript
 
-    class myStack {
-    constructor() {
+    class MyStack {
+    constructor()
+    {
         this.q1 = [];
         this.q2 = [];
     }
 
     // insert element
-    push(x) {
-        this.q1.push(x);
-    }
+    push(x) { this.q1.push(x); }
 
     // remove top element
-    pop() {
+    pop()
+    {
         if (this.q1.length === 0)
             return;
 
-        while (this.q1.length !== 1) {
+        while (this.q1.length!== 1) {
             this.q2.push(this.q1.shift());
         }
         this.q1.shift();
-        [this.q1, this.q2] = [this.q2, this.q1];
+        [this.q1, this.q2] = [ this.q2, this.q1 ];
     }
 
     // return top element
-    top() {
+    top()
+    {
         if (this.q1.length === 0)
             return -1;
 
-        while (this.q1.length !== 1) {
+        while (this.q1.length!== 1) {
             this.q2.push(this.q1.shift());
         }
         let temp = this.q1.shift();
         this.q2.push(temp);
-        [this.q1, this.q2] = [this.q2, this.q1];
+        [this.q1, this.q2] = [ this.q2, this.q1 ];
         return temp;
     }
 
     // return current size
-    size() {
-        return this.q1.length;
-    }
+    size() { return this.q1.length; }
 }
 
 // Driver Code
-const st = new myStack();
+const st = new MyStack();
 st.push(1);
 st.push(2);
 st.push(3);
 
-console.log(st.top());
-st.pop();
-console.log(st.top());
-st.pop();
-console.log(st.top());
-console.log(st.size());
+const result = [];
 
-Output3
-2
-1
-1
-Time Complexity: push operation: O(1), as the element is directly added to q1.pop operation: O(n), since all elements except the last need to be moved to q2 before removal.top operation: O(n), as we need to move elements to access the last inserted one.size operation: O(1), because queue maintains its size.Auxiliary Space: O(n)Using Single Queue - Push in O(n) and Pop() in O(1)In this approach, we implement a stack using only one queue.The main idea is to always keep the most recently pushed element at the front of the queue, so that top() and pop() work in O(1) time.Push OperationInsert the new element at the back of the queue.Rotate the queue by repeatedly removing the front element and pushing it back until the new element comes to the front.After rotation, the newest element will be at the front, acting as the stack top.Find the Size of the StackReturn the size of the queue.Find the Top ElementReturn the element at the front of the queue, since it represents the top of the stack.Pop OperationSimply dequeue the front element of the queue.
+result.push(st.top());
+st.pop();
+
+result.push(st.top());
+st.pop();
+
+result.push(st.top());
+result.push(st.size());
+
+process.stdout.write("[");
+
+for (let i = 0; i < result.length; i++) {
+    if (i > 0)
+        process.stdout.write(", ");
+
+    process.stdout.write(String(result[i]));
+}
+
+console.log("]");
+
+Output[3, 2, 1, 1]
+Time Complexity: push operation: O(1), as the element is directly added to q1.pop operation: O(n), since all elements except the last need to be moved to q2 before removal.top operation: O(n), as we need to move elements to access the last inserted one.size operation: O(1), because queue maintains its size.Auxiliary Space: O(n)Single Queue - Push in O(n) and Pop() in O(1)In this approach, we implement a stack using only one queue.The main idea is to always keep the most recently pushed element at the front of the queue, so that top() and pop() work in O(1) time.Push OperationInsert the new element at the back of the queue.Rotate the queue by repeatedly removing the front element and pushing it back until the new element comes to the front.After rotation, the newest element will be at the front, acting as the stack top.Find the Size of the StackReturn the size of the queue.Find the Top ElementReturn the element at the front of the queue, since it represents the top of the stack.Pop OperationSimply dequeue the front element of the queue.
             C++
 
     #include <iostream>
 #include <queue>
 using namespace std;
 
-class myStack {
-    queue<int> q;
-
+class MyStack {
 public:
-
+    queue<int> q;
     // push element on top
     void push(int x) {
         q.push(x);
@@ -664,17 +1208,160 @@ public:
 };
 
 int main() {
-    myStack st;
+    MyStack st;
+
     st.push(1);
     st.push(2);
     st.push(3);
 
-    cout << st.top() << endl;
+    vector<int> result;
+
+    result.push_back(st.top());
     st.pop();
-    cout << st.top() << endl;
+
+    result.push_back(st.top());
     st.pop();
-    cout << st.top() << endl;
-    cout << st.size() << endl;
+
+    result.push_back(st.top());
+    result.push_back(st.size());
+
+    cout << "[";
+
+    for (int i = 0; i < result.size(); i++) {
+        if (i > 0)
+            cout << ", ";
+
+        cout << result[i];
+    }
+
+    cout << "]" << endl;
+
+    return 0;
+}
+
+
+            C
+
+    #include <stdio.h>
+#include <stdbool.h>
+
+#define MAX_SIZE 100
+
+// Circular Queue implementation
+typedef struct {
+    int arr[MAX_SIZE];
+    int front;
+    int rear;
+    int count;
+} Queue;
+
+void initQueue(Queue* q) {
+    q->front = 0;
+    q->rear = -1;
+    q->count = 0;
+}
+
+bool isEmpty(Queue* q) {
+    return q->count == 0;
+}
+
+int qSize(Queue* q) {
+    return q->count;
+}
+
+void enqueue(Queue* q, int x) {
+    if (q->count < MAX_SIZE) {
+        q->rear = (q->rear + 1) % MAX_SIZE;
+        q->arr[q->rear] = x;
+        q->count++;
+    }
+}
+
+int dequeue(Queue* q) {
+    if (isEmpty(q)) return -1;
+    int item = q->arr[q->front];
+    q->front = (q->front + 1) % MAX_SIZE;
+    q->count--;
+    return item;
+}
+
+int peek(Queue* q) {
+    if (isEmpty(q)) return -1;
+    return q->arr[q->front];
+}
+
+// Stack structure using a single queue
+typedef struct {
+    Queue q;
+} MyStack;
+
+void initStack(MyStack* st) {
+    initQueue(&st->q);
+}
+
+// Push element on top (O(n) rotation)
+void push(MyStack* st, int x) {
+    // 1. Enqueue current element
+    enqueue(&st->q, x);
+
+    // 2. Rotate all preceding elements behind the new element
+    int sz = qSize(&st->q);
+    for (int i = 0; i < sz - 1; i++) {
+        enqueue(&st->q, dequeue(&st->q));
+    }
+}
+
+// Remove top element (O(1))
+void pop(MyStack* st) {
+    if (!isEmpty(&st->q)) {
+        dequeue(&st->q);
+    }
+}
+
+// Return top element (O(1))
+int top(MyStack* st) {
+    if (isEmpty(&st->q)) {
+        return -1;
+    }
+    return peek(&st->q);
+}
+
+// Return current size
+int size(MyStack* st) {
+    return qSize(&st->q);
+}
+
+int main() {
+    MyStack st;
+
+    initStack(&st);
+
+    push(&st, 1);
+    push(&st, 2);
+    push(&st, 3);
+
+    int result[4];
+
+    result[0] = top(&st);
+    pop(&st);
+
+    result[1] = top(&st);
+    pop(&st);
+
+    result[2] = top(&st);
+    result[3] = size(&st);
+
+    printf("[");
+
+    for (int i = 0; i < 4; i++) {
+        if (i > 0)
+            printf(", ");
+
+        printf("%d", result[i]);
+    }
+
+    printf("]\n");
+
     return 0;
 }
 
@@ -684,7 +1371,7 @@ int main() {
     import java.util.LinkedList;
 import java.util.Queue;
 
-class myStack {
+class MyStack {
     private Queue<Integer> q = new LinkedList<>();
 
     // push element on top
@@ -719,17 +1406,32 @@ class myStack {
 
 public class GFG {
     public static void main(String[] args) {
-        myStack st = new myStack();
+        MyStack st = new MyStack();
         st.push(1);
         st.push(2);
         st.push(3);
 
-        System.out.println(st.top());
+        int[] result = new int[4];
+
+        result[0] = st.top();
         st.pop();
-        System.out.println(st.top());
+
+        result[1] = st.top();
         st.pop();
-        System.out.println(st.top());
-        System.out.println(st.size());
+
+        result[2] = st.top();
+        result[3] = st.size();
+
+        System.out.print("[");
+
+        for (int i = 0; i < result.length; i++) {
+            if (i > 0)
+                System.out.print(", ");
+
+            System.out.print(result[i]);
+        }
+
+        System.out.println("]");
     }
 }
 
@@ -738,7 +1440,7 @@ public class GFG {
 
     from collections import deque
 
-class myStack:
+class MyStack:
     def __init__(self):
         self.q = deque()
 
@@ -767,18 +1469,32 @@ class myStack:
         return len(self.q)
 
 
-if __name__ == '__main__':
-    st = myStack()
+if __name__ == "__main__":
+    st = MyStack()
     st.push(1)
     st.push(2)
     st.push(3)
 
-    print(st.top())
+    result = []
+
+    result.append(st.top())
     st.pop()
-    print(st.top())
+
+    result.append(st.top())
     st.pop()
-    print(st.top())
-    print(st.size())
+
+    result.append(st.top())
+    result.append(st.size())
+
+    print("[", end="")
+
+    for i in range(len(result)):
+        if i > 0:
+            print(", ", end="")
+
+        print(result[i], end="")
+
+    print("]")
 
 
             C#
@@ -786,7 +1502,7 @@ if __name__ == '__main__':
     using System;
 using System.Collections.Generic;
 
-class myStack {
+class MyStack {
     private Queue<int> q = new Queue<int>();
 
     // push element on top
@@ -820,25 +1536,40 @@ class myStack {
 }
 
 class GFG {
-    static void Main() {
-        myStack st = new myStack();
+    public static void Main() {
+        MyStack st = new MyStack();
         st.push(1);
         st.push(2);
         st.push(3);
 
-        Console.WriteLine(st.top());
+        List<int> result = new List<int>();
+
+        result.Add(st.top());
         st.pop();
-        Console.WriteLine(st.top());
+
+        result.Add(st.top());
         st.pop();
-        Console.WriteLine(st.top());
-        Console.WriteLine(st.size());
+
+        result.Add(st.top());
+        result.Add(st.size());
+
+        Console.Write("[");
+
+        for (int i = 0; i < result.Count; i++) {
+            if (i > 0)
+                Console.Write(", ");
+
+            Console.Write(result[i]);
+        }
+
+        Console.WriteLine("]");
     }
 }
 
 
             JavaScript
 
-    class myStack {
+    class MyStack {
     constructor() {
         this.q = [];
     }
@@ -874,20 +1605,32 @@ class GFG {
 }
 
 // Driver Code
-const st = new myStack();
+const st = new MyStack();
 st.push(1);
 st.push(2);
 st.push(3);
 
-console.log(st.top());
-st.pop();
-console.log(st.top());
-st.pop();
-console.log(st.top());
-console.log(st.size());
+const result = [];
 
-Output3
-2
-1
-1
+result.push(st.top());
+st.pop();
+
+result.push(st.top());
+st.pop();
+
+result.push(st.top());
+result.push(st.size());
+
+process.stdout.write("[");
+
+for (let i = 0; i < result.length; i++) {
+    if (i > 0)
+        process.stdout.write(", ");
+
+    process.stdout.write(String(result[i]));
+}
+
+console.log("]");
+
+Output[3, 2, 1, 1]
 Time Complexity:push operation: O(n), since after inserting the element, all previous elements must be rotated behind it.pop operation: O(1), as the top element is always at the front of the queue.top operation: O(1), because the most recent element is always at the front.size operation: O(1), queue keeps track of size.Auxiliary Space: O(n)

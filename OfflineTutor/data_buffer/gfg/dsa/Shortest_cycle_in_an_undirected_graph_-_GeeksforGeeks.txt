@@ -1,19 +1,17 @@
 # Shortest cycle in an undirected graph - GeeksforGeeks
 
-Given an undirected graph represented using an adjacency list adj[][]. Find the length of the shortest cycle in the graph.A cycle is a path that starts and ends at the same vertex without repeating any edge or vertex (except the start/end vertex). The shortest cycle is the cycle with the minimum number of edges.If the graph does not contain any cycle, return  -1.Examples:  Input: adj[][] = [[5, 6], [4, 5, 6], [3, 6], [2, 4], [1, 3], [0, 1], [0, 1, 2]] Output: 4 Explanation: Shortest Cycle: 6 -> 1 -> 5 -> 0 -> 6Input: adj[][] = [[5, 6], [2, 4, 5, 6], [1, 3, 6], [2, 4], [1, 3], [0, 1], [0, 1, 2]] Output: 3 Explanation: Shortest Cycle: 6 -> 1 -> 2 -> 6 Try It YourselfTable of ContentBFS - O( V * (V+E)) Time and O(V) SpaceEdge Removal - O(E*(V+E)) Time and O(V+E) SpaceBFS - O( V * (V+E)) Time and O(V) SpaceThe idea is to use Breadth-First Search (BFS). We know that BFS works level by level, so while traversing, it always finds the shortest cycle first from the starting node.We perform BFS from each vertex of the graph and finally take the minimum among all to get the overall shortest cycle length.To achieve this, we perform BFS from each vertex in the graph:For every vertex, start a BFS traversal.Maintain a parent[] array to track the previous node (to avoid counting the same edge twice).While performing BFS, if we reach a vertex that has already been visited and it is not the parent, a shortest cycle is found.The current BFS level gives the length of that cycle, since BFS ensures minimal distance.Repeat the above process for all vertices, keeping track of the minimum cycle length found.
+Given an undirected graph with V vertices numbered from 0 to V-1, represented by a 2D adjacency list adj[][], where adj[i] contains all vertices adjacent to vertex i.Find the length of the shortest cycle in the graph. If the graph does not contain any cycle, return -1.Note: A cycle is a path that starts and ends at the same vertex without repeating any edge or vertex (except the start/end vertex). The shortest cycle is the one with the minimum number of edges.Examples:Input: adj[][] = [[5, 6], [4, 5, 6], [3, 6], [2, 4], [1, 3], [0, 1], [0, 1, 2]] Output: 4 Explanation: Possible cycles are: 0 -> 5 -> 1 -> 6 -> 0 (length = 4)1 -> 4 -> 3 -> 2 -> 6 -> 1 (length = 5)The smallest one is 0 -> 5 -> 1 -> 6 -> 0, with length 4. Input: adj[][] = [[5, 6], [2, 4, 5, 6], [1, 3, 6], [2, 4], [1, 3], [0, 1], [0, 1, 2]] Output: 3 Explanation: Possible cycles include:1 -> 2 -> 6 -> 1 (length = 3)1 -> 2 -> 3 -> 4 -> 1 (length = 4)0 -> 5 -> 1 -> 6 -> 0 (length = 4)The smallest one is 1 -> 2 -> 6 -> 1, with length 3.Try It YourselfTable of ContentBFS - O( V * (V + E)) Time and O(V) SpaceEdge Removal - O(E * (V + E)) Time and O(V + E) SpaceBFS - O( V * (V + E)) Time and O(V) SpaceThe idea is to use Breadth-First Search (BFS). We know that BFS works level by level, so while traversing, it always finds the shortest cycle first from the starting node.We perform BFS from each vertex of the graph and finally take the minimum among all to get the overall shortest cycle length.To achieve this, we perform BFS from each vertex in the graph:For every vertex, start a BFS traversal.Maintain a parent[] array to track the previous node (to avoid counting the same edge twice).While performing BFS, if we reach a vertex that has already been visited and it is not the parent, a shortest cycle is found.The current BFS level gives the length of that cycle, since BFS ensures minimal distance.Repeat the above process for all vertices, keeping track of the minimum cycle length found.
             C++
 
-    //Driver Code Starts
+    #include <climits>
 #include <iostream>
-#include <vector>
-#include <climits>
 #include <queue>
+#include <vector>
 using namespace std;
-//Driver Code Ends
-
 
 // BFS function to find shortest cycle starting from a given node
-int bfs(int start, vector<vector<int>> &adj) {
+int bfs(int start, vector<vector<int>> &adj)
+{
     int V = adj.size();
 
     // Distance and parent arrays
@@ -26,21 +24,24 @@ int bfs(int start, vector<vector<int>> &adj) {
 
     int ans = INT_MAX;
 
-    while (!q.empty()) {
+    while (!q.empty())
+    {
         int x = q.front();
         q.pop();
 
-        for (int child : adj[x]) {
-
+        for (int child : adj[x])
+        {
             // If not visited yet
-            if (dist[child] == (int)(1e9)) {
+            if (dist[child] == (int)(1e9))
+            {
                 dist[child] = dist[x] + 1;
                 par[child] = x;
                 q.push(child);
             }
 
             // If already visited and not the parent, cycle found
-            else if (par[x] != child && par[child] != x) {
+            else if (par[x] != child && par[child] != x)
+            {
                 ans = min(ans, dist[x] + dist[child] + 1);
             }
         }
@@ -50,12 +51,14 @@ int bfs(int start, vector<vector<int>> &adj) {
 }
 
 // Function to find length of shortest cycle in the graph
-int shortCycle(vector<vector<int>> &adj) {
+int shortCycle(vector<vector<int>> &adj)
+{
     int V = adj.size();
     int ans = INT_MAX;
 
     // Run BFS from every vertex
-    for (int i = 0; i < V; i++) {
+    for (int i = 0; i < V; i++)
+    {
         ans = min(ans, bfs(i, adj));
     }
 
@@ -66,41 +69,35 @@ int shortCycle(vector<vector<int>> &adj) {
     return ans;
 }
 
-
-//Driver Code Starts
-int main() {
-   vector<vector<int>> adj = {{5, 6}, {4, 5, 6}, {3, 6}, {2, 4}, {1, 3}, {0, 1}, {0, 1, 2}};
-
-
+int main()
+{
+    vector<vector<int>> adj = {{5, 6}, {4, 5, 6}, {3, 6}, {2, 4}, {1, 3}, {0, 1}, {0, 1, 2}};
     cout << shortCycle(adj);
     return 0;
 }
 
-//Driver Code Ends
-
 
             Java
 
-    //Driver Code Starts
-import java.util.Queue;
-import java.util.LinkedList;
+    import java.lang.Integer;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.lang.Integer;
+import java.util.LinkedList;
+import java.util.Queue;
 
 public class GFG {
 
-//Driver Code Ends
-
-    // BFS function to find shortest cycle starting from a given node
-    static int bfs(int start, ArrayList<ArrayList<Integer>> adj) {
+    // BFS function to find shortest cycle starting from a
+    // given node
+    static int bfs(int start, ArrayList<ArrayList<Integer> > adj)
+    {
         int V = adj.size();
 
         // Distance and parent arrays
         int[] dist = new int[V];
         int[] par = new int[V];
 
-        Arrays.fill(dist, (int) 1e9);
+        Arrays.fill(dist, (int)1e9);
         Arrays.fill(par, -1);
 
         Queue<Integer> q = new LinkedList<>();
@@ -115,15 +112,18 @@ public class GFG {
             for (int child : adj.get(x)) {
 
                 // If not visited yet
-                if (dist[child] == (int) 1e9) {
+                if (dist[child] == (int)1e9) {
                     dist[child] = dist[x] + 1;
                     par[child] = x;
                     q.add(child);
                 }
 
-                // If already visited and not the parent, cycle found
-                else if (par[x] != child && par[child] != x) {
-                    ans = Math.min(ans, dist[x] + dist[child] + 1);
+                // If already visited and not the parent,
+                // cycle found
+                else if (par[x] != child
+                         && par[child] != x) {
+                    ans = Math.min(
+                        ans, dist[x] + dist[child] + 1);
                 }
             }
         }
@@ -131,8 +131,10 @@ public class GFG {
         return ans;
     }
 
-    // Function to find length of shortest cycle in the graph
-    static int shortCycle(ArrayList<ArrayList<Integer>> adj) {
+    // Function to find length of shortest cycle in the
+    // graph
+    static int shortCycle(ArrayList<ArrayList<Integer> > adj)
+    {
         int V = adj.size();
         int ans = Integer.MAX_VALUE;
 
@@ -147,19 +149,19 @@ public class GFG {
 
         return ans;
     }
-    
 
-//Driver Code Starts
-    
     // Function to add an edge to the adjacency list
-    static void addEdge(ArrayList<ArrayList<Integer>> adj, int u, int v) {
+    static void addEdge(ArrayList<ArrayList<Integer> > adj,
+                        int u, int v)
+    {
         adj.get(u).add(v);
-        adj.get(v).add(u); 
+        adj.get(v).add(u);
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         int V = 7;
-        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
+        ArrayList<ArrayList<Integer> > adj = new ArrayList<>();
 
         // Create empty adjacency list
         for (int i = 0; i < V; i++)
@@ -184,16 +186,11 @@ public class GFG {
     }
 }
 
-//Driver Code Ends
-
 
             Python
 
-    #Driver Code Starts
-from collections import deque
+    from collections import deque
 import sys
-#Driver Code Ends
-
 
 # BFS function to find shortest cycle starting from a given node
 def bfs(start, adj):
@@ -227,6 +224,8 @@ def bfs(start, adj):
     return ans
 
 # Function to find length of shortest cycle in the graph
+
+
 def shortCycle(adj):
     V = len(adj)
     ans = sys.maxsize
@@ -242,27 +241,22 @@ def shortCycle(adj):
     return ans
 
 
-#Driver Code Starts
+# Driver Code
 if __name__ == "__main__":
     adj = [[5, 6], [4, 5, 6], [3, 6], [2, 4], [1, 3], [0, 1], [0, 1, 2]]
     print(shortCycle(adj))
 
-#Driver Code Ends
-
 
             C#
 
-    //Driver Code Starts
-using System;
+    using System;
 using System.Collections.Generic;
 
-public class GFG
-{
-  
-//Driver Code Ends
+public class GFG {
 
-    // BFS function to find shortest cycle starting from a given node
-    static int bfs(int start, List<List<int>> adj)
+    // BFS function to find shortest cycle starting from a
+    // given node
+    static int bfs(int start, List<List<int> > adj)
     {
         int V = adj.Count;
 
@@ -270,8 +264,7 @@ public class GFG
         int[] dist = new int[V];
         int[] par = new int[V];
 
-        for (int i = 0; i < V; i++)
-        {
+        for (int i = 0; i < V; i++) {
             dist[i] = (int)1e9;
             par[i] = -1;
         }
@@ -282,24 +275,24 @@ public class GFG
 
         int ans = int.MaxValue;
 
-        while (q.Count > 0)
-        {
+        while (q.Count > 0) {
             int x = q.Dequeue();
 
-            foreach (int child in adj[x])
+            foreach(int child in adj[x])
             {
                 // If not visited yet
-                if (dist[child] == (int)1e9)
-                {
+                if (dist[child] == (int)1e9) {
                     dist[child] = dist[x] + 1;
                     par[child] = x;
                     q.Enqueue(child);
                 }
 
-                // If already visited and not the parent, cycle found
-                else if (par[x] != child && par[child] != x)
-                {
-                    ans = Math.Min(ans, dist[x] + dist[child] + 1);
+                // If already visited and not the parent,
+                // cycle found
+                else if (par[x] != child
+                         && par[child] != x) {
+                    ans = Math.Min(
+                        ans, dist[x] + dist[child] + 1);
                 }
             }
         }
@@ -307,15 +300,15 @@ public class GFG
         return ans;
     }
 
-    // Function to find length of shortest cycle in the graph
-    static int shortCycle(List<List<int>> adj)
+    // Function to find length of shortest cycle in the
+    // graph
+    static int shortCycle(List<List<int> > adj)
     {
         int V = adj.Count;
         int ans = int.MaxValue;
 
         // Run BFS from every vertex
-        for (int i = 0; i < V; i++)
-        {
+        for (int i = 0; i < V; i++) {
             ans = Math.Min(ans, bfs(i, adj));
         }
 
@@ -325,19 +318,17 @@ public class GFG
 
         return ans;
     }
-
-//Driver Code Starts
-      // Function to add an edge to the adjacency list
-    static void addEdge(List<List<int>> adj, int u, int v)
+    // Function to add an edge to the adjacency list
+    static void addEdge(List<List<int> > adj, int u, int v)
     {
         adj[u].Add(v);
-        adj[v].Add(u); 
+        adj[v].Add(u);
     }
 
     public static void Main()
     {
         int V = 7;
-        List<List<int>> adj = new List<List<int>>();
+        List<List<int> > adj = new List<List<int> >();
 
         // Create empty adjacency list
         for (int i = 0; i < V; i++)
@@ -363,46 +354,39 @@ public class GFG
     }
 }
 
-//Driver Code Ends
-
 
             JavaScript
 
-    //Driver Code Starts
-const Deque = require("denque");
-//Driver Code Ends
+    // BFS function to find shortest cycle starting from node src
+function bfs(src, adj)
+{
+    let V = adj.length;
+    let dist = Array(V).fill(1e9);
+    let par = Array(V).fill(-1);
+    let q = [];
+    let front = 0;
 
+    dist[src] = 0;
+    q.push(src);
 
-// BFS function to find shortest cycle starting from a given node
-function bfs(start, adj) {
-    const V = adj.length;
+    let ans = Infinity;
 
-    // Distance and parent arrays
-    let dist = new Array(V).fill(1e9);
-    let par = new Array(V).fill(-1);
-
-    const q = new Deque();
-    dist[start] = 0;
-    q.push(start);
-
-    let ans = Number.MAX_SAFE_INTEGER;
-
-    while (q.length > 0) {
-        let x = q.shift();
+    while (front < q.length) {
+        let x = q[front++];
 
         for (let child of adj[x]) {
 
             // If not visited yet
-            if (dist[child] === 1e9) {
+            if (dist[child] == 1e9) {
                 dist[child] = dist[x] + 1;
                 par[child] = x;
                 q.push(child);
             }
 
-            // If already visited and not the parent, cycle found
-            else if (par[x] !== child && par[child] !== x) {
-                ans = Math.min(ans, dist[x] + dist[child] + 1);
-            }
+            // If visited and not parent
+            else if (par[x] != child && par[child] != x)
+                ans = Math.min(ans,
+                               dist[x] + dist[child] + 1);
         }
     }
 
@@ -410,7 +394,8 @@ function bfs(start, adj) {
 }
 
 // Function to find length of shortest cycle in the graph
-function shortCycle(adj) {
+function shortCycle(adj)
+{
     const V = adj.length;
     let ans = Number.MAX_SAFE_INTEGER;
 
@@ -426,43 +411,42 @@ function shortCycle(adj) {
     return ans;
 }
 
-
-//Driver Code Starts
 // Driver code
-const adj = [[5, 6], [4, 5, 6], [3, 6], [2, 4], [1, 3], [0, 1], [0, 1, 2]];
+const adj = [
+    [ 5, 6 ], [ 4, 5, 6 ], [ 3, 6 ], [ 2, 4 ], [ 1, 3 ],
+    [ 0, 1 ], [ 0, 1, 2 ]
+];
 
 console.log(shortCycle(adj));
 
-//Driver Code Ends
-
-Output4Edge Removal - O(E*(V+E)) Time and O(V+E) SpaceTemporarily remove each edge one by one and then use BFS to check if the two vertices connected by that edge are still reachable.If, after removing an edge (u, v), we still reach v from u using BFS, then there exists another path between them — which means a cycle is formed.The length of this cycle will be equal to the shortest path distance between u and v (found using BFS) plus one (for the removed edge itself). We repeat this process for every edge in the graph, compute the cycle length for each, and take the minimum among them as the shortest cycle length.
+Output4Edge Removal - O(E * (V + E)) Time and O(V + E) SpaceTemporarily remove each edge one by one and then use BFS to check if the two vertices connected by that edge are still reachable.If after removing an edge (u, v), we still reach v from u using BFS, then there exists another path between them — which means a cycle is formed.The length of this cycle will be equal to the shortest path distance between u and v (found using BFS) plus one (for the removed edge itself). We repeat this process for every edge in the graph, compute the cycle length for each, and take the minimum among them as the shortest cycle length.
             C++
 
-    //Driver Code Starts
+    #include <climits>
 #include <iostream>
-#include <vector>
 #include <queue>
-#include <climits>
+#include <vector>
 using namespace std;
-//Driver Code Ends
 
-
-int shortCycle(vector<vector<int>> &adj) {
-
+int shortCycle(vector<vector<int>> &adj)
+{
     int V = adj.size();
     int ans = INT_MAX;
 
     // Collect all unique edges (u < v to avoid duplicates)
     vector<vector<int>> edges;
-    for (int u = 0; u < V; u++) {
-        for (int v : adj[u]) {
+    for (int u = 0; u < V; u++)
+    {
+        for (int v : adj[u])
+        {
             if (u < v)
                 edges.push_back({u, v});
         }
     }
 
     // For each edge (u, v), perform BFS ignoring that edge
-    for (auto &e : edges) {
+    for (auto &e : edges)
+    {
         int u = e[0], v = e[1];
 
         vector<int> dist(V, -1);
@@ -472,17 +456,20 @@ int shortCycle(vector<vector<int>> &adj) {
         dist[u] = 0;
         q.push(u);
 
-        while (!q.empty()) {
+        while (!q.empty())
+        {
             int node = q.front();
             q.pop();
 
-            for (int nei : adj[node]) {
+            for (int nei : adj[node])
+            {
                 // Skip the removed edge (u, v)
                 if ((node == u && nei == v) || (node == v && nei == u))
                     continue;
 
                 // If not visited, update distance and push to queue
-                if (dist[nei] == -1) {
+                if (dist[nei] == -1)
+                {
                     dist[nei] = dist[node] + 1;
                     q.push(nei);
                 }
@@ -498,13 +485,9 @@ int shortCycle(vector<vector<int>> &adj) {
     return (ans == INT_MAX) ? -1 : ans;
 }
 
-
-//Driver Code Starts
-int main() {
-    // Given adjacency list
+int main()
+{
     vector<vector<int>> adj = {{5, 6}, {4, 5, 6}, {3, 6}, {2, 4}, {1, 3}, {0, 1}, {0, 1, 2}};
-
-    // Call the function
     int result = shortCycle(adj);
 
     cout << result << endl;
@@ -512,33 +495,30 @@ int main() {
     return 0;
 }
 
-//Driver Code Ends
-
 
             Java
 
-    //Driver Code Starts
-import java.util.ArrayList;
-import java.util.Queue;
-import java.util.LinkedList;
+    import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedList;
+import java.util.Queue;
 
 public class GFG {
-//Driver Code Ends
 
-
-    // Function to find the shortest cycle in an undirected graph
-    public static int shortCycle(ArrayList<ArrayList<Integer>> adj) {
-
+    // Function to find the shortest cycle in an undirected
+    // graph
+    public static int shortCycle(ArrayList<ArrayList<Integer> > adj) {
         int V = adj.size();
         int ans = Integer.MAX_VALUE;
 
-        // Collect all unique edges (u < v to avoid duplicates)
-        ArrayList<ArrayList<Integer>> edges = new ArrayList<>();
+        // Collect all unique edges (u < v to avoid
+        // duplicates)
+        ArrayList<ArrayList<Integer> > edges = new ArrayList<>();
         for (int u = 0; u < V; u++) {
             for (int v : adj.get(u)) {
                 if (u < v) {
-                    ArrayList<Integer> edge = new ArrayList<>();
+                    ArrayList<Integer> edge
+                        = new ArrayList<>();
                     edge.add(u);
                     edge.add(v);
                     edges.add(edge);
@@ -546,7 +526,8 @@ public class GFG {
             }
         }
 
-        // For each edge (u, v), perform BFS ignoring that edge
+        // For each edge (u, v), perform BFS ignoring that
+        // edge
         for (ArrayList<Integer> e : edges) {
             int u = e.get(0), v = e.get(1);
 
@@ -563,10 +544,12 @@ public class GFG {
 
                 for (int nei : adj.get(node)) {
                     // Skip the removed edge (u, v)
-                    if ((node == u && nei == v) || (node == v && nei == u))
+                    if ((node == u && nei == v)
+                        || (node == v && nei == u))
                         continue;
 
-                    // If not visited, update distance and push to queue
+                    // If not visited, update distance and
+                    // push to queue
                     if (dist[nei] == -1) {
                         dist[nei] = dist[node] + 1;
                         q.add(nei);
@@ -583,20 +566,19 @@ public class GFG {
         return (ans == Integer.MAX_VALUE) ? -1 : ans;
     }
 
-
-//Driver Code Starts
     // Helper function to add an undirected edge
-    public static void addEdge(ArrayList<ArrayList<Integer>> adj, int u, int v) {
+    public static void addEdge(ArrayList<ArrayList<Integer> > adj, int u, int v)
+    {
         adj.get(u).add(v);
         adj.get(v).add(u);
     }
 
-    public static void main(String[] args) {
-
+    public static void main(String[] args)
+    {
         int V = 7;
 
         // Create adjacency list
-        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
+        ArrayList<ArrayList<Integer> > adj = new ArrayList<>();
         for (int i = 0; i < V; i++) {
             adj.add(new ArrayList<>());
         }
@@ -616,23 +598,17 @@ public class GFG {
         addEdge(adj, 6, 1);
         addEdge(adj, 6, 0);
 
-        // Call the function
         int result = shortCycle(adj);
 
         System.out.println(result);
     }
 }
 
-//Driver Code Ends
-
 
             Python
 
-    #Driver Code Starts
-from collections import deque
+    from collections import deque
 import sys
-#Driver Code Ends
-
 
 def shortCycle(adj):
 
@@ -661,7 +637,7 @@ def shortCycle(adj):
             node = q.popleft()
 
             for nei in adj[node]:
-                
+
                 # Skip the removed edge (u, v)
                 if (node == u and nei == v) or (node == v and nei == u):
                     continue
@@ -679,52 +655,42 @@ def shortCycle(adj):
     return -1 if ans == sys.maxsize else ans
 
 
-
-#Driver Code Starts
+# Driver Code
 if __name__ == "__main__":
-    
-    # Given adjacency list
     adj = [[5, 6], [4, 5, 6], [3, 6], [2, 4], [1, 3], [0, 1], [0, 1, 2]]
-
-    # Call the function
     result = shortCycle(adj)
 
     print(result)
 
-#Driver Code Ends
-
 
             C#
 
-    //Driver Code Starts
-using System;
+    using System;
 using System.Collections.Generic;
 
-public class GFG
-{
-//Driver Code Ends
-
-    // Function to find the shortest cycle in an undirected graph
-    public static int shortCycle(List<List<int>> adj)
+public class GFG {
+    // Function to find the shortest cycle in an undirected
+    // graph
+    public static int shortCycle(List<List<int> > adj)
     {
         int V = adj.Count;
         int ans = int.MaxValue;
 
-        // Collect all unique edges (u < v to avoid duplicates)
-        List<List<int>> edges = new List<List<int>>();
-        for (int u = 0; u < V; u++)
-        {
-            foreach (int v in adj[u])
+        // Collect all unique edges (u < v to avoid
+        // duplicates)
+        List<List<int> > edges = new List<List<int> >();
+        for (int u = 0; u < V; u++) {
+            foreach(int v in adj[u])
             {
-                if (u < v)
-                {
-                    edges.Add(new List<int> { u, v });
+                if (u < v) {
+                    edges.Add(new List<int>{ u, v });
                 }
             }
         }
 
-        // For each edge (u, v), perform BFS ignoring that edge
-        foreach (var e in edges)
+        // For each edge (u, v), perform BFS ignoring that
+        // edge
+        foreach(var e in edges)
         {
             int u = e[0], v = e[1];
 
@@ -736,19 +702,19 @@ public class GFG
             dist[u] = 0;
             q.Enqueue(u);
 
-            while (q.Count > 0)
-            {
+            while (q.Count > 0) {
                 int node = q.Dequeue();
 
-                foreach (int nei in adj[node])
+                foreach(int nei in adj[node])
                 {
                     // Skip the removed edge (u, v)
-                    if ((node == u && nei == v) || (node == v && nei == u))
+                    if ((node == u && nei == v)
+                        || (node == v && nei == u))
                         continue;
 
-                    // If not visited, update distance and push to queue
-                    if (dist[nei] == -1)
-                    {
+                    // If not visited, update distance and
+                    // push to queue
+                    if (dist[nei] == -1) {
                         dist[nei] = dist[node] + 1;
                         q.Enqueue(nei);
                     }
@@ -764,10 +730,8 @@ public class GFG
         return (ans == int.MaxValue) ? -1 : ans;
     }
 
-
-//Driver Code Starts
     // Helper function to add an undirected edge
-    public static void addEdge(List<List<int>> adj, int u, int v)
+    public static void addEdge(List<List<int> > adj, int u, int v)
     {
         adj[u].Add(v);
         adj[v].Add(u);
@@ -778,9 +742,8 @@ public class GFG
         int V = 7;
 
         // Create adjacency list
-        List<List<int>> adj = new List<List<int>>();
-        for (int i = 0; i < V; i++)
-        {
+        List<List<int> > adj = new List<List<int> >();
+        for (int i = 0; i < V; i++) {
             adj.Add(new List<int>());
         }
 
@@ -799,20 +762,16 @@ public class GFG
         addEdge(adj, 6, 1);
         addEdge(adj, 6, 0);
 
-        // Call the function
         int result = shortCycle(adj);
-
         Console.WriteLine(result);
     }
 }
 
-//Driver Code Ends
-
 
             JavaScript
 
-    function shortCycle(adj) {
-
+    function shortCycle(adj)
+{
     const V = adj.length;
     let ans = Number.MAX_SAFE_INTEGER;
 
@@ -821,7 +780,7 @@ public class GFG
     for (let u = 0; u < V; u++) {
         for (let v of adj[u]) {
             if (u < v)
-                edges.push([u, v]);
+                edges.push([ u, v ]);
         }
     }
 
@@ -841,10 +800,12 @@ public class GFG
 
             for (let nei of adj[node]) {
                 // Skip the removed edge (u, v)
-                if ((node === u && nei === v) || (node === v && nei === u))
+                if ((node === u && nei === v)
+                    || (node === v && nei === u))
                     continue;
 
-                // If not visited, update distance and push to queue
+                // If not visited, update distance and push
+                // to queue
                 if (dist[nei] === -1) {
                     dist[nei] = dist[node] + 1;
                     q.push(nei);
@@ -861,17 +822,13 @@ public class GFG
     return (ans === Number.MAX_SAFE_INTEGER) ? -1 : ans;
 }
 
-//Driver Code
-//Driver Code Starts
-// Given adjacency list
-const adj = [[5, 6], [4, 5, 6], [3, 6], [2, 4], [1, 3], [0, 1], [0, 1, 2]];
-
-// Call the function
+// Driver Code
+const adj = [
+    [ 5, 6 ], [ 4, 5, 6 ], [ 3, 6 ], [ 2, 4 ], [ 1, 3 ],
+    [ 0, 1 ], [ 0, 1, 2 ]
+];
 const result = shortCycle(adj);
-
 console.log(result);
 
-//Driver Code Ends
-
 Output4
-Why not DFS?DFS (Depth-First Search) goes as deep as possible before backtracking. This can easily cause it to find longer cycles first, because it doesn’t explore in increasing order of path length.DFS can detect if a cycle exists but it cannot ensure that the first cycle found is the shortest one.
+Why not DFS?DFS (Depth-First Search) goes as deep as possible before backtracking. This can easily cause it to find longer cycles first, because it doesn’t explore in increasing order of path length. DFS can detect if a cycle exists but it cannot ensure that the first cycle found is the shortest one.

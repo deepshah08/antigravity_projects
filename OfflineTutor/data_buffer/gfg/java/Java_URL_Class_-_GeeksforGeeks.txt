@@ -1,52 +1,80 @@
 # Java URL Class - GeeksforGeeks
 
-The URL class in the java.net package represents a Uniform Resource Locator, which identifies the location of a resource on the internet. It provides methods to access URL components and open a connection to the resource.Provides access to components such as the protocol, host, port, path, and query.Enables connections to resources through supported protocols, such as HTTP, HTTPS, and FTP.Components of a URLA URL can have many forms. The most general however follows a three-component system as proposed below: Its main components are:ComponentExampleDescriptionProtocol/SchemehttpsSpecifies how the resource is accessedHostwww.example.comIdentifies the server that hosts the resourcePort443Identifies the network port used for communicationPath/products/searchIdentifies the resource location on the serverQueryq=javaContains parameters passed after ?FragmentresultsIdentifies a specific section after URL Class The URL class is a core Java networking class used to access internet-based resources.It can point to static files, dynamic content, and APIsProvides constructors to create URL objectsOffers methods to extract different parts of a URLConstructors of URL class1. URL(String address): It creates a URL object from the specified String.URL url = new URL("https://www.example.com/");2. URL(String protocol, String host, String file): Creates a URL object from the specified protocol, host, and file name.    URL url = new URL("http", "www.example.com", "/path/to/resource");3. URL(String protocol, String host, int port, String file): Creates a URL object from protocol, host, port, and file name.URL url = new URL("https", "www.example.com", 443, "/path/to/resource");4. URL(URL context, String spec): Creates a URL object by parsing the given spec in the given context. URL baseUrl = new URL("https://www.example.com/");URL relativeUrl = new URL(baseUrl, "/path/to/resource");5. URL(String protocol, String host, int port, String file, URLStreamHandler handler): Creates a URL object from the specified protocol, host, port number, file, and handler.URL url = new URL("http", "www.example.com", 80, "/path/to/resource", new MyCustomHandler());6. URL(URL context, String spec, URLStreamHandler handler): Creates a URL by parsing the given spec with the specified handler within a specified context.URL baseUrl = new URL("https://www.example.com/");URL relativeUrl = new URL(baseUrl, "/path/to/resource", new MyCustomHandler());Example: Program to demonstrate the working of URL.
+The URL class in Java belongs to the java.net package and represents a Uniform Resource Locator (URL). It identifies the location of a resource and provides methods to access its components and establish connections.Supports extracting components such as protocol, host, port, path, and query.Enables access to resources through supported protocols such as HTTP, HTTPS, and FTP.Example: Creating a URL object and accessing its components.
             Java
 
     import java.net.URI;
 import java.net.URL;
 
-public class Geeks {
+public class Geeks{
+    public static void main(String[] args) throws Exception{
 
-    public static void main(String[] args) throws Exception
-    {
+        URL url = URI.create("https://www.example.com/products?q=java").toURL();
 
-        URL u1
-            = URI.create("https://www.google.co.in/?gfe_rd=cr&ei=ptYq"
-                     + "WK26I4fT8gfth6CACg#q=geeks+for+geeks+java").toURL();
-
-        URL u2 = URI.create("http://www.geeksforgeeks.org/"
-                            + "jvm-works-jvm-architecture/")
-                     .toURL();
-
-        URL u3
-            = URI.create("https://www.google.co.in/search"
-                     + "?q=gnu&rlz=1C1CHZL_enIN714IN715"
-                     + "&oq=gnu&sourceid=chrome"
-                     + "&ie=UTF-8#q=geeks+for+geeks+java")
-                  .toURL();
-
-        System.out.println(u1);
-        System.out.println(u2);
-
-        System.out.println(
-            "\nDifferent components of URL3:");
-
-        System.out.println("Protocol: " + u3.getProtocol());
-
-        System.out.println("Hostname: " + u3.getHost());
-
-        System.out.println("Default port: "
-                           + u3.getDefaultPort());
-
-        System.out.println("Query: " + u3.getQuery());
-
-        System.out.println("Path: " + u3.getPath());
-
-        System.out.println("File: " + u3.getFile());
-
-        System.out.println("Reference: " + u3.getRef());
+        System.out.println("Protocol: " + url.getProtocol());
+        System.out.println("Host: " + url.getHost());
+        System.out.println("Path: " + url.getPath());
+        System.out.println("Query: " + url.getQuery());
     }
 }
 
-Output: Java URL MethodsMethodDescriptiongetAuthority()Returns the authority part of URL or null if emptygetDefaultPort()Returns the default port usedgetFile()Returns the file name.getHost()Return the hostname of the URL. If the host is a literal IPv6 address, it may be returned in bracketed IPv6 format.getPath()Returns the path of the URL, or null if emptygetPort()Returns the port associated with the protocol specified by the URLgetProtocol()Returns the protocol used by the URLgetQuery()Return the query part of the URL, which is the portion following the ? character, used to pass parameters to a web application.getRef()Return the reference part of the URL, which is the portion following the # character, typically used to navigate to a specific section within a web page.toString()As in any class, toString() returns the string representation of the given URL object.
+OutputProtocol: https
+Host: www.example.com
+Path: /products
+Query: q=java
+Explanation: The URI.create().toURL() method chain creates a URL object. The URL class methods extract individual components without establishing a network connection.Components of a URLA URL consists of several components that identify a resource and specify how it can be accessed. ComponentExampleDescriptionProtocolhttpsSpecifies the access protocol.Hostwww.example.comIdentifies the host.Port443Specifies the network port.Path/products/searchIdentifies the resource location.Queryq=javaContains parameters following ?.FragmentresultsIdentifies a part of the resource following #.Class Declarationpublic final class URL extends Object implements SerializableCreating URL ObjectsThe URL constructors have been deprecated since Java 20. Modern Java applications should use the URI class and its toURL() method to create URL objects.URL url = URI.create("https://www.example.com").toURL();A relative URL can also be created using the resolve() method.URI base = URI.create("https://www.example.com/");URL url = base.resolve("/products").toURL();Legacy Constructors of URL ClassThe following constructors remain available but are deprecated.ConstructorDescriptionURL(String spec)Creates a URL from a string.URL(String protocol, String host, String file)Creates a URL using the protocol, host, and file components.URL(String protocol, String host, int port, String file)Creates a URL with a specified port.URL(URL context, String spec)Resolves a URL relative to an existing URL.URL(String protocol, String host, int port, String file, URLStreamHandler handler)Creates a URL with a custom protocol handler.URL(URL context, String spec, URLStreamHandler handler)Creates a URL using a context and custom handler.Note: Use URI.toURL() for standard URL creation and URL.of(URI, URLStreamHandler) when a custom protocol handler is required.Methods of URL Class1. URL Component MethodsMethodDescriptiongetProtocol()Returns the protocol of the URL.getHost()Returns the hostname.getPort()Returns the explicitly specified port or -1 if absent.getDefaultPort()Returns the default protocol port or -1 if undefined.getPath()Returns the path or an empty string if absent.getFile()Returns the path along with the query, if present.getQuery()Returns the query component or null if absent.getRef()Returns the fragment or null if absent.getAuthority()Returns the authority component.getUserInfo()Returns the user information or null if absent.2. Connection MethodsMethodDescriptionopenConnection()Returns a URLConnection object for accessing the resource.openConnection(Proxy proxy)Returns a URLConnection using the specified proxy.openStream()Opens a connection and returns an InputStream.getContent()Retrieves the content of the resource.getContent(Class<?>[] classes)Retrieves content using one of the specified types.3. Comparison and Conversion MethodsMethodDescriptionequals(Object obj)Compares two URL objects for equality.sameFile(URL other)Checks whether two URLs refer to the same resource, ignoring fragments.hashCode()Returns the hash code of the URL.toString()Returns the string representation of the URL.toExternalForm()Returns the external string representation of the URL.toURI()Converts the URL into an equivalent URI object.of(URI uri, URLStreamHandler handler)Creates a URL using a URI and an optional protocol handler.Examples of URL Class1. Accessing URL Components
+            Java
+
+    import java.net.URI;
+import java.net.URL;
+
+public class Geeks{
+    public static void main(String[] args) throws Exception{
+
+        URL url = URI.create(
+            "https://www.example.com:443/products/search?q=java#results"
+        ).toURL();
+
+        System.out.println("Authority: " + url.getAuthority());
+        System.out.println("Port: " + url.getPort());
+        System.out.println("Default Port: " + url.getDefaultPort());
+        System.out.println("File: " + url.getFile());
+        System.out.println("Fragment: " + url.getRef());
+    }
+}
+
+OutputAuthority: www.example.com:443
+Port: 443
+Default Port: 443
+File: /products/search?q=java
+Fragment: results
+Explanation:getAuthority() returns the authority containing the host and port.getPort() and getDefaultPort() return the explicit and default protocol ports, respectively.getFile() returns the path and query components.getRef() returns the fragment following #.2. Reading Content from a URLThe openConnection() method returns a connection object that can be configured and used to access a remote resource.
+            Java
+
+    import java.net.URI;
+import java.net.URL;
+import java.net.URLConnection;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+
+public class Geeks{
+    public static void main(String[] args) throws Exception{
+
+        URL url = URI.create("https://www.example.com").toURL();
+
+        URLConnection connection = url.openConnection();
+        connection.setConnectTimeout(5000);
+        connection.setReadTimeout(5000);
+
+        try (BufferedReader reader = new BufferedReader(
+                new InputStreamReader(
+                    connection.getInputStream(),
+                    StandardCharsets.UTF_8))){
+
+            System.out.println(reader.readLine());
+        }
+    }
+}
+
+Output:<!doctype html>Explanation: The openConnection() method creates a URLConnection object, and getInputStream() establishes communication as needed and retrieves the resource content. The BufferedReader reads the first line of the response.Note: The output depends on internet connectivity, server availability, and the content returned by the website.Related Article: HttpURLConnection class in Java.

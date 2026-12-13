@@ -1,0 +1,494 @@
+# Nth Term of Product Sequence - GeeksforGeeks
+
+Given an integer n and an array arr[] of size k that represents the first k terms of a sequence, find the term F(n). Each subsequent term is the product of the previous k terms.The sequence is defined as follows:F(i) = arr[i], for 0 ≤ i < k. F(i) = F(i - 1) × F(i - 2) × ... × F(i - k), for i ≥ k.Here, F(i) represents the term at index i. Since the answer can be very large, return it modulo 109 + 7.Note: The sequence follows zero-based indexing.Examples:Input: n = 5, arr[] = [1, 2]Output: 32Explanation: Each term is the product of the previous two terms. The sequence is [1, 2, 2, 4, 8, 32]. Therefore, F5 = 32.Input: n = 5, arr[] = [1, 2, 3]Output: 648Explanation: Each term is the product of the previous three terms. The sequence is [1, 2, 3, 6, 36, 648]. Therefore, F5 = 648.Input: n = 7, arr[] = [2, 3]Output: 408146688Explanation: The sequence is [2, 3, 6, 18, 108, 1944, 209952, 408146688]. Therefore, F7 = 408146688.Try It YourselfTable of Content[Naive Approach] Dynamic Programming – O(n × k) Time and O(n) Space[Expected Approach] Sliding Window and Suffix Products – O(n) Time and O(k) Space[Naive Approach] Dynamic Programming – O(n × k) Time and O(n) SpaceThe idea is to store the sequence terms in a DP array.Initialize the array with the first k terms.Calculate each next term by multiplying the previous k terms modulo \(10^9+7\).Return dp[n].
+            C++
+
+    #include <iostream>
+#include <vector>
+using namespace std;
+
+int findNthTerm(int n, vector<int> &arr)
+{
+    const int MOD = 1e9 + 7;
+    int k = arr.size();
+
+    vector<long long> dp(n + 1);
+
+    // Initialize the first k terms
+    for (int i = 0; i < k; i++)
+    {
+        dp[i] = arr[i];
+    }
+
+    // Calculate the remaining terms
+    for (int i = k; i <= n; i++)
+    {
+        dp[i] = 1;
+
+        // Multiply the previous k terms
+        for (int j = i - k; j < i; j++)
+        {
+            dp[i] = (dp[i] * dp[j]) % MOD;
+        }
+    }
+
+    return dp[n];
+}
+
+int main()
+{
+    int n = 5;
+    vector<int> arr = {1, 2, 3};
+    cout << findNthTerm(n, arr);
+    return 0;
+}
+
+
+            Java
+
+    import java.util.Arrays;
+
+public class GFG {
+    static final int MOD = 1000000007;
+
+    static int findNthTerm(int n, int[] arr)
+    {
+        int k = arr.length;
+
+        long[] dp = new long[n + 1];
+
+        // Initialize the first k terms
+        for (int i = 0; i < k; i++) {
+            dp[i] = arr[i];
+        }
+
+        // Calculate the remaining terms
+        for (int i = k; i <= n; i++) {
+            dp[i] = 1;
+
+            // Multiply the previous k terms
+            for (int j = i - k; j < i; j++) {
+                dp[i] = (dp[i] * dp[j]) % MOD;
+            }
+        }
+
+        return (int)dp[n];
+    }
+
+    public static void main(String[] args)
+    {
+        int n = 5;
+        int[] arr = { 1, 2, 3 };
+        System.out.println(findNthTerm(n, arr));
+    }
+}
+
+
+            Python
+
+    def findNthTerm(n, arr):
+    MOD = 10**9 + 7
+    k = len(arr)
+
+    dp = [0] * (n + 1)
+
+    # Initialize the first k terms
+    for i in range(k):
+        dp[i] = arr[i]
+
+    # Calculate the remaining terms
+    for i in range(k, n + 1):
+        dp[i] = 1
+
+        # Multiply the previous k terms
+        for j in range(i - k, i):
+            dp[i] = (dp[i] * dp[j]) % MOD
+
+    return dp[n]
+
+if __name__ == '__main__':
+    n = 5
+    arr = [1, 2, 3]
+    print(findNthTerm(n, arr))
+
+
+            C#
+
+    using System;
+
+class GFG {
+    static int findNthTerm(int n, int[] arr)
+    {
+        const int MOD = 1000000007;
+        int k = arr.Length;
+
+        long[] dp = new long[n + 1];
+
+        // Initialize the first k terms
+        for (int i = 0; i < k; i++) {
+            dp[i] = arr[i];
+        }
+
+        // Calculate the remaining terms
+        for (int i = k; i <= n; i++) {
+            dp[i] = 1;
+
+            // Multiply the previous k terms
+            for (int j = i - k; j < i; j++) {
+                dp[i] = (dp[i] * dp[j]) % MOD;
+            }
+        }
+
+        return (int)dp[n];
+    }
+
+    static void Main()
+    {
+        int n = 5;
+        int[] arr = { 1, 2, 3 };
+
+        Console.WriteLine(findNthTerm(n, arr));
+    }
+}
+
+
+            JavaScript
+
+    function findNthTerm(n, arr)
+{
+    const MOD = 1000000007n;
+    const k = arr.length;
+
+    let dp = new Array(n + 1).fill(0n);
+
+    // Initialize the first k terms
+    for (let i = 0; i < k; i++) {
+        dp[i] = BigInt(arr[i]);
+    }
+
+    // Calculate the remaining terms
+    for (let i = k; i <= n; i++) {
+        dp[i] = 1n;
+
+        // Multiply the previous k terms
+        for (let j = i - k; j < i; j++) {
+            dp[i] = (dp[i] * dp[j]) % MOD;
+        }
+    }
+
+    return Number(dp[n]);
+}
+
+// Driver code
+let n = 5;
+let arr = [ 1, 2, 3 ];
+
+console.log(findNthTerm(n, arr));
+
+Output648[Expected Approach] Sliding Window and Suffix Products – O(n) Time and O(k) SpaceThe idea is to use a deque to maintain a sliding window of size k.  Every new term (from index k+1 onward) is simply the product of the previous k elements.We avoid recomputing the entire product each time by dividing out the oldest term and multiplying in the newest one.Let us understand with an example:Input: n = 5, arr[] = [1, 2, 3]Initialize deque = [1, 2, 3] and pre = 1.Build suffix products: deque = [6, 6, 3].F(3) = 6 × 1 = 6, deque = [6, 3, 6], pre = 6.F(4) = 6 × 6 = 36, deque = [3, 6, 36], pre = 216.F(5) = 3 × 216 = 648. Return 648.
+            C++
+
+    #include <deque>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int findNthTerm(int n, vector<int> &arr)
+{
+    const int MOD = 1e9 + 7;
+    int k = arr.size();
+
+    // Initialize deque with the first k terms
+    deque<long long> dq(arr.begin(), arr.end());
+
+    // Count of remaining suffix products
+    int old = 0;
+
+    // Product of newly generated terms
+    long long pre = 1;
+
+    for (int i = k; i <= n; i++)
+    {
+
+        // Rebuild suffix products when old entries are exhausted
+        if (old == 0)
+        {
+            for (int j = k - 2; j >= 0; j--)
+            {
+                dq[j] = (dq[j] * dq[j + 1]) % MOD;
+            }
+
+            old = k;
+            pre = 1;
+        }
+
+        // Calculate the next term
+        long long term = (dq.front() * pre) % MOD;
+
+        // Remove the oldest entry
+        dq.pop_front();
+        old--;
+
+        // Insert the newly generated term
+        dq.push_back(term);
+
+        // Update the running product
+        pre = (pre * term) % MOD;
+    }
+
+    return dq.back();
+}
+
+int main()
+{
+    int n = 5;
+    vector<int> arr = {1, 2, 3};
+    cout << findNthTerm(n, arr);
+    return 0;
+}
+
+
+            Java
+
+    import java.util.LinkedList;
+import java.util.ListIterator;
+
+class GFG {
+    static final int MOD = 1000000007;
+
+    static int findNthTerm(int n, int[] arr)
+    {
+        int k = arr.length;
+
+        // Initialize deque with the first k terms
+        LinkedList<Long> dq = new LinkedList<>();
+
+        for (int val : arr)
+            dq.addLast((long)val);
+
+        // Count of remaining suffix products
+        int old = 0;
+
+        // Product of newly generated terms
+        long pre = 1;
+
+        for (int i = k; i <= n; i++) {
+
+            // Rebuild suffix products when old entries are
+            // exhausted
+            if (old == 0) {
+                ListIterator<Long> it = dq.listIterator(k);
+                long suffix = 1;
+
+                while (it.hasPrevious()) {
+                    suffix = (suffix * it.previous()) % MOD;
+                    it.set(suffix);
+                }
+
+                old = k;
+                pre = 1;
+            }
+
+            // Calculate the next term
+            long term = (dq.getFirst() * pre) % MOD;
+
+            // Remove the oldest entry
+            dq.removeFirst();
+            old--;
+
+            // Insert the newly generated term
+            dq.addLast(term);
+
+            // Update the running product
+            pre = (pre * term) % MOD;
+        }
+
+        return dq.getLast().intValue();
+    }
+
+    public static void main(String[] args)
+    {
+        int n = 5;
+        int[] arr = { 1, 2, 3 };
+
+        System.out.println(findNthTerm(n, arr));
+    }
+}
+
+
+            Python
+
+    from collections import deque
+
+def findNthTerm(n, arr):
+    MOD = 10**9 + 7
+    k = len(arr)
+
+    # Initialize deque with the first k terms
+    dq = deque(arr)
+
+    # Count of remaining suffix products
+    old = 0
+
+    # Product of newly generated terms
+    pre = 1
+
+    for i in range(k, n + 1):
+
+        # Rebuild suffix products when old entries are exhausted
+        if old == 0:
+            suffix = 1
+
+            for _ in range(k):
+                suffix = (suffix * dq.pop()) % MOD
+                dq.appendleft(suffix)
+
+            old = k
+            pre = 1
+
+        # Calculate the next term
+        term = (dq[0] * pre) % MOD
+
+        # Remove the oldest entry
+        dq.popleft()
+        old -= 1
+
+        # Insert the newly generated term
+        dq.append(term)
+
+        # Update the running product
+        pre = (pre * term) % MOD
+
+    return dq[-1]
+
+
+if __name__ == "__main__":
+    n = 5
+    arr = [1, 2, 3]
+
+    print(findNthTerm(n, arr))
+
+
+            C#
+
+    using System;
+using System.Collections.Generic;
+
+class GFG {
+    static readonly int MOD = 1000000007;
+
+    static int findNthTerm(int n, int[] arr)
+    {
+        int k = arr.Length;
+
+        // Initialize deque with the first k terms
+        LinkedList<long> dq = new LinkedList<long>();
+
+        foreach(int val in arr) dq.AddLast(val);
+
+        // Count of remaining suffix products
+        int old = 0;
+
+        // Product of newly generated terms
+        long pre = 1;
+
+        for (int i = k; i <= n; i++) {
+
+            // Rebuild suffix products when old entries are
+            // exhausted
+            if (old == 0) {
+                LinkedListNode<long> node
+                    = dq.Last.Previous;
+
+                while (node != null) {
+                    node.Value
+                        = (node.Value * node.Next.Value)
+                          % MOD;
+                    node = node.Previous;
+                }
+
+                old = k;
+                pre = 1;
+            }
+
+            // Calculate the next term
+            long term = (dq.First.Value * pre) % MOD;
+
+            // Remove the oldest entry
+            dq.RemoveFirst();
+            old--;
+
+            // Insert the newly generated term
+            dq.AddLast(term);
+
+            // Update the running product
+            pre = (pre * term) % MOD;
+        }
+
+        return (int)dq.Last.Value;
+    }
+
+    static void Main()
+    {
+        int n = 5;
+        int[] arr = { 1, 2, 3 };
+
+        Console.WriteLine(findNthTerm(n, arr));
+    }
+}
+
+
+            JavaScript
+
+    function findNthTerm(n, arr)
+{
+    const MOD = 1000000007n;
+    const k = arr.length;
+
+    // Initialize circular deque with the first k terms
+    const dq = arr.map(val => BigInt(val));
+    let front = 0;
+
+    // Count of remaining suffix products
+    let old = 0;
+
+    // Product of newly generated terms
+    let pre = 1n;
+
+    for (let i = k; i <= n; i++) {
+
+        // Rebuild suffix products when old entries are
+        // exhausted
+        if (old === 0) {
+            for (let j = k - 2; j >= 0; j--) {
+                let curr = (front + j) % k;
+                let next = (front + j + 1) % k;
+
+                dq[curr] = (dq[curr] * dq[next]) % MOD;
+            }
+
+            old = k;
+            pre = 1n;
+        }
+
+        // Calculate the next term
+        let term = (dq[front] * pre) % MOD;
+
+        // Replace the oldest entry with the new term
+        dq[front] = term;
+        front = (front + 1) % k;
+        old--;
+
+        // Update the running product
+        pre = (pre * term) % MOD;
+    }
+
+    return Number(dq[(front + k - 1) % k]);
+}
+
+// Driver code
+let n = 5;
+let arr = [ 1, 2, 3 ];
+console.log(findNthTerm(n, arr));
+
+Output648

@@ -1,0 +1,574 @@
+# Height of Heap - GeeksforGeeks
+
+Given an array arr[] representing a Min Heap, where each parent node is less than or equal to its children, find the height of the heap.The height of a Binary Heap is the number of edges in the longest path from the root node to any leaf node.Examples:Input: arr[] = [1, 3, 6, 5, 9, 8]Output: 2Explanation: The Binary Heap has 3 levels, so its height is 2. Input: arr[] = [2, 3, 9, 5, 6, 10, 14, 12, 15]Output: 3Explanation: The Binary Heap has 4 levels, so its height is 3. Try It YourselfTable of Content[Naive Approach] Level Order Traversal - O(n) Time and O(n) Space[Better Approach] Recursive DFS - O(n) Time and O(log n) Space[Expected Approach] Repeated Division - O(log n) Time and O(1) Space[Alternate Approach] Mathematical Formula - O(1) Time and O(1) Space[Naive Approach] Level Order Traversal - O(n) Time and O(n) SpaceThe height is the number of levels minus 1. So we can visit the heap level by level using a queue and count the levels.Detailed Steps:Insert the root node (index 0) into a queue and initialize height = -1.While the queue is not empty, increment height by 1 to count the current level.Remove all nodes at the current level from the queue. For a node at index i, calculate its children at indices 2 * i + 1 and 2 * i + 2. Insert them into the queue if their indices are less than n.Repeat until the queue becomes empty and return height.
+            C++
+
+    #include <bits/stdc++.h>
+using namespace std;
+
+int heapHeight(vector<int>& arr) {
+    int n = arr.size();
+
+    if (n == 0)
+        return -1;
+
+    queue<int> q;
+    q.push(0);
+    int height = -1;
+
+    // Calculate the height using level order traversal.
+    while (!q.empty()) {
+        int size = q.size();
+        height++;
+
+        while (size--) {
+            int i = q.front();
+            q.pop();
+
+            // Calculate the left and right child indices.
+            int left = 2 * i + 1;
+            int right = 2 * i + 2;
+
+            if (left < n)
+                q.push(left);
+
+            if (right < n)
+                q.push(right);
+        }
+    }
+
+    return height;
+}
+
+int main() {
+    vector<int> arr = {1, 3, 6, 5, 9, 8};
+
+    cout << heapHeight(arr);
+
+    return 0;
+}
+
+
+            Java
+
+    public class GFG {
+    public static int heapHeight(int[] arr) {
+        int n = arr.length;
+
+        if (n == 0)
+            return -1;
+
+        Queue<Integer> q = new LinkedList<>();
+        q.add(0);
+        int height = -1;
+
+        // Calculate the height using level order traversal.
+        while (!q.isEmpty()) {
+            int size = q.size();
+            height++;
+
+            while (size-- > 0) {
+                int i = q.poll();
+
+                // Calculate the left and right child indices.
+                int left = 2 * i + 1;
+                int right = 2 * i + 2;
+
+                if (left < n)
+                    q.add(left);
+
+                if (right < n)
+                    q.add(right);
+            }
+        }
+
+        return height;
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {1, 3, 6, 5, 9, 8};
+
+        System.out.println(heapHeight(arr));
+    }
+}
+
+
+            Python
+
+    from collections import deque
+
+def heapHeight(arr):
+    n = len(arr)
+
+    if n == 0:
+        return -1
+
+    q = deque([0])
+    height = -1
+
+    # Calculate the height using level order traversal.
+    while q:
+        size = len(q)
+        height += 1
+
+        for _ in range(size):
+            i = q.popleft()
+
+            # Calculate the left and right child indices.
+            left = 2 * i + 1
+            right = 2 * i + 2
+
+            if left < n:
+                q.append(left)
+
+            if right < n:
+                q.append(right)
+
+    return height
+
+if __name__ == "__main__":
+    arr = [1, 3, 6, 5, 9, 8]
+    print(heapHeight(arr))
+
+
+            C#
+
+    using System;
+using System.Collections.Generic;
+
+class GFG {
+    public static int heapHeight(int[] arr) {
+        int n = arr.Length;
+
+        if (n == 0)
+            return -1;
+
+        Queue<int> q = new Queue<int>();
+        q.Enqueue(0);
+        int height = -1;
+
+        // Calculate the height using level order traversal.
+        while (q.Count > 0) {
+            int size = q.Count;
+            height++;
+
+            while (size-- > 0) {
+                int i = q.Dequeue();
+
+                // Calculate the left and right child indices.
+                int left = 2 * i + 1;
+                int right = 2 * i + 2;
+
+                if (left < n)
+                    q.Enqueue(left);
+
+                if (right < n)
+                    q.Enqueue(right);
+            }
+        }
+
+        return height;
+    }
+
+    public static void Main() {
+        int[] arr = { 1, 3, 6, 5, 9, 8 };
+
+        Console.WriteLine(heapHeight(arr));
+    }
+}
+
+
+            JavaScript
+
+    function heapHeight(arr) {
+    let n = arr.length;
+
+    if (n === 0)
+        return -1;
+
+    let q = [0];
+    let height = -1;
+
+    // Calculate the height using level order traversal.
+    while (q.length > 0) {
+        let size = q.length;
+        height++;
+
+        for (let i = 0; i < size; i++) {
+            let index = q.shift();
+
+            // Calculate the left and right child indices.
+            let left = 2 * index + 1;
+            let right = 2 * index + 2;
+
+            if (left < n)
+                q.push(left);
+
+            if (right < n)
+                q.push(right);
+        }
+    }
+
+    return height;
+}
+
+// Driver code
+let arr = [1, 3, 6, 5, 9, 8];
+console.log(heapHeight(arr));
+
+Output2[Better Approach] Recursive DFS - O(n) Time and O(log n) SpaceWe can calculate the height recursively by finding the heights of the left and right subtrees.For a node at index i, its children are located at indices 2 * i + 1 and 2 * i + 2.The height of the current node is: 1 + max(leftHeight, rightHeight)If the index goes outside the array, return -1. This ensures that a leaf node has height 0.Detailed Steps:Start recursion from the root node at index 0.If the current index is greater than or equal to the array size, return -1.Calculate the left and right child indices using 2 * i + 1 and 2 * i + 2.Recursively calculate the heights of the left and right subtrees.Return 1 + max(leftHeight, rightHeight).
+            C++
+
+    #include <bits/stdc++.h>
+using namespace std;
+
+int findHeight(int i, int n) {
+    if (i >= n)
+        return -1;
+
+    // Calculate the left and right child indices.
+    int left = 2 * i + 1;
+    int right = 2 * i + 2;
+
+    // Find the heights of the left and right subtrees.
+    int leftHeight = findHeight(left, n);
+    int rightHeight = findHeight(right, n);
+
+    return 1 + max(leftHeight, rightHeight);
+}
+
+int heapHeight(vector<int>& arr) {
+    return findHeight(0, arr.size());
+}
+
+int main() {
+    vector<int> arr = {1, 3, 6, 5, 9, 8};
+
+    cout << heapHeight(arr);
+
+    return 0;
+}
+
+
+            Java
+
+    class GFG {
+    public static int findHeight(int i, int n) {
+        if (i >= n)
+            return -1;
+
+        // Calculate the left and right child indices.
+        int left = 2 * i + 1;
+        int right = 2 * i + 2;
+
+        // Find the heights of the left and right subtrees.
+        int leftHeight = findHeight(left, n);
+        int rightHeight = findHeight(right, n);
+
+        return 1 + Math.max(leftHeight, rightHeight);
+    }
+
+    public static int heapHeight(int[] arr) {
+        return findHeight(0, arr.length);
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {1, 3, 6, 5, 9, 8};
+
+        System.out.println(heapHeight(arr));
+    }
+}
+
+
+            Python
+
+    def findHeight(i, n):
+    if i >= n:
+        return -1
+
+    # Calculate the left and right child indices.
+    left = 2 * i + 1
+    right = 2 * i + 2
+
+    # Find the heights of the left and right subtrees.
+    leftHeight = findHeight(left, n)
+    rightHeight = findHeight(right, n)
+
+    return 1 + max(leftHeight, rightHeight)
+
+def heapHeight(arr):
+    return findHeight(0, len(arr))
+
+if __name__ == '__main__':
+    arr = [1, 3, 6, 5, 9, 8]
+    print(heapHeight(arr))
+
+
+            C#
+
+    using System;
+
+class GFG {
+    public static int findHeight(int i, int n) {
+        if (i >= n)
+            return -1;
+
+        // Calculate the left and right child indices.
+        int left = 2 * i + 1;
+        int right = 2 * i + 2;
+
+        // Find the heights of the left and right subtrees.
+        int leftHeight = findHeight(left, n);
+        int rightHeight = findHeight(right, n);
+
+        return 1 + Math.Max(leftHeight, rightHeight);
+    }
+
+    public static int heapHeight(int[] arr) {
+        return findHeight(0, arr.Length);
+    }
+
+    static void Main() {
+        int[] arr = {1, 3, 6, 5, 9, 8};
+
+        Console.WriteLine(heapHeight(arr));
+    }
+}
+
+
+            JavaScript
+
+    function findHeight(i, n) {
+    if (i >= n)
+        return -1;
+
+    // Calculate the left and right child indices.
+    let left = 2 * i + 1;
+    let right = 2 * i + 2;
+
+    // Find the heights of the left and right subtrees.
+    let leftHeight = findHeight(left, n);
+    let rightHeight = findHeight(right, n);
+
+    return 1 + Math.max(leftHeight, rightHeight);
+}
+
+function heapHeight(arr) {
+    return findHeight(0, arr.length);
+}
+
+// Driver code
+let arr = [1, 3, 6, 5, 9, 8];
+console.log(heapHeight(arr));
+
+Output2[Expected Approach] Repeated Division - O(log n) Time and O(1) SpaceA Binary Heap is a complete binary tree, where each level is filled from left to right. The number of nodes at each level can be at most twice the number of nodes at the previous level.Instead of traversing the heap, we can calculate its height using the total number of nodes. Repeatedly divide the number of nodes by 2 until only the root remains. Each division represents one level.Detailed Steps:Initialize n as the size of the array and height as 0.While n is greater than 1, divide n by 2 and increment height by 1.Repeat until n becomes 1.Return height.
+            C++
+
+    #include <bits/stdc++.h>
+using namespace std;
+
+int heapHeight(vector<int>& arr) {
+    int n = arr.size();
+    int height = 0;
+
+    // Calculate the height of the heap.
+    while (n > 1) {
+        height++;
+        n /= 2;
+    }
+
+    return height;
+}
+
+int main() {
+    vector<int> arr = {1, 3, 6, 5, 9, 8};
+
+    cout << heapHeight(arr);
+
+    return 0;
+}
+
+
+            Java
+
+    class GFG {
+    public static int heapHeight(int[] arr) {
+        int n = arr.length;
+        int height = 0;
+
+        // Calculate the height of the heap.
+        while (n > 1) {
+            height++;
+            n /= 2;
+        }
+
+        return height;
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {1, 3, 6, 5, 9, 8};
+
+        System.out.println(heapHeight(arr));
+    }
+}
+
+
+            Python
+
+    def heapHeight(arr):
+    n = len(arr)
+    height = 0
+
+    # Calculate the height of the heap.
+    while n > 1:
+        height += 1
+        n //= 2
+
+    return height
+
+if __name__ == "__main__":
+    arr = [1, 3, 6, 5, 9, 8]
+    print(heapHeight(arr))
+
+
+            C#
+
+    using System;
+
+class GFG {
+    public static int heapHeight(int[] arr) {
+        int n = arr.Length;
+        int height = 0;
+
+        // Calculate the height of the heap.
+        while (n > 1) {
+            height++;
+            n /= 2;
+        }
+
+        return height;
+    }
+
+    public static void Main() {
+        int[] arr = {1, 3, 6, 5, 9, 8};
+
+        Console.WriteLine(heapHeight(arr));
+    }
+}
+
+
+            JavaScript
+
+    function heapHeight(arr) {
+    let n = arr.length;
+    let height = 0;
+
+    // Calculate the height of the heap.
+    while (n > 1) {
+        height++;
+        n = Math.floor(n / 2);
+    }
+
+    return height;
+}
+
+// Driver code
+let arr = [1, 3, 6, 5, 9, 8];
+console.log(heapHeight(arr));
+
+Output2[Alternate Approach] Mathematical Formula - O(1) Time and O(1) SpaceThe height of a complete binary tree with n nodes can be calculated directly using the formula:height = floor (log2n)Here, n is the total number of nodes in the heap. Detailed Steps:Calculate the number of nodes using arr.size().Apply the log2() function to the node count.Convert the result to an integer to get the floor value.Return the calculated height.
+            C++
+
+    #include <bits/stdc++.h>
+using namespace std;
+
+int heapHeight(vector<int>& arr) {
+    int n = arr.size();
+
+    // Calculate the height using logarithm.
+    return (int)log2(n);
+}
+
+int main() {
+    vector<int> arr = {1, 3, 6, 5, 9, 8};
+
+    cout << heapHeight(arr);
+
+    return 0;
+}
+
+
+            Java
+
+    class GFG {
+    public static int heapHeight(int[] arr) {
+        int n = arr.length;
+
+        // Calculate the height using logarithm.
+        return (int)(Math.log(n) / Math.log(2));
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {1, 3, 6, 5, 9, 8};
+
+        System.out.println(heapHeight(arr));
+    }
+}
+
+
+            Python
+
+    import math
+
+def heapHeight(arr):
+    n = len(arr)
+
+    # Calculate the height using logarithm.
+    return int(math.log2(n))
+
+
+def main():
+    arr = [1, 3, 6, 5, 9, 8]
+
+    print(heapHeight(arr))
+
+
+if __name__ == "__main__":
+    main()
+
+
+            C#
+
+    using System;
+
+class GFG {
+    public static int heapHeight(int[] arr) {
+        int n = arr.Length;
+
+        // Calculate the height using logarithm.
+        return (int)Math.Log2(n);
+    }
+
+    public static void Main() {
+        int[] arr = {1, 3, 6, 5, 9, 8};
+
+        Console.WriteLine(heapHeight(arr));
+    }
+}
+
+
+            JavaScript
+
+    function heapHeight(arr) {
+    let n = arr.length;
+
+    // Calculate the height using logarithm.
+    return Math.floor(Math.log2(n));
+}
+
+// Driver code
+let arr = [1, 3, 6, 5, 9, 8];
+
+console.log(heapHeight(arr));
+
+Output2Note: The mathematical formula uses floating-point calculations, which may cause precision issues for some values. The repeated division approach avoids this problem.

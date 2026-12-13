@@ -1,0 +1,409 @@
+# Search in a Sorted and Rotated Array with Duplicates - GeeksforGeeks
+
+Given an array arr[] sorted in non-decreasing order and then rotated, and a target key, check whether the key is present in the array.Note: The array may contain duplicate elements.Examples:Input: arr[] = [3, 3, 3, 1, 2, 3], key = 3Output: trueExplanation: 3 is present in the array.Input: arr[] = [4, 5, 8, 1, 1, 1, 2], key = 6Output: falseExplanation: 6 is not present in the array.Try It YourselfTable of Content[Naive Approach] Linear Search - O(n) Time and O(1) Space[Expected Approach] Modified Binary Search – O(n) Time and O(1) Space[Naive Approach] Linear Search - O(n) Time and O(1) SpaceThe idea is to traverse the array using linear search and compare each element with the target key. If a matching element is found, return true. Otherwise, return false after traversing the entire array.
+            C++
+
+    #include <iostream>
+#include <vector>
+using namespace std;
+
+bool search(vector<int> &arr, int key)
+{
+    for (int i = 0; i < arr.size(); i++)
+    {
+        // Check each element one by one
+        if (arr[i] == key)
+            return true;
+    }
+    // Key not found
+    return false;
+}
+
+int main()
+{
+    vector<int> arr = {3, 3, 3, 1, 2, 3};
+    int key = 3;
+    bool found = search(arr, key);
+    cout << (found ? "true" : "false") << endl;
+    return 0;
+}
+
+
+            Java
+
+    public class GFG {
+
+    static boolean search(int[] arr, int key)
+    {
+        for (int i = 0; i < arr.length; i++) {
+            // Check each element one by one
+            if (arr[i] == key)
+                return true;
+        }
+        // Key not found
+        return false;
+    }
+
+    public static void main(String[] args)
+    {
+        int[] arr = { 3, 3, 3, 1, 2, 3 };
+        int key = 3;
+
+        boolean found = search(arr, key);
+        System.out.println(found ? "true" : "false");
+    }
+}
+
+
+            Python
+
+    def search(arr, key):
+    for i in range(len(arr)):
+        # Check each element one by one
+        if arr[i] == key:
+            return True
+    # Key not found
+    return False
+
+if __name__ == "__main__":
+    arr = [3, 3, 3, 1, 2, 3]
+    key = 3
+
+    found = search(arr, key)
+    print("true" if found else "false")
+
+
+            C#
+
+    using System;
+
+class GFG {
+
+    static bool search(int[] arr, int key)
+    {
+        for (int i = 0; i < arr.Length; i++) {
+            // Check each element one by one
+            if (arr[i] == key)
+                return true;
+        }
+        // Key not found
+        return false;
+    }
+
+    static void Main()
+    {
+        int[] arr = { 3, 3, 3, 1, 2, 3 };
+        int key = 3;
+
+        bool found = search(arr, key);
+        Console.WriteLine(found ? "true" : "false");
+    }
+}
+
+
+            JavaScript
+
+    function search(arr, key)
+{
+    for (let i = 0; i < arr.length; i++) {
+        // Check each element one by one
+        if (arr[i] === key)
+            return true;
+    }
+    // Key not found
+    return false;
+}
+
+// Driver Code
+const arr = [ 3, 3, 3, 1, 2, 3 ];
+const key = 3;
+const found = search(arr, key);
+console.log(found ? "true" : "false");
+
+Outputtrue
+[Expected Approach] Modified Binary Search – O(n) Time and O(1) SpaceThe idea is to use modified binary search to search the rotated array efficiently.Compute mid = (low + high)/2If arr[mid] is same as key, return trueIf arr[mid], arr[low] and arr[high] are same, shrink window by incrementing low by 1 and decrementing high by 1.. This case makes the worst case time complexity as O(n)If arr[low] and arr[mid] are same, then left half is sorted. If the key lies within its range, we adjust hi = mid - 1; otherwise, we shift lo = mid + 1. Else the right half is sorted. If the key lies within its range, we move lo = mid + 1; else, hi = mid - 1.
+            C++
+
+    #include <iostream>
+#include <vector>
+using namespace std;
+
+bool search(vector<int> &arr, int key)
+{
+    int low = 0;
+    int high = arr.size() - 1;
+
+    while (low <= high)
+    {
+        int mid = low + (high - low) / 2;
+
+        // Found key
+        if (arr[mid] == key)
+            return true;
+
+        // Handle duplicates
+        if (arr[low] == arr[mid] && arr[mid] == arr[high])
+        {
+            low++;
+            high--;
+            continue;
+        }
+
+        // Left half is sorted
+        if (arr[low] <= arr[mid])
+        {
+
+            // Check if key is in left half
+            if (arr[low] <= key && key < arr[mid])
+                high = mid - 1;
+            else
+                low = mid + 1;
+        }
+
+        // Right half is sorted
+        else
+        {
+            // Check if key is in right half
+            if (arr[mid] < key && key <= arr[high])
+                low = mid + 1;
+            else
+                high = mid - 1;
+        }
+    }
+
+    return false;
+}
+
+int main()
+{
+    vector<int> arr = {3, 3, 3, 1, 2, 3};
+    int key = 1;
+
+    if (search(arr, key))
+        cout << "true" << endl;
+    else
+        cout << "false" << endl;
+
+    return 0;
+}
+
+
+            Java
+
+    public class GFG {
+
+    static boolean search(int[] arr, int key)
+    {
+        int low = 0;
+        int high = arr.length - 1;
+
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+
+            // Found key
+            if (arr[mid] == key)
+                return true;
+
+            // Handle duplicates
+            if (arr[low] == arr[mid] && arr[mid] == arr[high]) {
+                low++;
+                high--;
+                continue;
+            }
+
+            // Left half is sorted
+            if (arr[low] <= arr[mid]) {
+                // Check if key is in left half
+                if (arr[low] <= key && key < arr[mid])
+                    high = mid - 1;
+                else
+                    low = mid + 1;
+            }
+
+            // Right half is sorted
+            else {
+                // Check if key is in right half
+                if (arr[mid] < key && key <= arr[high])
+                    low = mid + 1;
+                else
+                    high = mid - 1;
+            }
+        }
+
+        return false;
+    }
+
+    public static void main(String[] args)
+    {
+        int[] arr = { 3, 3, 3, 1, 2, 3 };
+        int key = 1;
+
+        if (search(arr, key))
+            System.out.println("true");
+        else
+            System.out.println("false");
+    }
+}
+
+
+            Python
+
+    def search(arr, key):
+    low = 0
+    high = len(arr) - 1
+
+    while low <= high:
+        mid = low + (high - low) // 2
+
+        # Found key
+        if arr[mid] == key:
+            return True
+
+        # Handle duplicates
+        if arr[low] == arr[mid] and arr[mid] == arr[high]:
+            low += 1
+            high -= 1
+            continue
+
+        # Left half is sorted
+        if arr[low] <= arr[mid]:
+            # Check if key is in left half
+            if arr[low] <= key and key < arr[mid]:
+                high = mid - 1
+            else:
+                low = mid + 1
+
+        # Right half is sorted
+        else:
+            # Check if key is in right half
+            if arr[mid] < key and key <= arr[high]:
+                low = mid + 1
+            else:
+                high = mid - 1
+
+    return False
+
+if __name__ == "__main__":
+    arr = [3, 3, 3, 1, 2, 3]
+    key = 1
+
+    if search(arr, key):
+        print("true")
+    else:
+        print("false")
+
+
+            C#
+
+    using System;
+
+class GFG {
+
+    static bool search(int[] arr, int key)
+    {
+        int low = 0;
+        int high = arr.Length - 1;
+
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+
+            // Found key
+            if (arr[mid] == key)
+                return true;
+
+            // Handle duplicates
+            if (arr[low] == arr[mid] && arr[mid] == arr[high]) {
+                low++;
+                high--;
+                continue;
+            }
+
+            // Left half is sorted
+            if (arr[low] <= arr[mid]) {
+                // Check if key is in left half
+                if (arr[low] <= key && key < arr[mid])
+                    high = mid - 1;
+                else
+                    low = mid + 1;
+            }
+
+            // Right half is sorted
+            else {
+                // Check if key is in right half
+                if (arr[mid] < key && key <= arr[high])
+                    low = mid + 1;
+                else
+                    high = mid - 1;
+            }
+        }
+
+        return false;
+    }
+
+    static void Main()
+    {
+        int[] arr = { 3, 3, 3, 1, 2, 3 };
+        int key = 1;
+
+        if (search(arr, key))
+            Console.WriteLine("true");
+        else
+            Console.WriteLine("false");
+    }
+}
+
+
+            JavaScript
+
+    function search(arr, key) {
+    let low = 0;
+    let high = arr.length - 1;
+
+    while (low <= high) {
+        let mid = low + Math.floor((high - low) / 2);
+
+        // Found key
+        if (arr[mid] === key)
+            return true;
+
+        // Handle duplicates
+        if (arr[low] === arr[mid] && arr[mid] === arr[high]) {
+            low++;
+            high--;
+            continue;
+        }
+
+        // Left half is sorted
+        if (arr[low] <= arr[mid]) {
+            
+            // Check if key is in left half
+            if (arr[low] <= key && key < arr[mid])
+                high = mid - 1;
+            else
+                low = mid + 1;
+        }
+
+        // Right half is sorted
+        else {
+            
+            // Check if key is in right half
+            if (arr[mid] < key && key <= arr[high])
+                low = mid + 1;
+            else
+                high = mid - 1;
+        }
+    }
+
+    return false;
+}
+
+// Driver Code
+const arr = [ 3, 3, 3, 1, 2, 3 ];
+const key = 1;
+
+if (search(arr, key))
+    console.log("true");
+else
+    console.log("false");
+
+Outputtrue

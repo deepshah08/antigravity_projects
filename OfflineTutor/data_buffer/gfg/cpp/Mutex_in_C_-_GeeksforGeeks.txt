@@ -5,12 +5,20 @@ A mutex (Mutual Exclusion) is a synchronization primitive that controls access t
 
     #include <iostream>
 #include <thread>
+#include <mutex>
 using namespace std;
 
 int counter = 0;
+mutex mtx;
 
 void increment() {
+    // Acquire the mutex
+    mtx.lock();
+
     counter++;
+
+    // Release the mutex
+    mtx.unlock();
 }
 
 int main() {
@@ -21,9 +29,11 @@ int main() {
     t2.join();
 
     cout << counter;
+
+    return 0;
 }
 
-Output2Explanation:Both threads attempt to increment the shared variable counter.The lock() function allows only one thread at a time to acquire the mutex.The unlock() function releases the mutex, allowing another thread to acquire it.Both increments are performed safely, resulting in 2.Syntax The use of mutex can be divided into three steps:std::mutex mtx;mtx.lock();// Critical sectionmtx.unlock();Here,mtx: Represents an object of the std::mutex class.lock(): Acquires ownership of the mutex or blocks until it becomes available.unlock(): Releases ownership of the mutex.Need for MutexA mutex is required when multiple threads access the same shared resource concurrently.Shared data may be modified simultaneously by multiple threads. Concurrent updates can produce inconsistent or unpredictable results. Critical sections require exclusive access to shared resources. A mutex allows only one thread to access the resource at a time.Working of Mutex Mutex synchronization follows these steps:Working of Mutex in C++A thread attempts to acquire the mutex using lock().If the mutex is available, the thread acquires it and enters the critical section.Other threads attempting to acquire the same mutex wait until it becomes available.The owning thread completes its operation and releases the mutex using unlock().Another waiting thread can then acquire the mutex.Multithreading With and Without MutexThe following examples illustrate how mutexes protect shared data during concurrent modifications.1. Without MutexWhen multiple threads modify a shared variable without synchronization, a data race can occur.
+Output2Explanation:Both threads attempt to increment the shared variable counter.lock() acquires the mutex before accessing the shared variable.unlock() releases the mutex, allowing another thread to acquire it.join() waits for both threads to complete, resulting in a final counter value of 2.Syntax The use of mutex can be divided into three steps:std::mutex mtx;mtx.lock();// Critical sectionmtx.unlock();Here,mtx: Represents an object of the std::mutex class.lock(): Acquires ownership of the mutex or blocks until it becomes available.unlock(): Releases ownership of the mutex.Need for MutexA mutex is required when multiple threads access the same shared resource concurrently.Shared data may be modified simultaneously by multiple threads. Concurrent updates can produce inconsistent or unpredictable results. Critical sections require exclusive access to shared resources. A mutex allows only one thread to access the resource at a time.Working of Mutex Mutex synchronization follows these steps:Working of Mutex in C++A thread attempts to acquire the mutex using lock().If the mutex is available, the thread acquires it and enters the critical section.Other threads attempting to acquire the same mutex wait until it becomes available.The owning thread completes its operation and releases the mutex using unlock().Another waiting thread can then acquire the mutex.Multithreading With and Without MutexThe following examples illustrate how mutexes protect shared data during concurrent modifications.1. Without MutexWhen multiple threads modify a shared variable without synchronization, a data race can occur.
             C++
 
     #include <iostream>

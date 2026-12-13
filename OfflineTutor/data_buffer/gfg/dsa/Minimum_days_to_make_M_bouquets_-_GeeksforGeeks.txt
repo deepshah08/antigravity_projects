@@ -1,6 +1,6 @@
 # Minimum days to make M bouquets - GeeksforGeeks
 
-In a row of flowers, each flower blooms on a specific day. Given an integer array arr[], where arr[i] denotes the day on which the flower at position i blooms.To make a bouquet, you need to collect k adjacent flowers that have already bloomed. Each flower can be used in at most one bouquet.Find the minimum number of days required to make m bouquets. If it is impossible to do so, return -1.Examples:Input: arr[] = [3, 4, 2, 7, 13, 8, 5], m = 3, k = 2Output: 8Explanation: We need to make 3 bouquets, each consisting of 2 adjacent flowers.-> By day 8, all flowers have bloomed except the flower at position 5 (1-indexed).-> Form the 1st bouquet using the first 2 flowers.-> Form the 2nd bouquet using the next 2 flowers.-> Form the 3rd bouquet using the last 2 flowers.Input: arr[] = [5, 5, 5, 5, 10, 5, 5], m = 2, k = 3Output: 10Explanation: We need to make 2 bouquets, each consisting of 3 adjacent flowers.-> By day 5, all flowers have bloomed except the flower at position 5 (1-indexed).-> We can form the 1st bouquet using the first 3 bloomed flowers.-> It is not possible to form the 2nd bouquet now.-> By day 10, all the flowers have bloomed.-> We can then form 2 bouquets, each consisting of 3 adjacent flowers.Input: arr[] = [1, 10, 3, 10, 2], m = 3, k = 2Output: -1Explanation: We need to make 3 bouquets, each consisting of 2 flowers.-> This requires a total of 6 flowers.-> There are only 5 flowers available.-> Therefore, it is impossible to make the required bouquets.Try It YourselfTable of Content[Naive Approach] Using Linear Search - O(n × max(arr)) Time and O(1) Space[Expected Approach] Using Binary Search[Naive Approach] Using Linear Search - O(n × max(arr)) Time and O(1) SpaceThe idea is to iterate over all possible days d starting from 0 to largest bloom day. To find whether it is possible to make m bouquets in d days, we traverse the array arr[] and check if there is at least m contiguous subarrays of size k such that each subarray has element <= d. 
+In a row of flowers, each flower blooms on a specific day. Given an integer array arr[], where arr[i] denotes the day on which the flower at position i blooms.To make a bouquet, you need to collect k adjacent flowers that have already bloomed. Each flower can be used in at most one bouquet.Find the minimum number of days required to make m bouquets. If it is impossible to do so, return -1.Examples:Input: arr[] = [3, 4, 2, 7, 13, 8, 5], m = 3, k = 2Output: 8Explanation: We need to make 3 bouquets, each consisting of 2 adjacent flowers.-> By day 8, all flowers have bloomed except the flower at position 5 (1-indexed).-> Form the 1st bouquet using the first 2 flowers.-> Form the 2nd bouquet using the next 2 flowers.-> Form the 3rd bouquet using the last 2 flowers.Input: arr[] = [5, 5, 5, 5, 10, 5, 5], m = 2, k = 3,Output: 10Explanation: We need to make 2 bouquets, each consisting of 3 adjacent flowers.-> By day 5, all flowers have bloomed except the flower at position 5 (1-indexed).-> We can form the 1st bouquet using the first 3 bloomed flowers.-> It is not possible to form the 2nd bouquet now.-> By day 10, all the flowers have bloomed.-> We can then form 2 bouquets, each consisting of 3 adjacent flowers.Input: m = 3, k = 2, arr[] = [1, 10, 3, 10, 2]Output: -1Explanation: We need to make 3 bouquets, each consisting of 2 flowers.-> This requires a total of 6 flowers.-> There are only 5 flowers available.-> Therefore, it is impossible to make the required bouquets.Try It YourselfTable of Content[Naive Approach] Linear Search - O(n × max(arr)) Time and O(1) Space[Expected Approach] Binary Search - O(n × log(max(arr))) Time and O(1) Space[Naive Approach] Linear Search - O(n × max(arr)) Time and O(1) SpaceThe idea is to check every possible day from 0 to the maximum bloom day to find the minimum day required to make m bouquets.For each day d, count the number of bouquets that can be formed using groups of k consecutive bloomed flowers.If at least m bouquets can be formed, return d.If no such day exists, return -1.
             C++
 
     #include <algorithm>
@@ -8,16 +8,20 @@ In a row of flowers, each flower blooms on a specific day. Given an integer arra
 #include <vector>
 using namespace std;
 
-bool check(vector<int> &arr, int k, int m, int days) {
+bool check(vector<int> &arr, int k, int m, int days)
+{
     int bouquets = 0;
     int cnt = 0;
 
     // iterate through the bloom days of the flowers
-    for (int i = 0; i < arr.size(); i++) {
-        if (arr[i] <= days) {
+    for (int i = 0; i < arr.size(); i++)
+    {
+        if (arr[i] <= days)
+        {
             cnt += 1;
         }
-        else {
+        else
+        {
 
             // if the current bloom day count is greater
             // than days, update bouquets and reset count
@@ -33,19 +37,22 @@ bool check(vector<int> &arr, int k, int m, int days) {
     return bouquets >= m;
 }
 
-int minDaysBloom(vector<int> &arr, int k, int m) {
+int minDaysBloom(vector<int> &arr, int k, int m)
+{
     int maxDays = *max_element(arr.begin(), arr.end());
 
-    for (int d = 0; d <= maxDays; d++) {
+    for (int d = 0; d <= maxDays; d++)
+    {
         if (check(arr, k, m, d))
             return d;
     }
     return -1;
 }
 
-int main() {
-    vector<int> arr = {5, 5, 5, 5, 10, 5, 5};
-    int k = 3, m = 2;
+int main()
+{
+    vector<int> arr = {3, 4, 2, 7, 13, 8, 5};
+    int k = 2, m = 3;
 
     cout << minDaysBloom(arr, k, m);
     return 0;
@@ -57,9 +64,9 @@ int main() {
     import java.util.Arrays;
 
 class GFG {
-    
-    static boolean check(int[] arr, int k, 
-                                    int m, int days){
+
+    static boolean check(int[] arr, int k, int m, int days)
+    {
         int bouquets = 0;
         int cnt = 0;
 
@@ -67,11 +74,12 @@ class GFG {
         for (int i = 0; i < arr.length; i++) {
             if (arr[i] <= days) {
                 cnt += 1;
-            } 
+            }
             else {
-                
+
                 // if the current bloom day count is greater
-                // than days, update bouquets and reset count
+                // than days, update bouquets and reset
+                // count
                 bouquets += cnt / k;
                 cnt = 0;
             }
@@ -84,7 +92,8 @@ class GFG {
         return bouquets >= m;
     }
 
-    static int minDaysBloom(int[] arr, int k, int m) {
+    static int minDaysBloom(int[] arr, int k, int m)
+    {
         int maxDays = Arrays.stream(arr).max().getAsInt();
 
         for (int d = 0; d <= maxDays; d++) {
@@ -94,9 +103,10 @@ class GFG {
         return -1;
     }
 
-    public static void main(String[] args) {
-        int[] arr = {5, 5, 5, 5, 10, 5, 5};
-        int k = 3, m = 2;
+    public static void main(String[] args)
+    {
+        int[] arr = { 3, 4, 2, 7, 13, 8, 5 };
+        int k = 2, m = 3;
 
         System.out.println(minDaysBloom(arr, k, m));
     }
@@ -136,9 +146,9 @@ def minDaysBloom(arr, k, m):
     return -1
 
 if __name__ == "__main__":
-    arr = [5, 5, 5, 5, 10, 5, 5]
-    k = 3
-    m = 2
+    arr = [3, 4, 2, 7, 13, 8, 5]
+    k = 2
+    m = 3
     print(minDaysBloom(arr, k, m))
 
 
@@ -149,7 +159,8 @@ using System.Linq;
 
 class GFG {
 
-    static bool check(int[] arr, int k, int m, int days) {
+    static bool check(int[] arr, int k, int m, int days)
+    {
         int bouquets = 0;
         int cnt = 0;
 
@@ -159,9 +170,10 @@ class GFG {
                 cnt += 1;
             }
             else {
-              
+
                 // If the current bloom day count is greater
-                // than days, update bouquets and reset count
+                // than days, update bouquets and reset
+                // count
                 bouquets += cnt / k;
                 cnt = 0;
             }
@@ -174,7 +186,8 @@ class GFG {
         return bouquets >= m;
     }
 
-    static int minDaysBloom(int[] arr, int k, int m) {
+    static int minDaysBloom(int[] arr, int k, int m)
+    {
         int maxDays = arr.Max();
 
         for (int d = 0; d <= maxDays; d++) {
@@ -184,9 +197,10 @@ class GFG {
         return -1;
     }
 
-    static void Main() {
-        int[] arr = { 5, 5, 5, 5, 10, 5, 5 };
-        int k = 3, m = 2;
+    static void Main()
+    {
+        int[] arr = { 3, 4, 2, 7, 13, 8, 5 };
+        int k = 2, m = 3;
 
         Console.WriteLine(minDaysBloom(arr, k, m));
     }
@@ -195,7 +209,8 @@ class GFG {
 
             JavaScript
 
-    function check(arr, k, m, days) {
+    function check(arr, k, m, days)
+{
     let bouquets = 0;
     let cnt = 0;
 
@@ -203,7 +218,8 @@ class GFG {
     for (let i = 0; i < arr.length; i++) {
         if (arr[i] <= days) {
             cnt += 1;
-        } else {
+        }
+        else {
             // if the current bloom day count is greater
             // than days, update bouquets and reset count
             bouquets += Math.floor(cnt / k);
@@ -218,7 +234,8 @@ class GFG {
     return bouquets >= m;
 }
 
-function minDaysBloom(arr, k, m) {
+function minDaysBloom(arr, k, m)
+{
     const maxDays = Math.max(...arr);
 
     for (let d = 0; d <= maxDays; d++) {
@@ -229,31 +246,34 @@ function minDaysBloom(arr, k, m) {
 }
 
 // Driver Code
-const arr = [5, 5, 5, 5, 10, 5, 5];
-const k = 3;
-const m = 2;
+const arr = [ 3, 4, 2, 7, 13, 8, 5 ];
+const k = 2;
+const m = 3;
 console.log(minDaysBloom(arr, k, m));
 
-Output10[Expected Approach] Using Binary SearchThe idea is to use Binary search on answer. Our search space would be 0 to largest bloom day of flower, which represent the range in which minimum number of required days will lie. Now, calculate mid and check if mid days is possible to make m bouquet, such that k bloomed adjacent flowers can be selected to make a bouquet. => If possible then update the result with mid value and move towards lesser values in search space by updating high to mid - 1.=> Otherwise, move towards larger values in search space by updating low to mid + 1.
+Output8[Expected Approach] Binary Search - O(n × log(max(arr))) Time and O(1) SpaceThe idea is to use Binary Search on Answer over the range from 0 to the maximum bloom day. If m bouquets can be formed in d days, they can also be formed on any later day.Calculate mid and check whether at least m bouquets can be formed using k adjacent bloomed flowers per bouquet.If possible, update the result to mid and search for a smaller day by setting hi = mid - 1.Otherwise, search for a larger day by setting lo = mid + 1.Return the minimum possible day, or -1 if no such day exists.gfg-carousel:not(:defined){display:block;aspect-ratio:2/1;overflow:hidden}
             C++
 
-    #include <iostream>
+    #include <algorithm>
+#include <iostream>
 #include <vector>
-#include <algorithm>
 using namespace std;
 
-bool check(vector<int>& arr, int k, int m, 
-           						int days) {
+bool check(vector<int> &arr, int k, int m, int days)
+{
     int bouquets = 0;
     int cnt = 0;
 
     // iterate through the bloom
     // days of the flowers
-    for (int i = 0; i < arr.size(); i++) {
-        if (arr[i] <= days) {
+    for (int i = 0; i < arr.size(); i++)
+    {
+        if (arr[i] <= days)
+        {
             cnt += 1;
         }
-        else {
+        else
+        {
 
             // if the current bloom day count
             // is greater than days, update
@@ -271,15 +291,18 @@ bool check(vector<int>& arr, int k, int m,
     return bouquets >= m;
 }
 
-int minDaysBloom(vector<int>& arr, int k, int m) {
+int minDaysBloom(vector<int> &arr, int k, int m)
+{
     int lo = 0;
-  	int hi = *max_element(arr.begin(), arr.end());
+    int hi = *max_element(arr.begin(), arr.end());
     int res = -1;
 
-    while (lo <= hi) {
+    while (lo <= hi)
+    {
         int mid = (lo + hi) / 2;
 
-        if (check(arr, k, m, mid)) {
+        if (check(arr, k, m, mid))
+        {
 
             // if the current mid is
             // valid, update the result
@@ -287,7 +310,8 @@ int minDaysBloom(vector<int>& arr, int k, int m) {
             res = mid;
             hi = mid - 1;
         }
-        else {
+        else
+        {
 
             // if the current mid is
             // not valid, adjust the
@@ -298,9 +322,10 @@ int minDaysBloom(vector<int>& arr, int k, int m) {
     return res;
 }
 
-int main() {
-    vector<int> arr = {5, 5, 5, 5, 10, 5, 5};
-    int k = 3, m = 2;
+int main()
+{
+    vector<int> arr = {3, 4, 2, 7, 13, 8, 5};
+    int k = 2, m = 3;
 
     cout << minDaysBloom(arr, k, m);
     return 0;
@@ -364,8 +389,8 @@ class GFG {
     }
 
     public static void main(String[] args) {
-        int[] arr = {5, 5, 5, 5, 10, 5, 5};
-        int k = 3, m = 2;
+        int[] arr = {3, 4, 2, 7, 13, 8, 5};
+        int k = 2, m = 3;
         System.out.println(minDaysBloom(arr, k, m));
     }
 }
@@ -421,9 +446,9 @@ def minDaysBloom(arr, k, m):
   
 
 if __name__ == "__main__":
-    arr = [5, 5, 5, 5, 10, 5, 5]
-    k = 3
-    m = 2
+    arr = [3, 4, 2, 7, 13, 8, 5]
+    k = 2
+    m = 3
     print(minDaysBloom(arr, k, m))
 
 
@@ -485,9 +510,9 @@ class GFG {
     }
 
     static void Main() {
-        int[] arr = {5, 5, 5, 5, 10, 5, 5};
-        int k = 3;
-        int m = 2;
+        int[] arr = {3, 4, 2, 7, 13, 8, 5};
+        int k = 2;
+        int m = 3;
         Console.WriteLine(minDaysBloom(arr, k, m));
     }
 }
@@ -546,9 +571,9 @@ function minDaysBloom(arr, k, m) {
 }
 
 // Driver Code
-let arr = [5, 5, 5, 5, 10, 5, 5];
-let k = 3;
-let m = 2;
+let arr = [3, 4, 2, 7, 13, 8, 5];
+let k = 2;
+let m = 3;
 console.log(minDaysBloom(arr, k, m));
 
-Output10Time complexity: O(n × log(maxDays)), where n is the number of elements in the array, and maxDays is the maximum possible number of days for a flower to bloom. Auxiliary Space: O(1)
+Output8

@@ -1,22 +1,24 @@
 # Kth Largest Element in an Array - GeeksforGeeks
 
-Given an integer array arr[] of size n elements and a positive integer K, the task is to return the kth largest element in the given array (not the Kth distinct element).Examples:Input:  [1, 23, 12, 9, 30, 2, 50], K = 3Output: 23Input:  [12, 3, 5, 7, 19], K = 2Output: 12Try It YourselfTable of Content[Naive Approach] Sorting - O(n log(n)) time and O(1) space[Expected Approach] Priority Queue - O(n * log(K)) time and O(K) space[Works Best in Practice] QuickSelect - O(n) on average time and O(n) space[Other Approach] Counting Sort [Naive Approach] Sorting - O(n log(n)) time and O(1) spaceThe very basic approach is to sort the given array in descending order and return the element at the index k - 1 .
+Given an array arr[] and a number k. The task is to find the kth largest element in the array.Examples:Input: arr[] = [3, 5, 4, 2, 9], k = 3Output: 4Explanation: Third largest element in the array is 4.Input: arr[] = [4, 3, 7, 6, 5], k = 5Output: 3Explanation: Fifth largest element in the array is 3.Try It YourselfTable of Content[Naive Approach] Sorting - O(n log n) Time and O(1) Space[Better Approach] Priority Queue - O(n * log K) Time and O(K) Space[Expected Approach - 2] QuickSelect - O(n) Average Time and O(n) Space[Alternate Approach] Counting Sort - O(n + R) Time and O(R) Space[Naive Approach] Sorting - O(n log n) Time and O(1) SpaceThe idea is to sort the array in descending order and return the element at the index k - 1 .
             C++
 
     #include <bits/stdc++.h>
 using namespace std;
 
 // Function to return K'th largest element
-int kthLargest(vector<int> &arr, int K) {
-  
+int kthLargest(vector<int> &arr, int K)
+{
+
     // Sort the array in descending order
     sort(arr.begin(), arr.end(), greater<int>());
-  
+
     // Return K'th largest element
     return arr[K - 1];
 }
 
-int main() {
+int main()
+{
     vector<int> arr = {12, 3, 5, 7, 19};
     int K = 2;
     cout << kthLargest(arr, K);
@@ -30,21 +32,24 @@ int main() {
 #include <stdlib.h>
 
 // Comparison function for qsort in descending order
-int compare(const void *a, const void *b) {
+int compare(const void *a, const void *b)
+{
     return (*(int *)b - *(int *)a);
 }
 
 // Function to find K'th largest element
-int kthLargest(int arr[], int n, int K) {
-  
+int kthLargest(int arr[], int n, int K)
+{
+
     // Sort the array in descending order
     qsort(arr, n, sizeof(int), compare);
-  
+
     // Return K'th largest element
     return arr[K - 1];
 }
 
-int main() {
+int main()
+{
     int arr[] = {12, 3, 5, 7, 19};
     int n = 5, K = 2;
     printf("%d", kthLargest(arr, n, K));
@@ -55,66 +60,72 @@ int main() {
             Java
 
     import java.util.Arrays;
-import java.util.Collections;
 
-class GfG {
-  
-    // Function to return K'th largest element
-    static int kthLargest(Integer[] arr, int K) {
-      
-        // Sort the array in descending order
-        Arrays.sort(arr, Collections.reverseOrder());
-      
-        // Return K'th largest element
-        return arr[K - 1];
+class GFG {
+
+    // Function to return the k-th largest element
+    static int kthLargest(int[] arr, int k)
+    {
+
+        // Sort the array in ascending order
+        Arrays.sort(arr);
+
+        // Return the k-th largest element
+        return arr[arr.length - k];
     }
 
-    public static void main(String[] args) {
-        Integer[] arr = {12, 3, 5, 7, 19};
-        int K = 2;
-        System.out.println(kthLargest(arr, K));
+    public static void main(String[] args)
+    {
+        int[] arr = { 12, 3, 5, 7, 19 };
+        int k = 2;
+
+        System.out.println(kthLargest(arr, k));
     }
 }
 
 
             Python
 
-    # Function to return K'th largest element
-def kth_largest(arr, K):
-  
+    # Function to return the k-th largest element
+def kthLargest(arr, k):
+
     # Sort the array in descending order
     arr.sort(reverse=True)
-    
-    # Return K'th largest element
-    return arr[K - 1]
 
-arr = [12, 3, 5, 7, 19]
-K = 2
-print(kth_largest(arr, K))
+    # Return the k-th largest element
+    return arr[k - 1]
+
+if __name__ == "__main__":
+    arr = [12, 3, 5, 7, 19]
+    k = 2
+
+    print(kthLargest(arr, k))
 
 
             C#
 
     using System;
-using System.Linq;
 
-class GfG {
-  
-    // Function to return K'th largest element
-    static int KthLargest(int[] arr, int K) {
-      
-        // Sort the array in descending order
+class GFG {
+
+    // Function to return the k-th largest element
+    public int kthLargest(int[] arr, int k)
+    {
+
+        // Sort the array in ascending order
         Array.Sort(arr);
-        Array.Reverse(arr);
-      
-        // Return K'th largest element
-        return arr[K - 1];
+
+        // Return the k-th largest element
+        return arr[arr.Length - k];
     }
 
-    static void Main() {
-        int[] arr = {12, 3, 5, 7, 19};
-        int K = 2;
-        Console.WriteLine(KthLargest(arr, K));
+    public static void Main()
+    {
+        int[] arr = { 12, 3, 5, 7, 19 };
+        int k = 2;
+
+        GFG gfg = new GFG();
+        Console.WriteLine(gfg.kthLargest(arr, k));
     }
 }
 
@@ -122,34 +133,38 @@ class GfG {
             JavaScript
 
     // Function to return K'th largest element
-function kthLargest(arr, K) {
+function kthLargest(arr, K)
+{
 
     // Sort the array in descending order
     arr.sort((a, b) => b - a);
-    
+
     // Return K'th largest element
     return arr[K - 1];
 }
 
-const arr = [12, 3, 5, 7, 19];
+// Driver Code
+const arr = [ 12, 3, 5, 7, 19 ];
 const K = 2;
 console.log(kthLargest(arr, K));
 
-Output12Time Complexity: O(n log n)Auxiliary Space: O(1) [Expected Approach] Priority Queue - O(n * log(K)) time and O(K) spaceThe idea is to maintain a min-heap (priority queue) of size K while iterating through the array. This approach ensures that the heap always contains the K largest elements encountered so far. As we add elements to the heap:If the size of the heap exceeds K, we remove the smallest element. This ensures that the heap maintains only the K largest elements.By the end of the process, the top element of the min-heap (which is the smallest of the K largest elements) will be the k-th largest element in the array.
+Output12Time Complexity: O(n log n)Auxiliary Space: O(1) [Better Approach] Priority Queue - O(n * log K) Time and O(K) SpaceThe idea is to maintain a min-heap (priority queue) of size K while iterating through the array. This approach ensures that the heap always contains the K largest elements encountered so far. As we add elements to the heap:If the size of the heap exceeds K, we remove the smallest element. This ensures that the heap maintains only the K largest elements.By the end of the process, the top element of the min-heap (which is the smallest of the K largest elements) will be the k-th largest element in the array.
             C++
 
     #include <bits/stdc++.h>
 using namespace std;
 
 // Function to find the kth largest array element
-int kthLargest(vector<int> arr, int K){
+int kthLargest(vector<int> arr, int K)
+{
     int n = arr.size();
 
     // Create a min heap (priority queue)
     priority_queue<int, vector<int>, greater<int>> pq;
 
     // Iterate through the array elements
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++)
+    {
 
         // Push the current element onto the min heap
         pq.push(arr[i]);
@@ -164,9 +179,10 @@ int kthLargest(vector<int> arr, int K){
     return pq.top();
 }
 
-int main(){
-    
-    vector<int> arr = { 12, 3, 5, 7, 19 };
+int main()
+{
+
+    vector<int> arr = {12, 3, 5, 7, 19};
     int K = 2;
 
     cout << kthLargest(arr, K);
@@ -178,20 +194,22 @@ int main(){
 
     import java.util.PriorityQueue;
 
-class GfG {
-  
+class GFG {
+
     // Function to find the K'th largest element
-    public static int kthLargest(int[] arr, int K) {
-      
+    public static int kthLargest(int[] arr, int K)
+    {
+
         // Min heap to store K largest elements
         PriorityQueue<Integer> pq = new PriorityQueue<>();
-        
+
         // Iterate through the array elements
         for (int val : arr) {
-          
+
             // Add current element to the min heap
             pq.add(val);
-            // If heap exceeds size K, remove smallest element
+            // If heap exceeds size K, remove smallest
+            // element
             if (pq.size() > K)
                 pq.poll();
         }
@@ -200,8 +218,9 @@ class GfG {
         return pq.peek();
     }
 
-    public static void main(String[] args) {
-        int[] arr = {12, 3, 5, 7, 19};
+    public static void main(String[] args)
+    {
+        int[] arr = { 12, 3, 5, 7, 19 };
         int K = 2;
         System.out.println(kthLargest(arr, K));
     }
@@ -212,28 +231,31 @@ class GfG {
 
     import heapq
 
-# Function to find the K'th largest element
-def kth_largest(arr, K):
-  
-    # Min heap to store K largest elements
+# Function to find the k-th largest element
+def kthLargest(arr, k):
+    
+    # Create a min heap
     pq = []
 
     # Iterate through the array elements
     for val in arr:
-      
-        # Add current element to the min heap
+
+        # Push the current element onto the min heap
         heapq.heappush(pq, val)
-        
-        # If heap exceeds size K, remove smallest element
-        if len(pq) > K:
+
+        # Remove the smallest element if size exceeds k
+        if len(pq) > k:
             heapq.heappop(pq)
 
-    # Top of the heap is the K'th largest element
+    # Return the k-th largest element
     return pq[0]
 
-arr = [12, 3, 5, 7, 19]
-K = 2
-print(kth_largest(arr, K))
+
+if __name__ == "__main__":
+    arr = [12, 3, 5, 7, 19]
+    k = 2
+
+    print(kthLargest(arr, k))
 
 
             C#
@@ -241,33 +263,91 @@ print(kth_largest(arr, K))
     using System;
 using System.Collections.Generic;
 
-class GfG {
-  
-    // Function to find the K'th largest element
-    static int KthLargest(int[] arr, int K) {
-      
-        // Min heap to store K largest elements
-        SortedSet<int> pq = new SortedSet<int>();
+class GFG {
+
+    // Function to find the k-th largest element
+    public int kthLargest(int[] arr, int k)
+    {
+
+        // Create a min heap
+        List<int> pq = new List<int>();
 
         // Iterate through the array elements
-        foreach (int val in arr) {
-          
-            // Add current element to the min heap
-            pq.Add(val);
-          
-            // If heap exceeds size K, remove smallest element
-            if (pq.Count > K)
-                pq.Remove(pq.Min);
+        foreach(int val in arr)
+        {
+
+            // Push the current element onto the min heap
+            push(pq, val);
+
+            // Remove the smallest element if size exceeds k
+            if (pq.Count > k)
+                pop(pq);
         }
 
-        // Return K'th largest element
-        return pq.Min;
+        // Return the k-th largest element
+        return pq[0];
     }
 
-    static void Main() {
-        int[] arr = {12, 3, 5, 7, 19};
-        int K = 2;
-        Console.WriteLine(KthLargest(arr, K));
+    // Insert an element into the min heap
+    void push(List<int> pq, int val)
+    {
+        pq.Add(val);
+        int i = pq.Count - 1;
+
+        while (i > 0) {
+            int parent = (i - 1) / 2;
+
+            if (pq[parent] <= pq[i])
+                break;
+
+            swap(pq, parent, i);
+            i = parent;
+        }
+    }
+
+    // Remove the smallest element from the min heap
+    void pop(List<int> pq)
+    {
+        pq[0] = pq[pq.Count - 1];
+        pq.RemoveAt(pq.Count - 1);
+
+        int i = 0;
+
+        while (true) {
+            int left = 2 * i + 1;
+            int right = 2 * i + 2;
+            int smallest = i;
+
+            if (left < pq.Count && pq[left] < pq[smallest])
+                smallest = left;
+
+            if (right < pq.Count
+                && pq[right] < pq[smallest])
+                smallest = right;
+
+            if (smallest == i)
+                break;
+
+            swap(pq, i, smallest);
+            i = smallest;
+        }
+    }
+
+    // Swap two elements
+    void swap(List<int> pq, int i, int j)
+    {
+        int temp = pq[i];
+        pq[i] = pq[j];
+        pq[j] = temp;
+    }
+
+    public static void Main()
+    {
+        int[] arr = { 12, 3, 5, 7, 19 };
+        int k = 2;
+
+        GfG gfg = new GfG();
+        Console.WriteLine(gfg.kthLargest(arr, k));
     }
 }
 
@@ -275,18 +355,18 @@ class GfG {
             JavaScript
 
     // Function to find the K'th largest element
-function kthLargest(arr, K) {
+function kthLargest(arr, K)
+{
 
     // Min heap to store K largest elements
     let pq = [];
 
     // Iterate through the array elements
     arr.forEach((val) => {
-    
         // Add current element to the min heap
         pq.push(val);
         pq.sort((a, b) => a - b);
-        
+
         // If heap exceeds size K, remove smallest element
         if (pq.length > K) {
             pq.shift();
@@ -297,78 +377,63 @@ function kthLargest(arr, K) {
     return pq[0];
 }
 
-const arr = [12, 3, 5, 7, 19];
+// Driver Code
+const arr = [ 12, 3, 5, 7, 19 ];
 const K = 2;
 console.log(kthLargest(arr, K));
 
-Output12Time Complexity: O(n * log(K)), Each insertion and removal operation in a heap takes O(log(K)), and we perform this operation n times for the array.Auxiliary Space: O(K), The heap stores at most K elements at a time.[Works Best in Practice] QuickSelect - O(n) on average time and O(n) spaceIt does the following changes over standard Quick SortStop at the point where pivot itself is k'th largest element. Do not recur for both left and right sides of pivot, but recur for one of them according to the position of pivot. Step-by-step approach:Step 1: Pick a random pivot from the array and partitioning the array into three parts:leftArr: Elements greater than the pivot.midArr: Elements equal to the pivot. rightArr: Elements less than the pivot.Step 2:  Compare k and size of leftArr and midArrIf k is smaller than or equal to size of leftArr then search into leftArr.If k is greater than size of leftArr + size of midArr then adjust k and search into rightArr.Otherwise, return the pivot (it’s the k-th largest element)
+Output12Time Complexity: O(n * log(K)), Each insertion and removal operation in a heap takes O(log(K)), and we perform this operation n times for the array.Auxiliary Space: O(K), The heap stores at most K elements at a time.[Expected Approach - 2] QuickSelect - O(n) Average Time and O(n) SpaceIt does the following changes over standard Quick SortStop at the point where pivot itself is k'th largest element. Do not recur for both left and right sides of pivot, but recur for one of them according to the position of pivot. Step-by-step approach:Step 1: Pick a random pivot from the array and partitioning the array into three parts:leftArr: Elements greater than the pivot.midArr: Elements equal to the pivot. rightArr: Elements less than the pivot.Step 2:  Compare k and size of leftArr and midArrIf k is smaller than or equal to size of leftArr then search into leftArr.If k is greater than size of leftArr + size of midArr then adjust k and search into rightArr.Otherwise, return the pivot (it’s the k-th largest element)
             C++
 
     #include <bits/stdc++.h>
 using namespace std;
 
 // Function to perform quick select
-int quickSelect(vector<int> &arr, int k){
-    
-    // Randomly select a pivot index from the array
-    int pivotIdx = rand() % arr.size();
+int quickSelect(vector<int> &arr, int k)
+{
 
-    // Get the pivot value
-    int pivot = arr[pivotIdx]; 
+    // Randomly select a pivot
+    int pivot = arr[rand() % arr.size()];
 
+    vector<int> leftArr, midArr, rightArr;
 
-    // For keeping elements greater than the pivot
-    vector<int> leftArr; 
-
-    // For keeping elements equal to the pivot
-    vector<int> midArr; 
-
-    // For keeping elements less than the pivot
-    vector<int> rightArr; 
-
-    // Partitioning the array based on the pivot
-    for (int val : arr){
-        if (val > pivot){
-            leftArr.push_back(val); 
-        }
-        else if (val < pivot){
-            rightArr.push_back(val); 
-        }
-        else{
-            midArr.push_back(val); 
-        }
+    // Partition elements based on the pivot
+    for (int val : arr)
+    {
+        if (val > pivot)
+            leftArr.push_back(val);
+        else if (val < pivot)
+            rightArr.push_back(val);
+        else
+            midArr.push_back(val);
     }
 
-    // Recursive selection based on the size of the partitions
-    if (k <= leftArr.size()){
-
-        // If k is in the left partition, recurse into it
+    // Search in the left partition
+    if (k <= leftArr.size())
         return quickSelect(leftArr, k);
-    }
-    if (leftArr.size() + midArr.size() < k){
-        
-        // If k is in the right partition, adjust k and recurse
-        return quickSelect(rightArr, k - leftArr.size() 
-                                             - midArr.size());
-    }
 
-    // If k is in the mid partition, return the pivot
+    // Search in the right partition
+    if (k > leftArr.size() + midArr.size())
+        return quickSelect(rightArr, k - leftArr.size() - midArr.size());
+
+    // Return pivot if k lies in the middle partition
     return pivot;
 }
 
-// Wrapper function to find the k-th largest element
-int KthLargest(vector<int> &arr, int k){
-
-     // Call quickSelect to find k-th largest
+// Function to find the k-th largest element
+int kthLargest(vector<int> &arr, int k)
+{
     return quickSelect(arr, k);
 }
 
-int main(){
+int main()
+{
     vector<int> arr = {12, 3, 5, 7, 19};
-    int k = 2; 
-    cout << KthLargest(arr, k);
+    int k = 2;
 
-    return 0; 
+    cout << kthLargest(arr, k);
+
+    return 0;
 }
 
 
@@ -378,11 +443,12 @@ int main(){
 import java.util.List;
 import java.util.Random;
 
-class GfG {
+class GFG {
 
     // Function to perform quick select
-    static int quickSelect(List<Integer> arr, int k) {
-        
+    static int quickSelect(List<Integer> arr, int k)
+    {
+
         // Randomly select a pivot index
         int pivotIdx = new Random().nextInt(arr.size());
 
@@ -402,9 +468,11 @@ class GfG {
         for (int val : arr) {
             if (val > pivot) {
                 leftArr.add(val);
-            } else if (val < pivot) {
+            }
+            else if (val < pivot) {
                 rightArr.add(val);
-            } else {
+            }
+            else {
                 midArr.add(val);
             }
         }
@@ -414,8 +482,9 @@ class GfG {
             return quickSelect(leftArr, k);
         }
         if (leftArr.size() + midArr.size() < k) {
-            return quickSelect(rightArr, k - leftArr.size() 
-                                               - midArr.size());
+            return quickSelect(rightArr,
+                               k - leftArr.size()
+                                   - midArr.size());
         }
 
         // Return pivot as the k-th largest
@@ -423,7 +492,8 @@ class GfG {
     }
 
     // Wrapper function to find the k-th largest
-    static int KthLargest(int[] arr, int k) {
+    static int kthLargest(int[] arr, int k)
+    {
         List<Integer> arrList = new ArrayList<>();
         for (int val : arr) {
             arrList.add(val);
@@ -431,10 +501,11 @@ class GfG {
         return quickSelect(arrList, k);
     }
 
-    public static void main(String[] args) {
-        int[] arr = {12, 3, 5, 7, 19};
+    public static void main(String[] args)
+    {
+        int[] arr = { 12, 3, 5, 7, 19 };
         int k = 2;
-        System.out.println(KthLargest(arr, k));
+        System.out.println(kthLargest(arr, k));
     }
 }
 
@@ -468,13 +539,13 @@ def quick_select(arr, k):
     return pivot
 
 # Wrapper function to find the k-th largest
-def kth_largest(arr, k):
+def kthLargest(arr, k):
     return quick_select(arr, k)
 
 if __name__ == "__main__":
     arr = [12, 3, 5, 7, 19]
     k = 2
-    print(kth_largest(arr, k))
+    print(kthLargest(arr, k))
 
 
             C#
@@ -482,10 +553,11 @@ if __name__ == "__main__":
     using System;
 using System.Collections.Generic;
 
-class GfG {
+class GFG {
 
     // Function to perform quick select
-    static int QuickSelect(List<int> arr, int k){
+    static int QuickSelect(List<int> arr, int k)
+    {
 
         // Randomly select a pivot index
         Random rand = new Random();
@@ -502,7 +574,8 @@ class GfG {
         List<int> rightArr = new List<int>();
 
         // Partitioning the array based on the pivot
-        foreach(int val in arr){
+        foreach(int val in arr)
+        {
             if (val > pivot) {
                 leftArr.Add(val);
             }
@@ -528,22 +601,25 @@ class GfG {
     }
 
     // Wrapper function to find the k-th largest
-    static int KthLargest(int[] arr, int k){
+    static int kthLargest(int[] arr, int k)
+    {
         List<int> arrList = new List<int>(arr);
         return QuickSelect(arrList, k);
     }
 
-    public static void Main(){
+    public static void Main()
+    {
         int[] arr = { 12, 3, 5, 7, 19 };
         int k = 2;
-        Console.WriteLine(KthLargest(arr, k));
+        Console.WriteLine(kthLargest(arr, k));
     }
 }
 
 
             JavaScript
 
-    function quickSelect(arr, k)
+    // Function to find the k-th largest element
+function kthLargest(arr, k)
 {
     // Randomly select a pivot
     const pivot
@@ -558,27 +634,26 @@ class GfG {
     // For elements less than the pivot
     const rightArr = arr.filter(x => x < pivot);
 
-    // Recursive selection
-    if (k <= leftArr.length) {
-        return quickSelect(leftArr, k);
-    }
-    if (leftArr.length + midArr.length < k) {
-        return quickSelect(rightArr, k - leftArr.length
-                                         - midArr.length);
-    }
+    // Search in the left partition
+    if (k <= leftArr.length)
+        return kthLargest(leftArr, k);
 
-    // Return pivot as the k-th largest
+    // Search in the right partition
+    if (k > leftArr.length + midArr.length)
+        return kthLargest(rightArr, k - leftArr.length
+                                        - midArr.length);
+
+    // Return pivot if k lies in the middle partition
     return pivot;
 }
 
-// Wrapper function to find the k-th largest
-function KthLargest(arr, k) { return quickSelect(arr, k); }
-
+// Driver Code
 const arr = [ 12, 3, 5, 7, 19 ];
 const k = 2;
-console.log(KthLargest(arr, k));
 
-Output12Time Complexity: O(n) on average, O(n2) in the worst caseAuxiliary Space: O(n)[Other Approach] Counting Sort This approach is not efficient for large range of elements Lets suppose the range of the numbers is small and limited between -10^5 and 10^5, then we can take the advantage to use counting sort,We count the occurrences of each number in this range and then find the k-th largest element by traversing the counts in reverse order (since we are interested in the largest elements).
+console.log(kthLargest(arr, k));
+
+Output12Time Complexity: O(n) on average, O(n2) in the worst caseAuxiliary Space: O(n)[Alternate Approach] Counting Sort - O(n + R) Time and O(R) SpaceThis approach is not efficient for large range of elements Lets suppose the range of the numbers is small and limited between -10^5 and 10^5, then we can take the advantage to use counting sort,We count the occurrences of each number in this range and then find the k-th largest element by traversing the counts in reverse order (since we are interested in the largest elements).
             C++
 
     #include <bits/stdc++.h>
@@ -626,24 +701,28 @@ int main() {
 
     #include <stdio.h>
 
-int kthLargest(int arr[], int n, int K) {
+int kthLargest(int arr[], int n, int K)
+{
 
     // The range for -10^5 to 10^5
     int range = 200010;
     int freq[200010] = {0};
 
     // Count the frequency of each number
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++)
+    {
         freq[arr[i] + 100000]++;
     }
 
     // Traverse the frequency array from largest to smallest
     int count = 0;
-    for (int i = range - 1; i >= 0; i--) {
+    for (int i = range - 1; i >= 0; i--)
+    {
         count += freq[i];
 
         // Return the k-th largest element
-        if (count >= K) {
+        if (count >= K)
+        {
             return i - 100000;
         }
     }
@@ -652,7 +731,8 @@ int kthLargest(int arr[], int n, int K) {
     return -1;
 }
 
-int main() {
+int main()
+{
     int arr[] = {12, 3, 5, 7, 19};
     int n = sizeof(arr) / sizeof(arr[0]);
     int K = 2;
@@ -666,9 +746,10 @@ int main() {
 
     import java.util.*;
 
-public class GfG {
+public class GFG {
 
-    static int kthLargest(int[] arr, int K) {
+    static int kthLargest(int[] arr, int K)
+    {
 
         // The range for -10^5 to 10^5
         int range = 200010;
@@ -679,7 +760,8 @@ public class GfG {
             freq[val + 100000]++;
         }
 
-        // Traverse the frequency array from largest to smallest
+        // Traverse the frequency array from largest to
+        // smallest
         int count = 0;
         for (int i = range - 1; i >= 0; i--) {
             count += freq[i];
@@ -694,8 +776,9 @@ public class GfG {
         return -1;
     }
 
-    public static void main(String[] args) {
-        int[] arr = {12, 3, 5, 7, 19};
+    public static void main(String[] args)
+    {
+        int[] arr = { 12, 3, 5, 7, 19 };
         int K = 2;
         System.out.println(kthLargest(arr, K));
     }
@@ -704,7 +787,7 @@ public class GfG {
 
             Python
 
-    def kth_largest(arr, K):
+    def kthLargest(arr, K):
   
     # The range for -10^5 to 10^5
     range_size = 200010
@@ -726,64 +809,64 @@ public class GfG {
     # In case K doesn't exist
     return -1
 
-arr = [12, 3, 5, 7, 19]
-K = 2
-print(kth_largest(arr, K))
+if __name__ == "__main__":
+    arr = [12, 3, 5, 7, 19]
+    k = 2
+    print(kthLargest(arr, k))
 
 
             C#
 
     using System;
 
-class GfG {
+class GFG {
 
-    static int KthLargestElement(int[] arr, int K) {
+    // Function to find the k-th largest element
+    public int kthLargest(int[] arr, int k)
+    {
 
         // The range for -10^5 to 10^5
-        int range = 200010;
+        int range = 200001;
         int[] freq = new int[range];
 
         // Count the frequency of each number
-        foreach (int val in arr) {
-            freq[val + 100000]++;
-        }
+        foreach(int val in arr) freq[val + 100000]++;
 
-        // Traverse the frequency array from largest to smallest
+        // Traverse from the largest to smallest
         int count = 0;
         for (int i = range - 1; i >= 0; i--) {
             count += freq[i];
 
             // Return the k-th largest element
-            if (count >= K) {
+            if (count >= k)
                 return i - 100000;
-            }
         }
 
-        // In case K doesn't exist
         return -1;
     }
 
-    static void Main() {
+    public static void Main()
+    {
         int[] arr = { 12, 3, 5, 7, 19 };
-        int K = 2;
+        int k = 2;
 
-        Console.WriteLine(KthLargestElement(arr, K));
+        GFG gfg = new GFG();
+        Console.WriteLine(gfg.kthLargest(arr, k));
     }
 }
 
 
             JavaScript
 
-    function kthLargest(arr, K) {
+    function kthLargest(arr, K)
+{
 
     // The range for -10^5 to 10^5
     const range = 200010;
     const freq = new Array(range).fill(0);
 
     // Count the frequency of each number
-    arr.forEach(val => {
-        freq[val + 100000]++;
-    });
+    arr.forEach(val => { freq[val + 100000]++; });
 
     // Traverse the frequency array from largest to smallest
     let count = 0;
@@ -800,7 +883,8 @@ class GfG {
     return -1;
 }
 
-const arr = [12, 3, 5, 7, 19];
+// Driver Code
+const arr = [ 12, 3, 5, 7, 19 ];
 const K = 2;
 console.log(kthLargest(arr, K));
 

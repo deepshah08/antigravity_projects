@@ -1,135 +1,85 @@
 # Socket Programming in Java - GeeksforGeeks
 
-Socket programming in Java enables communication between two devices over a network by establishing a connection between a client and a server using the java.net package. It forms the foundation for building distributed applications.Uses classes like Socket and ServerSocket to establish communication endpoints.Supports two-way data exchange between client and server.Widely used in applications such as chat systems, file transfer, and client-server architectures.Client-Side Programming1. Establish a Socket ConnectionTo connect to another machine we need a socket connection. A socket connection means both machines know each other’s IP address and TCP port. The java.net.Socket class is used to create a socket. Socket socket = new Socket(“127.0.0.1”, 5000)The first argument: The IP address of Server i.e. 127.0.0.1  is the IP address of localhost, where code will run on the single stand-alone machine.The second argument: The TCP Port number (Just a number representing which application to run on a server. For example, HTTP runs on port 80. Port number can be from 0 to 65535)2. Communication To exchange data over a socket connection, streams are used for input and output:Input Stream: Reads data coming from the socket.Output Stream: Sends data through the socket.Example to access these streams:// to read dataInputStream input = socket.getInputStream();  // to send dataOutputStream output = socket.getOutputStream();3. Closing the ConnectionThe socket connection remains open while the client sends multiple messages to the server. When the user enters "Over", the client sends it as the termination message, exits the communication loop, and then closes the socket and associated streams.
+Socket programming in Java enables communication between applications over a network. It uses the java.net package to establish connections and exchange data between clients and servers.Uses Socket and ServerSocket classes for TCP communication.Supports bidirectional communication through input and output streams.Working of Socket Programming The server creates a ServerSocket to listen on a specific port.The client creates a Socket to connect to the server.The server accepts the connection using accept() and obtains a connected Socket.Both applications can exchange data using input and output streams.The sockets and associated streams are closed after communication.Client-Side Programming1. Establishing a ConnectionThe Socket class establishes a TCP connection with the server.Socket socket = new Socket("127.0.0.1", 5000);Here,127.0.0.1 represents the localhost IP address.5000 represents the destination TCP port on which the server is listening.2. Sending and Receiving DataThe Socket class provides methods to access input and output streams.InputStream input = socket.getInputStream();OutputStream output = socket.getOutputStream();The input stream receives data from the server, while the output stream sends data to the server.3. Client ImplementationThe following program reads messages from the terminal and sends them to the server until the user enters Over.Save the file as Client.java.
             Java
 
     import java.io.*;
 import java.net.*;
 
-public class Client {
+public class Client{
+    public static void main(String[] args){
 
-    private Socket s = null;
-    private BufferedReader in = null;
-    private DataOutputStream out = null;
+        try (Socket socket = new Socket("127.0.0.1", 5000);
+             DataOutputStream out =
+                 new DataOutputStream(socket.getOutputStream())){
 
-    public Client(String addr, int port)
-    {
-
-        try {
-            // Establish connection
-            s = new Socket(addr, port);
-            System.out.println("Connected");
-
-            // Read input from terminal
-            in = new BufferedReader(
+            BufferedReader input = new BufferedReader(
                 new InputStreamReader(System.in));
 
-            // Send data to server
-            out = new DataOutputStream(s.getOutputStream());
+            System.out.println("Connected");
 
-            String m = "";
+            String message;
 
-            // Send messages until "Over" is entered
-            while (!m.equals("Over")) {
-                m = in.readLine();
-                out.writeUTF(m);
-            }
-        }
-        catch (UnknownHostException e) {
-            System.out.println(e);
-        }
-        catch (IOException e) {
-            System.out.println(e);
-        }
-        finally {
-            try {
-                if (in != null) {
-                    in.close();
-                }
+            // Send messages to the server
+            while ((message = input.readLine()) != null){
 
-                if (out != null) {
-                    out.close();
-                }
+                out.writeUTF(message);
+                out.flush();
 
-                if (s != null) {
-                    s.close();
+                if (message.equals("Over")){
+                    break;
                 }
             }
-            catch (IOException e) {
-                System.out.println(e);
-            }
-        }
-    }
 
-    public static void main(String[] args)
-    {
-        new Client("127.0.0.1", 5000);
+        } catch (IOException e){
+            System.out.println(e.getMessage());
+        }
     }
 }
 
-Output:ConnectedServer-Side Programming1. Establish a Socket ConnectionTo create a server application two sockets are needed. ServerSocket: This socket waits for incoming client requests. It listens for connections on a specific port.Socket: Once a connection is established, the server uses this socket to communicate with the client.2. CommunicationOnce the connection is established, you can send and receive data through the socket using streams. The getOutputStream() method is used to send data to the client.3. Close the Connection Once communication is finished, it's important to close the socket and the input/output streams to free up resources.
+Explanation:Socket() establishes a connection with the server.BufferedReader reads messages entered by the user.writeUTF() sends messages through the socket.Entering Over terminates the communication loop.Try-with-resources automatically closes the output stream and socket.Server-Side Programming1. Accepting a ConnectionThe ServerSocket class listens for incoming client connections on a specified port.ServerSocket server = new ServerSocket(5000);Socket socket = server.accept();The accept() method blocks until a client connects and returns a Socket for communicating with that client.2. Receiving DataThe server obtains the input stream from the connected socket to receive messages.DataInputStream in =  new DataInputStream(socket.getInputStream());The readUTF() method reads messages sent using the client's writeUTF() method.3. Server ImplementationThe following program accepts a client connection and displays received messages.Save the file as Server.java.
             Java
 
-    import java.net.*;
-import java.io.*;
+    import java.io.*;
+import java.net.*;
 
-public class Server {
-  
-    // Initialize socket and input stream
-    private Socket s = null;
-    private ServerSocket ss = null;
-    private DataInputStream in = null;
+public class Server{
+    public static void main(String[] args){
 
-    // Constructor with port
-    public Server(int port) {
-      
-        // Starts server and waits for a connection
-        try
-        {
-            ss = new ServerSocket(port);
+        try (ServerSocket server = new ServerSocket(5000)){
+
             System.out.println("Server started");
+            System.out.println("Waiting for a client...");
 
-            System.out.println("Waiting for a client ...");
+            try (Socket socket = server.accept();
+                 DataInputStream in =
+                     new DataInputStream(socket.getInputStream())){
 
-            s = ss.accept();
-            System.out.println("Client accepted");
+                System.out.println("Client accepted");
 
-            // Takes input from the client socket
-            in = new DataInputStream(
-                new BufferedInputStream(s.getInputStream()));
+                String message;
 
-            String m = "";
+                // Receive messages from the client
+                while (true) {
 
-            // Reads message from client until "Over" is sent
-            while (!m.equals("Over"))
-            {
-                try
-                {
-                    m = in.readUTF();
-                    System.out.println(m);
+                    message = in.readUTF();
+                    System.out.println(message);
 
+                    if (message.equals("Over")){
+                        break;
+                    }
                 }
-                catch(IOException i)
-                {
-                    System.out.println(i);
-                }
+
+            } catch (EOFException e){
+                System.out.println("Client disconnected");
             }
+
             System.out.println("Closing connection");
 
-            // Close connection
-            s.close();
-            in.close();
+        } catch (IOException e){
+            System.out.println(e.getMessage());
         }
-        catch(IOException i)
-        {
-            System.out.println(i);
-        }
-    }
-
-    public static void main(String args[])
-    {
-        Server s = new Server(5000);
     }
 }
 
-Explanation: In the above example, we have implemented a server that listens on a specific port, accepts a client connection, and reads messages sent by the client. The server displays the messages until "Over" is received, after which it closes the connection and terminates.Important Points:Create a ServerSocket on a specific port (e.g., 5000) to listen for client connections.Use accept() to wait for a client; this method blocks until a client connects.Obtain the input stream using getInputStream() to read messages from the client.Continue reading messages until a termination signal (e.g., "Over") is received.Close the client Socket and input stream to terminate the connection.Run the ApplicationOpen two windows one for Server and another for Client.1. Run the ServerFirst run the Server application as:$ java ServerOutput:Server started Waiting for a client ...2. Run the ClientThen run the Client application on another terminal as$ java ClientOutput:Connected 3. Exchange MessagesType messages in the Client window.Messages will appear in the Server window.Type "Over" to close the connection.Here is a sample interaction:Client:Hello I made my first socket connection OverServer:Hello I made my first socket connection Over Closing connectionWhen the client sends "Over", both programs exit their message-processing loops. The client and server then close their associated streams and sockets, ending the connection.Note : If you're using Eclipse or likes of such:Compile both of them on two different terminals or tabsRun the Server program firstThen run the Client programType messages in the Client Window which will be received and shown by the Server Window simultaneously.Type Over to end.
+Explanation:ServerSocket() creates a TCP listening socket on port 5000.accept() waits for an incoming client connection.readUTF() receives messages sent by the client.The loop terminates when Over is received.Try-with-resources closes the client socket, input stream, and server socket.Running the ApplicationSave both Java files in the same directory and open two terminals.Step 1: Compile Both Programsjavac Server.java Client.javaStep 2: Run the ServerExecute the following command in the first terminal:java ServerOutput:Server startedWaiting for a client...Step 3: Run the ClientExecute the following command in the second terminal:java ClientOutput:ConnectedStep 4: Send MessagesEnter messages in the client terminal.Client Terminal:ConnectedHelloI made my first socket connectionOverServer Terminal:Server startedWaiting for a client...Client acceptedHelloI made my first socket connectionOverClosing connectionWhen the client sends Over, both programs terminate their communication loops and release the associated network resources.Note: This example demonstrates one-way message transmission over a TCP connection that supports bidirectional communication. The server handles only one client. Multiple client connections can be handled using multithreading or an ExecutorService.

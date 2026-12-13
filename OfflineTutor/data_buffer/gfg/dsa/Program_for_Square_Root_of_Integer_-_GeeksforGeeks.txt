@@ -1,26 +1,29 @@
 # Program for Square Root of Integer - GeeksforGeeks
 
-Given a positive integer n, find its square root. If n is not a perfect square, then return floor of √n.Examples : Input: n = 4Output: 2Explanation: The square root of 4 is 2.Input: n = 11Output: 3Explanation: The square root of 11 lies in between 3 and 4 so floor of the square root is 3.Try It YourselfTable of Content[Naive Approach] Using a loop - O(sqrt(n)) Time and O(1) Space[Expected Approach] Using Binary Search - O(log(n)) Time and O(1) Space [Alternate Approach] Using Built In functions - O(log(n)) Time and O(1) Space[Alternate Approach] Using Formula Used by Pocket Calculators - O(1) Time and O(1) Space[Naive Approach] Using a loop - O(sqrt(n)) Time and O(1) SpaceStart from 1 and square each number until the square exceeds the given number. The last number whose square is less than or equal to n is the answer.
+Given a positive integer n, find the square root of n. If n is not a perfect square, then return the floor value.The floor of a number is the greatest integer less than or equal to that number.Examples: Input: n = 4Output: 2Explanation: Since 4 is a perfect square, its square root is 2.Input: n = 11Output: 3Explanation: Since 3² ≤ 11 < 4², the floor of √11 is 3.Input: n = 1Output: 1Explanation: 1 is a perfect square, so its square root is 1.Try It YourselfTable of Content[Naive Approach] Linear Search - O(√n) Time and O(1) Space[Expected Approach] Binary Search - O(log(n)) Time and O(1) Space [Alternate Approach - 1] Built-in Functions - O(1) Time and O(1) Space[Alternate Approach - 2] Logarithms and Exponents - O(1) Time and O(1) Space[Naive Approach] Linear Search - O(√n) Time and O(1) SpaceThe idea is to iterate from 1 until the square of the current number exceeds n. The previous number is the floor of the square root of n.
             C++
 
     #include <iostream>
 using namespace std;
 
-int floorSqrt(int n) {
-    
-    // start iteration from 1 until the 
+int floorSqrt(int n)
+{
+
+    // start iteration from 1 until the
     // square of a number exceeds n
     int res = 1;
-    while(res*res <= n){
+    while (res <= n / res)
+    {
         res++;
     }
-    
-    // return the largest integer whose 
+
+    // return the largest integer whose
     // square is less than or equal to n
     return res - 1;
 }
 
-int main() {
+int main()
+{
     int n = 11;
     cout << floorSqrt(n);
     return 0;
@@ -54,23 +57,25 @@ int main() {
 
             Java
 
-    class GfG {
-    
-    static int floorSqrt(int n) {
-    
-        // start iteration from 1 until the 
+    class GFG {
+
+    static int floorSqrt(int n)
+    {
+
+        // start iteration from 1 until the
         // square of a number exceeds n
         int res = 1;
         while (res * res <= n) {
             res++;
         }
-        
-        // return the largest integer whose 
+
+        // return the largest integer whose
         // square is less than or equal to n
         return res - 1;
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         int n = 11;
         System.out.println(floorSqrt(n));
     }
@@ -100,22 +105,24 @@ if __name__ == "__main__":
 
     using System;
 
-class GfG {
-    static int floorSqrt(int n) {
-        
-        // start iteration from 1 until the 
+class GFG {
+    static int floorSqrt(int n)
+    {
+
+        // start iteration from 1 until the
         // square of a number exceeds n
         int res = 1;
         while (res * res <= n) {
             res++;
         }
-        
-        // return the largest integer whose 
+
+        // return the largest integer whose
         // square is less than or equal to n
         return res - 1;
     }
 
-    static void Main() {
+    static void Main()
+    {
         int n = 11;
         Console.WriteLine(floorSqrt(n));
     }
@@ -124,16 +131,17 @@ class GfG {
 
             JavaScript
 
-    function floorSqrt(n) {
-    
-    // start iteration from 1 until the 
+    function floorSqrt(n)
+{
+
+    // start iteration from 1 until the
     // square of a number exceeds n
     let res = 1;
     while (res * res <= n) {
         res++;
     }
-    
-    // return the largest integer whose 
+
+    // return the largest integer whose
     // square is less than or equal to n
     return res - 1;
 }
@@ -142,39 +150,44 @@ class GfG {
 let n = 11;
 console.log(floorSqrt(n));
 
-Output3[Expected Approach] Using Binary Search - O(log(n)) Time and O(1) Space The square of a number increases as the number increases, so the square root of n must lie in a sorted (monotonic) range.If a number's square is more than n, the square root must be smaller.If it's less than or equal to n, the square root could be that number or greater.Because of this pattern, we can apply binary search in the range 1 to n to efficiently find the square root.
+Output3[Expected Approach] Binary Search - O(log(n)) Time and O(1) Space The idea is to use binary search in the range [1, n] since the square of a positive number increases with its value.If mid * mid > n, the answer lies in the left half.Otherwise, mid is a possible answer, so store it and search the right half for a larger value.gfg-carousel:not(:defined){display:block;aspect-ratio:2/1;overflow:hidden}
             C++
 
     #include <iostream>
 using namespace std;
 
-int floorSqrt(int n) {
-  
+int floorSqrt(int n)
+{
+
     // initial search space
     int lo = 1, hi = n;
     int res = 1;
-    
-    while(lo <= hi) {
-        int mid = lo + (hi - lo)/2;
-        
-        // if square of mid is less than or equal to n 
+
+    while (lo <= hi)
+    {
+        int mid = lo + (hi - lo) / 2;
+
+        // if square of mid is less than or equal to n
         // update the result and search in upper half
-        if(mid*mid <= n) {
+        if (mid <= n / mid)
+        {
             res = mid;
             lo = mid + 1;
         }
-        
-        // if square of mid exceeds n, 
-      	// search in the lower half
-        else {
+
+        // if square of mid exceeds n,
+        // search in the lower half
+        else
+        {
             hi = mid - 1;
         }
     }
-    
+
     return res;
 }
 
-int main() {
+int main()
+{
     int n = 11;
     cout << floorSqrt(n);
     return 0;
@@ -185,33 +198,38 @@ int main() {
 
     #include <stdio.h>
 
-int floorSqrt(int n) {
- 
+int floorSqrt(int n)
+{
+
     // initial search space
     int lo = 1, hi = n;
     int res = 1;
-    
-    while (lo <= hi) {
+
+    while (lo <= hi)
+    {
         int mid = lo + (hi - lo) / 2;
-        
-        // if square of mid is less than or equal to n 
+
+        // if square of mid is less than or equal to n
         // update the result and search in upper half
-        if (mid * mid <= n) {
+        if (mid * mid <= n)
+        {
             res = mid;
             lo = mid + 1;
         }
-        
-        // if square of mid exceeds n, 
+
+        // if square of mid exceeds n,
         // search in the lower half
-        else {
+        else
+        {
             hi = mid - 1;
         }
     }
-    
+
     return res;
 }
 
-int main() {
+int main()
+{
     int n = 11;
     printf("%d", floorSqrt(n));
     return 0;
@@ -220,34 +238,36 @@ int main() {
 
             Java
 
-    class GfG {
-    static int floorSqrt(int n) {
-  
+    class GFG {
+    static int floorSqrt(int n)
+    {
+
         // initial search space
         int lo = 1, hi = n;
         int res = 1;
-        
+
         while (lo <= hi) {
             int mid = lo + (hi - lo) / 2;
-            
-            // if square of mid is less than or equal to n 
+
+            // if square of mid is less than or equal to n
             // update the result and search in upper half
-           if (mid * mid <= n){
+            if (mid * mid <= n) {
                 res = mid;
                 lo = mid + 1;
             }
-            
-            // if square of mid exceeds n, 
+
+            // if square of mid exceeds n,
             // search in the lower half
             else {
                 hi = mid - 1;
             }
         }
-        
+
         return res;
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         int n = 11;
         System.out.println(floorSqrt(n));
     }
@@ -288,35 +308,37 @@ if __name__ == "__main__":
 
     using System;
 
-class GfG {
-  
-    static int floorSqrt(int n) {
-  
+class GFG {
+
+    static int floorSqrt(int n)
+    {
+
         // initial search space
         int lo = 1, hi = n;
         int res = 1;
-        
+
         while (lo <= hi) {
             int mid = lo + (hi - lo) / 2;
-            
-            // if square of mid is less than or equal to n 
+
+            // if square of mid is less than or equal to n
             // update the result and search in upper half
             if (mid * mid <= n) {
                 res = mid;
                 lo = mid + 1;
             }
-            
-            // if square of mid exceeds n, 
+
+            // if square of mid exceeds n,
             // search in the lower half
             else {
                 hi = mid - 1;
             }
         }
-        
+
         return res;
     }
 
-    static void Main() {
+    static void Main()
+    {
         int n = 11;
         Console.WriteLine(floorSqrt(n));
     }
@@ -325,29 +347,30 @@ class GfG {
 
             JavaScript
 
-    function floorSqrt(n) {
-  
+    function floorSqrt(n)
+{
+
     // initial search space
     let lo = 1, hi = n;
     let res = 1;
-    
+
     while (lo <= hi) {
         let mid = lo + Math.floor((hi - lo) / 2);
-        
-        // if square of mid is less than or equal to n 
+
+        // if square of mid is less than or equal to n
         // update the result and search in upper half
         if (mid * mid <= n) {
             res = mid;
             lo = mid + 1;
         }
-        
-        // if square of mid exceeds n, 
+
+        // if square of mid exceeds n,
         // search in the lower half
         else {
             hi = mid - 1;
         }
     }
-    
+
     return res;
 }
 
@@ -355,23 +378,25 @@ class GfG {
 let n = 11;
 console.log(floorSqrt(n));
 
-Output3[Alternate Approach] Using Built In functions - O(log(n)) Time and O(1) Space We can directly use built in functions to find square root of an integer.
+Output3[Alternate Approach - 1] Built-in Functions - O(1) Time and O(1) SpaceThe idea is to use a built-in square root function and convert the result to an integer to remove the fractional part.
             C++
 
-    #include <iostream>
-#include <cmath>
+    #include <cmath>
+#include <iostream>
 using namespace std;
 
-int floorSqrt(int n) {
+int floorSqrt(int n)
+{
+    // square root using sqrt function, it returns
+    // the double value, which is casted to integer
+    int res = sqrt(n);
     
-  	// square root using sqrt function, it returns
-  	// the double value, which is casted to integer
-  	int res = sqrt(n);
-  	// use sqrtl for big numbers
-  	return res;
+    // use sqrtl for big numbers
+    return res;
 }
 
-int main() {
+int main()
+{
     int n = 11;
     cout << floorSqrt(n);
     return 0;
@@ -380,18 +405,20 @@ int main() {
 
             C
 
-    #include <stdio.h>
-#include <math.h>
+    #include <math.h>
+#include <stdio.h>
 
-int floorSqrt(int n) {
-    
+int floorSqrt(int n)
+{
+
     // square root using sqrt function, it returns
     // the double value, which is casted to integer
     int res = sqrt(n);
     return res;
 }
 
-int main() {
+int main()
+{
     int n = 11;
     printf("%d", floorSqrt(n));
     return 0;
@@ -400,16 +427,18 @@ int main() {
 
             Java
 
-    class GfG {
-    static int floorSqrt(int n) {
-        
+    class GFG {
+    static int floorSqrt(int n)
+    {
+
         // square root using sqrt function, it returns
         // the double value, which is casted to integer
         int res = (int)Math.sqrt(n);
         return res;
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         int n = 11;
         System.out.println(floorSqrt(n));
     }
@@ -436,16 +465,18 @@ if __name__ == "__main__":
 
     using System;
 
-class GfG {
-    static int floorSqrt(int n) {
-        
+class GFG {
+    static int floorSqrt(int n)
+    {
+
         // square root using sqrt function, it returns
         // the double value, which is casted to integer
         int res = (int)Math.Sqrt(n);
         return res;
     }
 
-    static void Main() {
+    static void Main()
+    {
         int n = 11;
         Console.WriteLine(floorSqrt(n));
     }
@@ -454,8 +485,9 @@ class GfG {
 
             JavaScript
 
-    function floorSqrt(n) {
-    
+    function floorSqrt(n)
+{
+
     // square root using sqrt function, it returns
     // the double value, which is casted to integer
     let res = Math.floor(Math.sqrt(n));
@@ -466,29 +498,32 @@ class GfG {
 let n = 11;
 console.log(floorSqrt(n));
 
-Output3[Alternate Approach] Using Formula Used by Pocket Calculators - O(1) Time and O(1) SpaceThe idea is to use mathematical formula √n = e1/2 × log(n) to compute the square root of an integer n. Let's say square root of n is x:  => x = √nSquaring both the sides:  => x2 =nTaking log on both the sides:=>  log(x2) = log(n) =>  2 × log(x) = log(n)=>  log(x) = 1/2 × log(n)To isolate x, exponentiate both sides with base e:=>  x =  e1/2 * log(n)x is the square root of n:  So, √n = e1/2 × log(n)Because of the way computations are done in computers in case of decimals, the result from the expression may be slightly less than the actual square root. Therefore, we will also consider the next integer after the calculated result as a potential answer.
+Output3[Alternate Approach - 2] Logarithms and Exponents - O(1) Time and O(1) SpaceThe idea is to use mathematical formula √n = e1/2 × log(n) to compute the square root of an integer n. Let's say square root of n is x: x = √nSquaring both the sides: x ^ 2 = nTaking log on both the sides:= log(x2) = log(n) = 2 × log(x) = log(n)= log(x) = 1/2 × log(n)To isolate x, exponentiate both sides with base e:=  x =  e1/2 * log(n)x is the square root of n:  \quad \Rightarrow \quad
+\boxed{\sqrt{n} = e^{\frac{1}{2} \times \log(n)}}Due to floating-point precision errors, the calculated result may be slightly smaller than the actual square root. To handle this, check whether (res + 1)² <= n and increment res if true.
             C++
 
-    #include <iostream>
-#include <cmath>
+    #include <cmath>
+#include <iostream>
 using namespace std;
 
-int floorSqrt(int n) {
-    
-  	// calculating square root using 
-  	// mathematical formula	
+int floorSqrt(int n)
+{
+    // calculating square root using
+    // mathematical formula
     int res = exp(0.5 * log(n));
-    
+
     // If square of  res + 1 is less than or equal to n
-  	// then, it will be our answer
-    if ((res + 1) * (res + 1) <= n) {
+    // then, it will be our answer
+    if ((res + 1) * (res + 1) <= n)
+    {
         res++;
     }
-    
+
     return res;
 }
 
-int main() {
+int main()
+{
     int n = 11;
     cout << floorSqrt(n);
     return 0;
@@ -497,25 +532,28 @@ int main() {
 
             C
 
-    #include <stdio.h>
-#include <math.h>
+    #include <math.h>
+#include <stdio.h>
 
-int floorSqrt(int n) {
+int floorSqrt(int n)
+{
 
-    // calculating square root using 
-    // mathematical formula	
+    // calculating square root using
+    // mathematical formula
     int res = exp(0.5 * log(n));
-    
+
     // if square of res + 1 is less than or equal to n
     // then, it will be our answer
-    if ((res + 1) * (res + 1) <= n) {
+    if ((res + 1) * (res + 1) <= n)
+    {
         res++;
     }
-    
+
     return res;
 }
 
-int main() {
+int main()
+{
     int n = 11;
     printf("%d", floorSqrt(n));
     return 0;
@@ -524,24 +562,26 @@ int main() {
 
             Java
 
-    class GfG {
-  
-    static int floorSqrt(int n) {
-      
+    class GFG {
+
+    static int floorSqrt(int n)
+    {
+
         // calculating square root using
-        // mathematical formula	
+        // mathematical formula
         int res = (int)Math.exp(0.5 * Math.log(n));
-        
+
         // If square of res + 1 is less than or equal to n
         // then, it will be our answer
         if ((res + 1) * (res + 1) <= n) {
             res++;
         }
-        
+
         return res;
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         int n = 11;
         System.out.println(floorSqrt(n));
     }
@@ -574,23 +614,25 @@ if __name__ == "__main__":
 
     using System;
 
-class GfG {
-    static int floorSqrt(int n) {
-       
+class GFG {
+    static int floorSqrt(int n)
+    {
+
         // calculating square root using
-        // mathematical formula	
+        // mathematical formula
         int res = (int)Math.Exp(0.5 * Math.Log(n));
-        
+
         // If square of res + 1 is less than or equal to n
         // then, it will be our answer
         if ((long)(res + 1) * (res + 1) <= n) {
             res++;
         }
-        
+
         return res;
     }
 
-    static void Main() {
+    static void Main()
+    {
         int n = 11;
         Console.WriteLine(floorSqrt(n));
     }
@@ -599,18 +641,19 @@ class GfG {
 
             JavaScript
 
-    function floorSqrt(n) {
-  
+    function floorSqrt(n)
+{
+
     // calculating square root using
-    // mathematical formula	
+    // mathematical formula
     let res = Math.floor(Math.exp(0.5 * Math.log(n)));
-    
+
     // if square of res + 1 is less than or equal to n
     // then, it will be our answer
     if ((res + 1) * (res + 1) <= n) {
         res++;
     }
-    
+
     return res;
 }
 

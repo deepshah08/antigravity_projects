@@ -1,6 +1,6 @@
 # Maximum XOR of Two Numbers in an Array - GeeksforGeeks
 
-Given an array arr[] of non-negative integers. The task is to find the maximum possible XOR of any two elements of the array.Example: Input: arr[] = [26, 100, 25, 13, 4, 14]Output: 126 Explanation: XOR of 26 ^ 100 = 126, which is the maximum possible XOR.Input: arr[] = [1, 2, 3, 4, 5, 6, 7]Output: 7 Explanation: XOR of 1 ^ 6 = 7, which is the maximum possible XOR.Try It YourselfTable of Content[Naive Approach] Using 2 Nested Loops - O(n^2) Time and O(1) Space[Expected Approach - 1] - Using Bit Masking and HashSet - O(n * log m) Time and O(n * log m) Space[Expected Approach - 2] - Using Trie - O(n * log m) Time and O(n * log m) Space[Naive Approach] Using 2 Nested Loops - O(n^2) Time and O(1) SpaceThe idea is to generate all possible pairs of elements of the array arr[] and find the maximum among them. To do so, use two nested loops to generate all the pairs and compute XOR of them. The maximum of all the pairs is the result.
+Given an array arr[] of non-negative integers. The task is to find the maximum possible XOR of any two elements of the array.Example: Input: arr[] = [26, 100, 25, 13, 4, 14]Output: 126 Explanation: XOR of 26 ^ 100 = 126, which is the maximum possible XOR.Input: arr[] = [1, 2, 3, 4, 5, 6, 7]Output: 7 Explanation: XOR of 1 ^ 6 = 7, which is the maximum possible XOR.Try It YourselfTable of Content[Naive Approach] Two Nested Loops - O(n^2) Time and O(1) Space[Expected Approach - 1]  Bit Masking and Hash Set - O(n * log m) Time and O(n * log m) Space[Expected Approach - 2] Trie - O(n * log m) Time and O(n * log m) Space[Naive Approach] Two Nested Loops - O(n^2) Time and O(1) SpaceThe idea is to generate all possible pairs of elements of the array arr[] and find the maximum among them. We use two nested loops to generate all the pairs and compute XOR of them. The maximum of all the pairs is the result.
             C++
 
     #include <bits/stdc++.h>
@@ -10,6 +10,7 @@ using namespace std;
 int maxXor(vector<int> &arr) {
     int res = 0;
     int fir = 0, sec = 0;
+    
     // Generate all possible pairs
     for (int i = 0; i < arr.size(); i++) {
         for (int j = i + 1; j < arr.size(); j++) {
@@ -114,7 +115,7 @@ function maxXor(arr) {
 let arr = [26, 100, 25, 13, 4, 14];
 console.log(maxXor(arr));
 
-Output126[Expected Approach - 1] - Using Bit Masking and HashSet - O(n * log m) Time and O(n * log m) SpaceThe idea is to find two numbers in an array arr[] such that their XOR equals a number X, where X is the maximum value we want to achieve at the current bit position (i-th bit). To achieve the largest XOR value, we aim to maximize the number of 1s in the XOR result, starting from the most significant bit (leftmost bit) to the least significant bit (rightmost bit).To evaluate each bit position, we use a mask. A mask helps us focus on specific bits of the numbers in the array by keeping only the relevant bits up to the current position and ignoring the rest. Using the mask, we extract prefixes for all numbers in the array (i.e., the portions of the numbers defined by the mask). These prefixes help us determine if a pair of numbers exists in the array whose XOR can yield a maximum value at the current bit.For each bit position:Apply the mask to extract prefixes from the numbers.Try to update the maximum XOR value by assuming the i-th bit of the result is 1.Using the set of prefixes, we check if any two prefixes can produce the desired XOR value (with the i-th bit set).This process is repeated for all 32 bits, starting from the leftmost bit, to compute the largest possible XOR value step by step.
+Output126[Expected Approach - 1]  Bit Masking and Hash Set - O(n * log m) Time and O(n * log m) SpaceThe idea is to find two numbers in an array arr[] such that their XOR equals a number X, where X is the maximum value we want to achieve at the current bit position (i-th bit). To achieve the largest XOR value, we aim to maximize the number of 1s in the XOR result, starting from the most significant bit (leftmost bit) to the least significant bit (rightmost bit).To evaluate each bit position, we use a mask. A mask helps us focus on specific bits of the numbers in the array by keeping only the relevant bits up to the current position and ignoring the rest. Using the mask, we extract prefixes for all numbers in the array (i.e., the portions of the numbers defined by the mask). These prefixes help us determine if a pair of numbers exists in the array whose XOR can yield a maximum value at the current bit.For each bit position:Apply the mask to extract prefixes from the numbers.Try to update the maximum XOR value by assuming the i-th bit of the result is 1.Using the set of prefixes, we check if any two prefixes can produce the desired XOR value (with the i-th bit set).This process is repeated for all 32 bits, starting from the leftmost bit, to compute the largest possible XOR value step by step.
             C++
 
     #include <bits/stdc++.h>
@@ -333,7 +334,7 @@ function maxXor(arr) {
 let arr = [26, 100, 25, 13, 4, 14];
 console.log(maxXor(arr));
 
-Output126Time Complexity: O(n * log m), where n is the size of array and m is the maximum element.Auxiliary Space: O(n * log m)[Expected Approach - 2] - Using Trie - O(n * log m) Time and O(n * log m) SpaceThe idea is to use Trie data structure to effectively store and search bits of each element of array arr[]. For each element arr[i], check if an element with opposite bits is present in the Trie or not i.e. if current bit of arr[i] is set (1), then check if unset bit (0) at current index is present in Trie.Note: Please refer to Trie article to know more about insert and search operation. 
+Output126Time Complexity: O(n * log m), where n is the size of array and m is the maximum element.Auxiliary Space: O(n * log m)[Expected Approach - 2] Trie - O(n * log m) Time and O(n * log m) SpaceThe idea is to use Trie data structure to effectively store and search bits of each element of array arr[]. For each element arr[i], check if an element with opposite bits is present in the Trie or not i.e. if current bit of arr[i] is set (1), then check if unset bit (0) at current index is present in Trie.Note: Please refer to Trie article to know more about insert and search operation. 
             C++
 
     #include <bits/stdc++.h>
@@ -365,7 +366,7 @@ public:
 
             // Check if the bit is 0
             if (bit == 0) {
-                if (curr->zero == NULL) {
+                if (curr->zero == nullptr) {
                     curr->zero = new Node();
                 }
                 curr = curr->zero;
@@ -373,7 +374,7 @@ public:
 
             // Else if bit is 1
             else {
-                if (curr->one == NULL) {
+                if (curr->one == nullptr) {
                     curr->one = new Node();
                 }
                 curr = curr->one;

@@ -1,26 +1,31 @@
 # Stock Buy and Sell - Max one Transaction Allowed - GeeksforGeeks
 
-Given an array prices[] of non-negative integers, representing the prices of the stocks on different days, return the maximum profit possible by buying and selling the stocks on different days when at most one transaction is allowed. Here one transaction means 1 buy + 1 Sell. If it is not possible to make a profit then return 0.Note: Stock must be bought before being sold.Examples:Input: prices[] = [7, 10, 1, 3, 6, 9, 2]Output: 8Explanation: Buy for price 1 and sell for price 9. Input: prices[] = [7, 6, 4, 3, 1]Output: 0Explanation: Since the array is sorted in decreasing order, 0 profit can be made without making any transaction.Input: prices[] = [1, 3, 6, 9, 11]Output: 10Explanation: Since the array is sorted in increasing order, we can make maximum profit by buying at price[0] and selling at price[n-1]Try It YourselfTable of Content[Naive Approach] By exploring all possible pairs - O(n^2) Time and O(1) Space[Expected Approach] One Traversal Solution - O(n) Time and O(1) Space[Naive Approach] By exploring all possible pairs - O(n^2) Time and O(1) SpaceThe idea is to use two nested loops to explore all the possible ways to buy and sell stock. The outer loop decides the day to buy the stock and the inner loop decides the day to sell the stock. The maximum difference between the selling price and buying price between every pair of days will be our answer. 
+Given an array prices[] of non-negative integers representing stock prices on different days, the task is to find the maximum profit possible when at most one transaction is allowed. Here, one transaction means one buy and one sell. If it is not possible to make a profit, return 0.Note: Stock must be bought before being sold.Examples:Input: prices[] = [7, 10, 1, 3, 6, 9, 2]Output: 8Explanation: Buy the stock at prices[2] = 1 and sell it at prices[5] = 9. Hence, the maximum profit is 8.Input: prices[] = [7, 6, 4, 3, 1]Output: 0 Explanation: Here the prices are in decreasing order, hence if we buy any day then we cannot sell it at a greater price. Hence, the answer is 0.Input: prices[] = [1, 3, 6, 9, 11]Output: 10 Explanation: Since the array is sorted in increasing order, the maximum profit is obtained by buying at prices[0] and selling at prices[n-1].Try It YourselfTable of Content[Naive Approach] Exploring All Possible Pairs - O(n ^ 2) Time and O(1) Space[Expected Approach] One Traversal Solution - O(n) Time and O(1) Space[Naive Approach] Exploring All Possible Pairs - O(n ^ 2) Time and O(1) SpaceThe idea is to use two nested loops to explore all the possible ways to buy and sell stock. The outer loop decides the day to buy the stock and the inner loop decides the day to sell the stock. Keep track of the maximum difference between the selling price and buying price. If no profit is possible, return 0.
             C++
 
     #include <iostream>
 #include <vector>
+#include <algorithm>
 using namespace std;
 
-int maxProfit(vector<int> &prices) {  
+int maxProfit(vector<int> &prices)
+{
     int n = prices.size();
     int res = 0;
-  
+
     // Explore all possible ways to buy and sell stock
-    for (int i = 0; i < n - 1; i++) {
-        for (int j = i + 1; j < n; j++) {
-			res = max(res, prices[j] - prices[i]);
+    for (int i = 0; i < n - 1; i++)
+    {
+        for (int j = i + 1; j < n; j++)
+        {
+            res = max(res, prices[j] - prices[i]);
         }
     }
     return res;
 }
 
-int main() {
+int main()
+{
     vector<int> prices = {7, 10, 1, 3, 6, 9, 2};
     cout << maxProfit(prices) << endl;
     return 0;
@@ -31,13 +36,17 @@ int main() {
 
     #include <stdio.h>
 
-int maxProfit(int prices[], int n) {
+int maxProfit(int prices[], int n)
+{
     int res = 0;
 
     // Explore all possible ways to buy and sell stock
-    for (int i = 0; i < n - 1; i++) {
-        for (int j = i + 1; j < n; j++) {
-            if (prices[j] - prices[i] > res) {
+    for (int i = 0; i < n - 1; i++)
+    {
+        for (int j = i + 1; j < n; j++)
+        {
+            if (prices[j] - prices[i] > res)
+            {
                 res = prices[j] - prices[i];
             }
         }
@@ -45,7 +54,8 @@ int maxProfit(int prices[], int n) {
     return res;
 }
 
-int main() {
+int main()
+{
     int prices[] = {7, 10, 1, 3, 6, 9, 2};
     int n = sizeof(prices) / sizeof(prices[0]);
     printf("%d\n", maxProfit(prices, n));
@@ -101,7 +111,8 @@ if __name__ == "__main__":
 using System.Collections.Generic;
 
 class GFG {
-    static int maxProfit(int[] prices) {
+    static int maxProfit(int[] prices)
+    {
         int n = prices.Length;
         int res = 0;
 
@@ -114,7 +125,8 @@ class GFG {
         return res;
     }
 
-    static void Main() {
+    static void Main()
+    {
         int[] prices = { 7, 10, 1, 3, 6, 9, 2 };
         Console.WriteLine(maxProfit(prices));
     }
@@ -123,7 +135,8 @@ class GFG {
 
             JavaScript
 
-    function maxProfit(prices) {
+    function maxProfit(prices)
+{
     let n = prices.length;
     let res = 0;
 
@@ -136,34 +149,38 @@ class GFG {
     return res;
 }
 
-//Driver Code
-let prices = [7, 10, 1, 3, 6, 9, 2];
+// Driver Code
+let prices = [ 7, 10, 1, 3, 6, 9, 2 ];
 console.log(maxProfit(prices));
 
 Output8
-[Expected Approach] One Traversal Solution - O(n) Time and O(1) SpaceIn order to maximize the profit, we need to minimize the cost price and maximize the selling price. So at every step, we keep track of the minimum buy price of stock encountered so far. For every price, we subtract with the minimum so far and if we get more profit than the current result, we update the result.
+[Expected Approach] One Traversal Solution - O(n) Time and O(1) SpaceThe idea is to maximize the profit by keeping track of the minimum buying price encountered so far while traversing the array.At each step, update the minimum buying price if the current price is smaller.Calculate the profit by subtracting the minimum buying price from the current price and update the maximum profit if a higher profit is obtained.Let us understand with an example:Input: prices[] = [7, 10, 1, 3, 6, 9, 2]Initially, minSoFar = 7 and res = 0.i = 1: prices[1] = 10, minSoFar = 7, profit = 10 - 7 = 3, update res = 3.i = 2: prices[2] = 1, update minSoFar = 1, profit = 1 - 1 = 0, res remains 3.i = 3: prices[3] = 3, minSoFar = 1, profit = 3 - 1 = 2, res remains 3.i = 4: prices[4] = 6, minSoFar = 1, profit = 6 - 1 = 5, update res = 5.i = 5: prices[5] = 9, minSoFar = 1, profit = 9 - 1 = 8, update res = 8.i = 6: prices[6] = 2, minSoFar = 1, profit = 2 - 1 = 1, res remains 8.Therefore, the maximum profit is 8, obtained by buying at price 1 and selling at price 9.Output: 8.
             C++
 
     #include <iostream>
 #include <vector>
+#include <algorithm>
 using namespace std;
 
-int maxProfit(vector<int> &prices) {
-  
+int maxProfit(vector<int> &prices)
+{
+
     int minSoFar = prices[0], res = 0;
-  
-    for (int i = 1; i < prices.size(); i++) {
+
+    for (int i = 1; i < prices.size(); i++)
+    {
 
         // Update the minimum value seen so far
         minSoFar = min(minSoFar, prices[i]);
-       
-        // Update result if we get more profit                
+
+        // Update result if we get more profit
         res = max(res, prices[i] - minSoFar);
     }
     return res;
 }
 
-int main() {
+int main()
+{
     vector<int> prices = {7, 10, 1, 3, 6, 9, 2};
     cout << maxProfit(prices) << endl;
     return 0;
@@ -174,25 +191,29 @@ int main() {
 
     #include <stdio.h>
 
-int maxProfit(int prices[], int size) {
+int maxProfit(int prices[], int size)
+{
     int minSoFar = prices[0];
     int res = 0;
-  
-    for (int i = 1; i < size; i++) {
-      
-        // Update the minimum value seen so far  
-        if (prices[i] < minSoFar) {
+
+    for (int i = 1; i < size; i++)
+    {
+
+        // Update the minimum value seen so far
+        if (prices[i] < minSoFar)
+        {
             minSoFar = prices[i];
         }
-       
-        // Update result if we get more profit                
+
+        // Update result if we get more profit
         if (prices[i] - minSoFar > res)
             res = prices[i] - minSoFar;
     }
     return res;
 }
 
-int main() {
+int main()
+{
     int prices[] = {7, 10, 1, 3, 6, 9, 2};
     int size = sizeof(prices) / sizeof(prices[0]);
     printf("%d\n", maxProfit(prices, size));
@@ -207,24 +228,25 @@ import java.util.List;
 
 class GFG {
 
-    static int maxProfit(int[] prices) {
+    static int maxProfit(int[] prices)
+    {
         int minSoFar = prices[0];
         int res = 0;
 
-        
         for (int i = 1; i < prices.length; i++) {
-            
-            // Update the minimum value seen so far 
+
+            // Update the minimum value seen so far
             minSoFar = Math.min(minSoFar, prices[i]);
-           
-            // Update result if we get more profit                
+
+            // Update result if we get more profit
             res = Math.max(res, prices[i] - minSoFar);
         }
         return res;
     }
 
-    public static void main(String[] args) {
-        int[] prices = {7, 10, 1, 3, 6, 9, 2};
+    public static void main(String[] args)
+    {
+        int[] prices = { 7, 10, 1, 3, 6, 9, 2 };
         System.out.println(maxProfit(prices));
     }
 }
@@ -258,23 +280,24 @@ if __name__ == "__main__":
 using System.Collections.Generic;
 
 class GFG {
-    static int maxProfit(int[] prices) {
+    static int maxProfit(int[] prices)
+    {
         int minSoFar = prices[0];
         int res = 0;
 
-        
         for (int i = 1; i < prices.Length; i++) {
-            
-            // Update the minimum value seen so far 
+
+            // Update the minimum value seen so far
             minSoFar = Math.Min(minSoFar, prices[i]);
-            
-            // Update result if we get more profit                
+
+            // Update result if we get more profit
             res = Math.Max(res, prices[i] - minSoFar);
         }
         return res;
     }
 
-    static void Main() {
+    static void Main()
+    {
         int[] prices = { 7, 10, 1, 3, 6, 9, 2 };
         Console.WriteLine(maxProfit(prices));
     }
@@ -283,24 +306,24 @@ class GFG {
 
             JavaScript
 
-    function maxProfit(prices) {
+    function maxProfit(prices)
+{
     let minSoFar = prices[0];
     let res = 0;
 
-    
     for (let i = 1; i < prices.length; i++) {
-        
-        // Update the minimum value seen so far  
+
+        // Update the minimum value seen so far
         minSoFar = Math.min(minSoFar, prices[i]);
 
-        // Update result if we get more profit                
+        // Update result if we get more profit
         res = Math.max(res, prices[i] - minSoFar);
     }
     return res;
 }
 
-//Driver Code
-const prices = [7, 10, 1, 3, 6, 9, 2];
+// Driver Code
+const prices = [ 7, 10, 1, 3, 6, 9, 2 ];
 console.log(maxProfit(prices));
 
 Output8
