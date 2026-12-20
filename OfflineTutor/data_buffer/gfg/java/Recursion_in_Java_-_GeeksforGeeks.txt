@@ -1,0 +1,107 @@
+# Recursion in Java - GeeksforGeeks
+
+Recursion in Java is a process in which a method calls itself directly or indirectly to solve a problem. It breaks a complex problem into smaller subproblems until a base condition is reached.Every recursive method requires a base condition to stop further calls.Recursion is commonly used in factorial calculations, Fibonacci sequences, tree traversals, and graph algorithms.Example: Program to demonstrate basic recursion
+            Java
+
+    class GfG{
+    static void printNumber(int n) {
+        if (n == 0)
+            return;
+
+        System.out.println(n);
+        printNumber(n - 1);
+    }
+
+    public static void main(String[] args){
+        printNumber(3);
+    }
+}
+
+Output3
+2
+1
+Explanation:printNumber(3) prints the number and recursively calls the method with a smaller value.When n becomes 0, the base condition stops recursion.Syntax:A recursive method contains a termination condition and a recursive call that progresses towards it.returnType methodName(parameters) {    if (baseCondition) {        return baseValue;    }    return methodName(modifiedParameters);}The recursive calls continue until the base condition is satisfied. The method then returns results through the previous calls.How Recursion WorksEach recursive call creates a separate method invocation. Once the base case is reached, the pending calls return in reverse order. Recursion has two essential parts:Base Case: Defines the condition that stops recursive calls.Recursive Case: Calls the same method with a smaller or simpler problem.Examples of RecursionRecursion is useful for problems whose solutions depend on smaller instances of the same problem.1. Factorial Using RecursionThe factorial of a non-negative integer n is the product of all positive integers from 1 to n. It is defined recursively as:n! = n × (n − 1)!0! = 1Example: Program to calculate the factorial of a number using recursion.
+            Java
+
+    class GfG{
+    static int factorial(int n){
+
+        // Base case
+        if (n <= 1)
+            return 1;
+
+        // Recursive call
+        return n * factorial(n - 1);
+    }
+
+    public static void main(String[] args){
+        System.out.println("Factorial of 3: " + factorial(3));
+        System.out.println("Factorial of 4: " + factorial(4));
+        System.out.println("Factorial of 5: " + factorial(5));
+    }
+}
+
+OutputFactorial of 3: 6
+Factorial of 4: 24
+Factorial of 5: 120
+Explanation:factorial(n) multiplies n by the factorial of n - 1.Recursion stops when n <= 1, returning 1.The recursive calls return their results to calculate the final factorial.2. Fibonacci Series Using RecursionThe Fibonacci sequence begins with 0 and 1. Each subsequent number is the sum of the preceding two numbers.F(0) = 0F(1) = 1F(n) = F(n − 1) + F(n − 2), for n ≥ 2Recursion Tree Diagram for Fibonacci SeriesExample: Program to calculate Fibonacci numbers using recursion.
+            Java
+
+    class GfG{
+    static int fibonacci(int n){
+
+        // Base cases
+        if (n <= 1)
+            return n;
+
+        // Recursive calls
+        return fibonacci(n - 1) + fibonacci(n - 2);
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Fibonacci of 3: " + fibonacci(3));
+        System.out.println("Fibonacci of 4: " + fibonacci(4));
+        System.out.println("Fibonacci of 5: " + fibonacci(5));
+    }
+}
+
+OutputFibonacci of 3: 2
+Fibonacci of 4: 3
+Fibonacci of 5: 5
+Explanation:fibonacci(n) calculates the sum of fibonacci(n - 1) and fibonacci(n - 2).Recursion stops when n is 0 or 1.A few popular Java recursion examples are Towers of Hanoi (TOH), Inorder/Preorder/Postorder Tree Traversals, DFS of Graph etc.Memory Allocation in RecursionJava manages recursive method invocations using the call stack. Each invocation has a stack frame containing its parameters, local variables and execution state. When a method returns, its stack frame is removed. Example: Program to demonstrate recursive calls and stack unwinding.
+            Java
+
+    class GfG{
+    static void printNumber(int n){
+        if (n < 1)
+            return;
+
+        System.out.print(n + " ");
+
+        printNumber(n - 1);
+
+        System.out.print(n + " ");
+    }
+
+    public static void main(String[] args){
+        printNumber(3);
+    }
+}
+
+Output3 2 1 1 2 3 Explanation:The method prints 3, 2, and 1 while making recursive calls.When n becomes 0, recursion stops and the calls begin returning.During stack unwinding, the remaining print statements display 1, 2, and 3.StackOverflowError in RecursionA StackOverflowError can occur when recursive calls exceed the available call stack space. This commonly happens when the base condition is missing, incorrect, or never reached.Example: Incorrect base condition in a recursive method.
+            Java
+
+    class GfG{
+    static int factorial(int n){
+        if (n == 100)
+            return 1;
+
+        return n * factorial(n - 1);
+    }
+
+    public static void main(String[] args){
+        System.out.println(factorial(10));
+    }
+}
+
+Explanation:factorial(10) recursively calls factorial(9), factorial(8), and so on.The value keeps decreasing and never reaches the base condition n == 100.Recursion eventually exhausts the available call stack, causing a StackOverflowError.Prevention: Define a reachable base condition and ensure every recursive call makes progress toward it. Deep recursion can still overflow the stack even with a correct base condition.Types of RecursionRecursion can be classified based on how methods call themselves.TypeDescriptionDirect RecursionA method calls itself directly.Indirect RecursionA method calls another method that eventually calls the original method.Tail RecursionThe recursive call is the final operation performed by the method.Non-Tail RecursionAdditional computation remains after the recursive call returns.Advantages of RecursionRecursion simplifies problems by breaking them into smaller subproblems.Makes code easier to read and understand for naturally recursive problems.Simplifies algorithms such as tree traversals and Tower of Hanoi.Reduces the need for explicitly managing a stack in certain algorithms.Disadvantages of RecursionRecursion introduces additional memory usage and function call overhead.Uses extra stack memory for each recursive call.Deep recursion may cause a StackOverflowError.Repeated calculations can reduce performance in algorithms such as naive recursive Fibonacci.

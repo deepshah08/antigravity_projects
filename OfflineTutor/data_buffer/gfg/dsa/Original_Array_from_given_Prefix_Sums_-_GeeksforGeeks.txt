@@ -1,34 +1,35 @@
 # Original Array from given Prefix Sums - GeeksforGeeks
 
-You are given a prefix sum array presum[] of an array arr[]. The task is to find the original array arr[] whose prefix sum is presum[].Examples: Input:  presum[] = {5, 7, 10, 11, 18}Output: [5, 2, 3, 1, 7]Explanation: Original array {5, 2, 3, 1, 7} Prefix sum array = {5, 5+2, 5+2+3, 5+2+3+1, 5+2+3+1+7} = {5, 7, 10, 11, 18}Each element of original array is replaced by the sum of the prefix of current index.Input: presum[] = {45, 57, 63, 78, 89, 97}Output: [45, 12, 6, 15, 11, 8] Try It YourselfThe problem can be solved using the following observation:Given a prefix sum array presum[] and the original array arr[] of size n, the prefix sum array is calculated as:presum[0] = arr[0]presum[i] = arr[0] + arr[1] + ... + arr[i] for all i in the range [1, N-1]This means: presum[i] = presum[i-1] + arr[i]. Hence, the original array elements can be calculated as:arr[0] = presum[0]For all i in the range [1, n-1], arr[i] = presum[i] - presum[i-1]Steps to Solve:Traverse the presum[] array starting from the beginning.If the index i = 0, then arr[i] = presum[i].Else, for all i > 0, arr[i] = presum[i] - presum[i-1].
+Given an array presum[] representing the prefix sums of an original array, reconstruct and return the original array.The prefix sum at index i represents the sum of all elements from index 0 to i in the original array.Examples: Input: presum[] = [5, 7, 10, 11, 18]Output:  [5, 2, 3, 1, 7]Explanation:  The first element of the original array is 5. Each subsequent element is obtained by taking the difference between consecutive prefix sums: 7 - 5 = 2, 10 - 7 = 3, 11 - 10 = 1, and 18 - 11 = 7. Hence, the original array is [5, 2, 3, 1, 7].Input: presum[] = [45, 57, 63, 78, 89, 97]Output:  [45, 12, 6, 15, 11, 8]Explanation: The first element of the original array is 45. The subsequent elements are obtained by taking differences between consecutive prefix sums: 57 - 45 = 12, 63 - 57 = 6, 78 - 63 = 15, 89 - 78 = 11, and 97 - 89 = 8. Hence, the original array is [45, 12, 6, 15, 11, 8].Try It YourselfDifference Between Consecutive Sums - O(n) time and O(1) spaceThe value at an index is the difference between its prefix sum and the prefix sum of the previous index. If the original array is arr[], then the prefix sum is defined as:preSum[i] = arr[0] + arr[1] + ... + arr[i]                   =  (arr[0] + arr[1] + ... + arr[i-1]) + arr[i]                   =  preSum[i-1] + arr[i] So, arr[i] = preSum[i] - preSum[i-1]. Detailed StepTraverse the presum[] array starting from the beginning.If the index i = 0, then arr[i] = presum[i].Else, for all i > 0, arr[i] = presum[i] - presum[i-1].
             C++
 
-    #include <bits/stdc++.h>
+    #include <iostream>
+#include <vector>
 using namespace std;
 
-// Function to decode and return the original array as a vector
-vector<int> decodeArray(vector<int>& presum) {
+vector<int> decodeArray(vector<int> &presum)
+{
     int n = presum.size();
-    vector<int> arr(n);
 
-    // Calculating elements of original array
-    arr[0] = presum[0];
-    for (int i = 1; i < n; i++) {
-        arr[i] = presum[i] - presum[i - 1];
+    // Traverse from right to left
+    for (int i = n - 1; i > 0; i--)
+    {
+        // Reconstruct each element using consecutive prefix sums
+        presum[i] = presum[i] - presum[i - 1];
     }
 
-    return arr;
+    // Return the reconstructed array
+    return presum;
 }
 
-int main() {
-    vector<int> presum = { 45, 57, 63, 78, 89, 97 };
-
-    // Function call and storing the result
+int main()
+{
+    vector<int> presum = {5, 7, 10, 11, 18};
     vector<int> arr = decodeArray(presum);
 
-    // Displaying elements of the original array
-    for (int num : arr) {
-        cout << num << " ";
+    for (int i = 0; i < arr.size(); i++)
+    {
+        cout << arr[i] << " ";
     }
 
     return 0;
@@ -37,33 +38,35 @@ int main() {
 
             Java
 
-    // Function to decode and return the original array as a list
-import java.util.ArrayList;
-import java.util.List;
+    import java.util.ArrayList;
 
-public class GfG {
-    public static List<Integer> decodeArray(int[] presum) {
+class GFG {
+    static ArrayList<Integer> decodeArray(int[] presum) {
         int n = presum.length;
-        List<Integer> arr = new ArrayList<>(n);
 
-        // Calculating elements of original array
-        arr.add(presum[0]);
-        for (int i = 1; i < n; i++) {
-            arr.add(presum[i] - presum[i - 1]);
+        // Traverse from right to left
+        for (int i = n - 1; i > 0; i--) {
+
+            // Reconstruct each element using consecutive
+            // prefix sums
+            presum[i] = presum[i] - presum[i - 1];
         }
 
-        return arr;
+        // Return the reconstructed array
+        ArrayList<Integer> result = new ArrayList<>();
+        for (int value : presum) {
+            result.add(value);
+        }
+        return result;
     }
 
-    public static void main(String[] args) {
-        int[] presum = { 45, 57, 63, 78, 89, 97 };
+    public static void main(String[] args)
+    {
+        int[] preSum = { 5, 7, 10, 11, 18 };
+        ArrayList<Integer> arr = decodeArray(preSum);
 
-        // Function call and storing the result
-        List<Integer> arr = decodeArray(presum);
-
-        // Displaying elements of the original array
-        for (int num : arr) {
-            System.out.print(num + " ");
+        for (int i = 0; i < arr.size(); i++) {
+            System.out.print(arr.get(i) + " ");
         }
     }
 }
@@ -71,54 +74,56 @@ public class GfG {
 
             Python
 
-    # Function to decode and return the original array as a list
-def decode_array(presum):
-    
-    # Calculating elements of original array
-    arr = [presum[0]]
-    for i in range(1, len(presum)):
-        arr.append(presum[i] - presum[i - 1])
-    return arr
+    def decodeArray(presum: list[int]) -> list[int]:
+    n = len(presum)
 
+    # Traverse from right to left
+    for i in range(n - 1, 0, -1):
+
+        # Reconstruct each element using consecutive prefix sums
+        presum[i] = presum[i] - presum[i - 1]
+
+    # Return the reconstructed array
+    return presum
+
+
+# Driver Code
 if __name__ == '__main__':
-    presum = [45, 57, 63, 78, 89, 97]
+    preSum = [5, 7, 10, 11, 18]
+    arr = decodeArray(preSum)
 
-    # Function call and storing the result
-    arr = decode_array(presum)
-
-    # Displaying elements of the original array
     for num in arr:
-        print(num, end=' ')
+        print(num, end=" ")
 
 
             C#
 
     using System;
+using System.Collections.Generic;
 
-class GfG {
-    // Function to decode and return the original 
-    // array as an array
-    static int[] DecodeArray(int[] presum) {
+class GFG {
+    static List<int> decodeArray(int[] presum) {
         int n = presum.Length;
-        int[] arr = new int[n];
 
-        // Calculating elements of original array
-        arr[0] = presum[0];
-        for (int i = 1; i < n; i++) {
-            arr[i] = presum[i] - presum[i - 1];
+        // Traverse from right to left
+        for (int i = n - 1; i > 0; i--) {
+
+            // Reconstruct each element using consecutive
+            // prefix sums
+            presum[i] = presum[i] - presum[i - 1];
         }
 
-        return arr;
+        // Return the reconstructed array
+        return new List<int>(presum);
     }
 
-    static void Main() {
-        int[] presum = new int[] { 45, 57, 63, 78, 89, 97 };
+    static void Main()
+    {
+        int[] preSum = { 5, 7, 10, 11, 18 };
+        List<int> arr = decodeArray(preSum);
 
-        // Function call and storing the result
-        int[] arr = DecodeArray(presum);
-
-        // Displaying elements of the original array
-        foreach (int num in arr) {
+        foreach(int num in arr)
+        {
             Console.Write(num + " ");
         }
     }
@@ -127,27 +132,25 @@ class GfG {
 
             JavaScript
 
-    // Function to decode and return the original array
-function decodeArray(presum) {
-    const n = presum.length;
-    let arr = new Array(n);
+    function decodeArray(presum)
+{
+    let n = presum.length;
 
-    // Calculating elements of the original array
-    arr[0] = presum[0];
-    for (let i = 1; i < n; i++) {
-        arr[i] = presum[i] - presum[i - 1];
+    // Traverse from right to left
+    for (let i = n - 1; i > 0; i--) {
+
+        // Reconstruct each element using consecutive prefix
+        // sums
+        presum[i] = presum[i] - presum[i - 1];
     }
 
-    return arr;
+    // Return the reconstructed array
+    return presum;
 }
 
-// Driver code to test the function
-const presum = [45, 57, 63, 78, 89, 97];
-
-// Function call and storing the result
-const arr = decodeArray(presum);
-
-// Displaying elements of the original array
+// Driver code
+let preSum = [ 5, 7, 10, 11, 18 ];
+let arr = decodeArray(preSum);
 console.log(arr.join(" "));
 
-Output45 12 6 15 11 8 Time Complexity : O(n)Auxiliary Space : O(1)
+Output5 2 3 1 7

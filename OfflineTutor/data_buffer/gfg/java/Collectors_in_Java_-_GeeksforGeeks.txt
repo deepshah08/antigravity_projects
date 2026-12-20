@@ -1,0 +1,114 @@
+# Collectors in Java - GeeksforGeeks
+
+The Collectors class is a utility class available in the java.util.stream package, introduced in Java 8. It provides predefined collectors that accumulate stream elements into collections, maps, strings, or aggregated results.Used with the collect() terminal operation of the Stream API.Supports grouping, partitioning, counting, and summarizing stream elements.Example: Collecting filtered stream elements into a list.
+            Java
+
+    import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+public class Geeks{
+    public static void main(String[] args){
+        List<Integer> numbers = Arrays.asList(10, 15, 20, 25, 30);
+        List<Integer> result = numbers.stream()
+            .filter(n -> n % 2 == 0)
+            .collect(Collectors.toList());
+        System.out.println(result);
+    }
+}
+
+Output[10, 20, 30]
+Explanation: The filter() method selects even numbers from the stream, and collect(Collectors.toList()) accumulates them into a list.Class Declarationpublic final class Collectors extends ObjectThe Collectors class provides static utility methods and cannot be instantiated directly.Syntaxstream.collect(Collectors.methodName(arguments));Here,stream represents the stream containing elements to be processed.collect() performs a mutable reduction operation.Collectors provides predefined collector implementations.methodName(arguments) specifies the collector and its required arguments, if any.Working of CollectorsCollectors are used with the collect() terminal operation to accumulate stream elements into a final result.Working of CollectorsCreate a stream from a data source.Apply intermediate operations such as filter() or map() when required.Pass a suitable collector to the collect() terminal operation.Accumulate stream elements into an intermediate result and combine partial results when required.Apply the collector's finishing operation to produce the final result.Commonly Used Methods of CollectorsCollectors provide different methods for collecting, grouping, transforming and aggregating stream elements.1. Collecting Elements into CollectionsMethods such as toList(), toSet(), and toCollection() accumulate stream elements into different collection types.
+            Java
+
+    import java.util.*;
+import java.util.stream.Collectors;
+public class Geeks{
+    public static void main(String[] args){
+        List<String> cities = Arrays.asList("Delhi", "London", "Dubai", "Delhi");
+
+        // Collect into a List
+        System.out.println("List: " + cities.stream().collect(Collectors.toList()));
+
+        // Collect into a Set
+        System.out.println("Set: " + cities.stream().collect(Collectors.toSet()));
+
+        // Collect into a specific collection
+        System.out.println("LinkedList: " + cities.stream().collect(Collectors.toCollection(LinkedList::new)));
+    }
+}
+
+OutputList: [Delhi, London, Dubai, Delhi]
+Set: [Delhi, London, Dubai]
+LinkedList: [Delhi, London, Dubai, Delhi]
+Explanation:toList() accumulates elements in encounter order and retains duplicates.toSet() removes duplicate elements but does not guarantee their order.toCollection() creates a collection using the specified factory, such as LinkedList.2. Grouping, Counting, and Mapping ElementsMethods such as groupingBy(), counting(), mapping(), and toMap() organize elements and generate aggregated results.
+            Java
+
+    import java.util.*;
+import java.util.stream.Collectors;
+class City{
+    String name;
+    double temperature;
+    City(String name, double temperature){
+        this.name = name;
+        this.temperature = temperature;
+    }
+}
+public class Geeks{
+    public static void main(String[] args){
+
+        List<City> cities = Arrays.asList(
+            new City("Delhi", 33.5),
+            new City("London", 15),
+            new City("Dubai", 43),
+            new City("Delhi", 35)
+        );
+
+        // Group and count cities
+        System.out.println("Count: " + cities.stream()
+            .collect(Collectors.groupingBy(
+                c -> c.name, Collectors.counting())));
+
+        // Group temperatures by city
+        System.out.println("Temperatures: " + cities.stream()
+            .collect(Collectors.groupingBy(
+                c -> c.name,
+                Collectors.mapping(
+                    c -> c.temperature, Collectors.toList()))));
+
+        // Convert elements into a Map
+        System.out.println("Map: " + cities.stream()
+            .collect(Collectors.toMap(
+                c -> c.name,
+                c -> c.temperature,
+                (oldValue, newValue) -> oldValue)));
+    }
+}
+
+OutputCount: {Delhi=2, London=1, Dubai=1}
+Temperatures: {Delhi=[33.5, 35.0], London=[15.0], Dubai=[43.0]}
+Map: {Delhi=33.5, London=15.0, Dubai=43.0}
+Explanation:groupingBy() groups elements based on city names.counting() returns the number of elements in each group as a Long value.mapping() extracts temperature values before collecting them into lists.toMap() creates key-value pairs using city names and temperatures. The merge function retains the existing value when duplicate keys occur.Note: Without a merge function, toMap() throws IllegalStateException when duplicate keys are encountered. The iteration order of the resulting maps is not guaranteed.3. Joining and Transforming Collected ResultsThe joining() method combines character sequences, while collectingAndThen() applies a finishing function to a collected result.
+            Java
+
+    import java.util.*;
+import java.util.stream.Collectors;
+public class Geeks{
+    public static void main(String[] args){
+        List<String> cities = Arrays.asList("Delhi", "London", "Dubai");
+
+        // Join using a delimiter
+        System.out.println(cities.stream().collect(Collectors.joining(", ")));
+
+        // Join using a prefix and suffix
+        System.out.println(cities.stream().collect(Collectors.joining(", ", "[", "]")));
+
+        // Collect and transform the result
+        int count = cities.stream().collect(Collectors.collectingAndThen(Collectors.toList(), List::size));
+        System.out.println("Count: " + count);
+    }
+}
+
+OutputDelhi, London, Dubai
+[Delhi, London, Dubai]
+Count: 3
+Explanation:joining(", ") concatenates elements using a comma separator.joining(", ", "[", "]") adds a delimiter, prefix, and suffix to the result.collectingAndThen() first collects elements into a list and then applies List::size to return the number of elements.Collector Vs CollectorsFeatureCollectorCollectorsTypeInterfaceUtility classDeclarationCollector<T, A, R>public final class CollectorsPurposeDefines a mutable reduction operation.Provides predefined Collector implementations.UsageUsed to define collection behavior.Used to obtain ready-to-use collectors.ExampleCollector<String, ?, List<String>>Collectors.toList()Other Methods of CollectorsMethodDescriptionpartitioningBy(predicate)Partitions elements into two groups based on a boolean condition.summingInt(mapper)Calculates the sum of mapped integer values.averagingDouble(mapper)Calculates the average of mapped double values or returns 0.0 for an empty stream.minBy(comparator)Returns an Optional containing the minimum element, if present.maxBy(comparator)Returns an Optional containing the maximum element, if present.summarizingInt(mapper)Returns statistics including count, sum, minimum, maximum and average.reducing(operator)Combines elements using a reduction operation and returns an Optional.

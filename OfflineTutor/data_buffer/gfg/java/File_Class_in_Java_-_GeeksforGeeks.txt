@@ -1,0 +1,96 @@
+# File Class in Java - GeeksforGeeks
+
+The File class in Java represents the pathname of a file or directory. It belongs to the java.io package and provides methods to manage files and directories without directly reading or writing their contents.Supports operations such as creating, deleting, and checking files or directories.Provides methods to retrieve file names, paths, sizes, and permissions.Example: Checking Whether a File or Directory Exists
+            Java
+
+    import java.io.File;
+
+// Displaying file property
+class CheckFileExist {
+
+    public static void main(String[] args){
+
+        // Accept file name or directory name through
+        // command line args
+        String fname = args[0];
+
+        // pass the filename or directory name to File
+        // object
+        File f = new File(fname);
+
+        // apply File class methods on File object
+        System.out.println("File name :" + f.getName());
+        System.out.println("Path: " + f.getPath());
+        System.out.println("Absolute path:"
+                           + f.getAbsolutePath());
+        System.out.println("Parent:" + f.getParent());
+        System.out.println("Exists :" + f.exists());
+
+        if (f.exists()) {
+            System.out.println("Is writable:"
+                               + f.canWrite());
+            System.out.println("Is readable" + f.canRead());
+            System.out.println("Is a directory:"
+                               + f.isDirectory());
+            System.out.println("File Size in bytes "
+                               + f.length());
+        }
+    }
+}
+
+Output:OutputExplanation:args[0] accepts the file or directory path from the command-line arguments.File creates an object representing the specified pathname.getName(), getPath(), getAbsolutePath(), and getParent() display path details.exists() checks whether the file or directory exists.If it exists, the program displays its read/write permissions, directory status, and size.Note: The program requires a command-line argument. Running it without one causes an ArrayIndexOutOfBoundsException.Creating a File Object A File object is created by passing in a string that represents the name of a file, a String or another File object.SyntaxFile file = new File("path_to_file");Creating a File object does not create a physical file or directory. It only represents its pathname.Display All Contents of a DirectoryThis program displays all files and subdirectories inside a given directory using the list() method.
+            Java
+
+    import java.io.BufferedReader;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+class AllDir 
+{
+    public static void main(String[] args)
+        throws IOException
+    {
+        // Enter the path and dirname
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+
+        System.out.print("Enter directory path : ");
+        String dirpath = br.readLine();
+      
+        System.out.print("Enter the directory name : ");
+        String dname = br.readLine();
+
+        // Create File object with dirpath and dname
+        File f = new File(dirpath, dname);
+
+        // If directory exists,then
+        if (f.exists()) {
+            
+          	// Get the contents into arr[], now arr[i] represent either a File or Directory
+            String arr[] = f.list();
+
+            // Find no. of entries in the directory
+            int n = arr.length;
+
+            // Displaying the entries
+            for (int i = 0; i < n; i++) {
+
+                System.out.print(arr[i] + " ");
+
+                // Create File object with the entry and test if it is a file or directory
+                File f1 = new File(f,arr[i]);
+
+                if (f1.isFile())
+                    System.out.println(": is a file");
+                if (f1.isDirectory())
+                    System.out.println(": is a directory");
+            }
+
+            System.out.println("\nNo of entries in this directory : " + n);
+        }
+        else
+            System.out.println("Directory not found");
+    }
+}
+
+Output:OutputExplanation:BufferedReader reads the directory path and name entered by the user.File combines both inputs to represent the specified directory.exists() checks whether the path exists, while list() retrieves its entries.isFile() and isDirectory() identify each entry as a file or directory.arr.length displays the total number of entries.Note: list() can return null if the path is not a directory or an I/O error occurs. The current program does not handle this case.Constructors of Java File ClassFile(File parent, String child): Creates a new File instance from a parent abstract pathname and a child pathname string.File(String pathname): Creates a new File instance by converting the given pathname string into an abstract pathname.File(String parent, String child): Creates a new File instance from a parent pathname string and a child pathname string.File(URI uri): Creates a new File instance by converting the given file: URI into an abstract pathname.Fields in File ClassFieldTypeDescriptionpathSeparatorStringthe character or string used to separate individual paths in a list of file system paths.pathSeparatorCharCharthe character used to separate individual paths in a list of file system paths.separatorStringdefault name separator character represented as a string.separatorCharChardefault name separator character.Methods of File ClassThe following table lists commonly used File class methods with links to related GeeksforGeeks articles where available.MethodDescriptionReturn Typeexists()Checks whether a file or directory exists.booleangetName()Returns the file or directory name.StringgetPath()Returns the pathname represented by the object.StringgetAbsolutePath()Returns the absolute pathname.StringgetCanonicalPath()Returns a canonicalized absolute pathname.StringgetParent()Returns the parent pathname, if available.StringisFile()Checks whether the path represents a regular file.booleanisDirectory()Checks whether the path represents a directory.booleancanRead()Checks whether the file is readable.booleancanWrite()Checks whether the file is writable.booleanlength()Returns the file size in bytes.longcreateNewFile()Creates an empty file if it does not exist.booleandelete()Deletes a file or empty directory.booleanmkdir()Creates a single directory.booleanmkdirs()Creates a directory and any missing parent directories.booleanlist()Returns the names of directory entries.String[]listFiles()Returns directory entries as File objects.File[]lastModified()Returns the last modification time in milliseconds since the Unix epoch.longRelated Article: File Handling in Java.

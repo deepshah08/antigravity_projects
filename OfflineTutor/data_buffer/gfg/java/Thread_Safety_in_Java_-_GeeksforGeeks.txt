@@ -1,0 +1,116 @@
+# Thread Safety in Java - GeeksforGeeks
+
+Thread safety in Java ensures that shared data remains correct and consistent when multiple threads access or modify it concurrently. It helps prevent race conditions and unintended changes to shared state.Supports safe sharing of objects between threads.Can be achieved through synchronization, atomic operations, immutability and thread confinement.Need for Thread SafetyConsider a bank account with a balance of ₹10,000 and two concurrent withdrawal requests of ₹6,000 and ₹5,000. Without thread safety, both threads may check the initial balance before either updates it, allowing withdrawals beyond the available balance. Synchronizing the balance check and withdrawal prevents this race condition.Ways to Achieve Thread SafetyJava provides several mechanisms to manage concurrent access to shared data.1. Using SynchronizationThe synchronized keyword allows only one thread at a time to execute a synchronized block or method protected by the same monitor.Example: Safely updating a shared counter.
+            Java
+
+    class Counter{
+    int count = 0;
+
+    synchronized void increment(){
+        count++;
+    }
+}
+
+public class Geeks{
+    public static void main(String[] args)
+            throws InterruptedException{
+
+        Counter c = new Counter();
+
+        Runnable task = () -> {
+            for (int i = 0; i < 1000; i++)
+                c.increment();
+        };
+
+        Thread t1 = new Thread(task);
+        Thread t2 = new Thread(task);
+
+        t1.start();
+        t2.start();
+
+        t1.join();
+        t2.join();
+
+        System.out.println(c.count);
+    }
+}
+
+Output2000
+Explanation: The synchronized method prevents both threads from updating the shared counter simultaneously. The join() method waits for both threads to complete.2. Using Volatile KeywordThe volatile keyword ensures visibility of variable updates across threads. It does not provide mutual exclusion or make compound operations such as count++ atomic.Example: Sharing a status flag between threads.
+            Java
+
+    public class Geeks{
+    static volatile boolean running = true;
+
+    public static void main(String[] args)
+            throws InterruptedException{
+
+        Thread t = new Thread(() ->{
+            while (running){
+                // Wait for the stop signal
+            }
+
+            System.out.println("Thread stopped");
+        });
+
+        t.start();
+        running = false;
+        t.join();
+    }
+}
+
+OutputThread stopped
+Explanation: The volatile variable ensures that the worker thread observes the updated value of running and terminates.Note: Volatile is suitable for simple shared flags but not compound updates. This example uses busy-waiting for demonstration, which should generally be avoided in production.3. Using Atomic VariablesAtomic variables provide atomic operations on individual variables without requiring explicit synchronization.Example: Updating a counter using AtomicInteger.
+            Java
+
+    import java.util.concurrent.atomic.AtomicInteger;
+
+public class Geeks{
+    public static void main(String[] args)
+            throws InterruptedException{
+
+        AtomicInteger count = new AtomicInteger();
+
+        Runnable task = () ->{
+            for (int i = 0; i < 1000; i++)
+                count.incrementAndGet();
+        };
+
+        Thread t1 = new Thread(task);
+        Thread t2 = new Thread(task);
+
+        t1.start();
+        t2.start();
+
+        t1.join();
+        t2.join();
+
+        System.out.println(count.get());
+    }
+}
+
+Output2000
+Explanation: The incrementAndGet() method performs each increment atomically, preventing lost updates.4. Using Immutable ObjectsImmutable objects cannot change their state after creation, making properly constructed immutable objects safe to share across threads.Example: Creating an immutable class.
+            Java
+
+    final class Student{
+    private final String name;
+
+    Student(String name){
+        this.name = name;
+    }
+
+    String getName(){
+        return name;
+    }
+}
+
+public class Geeks{
+    public static void main(String[] args){
+        Student s = new Student("Akshat");
+        System.out.println(s.getName());
+    }
+}
+
+OutputAkshat
+Explanation: The class prevents inheritance and modification of its state. Since String is immutable, the stored name cannot be modified.Note: If a class contains mutable fields, defensive copying may also be required to achieve immutability.Thread-Safe vs Non-Thread-Safe ClassesFeatureThread-SafeNon-Thread-SafeConcurrent AccessSupports safe concurrent use according to its contract.Requires external coordination when shared and modified.MechanismMay use locks, atomic operations or immutability.Does not guarantee safe concurrent modification.PerformanceDepends on implementation and contention.May have lower overhead when used without sharing.Use CaseShared resources in concurrent applications.Thread-confined objects or externally synchronized access.ExamplesStringBuffer, Vector, ConcurrentHashMap, StringStringBuilder, ArrayList, HashMap, SimpleDateFormatThread-safe individual operations do not necessarily make a sequence of operations atomic. Additional synchronization may be required for compound operations.

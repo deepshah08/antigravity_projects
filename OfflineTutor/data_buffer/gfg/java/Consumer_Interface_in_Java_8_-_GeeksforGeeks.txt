@@ -1,0 +1,78 @@
+# Consumer Interface in Java 8 - GeeksforGeeks
+
+The Consumer<T> interface is a functional interface introduced in Java 8 and available in the java.util.function package. It accepts a single input argument and performs an operation without returning a result.Supports lambda expressions and method references.Allows multiple Consumer operations to be chained for sequential execution.Example: Using Consumer to display a message.
+            Java
+
+    import java.util.function.Consumer;
+
+public class Geeks{
+    public static void main(String[] args){
+        Consumer<String> display = name ->
+            System.out.println("Hello, " + name);
+
+        display.accept("Prakruthi");
+    }
+}
+
+OutputHello, Prakruthi
+Explanation: The accept() method passes the input to the Consumer, which prints a greeting without returning a value.Syntax:@FunctionalInterfacepublic interface Consumer<T>Here, T represents the type of input accepted by the Consumer.Methods of Consumer InterfaceThe Consumer interface provides one abstract method and one default method.1. accept() MethodThe accept() method performs the specified operation on the given input without returning a result.Syntax:void accept(T t)Here, t represents the input argument.Example: Modifying the elements of a list.
+            Java
+
+    import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.function.Consumer;
+
+public class Geeks{
+    public static void main(String[] args){
+        List<Integer> numbers = new ArrayList<>(Arrays.asList(2, 4, 6));
+
+        Consumer<List<Integer>> modify = list -> list.replaceAll(n -> n * 2);
+
+        modify.accept(numbers);
+
+        System.out.println(numbers);
+    }
+}
+
+Output[4, 8, 12]
+Explanation: The Consumer uses replaceAll() to double each element of the existing list.2. andThen() MethodThe andThen() method combines two Consumer operations into a composed Consumer that executes them sequentially on the same input.Syntax:default Consumer<T> andThen(Consumer<? super T> after)after represents the Consumer executed after the current operation.Returns a composed Consumer containing both operations.Example: Chaining two Consumer operations.
+            Java
+
+    import java.util.function.Consumer;
+
+public class Geeks{
+    public static void main(String[] args){
+        Consumer<Integer> square =
+            n -> System.out.println(n * n);
+
+        Consumer<Integer> doubleValue =
+            n -> System.out.println(n * 2);
+
+        square.andThen(doubleValue).accept(10);
+    }
+}
+
+Output100
+20
+Explanation: The first Consumer prints the square of 10, followed by the second Consumer, which prints its doubled value. Both operations receive the same input.Note: andThen() throws NullPointerException if the supplied Consumer is null. If the first operation throws an exception, the second operation is not executed.Using Consumer with Stream APIConsumer is commonly used with the forEach() method of the Stream API to perform operations on individual elements.Example: Displaying list elements using Consumer.
+            Java
+
+    import java.util.Arrays;
+import java.util.List;
+import java.util.function.Consumer;
+
+public class Geeks{
+    public static void main(String[] args){
+        List<String> names = Arrays.asList("Java", "Python", "C++");
+
+        Consumer<String> display = System.out::println;
+
+        names.stream().forEach(display);
+    }
+}
+
+OutputJava
+Python
+C++
+Explanation: The Consumer uses a method reference to print each element processed by the stream.Applications of Consumer InterfacePrinting and logging application data.Modifying mutable collection elements.Processing events and callbacks.Performing actions on elements using forEach().Consumer Vs Other Functional InterfacesInterfaceAbstract MethodInputReturn TypeConsumeraccept()One argumentvoidPredicatetest()One argumentbooleanFunctionapply()One argumentResultSupplierget()No argumentResult

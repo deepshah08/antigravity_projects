@@ -1,0 +1,39 @@
+# JVM Runtime Memory Areas - GeeksforGeeks
+
+The Java Virtual Machine (JVM) organizes memory into runtime data areas for storing objects, managing method execution, and maintaining class-related information.The heap and method area are shared among all threads and are created when the JVM starts.JVM stacks, PC registers, and native method stacks are associated with individual threads. Native method stacks depend on JVM implementation support.Example: Understanding object allocation, class-level fields, and method execution.
+            Java
+
+    class Student{
+    String name;
+    int age;
+    Student(String name, int age){
+        this.name = name;
+        this.age = age;
+    }
+}
+public class Geeks{
+
+    // Class-level field
+    static int staticVar = 100;
+    public static void main(String[] args){
+
+        // Local variable
+        int localVar = 10;
+
+        // Object creation
+        Student student = new Student("Bob", 23);
+        System.out.println(staticVar);
+        System.out.println(localVar);
+
+        // Method invocation
+        display(student);
+    }
+    static void display(Student s){
+        System.out.println(s.name + " - " + s.age);
+    }
+}
+
+Output100
+10
+Bob - 23
+Explanation:staticVar is a static field associated with the Geeks class.localVar and student are local variables stored in the main() method's stack frame. The student variable holds a reference to the Student object, which is allocated on the heap.The Student object contains the instance fields name and age.Calling display() creates a new stack frame that is removed when the method completes.Note: Static field storage depends on the JVM implementation. JVM optimizations may also eliminate certain object allocations.JVM Memory AreasThe JVM specification defines five types of runtime data areas, classified according to their purpose and accessibility. 1. Method AreaThe method area stores class-related structures required during program execution.Stores runtime constant pools, field and method information, and method code.Its physical memory organization depends on the JVM implementation.Note: In HotSpot JVM, class metadata is primarily stored in Metaspace, which uses native memory.2. Heap AreaThe Heap Area is used to allocate memory for objects and arrays.Stores objects containing their instance fields.Managed through automatic garbage collection.If the JVM cannot allocate the required heap memory, it throws OutOfMemoryError.3. JVM Stack AreaThe JVM Stack Area contains stack frames associated with method execution.Each thread has its own JVM stack.Each frame contains local variables, an operand stack, and method-related information.Frames are created during method invocation and removed when methods complete.If execution requires more stack space than is permitted, the JVM throws StackOverflowError.4. PC Register (Program Counter Register)The PC register tracks the JVM instruction currently being executed by a thread.Each thread has its own PC register.Holds the address of the current JVM instruction during non-native method execution.Its value is undefined during native method execution.5. Native Method StackSupports the execution of native methods implemented in languages such as C and C++.Is associated with individual threads when provided by the JVM implementation.Comparison of JVM Memory AreasMemory AreaPurposeAccessibilityMethod AreaClass-related structures and method codeSharedHeapObjects and arraysSharedJVM StackMethod frames and local variablesPer-threadPC RegisterCurrent JVM instruction addressPer-threadNative Method StackNative method executionPer-thread, if supported

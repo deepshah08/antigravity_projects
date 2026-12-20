@@ -1,6 +1,6 @@
 # Wildcard Pattern Matching - GeeksforGeeks
 
-Given two strings pat and txt which may be of different lengths. Check if the wildcard pattern(pat) matches with txt or not.The wildcard pattern pat can include the characters '?' and '*'.'?' –  can match to any single character.'*' –  can match to any sequence of characters (including the empty sequence).Note: After processing, the wildcard pattern pat must completely match the entire text txt.Input: txt = "abcde", pat = "a?c*" Output: trueExplanation: ? matches the character b in the text and * matches the substring de in the text.Input: txt = "baaabab", pat = "a*ab" Output: falseExplanation: The pattern starts with a, but the text starts with b, so the pattern does not match the text.Input: txt = "abc", pat = "*" Output: trueExplanation: The pattern * matches to the entire string "abc".Try It YourselfTable of Content[Naive Approach] Recursion - O(2(n+m)) Time and O(n) Space[Better Approach 1] Memoization - O(n*m) Time and O(n*m) Space[Better Approach 2] Bottom Up DP (Tabulation) - O(n*m) Time and O(n*m) Space[Efficient Approach] Space Optimized DP - O(n*m) Time and O(m) Space[Expected Approach] Simple Traversal - O(n * m) Time and O(1) Space[Naive Approach] Recursion - O(2(n+m)) Time and O(n) SpaceThe idea is to recursively check if the given pattern can match the text by comparing characters from the end of both strings.If both strings become empty at the same time, it means the match is successful. If the text becomes empty but the pattern still has characters, it can only match if all remaining pattern characters are *.When the current characters are the same, or the pattern has a ?, we move one step back in both strings. If the current character in the pattern is *, it can either match no character (skip *) or one or more characters (move left in the text and keep *).By exploring these possibilities recursively, we can determine whether the entire pattern matches the text.
+Given two strings pat and txt which may be of different lengths. Check if the wildcard pattern(pat) matches with txt or not.The wildcard pattern pat can include the characters '?' and '*'.'?' –  can match to any single character.'*' –  can match to any sequence of characters (including the empty sequence).Note: After processing, the wildcard pattern pat must completely match the entire text txt.Input: txt = "abcde",  pat = "a?c*" Output: trueExplanation: ? matches the character b in the text and * matches the substring de in the text.Input: txt = "baaabab", pat = "a*ab" Output: falseExplanation: The pattern starts with a, but the text starts with b, so the pattern does not match the text.Input: txt = "abc", pat = "*" Output: trueExplanation: The pattern * matches to the entire string "abc".Try It YourselfTable of Content[Naive Approach] Recursion - O(2(n+m)) Time and O(n) Space[Better Approach 1] Memoization - O(n*m) Time and O(n*m) Space[Better Approach 2] Tabulation - O(n*m) Time and O(n*m) Space[Efficient Approach] Space Optimized DP - O(n*m) Time and O(m) Space[Expected Approach] Two Pointers with Backtracking - O(n * m) Time and O(1) Space[Naive Approach] Recursion - O(2(n+m)) Time and O(n) SpaceThe idea is to recursively check if the given pattern can match the text by comparing characters from the end of both strings.There are three cases to consider:Case 1: If the characters match or the pattern character is ?: Both characters are matched, so move one position backward in both the text and the pattern.Case 2: If the pattern character is *: Since * can match zero or more characters, explore two possibilities:Match an empty sequence by ignoring * and moving one position backward in the pattern.Match one or more characters by moving one position backward in the text while keeping the pattern position unchanged.If either recursive call results in a successful match, the current state also returns true.Case3: If the characters do not match: Return false, as the current characters cannot be matched.Base Cases:If the pattern becomes empty, return true only if the text is also empty.If the text becomes empty, check whether all remaining pattern characters are *. If so, return true; otherwise, return false.
             C++
 
     //Driver Code Starts
@@ -259,355 +259,318 @@ console.log(wildCard(txt, pat) ? "true" : "false");
 
 //Driver Code Ends
 
-Outputtrue[Better Approach 1] Memoization - O(n*m) Time and O(n*m) SpaceWe can observe that while matching a pattern with wildcards, many overlapping subproblems naturally occur. For instance, when checking if pattern[0..i] matches text[0..j], we might again need to evaluate smaller cases like pattern[0..i-1] with text[0..j] or pattern[0..i] with text[0..j-1], especially when '*' can represent zero or more characters.To handle this efficiently, we use memoization a technique that stores the result of each state (i, j), representing whether the prefixes up to i and j match.If the same state is encountered again, we simply reuse the stored result instead of recomputing it, thus avoiding redundant calculations and improving efficiency.
+Outputtrue[Better Approach 1] Memoization - O(n*m) Time and O(n*m) SpaceThe recursive approach may calculate the same subproblems multiple times, especially when the pattern contains *.To avoid repeated calculations, we use a 2D DP array dp[n+1][m+1], where dp[i][j] stores whether the first i characters of the text match the first j characters of the pattern.Before calculating a state, check whether its result is already stored. Otherwise, use the following conditions:Characters match or pattern has ?: Use dp[i-1][j-1].Pattern has *: It can match an empty sequence or the current text character. Use dp[i][j-1] || dp[i-1][j].Characters do not match: Store false.Base Cases:An empty pattern matches an empty text, so dp[0][0] = true.An empty pattern cannot match a non-empty text, so dp[i][0] = false for i > 0. An empty text can match a pattern containing only * characters. Therefore, dp[0][j] is true only if all characters in the pattern prefix are *.After evaluating the required states, dp[n][m] gives the final answer
             C++
 
-    //Driver Code Starts
-#include <iostream>
+    #include <iostream>
 #include <vector>
 #include <string>
 using namespace std;
-//Driver Code Ends
-
 
 bool wildCardRec(string& txt, string& pat, 
-                    int n, int m, vector<vector<int>> &dp) {
-    
-    // Empty pattern can match with a empty text only
+                 int n, int m, vector<vector<int>> &dp) {
+
+    // Empty pattern can match an empty text only.
     if (m == 0)
         return (n == 0);
-    
-    // If result for this sub problem has been 
-    // already computed, return it
-    if(dp[n][m] != -1)
+
+    // If the result is already computed, return it.
+    if (dp[n][m] != -1)
         return dp[n][m];
-        
-    // Empty text can match with a pattern consisting 
-    // of '*' only.
-    if (n == 0) {
-        for (int i = 0; i < m; i++)
-            if (pat[i] != '*')
-                return dp[n][m] = false;
-        return dp[n][m] = true;
+
+    bool ans = false;
+
+    // Either the characters match or the pattern has '?'.
+    if (n > 0 && (txt[n - 1] == pat[m - 1] || pat[m - 1] == '?')) {
+        ans = wildCardRec(txt, pat, n - 1, m - 1, dp);
     }
 
-    // Either the characters match or pattern has '?'
-    // move to the next in both text and pattern
-    if (txt[n - 1] == pat[m - 1] || pat[m - 1] == '?')
-        return dp[n][m] = 
-                    wildCardRec(txt, pat, n - 1, m - 1, dp);
+    // If the current pattern character is '*'.
+    else if (pat[m - 1] == '*') {
 
-    // if the current character of pattern is '*'
-    // first case: It matches with zero character
-    // second case: It matches with one or more characters
-    if (pat[m - 1] == '*')
-        return dp[n][m] = 
-                        wildCardRec(txt, pat, n, m - 1, dp) || 
-                        wildCardRec(txt, pat, n - 1, m, dp);
-    
-    return dp[n][m] = false;
+        // Case 1: '*' matches an empty sequence.
+        // Case 2: '*' matches the current text character.
+        ans = wildCardRec(txt, pat, n, m - 1, dp) ||
+              (n > 0 && wildCardRec(txt, pat, n - 1, m, dp));
+    }
+
+    return dp[n][m] = ans;
 }
 
 bool wildCard(string &txt, string &pat) {
     int n = txt.size();
     int m = pat.size();
-    
-    vector<vector<int>> dp(n+1, vector<int>(m+1, -1));
+
+    vector<vector<int>> dp(n + 1, vector<int>(m + 1, -1));
+
+    // An empty text matches only a pattern of '*'.
+    dp[0][0] = 1;
+
+    for (int j = 1; j <= m; j++) {
+        dp[0][j] = (dp[0][j - 1] == 1 && pat[j - 1] == '*');
+    }
+
     return wildCardRec(txt, pat, n, m, dp);
 }
 
-
-//Driver Code Starts
 int main() {
-    string txt= "abcde";
+    string txt = "abcde";
     string pat = "a?c*";
-    cout << (wildCard(txt, pat) ? "true" : "false"); 
+
+    cout << (wildCard(txt, pat) ? "true" : "false");
+
     return 0;
 }
-//Driver Code Ends
 
 
             Java
 
-    //Driver Code Starts
-import java.util.Arrays;
+    class GFG {
 
-class GFG {
-//Driver Code Ends
+    static boolean wildCardRec(String txt, String pat,
+                               int n, int m, int[][] dp) {
 
-    
-    static boolean wildCardRec(char[] txt, 
-                       char[] pat, int n, int m, int[][] dp) {
-        
-        // Empty pattern can match with an empty text only
+        // Empty pattern can match an empty text only.
         if (m == 0)
             return (n == 0);
-        
-        // If result for this subproblem has been 
-      	// already computed, return it
+
+        // If the result is already computed, return it.
         if (dp[n][m] != -1)
             return dp[n][m] == 1;
-        
-        // Empty text can match with a 
-        // pattern consisting of '*' only.
-        if (n == 0) {
-            for (int i = 0; i < m; i++) {
-                if (pat[i] != '*') {
-                    dp[n][m] = 0;
-                  	return false;
-                }
-            }
-            dp[n][m] = 1;
-          	return true;
+
+        boolean ans = false;
+
+        // Either the characters match or the pattern has '?'.
+        if (n > 0 && (txt.charAt(n - 1) == pat.charAt(m - 1)
+                      || pat.charAt(m - 1) == '?')) {
+            ans = wildCardRec(txt, pat, n - 1, m - 1, dp);
         }
 
-        // Either the characters match or pattern has '?'
-        // Move to the next in both text and pattern
-        if (txt[n-1] == pat[m-1] || pat[m-1] == '?') {
-            dp[n][m] = wildCardRec(txt, pat, n - 1, m - 1, dp) ? 1 : 0;
-            return dp[n][m] == 1;
-        }
-        
-        // If the current character of pattern is '*'
-        // First case: It matches with zero character
-        // Second case: It matches with one or more characters
-        if (pat[m-1] == '*') {
-            dp[n][m] = (wildCardRec(txt, pat, n, m - 1, dp) 
-                        || wildCardRec(txt, pat, n - 1, m, dp)) ? 1 : 0;
-            return dp[n][m] == 1;
+        // If the current pattern character is '*'.
+        else if (pat.charAt(m - 1) == '*') {
+
+            // Case 1: '*' matches an empty sequence.
+            // Case 2: '*' matches the current text character.
+            ans = wildCardRec(txt, pat, n, m - 1, dp) ||
+                  (n > 0 && wildCardRec(txt, pat, n - 1, m, dp));
         }
 
-        dp[n][m] = 0; 
-      	return false;
+        dp[n][m] = ans ? 1 : 0;
+        return ans;
     }
 
-
-//Driver Code Starts
     static boolean wildCard(String txt, String pat) {
         int n = txt.length();
         int m = pat.length();
+
         int[][] dp = new int[n + 1][m + 1];
-        for (int[] row : dp)
-            Arrays.fill(row, -1);
-        return wildCardRec(txt.toCharArray(), pat.toCharArray(), n, m, dp);
-    }
 
-    public static void main(String[] args) {
-        String txt = "abcde";
-        String pat = "a?c*";
-        System.out.println(wildCard(txt, pat) ? "true" : "false");
-    }
-}
-//Driver Code Ends
-
-
-            Python
-
-    def wildCardRec(txt, pat, n, m, dp):
-    
-    # Empty pattern can match with an empty text only
-    if m == 0:
-        return n == 0
-    
-    # If result for this subproblem has been 
-    # already computed, return it
-    if dp[n][m] != -1:
-        return dp[n][m]
-        
-    # Empty text can match with a pattern consisting 
-    # of '*' only.
-    if n == 0:
-        for i in range(m):
-            if pat[i] != '*':
-                dp[n][m] = False
-                return False
-        dp[n][m] = True
-        return True
-
-    # Either the characters match or pattern has '?'
-    # move to the next in both text and pattern
-    if txt[n - 1] == pat[m - 1] or pat[m - 1] == '?':
-        dp[n][m] = wildCardRec(txt, pat, n - 1, m - 1, dp)
-        return dp[n][m]
-
-    # if the current character of pattern is '*'
-    # first case: It matches with zero character
-    # second case: It matches with one or more characters
-    if pat[m - 1] == '*':
-        dp[n][m] = wildCardRec(txt, pat, n, m - 1, dp) \
-        or wildCardRec(txt, pat, n - 1, m, dp)
-        return dp[n][m]
-    
-    dp[n][m] = False
-    return False
-
-def wildCard(txt, pat):
-    n = len(txt)
-    m = len(pat)
-    dp = [[-1 for _ in range(m + 1)] for _ in range(n + 1)]
-    return wildCardRec(txt, pat, n, m, dp)
-
-
-if __name__ == "__main__":
-#Driver Code Starts
-    txt = "abcde"
-    pat = "a?c*"
-    print("true" if wildCard(txt, pat) else "false")
-#Driver Code Ends
-
-
-            C#
-
-    //Driver Code Starts
-using System;
-
-class GFG {
-//Driver Code Ends
-
-    
-    static bool wildCardRec(string txt, string pat, 
-                            	int n, int m, int[,] dp) {
-      
-        // Empty pattern can match with an empty
-      	// text only
-        if (m == 0)
-            return (n == 0);
-
-        // If result for this subproblem has been 
-      	// already computed, return it
-        if (dp[n, m] != -1)
-            return dp[n, m] == 1;
-
-        // Empty text can match with a pattern 
-      	// consisting of '*' only.
-        if (n == 0) {
-            for (int i = 0; i < m; i++) {
-                if (pat[i] != '*') {
-                    dp[n, m] = 0;
-                    return false;
-                }
-            }
-            dp[n, m] = 1;
-            return true;
-        }
-
-        // Either the characters match or pattern has '?'
-        // Move to the next in both text and pattern
-        if (txt[n - 1] == pat[m - 1] || pat[m - 1] == '?') {
-            dp[n, m] = wildCardRec(txt, pat, n - 1, m - 1, dp) ? 1 : 0;
-            return dp[n, m] == 1;
-        }
-
-        // If the current character of pattern is '*'
-        // First case: It matches with zero character
-        // Second case: It matches with one or more characters
-        if (pat[m - 1] == '*') {
-            dp[n, m] = (wildCardRec(txt, pat, n, m - 1, dp) 
-                          	|| wildCardRec(txt, pat, n - 1, m, dp)) ? 1 : 0;
-            return dp[n, m] == 1;
-        }
-
-        dp[n, m] = 0;
-        return false;
-    }
-
-    static bool wildCard(string txt, string pat) {
-        int n = txt.Length;
-        int m = pat.Length;
-        int[,] dp = new int[n + 1, m + 1];
-
-        // Initialize dp array with -1
         for (int i = 0; i <= n; i++) {
             for (int j = 0; j <= m; j++)
-                dp[i, j] = -1;
+                dp[i][j] = -1;
+        }
+
+        // An empty text matches only a pattern of '*'.
+        dp[0][0] = 1;
+
+        for (int j = 1; j <= m; j++) {
+            dp[0][j] = (dp[0][j - 1] == 1 && pat.charAt(j - 1) == '*') ? 1 : 0;
         }
 
         return wildCardRec(txt, pat, n, m, dp);
     }
 
+    public static void main(String[] args) {
+        String txt = "abcde";
+        String pat = "a?c*";
 
-//Driver Code Starts
-    static void Main(string[] args) {
+        System.out.println(wildCard(txt, pat) ? "true" : "false");
+    }
+}
+
+
+            Python
+
+    def wildCardRec(txt, pat, n, m, dp):
+
+    # Empty pattern can match an empty text only.
+    if m == 0:
+        return n == 0
+
+    # If the result is already computed, return it.
+    if dp[n][m] != -1:
+        return dp[n][m] == 1
+
+    ans = False
+
+    # Either the characters match or the pattern has '?'.
+    if n > 0 and (txt[n - 1] == pat[m - 1] or pat[m - 1] == '?'):
+        ans = wildCardRec(txt, pat, n - 1, m - 1, dp)
+
+    # If the current pattern character is '*'.
+    elif pat[m - 1] == '*':
+
+        # Case 1: '*' matches an empty sequence.
+        # Case 2: '*' matches the current text character.
+        ans = (wildCardRec(txt, pat, n, m - 1, dp) or
+               (n > 0 and wildCardRec(txt, pat, n - 1, m, dp)))
+
+    dp[n][m] = 1 if ans else 0
+    return ans
+
+
+def wildCard(txt, pat):
+    n = len(txt)
+    m = len(pat)
+
+    dp = [[-1] * (m + 1) for _ in range(n + 1)]
+
+    # An empty text matches only a pattern of '*'.
+    dp[0][0] = 1
+
+    for j in range(1, m + 1):
+        dp[0][j] = int(dp[0][j - 1] == 1 and pat[j - 1] == '*')
+
+    return wildCardRec(txt, pat, n, m, dp)
+
+
+if __name__ == "__main__":
+    txt = "abcde"
+    pat = "a?c*"
+
+    print("true" if wildCard(txt, pat) else "false")
+
+
+            C#
+
+    using System;
+
+class GFG {
+
+    static bool wildCardRec(string txt, string pat,
+                            int n, int m, int[,] dp) {
+
+        // Empty pattern can match an empty text only.
+        if (m == 0)
+            return (n == 0);
+
+        // If the result is already computed, return it.
+        if (dp[n, m] != -1)
+            return dp[n, m] == 1;
+
+        bool ans = false;
+
+        // Either the characters match or the pattern has '?'.
+        if (n > 0 && (txt[n - 1] == pat[m - 1] || pat[m - 1] == '?')) {
+            ans = wildCardRec(txt, pat, n - 1, m - 1, dp);
+        }
+
+        // If the current pattern character is '*'.
+        else if (pat[m - 1] == '*') {
+
+            // Case 1: '*' matches an empty sequence.
+            // Case 2: '*' matches the current text character.
+            ans = wildCardRec(txt, pat, n, m - 1, dp) ||
+                  (n > 0 && wildCardRec(txt, pat, n - 1, m, dp));
+        }
+
+        dp[n, m] = ans ? 1 : 0;
+        return ans;
+    }
+
+    public static bool wildCard(string txt, string pat) {
+        int n = txt.Length;
+        int m = pat.Length;
+
+        int[,] dp = new int[n + 1, m + 1];
+
+        for (int i = 0; i <= n; i++) {
+            for (int j = 0; j <= m; j++)
+                dp[i, j] = -1;
+        }
+
+        // An empty text matches only a pattern of '*'.
+        dp[0, 0] = 1;
+
+        for (int j = 1; j <= m; j++) {
+            dp[0, j] = (dp[0, j - 1] == 1 && pat[j - 1] == '*') ? 1 : 0;
+        }
+
+        return wildCardRec(txt, pat, n, m, dp);
+    }
+
+    static void Main() {
         string txt = "abcde";
         string pat = "a?c*";
+
         Console.WriteLine(wildCard(txt, pat) ? "true" : "false");
     }
 }
-//Driver Code Ends
 
 
             JavaScript
 
     function wildCardRec(txt, pat, n, m, dp) {
-    
-    // Empty pattern can match with an empty text only
+
+    // Empty pattern can match an empty text only.
     if (m === 0)
-        return (n === 0);
-    
-    // If result for this subproblem has been 
-    // already computed, return it
+        return n === 0;
+
+    // If the result is already computed, return it.
     if (dp[n][m] !== -1)
         return dp[n][m] === 1;
-    
-    // Empty text can match with a 
-    // pattern consisting of '*' only.
-    if (n === 0) {
-        for (let i = 0; i < m; i++) {
-            if (pat[i] !== '*') {
-                dp[n][m] = 0;
-                return false;
-            }
-        }
-        dp[n][m] = 1;
-        return true;
+
+    let ans = false;
+
+    // Either the characters match or the pattern has '?'.
+    if (n > 0 && (txt[n - 1] === pat[m - 1] || pat[m - 1] === '?')) {
+        ans = wildCardRec(txt, pat, n - 1, m - 1, dp);
     }
 
-    // Either the characters match or pattern has '?'
-    // Move to the next in both text and pattern
-    if (txt[n - 1] === pat[m - 1] || pat[m - 1] === '?') {
-        dp[n][m] = wildCardRec(txt, pat, n - 1, m - 1, dp) ? 1 : 0;
-        return dp[n][m] === 1;
-    }
-    
-    // If the current character of pattern is '*'
-    // First case: It matches with zero character
-    // Second case: It matches with one or more characters
-    if (pat[m - 1] === '*') {
-        dp[n][m] = (wildCardRec(txt, pat, n, m - 1, dp)
-                    || wildCardRec(txt, pat, n - 1, m, dp)) ? 1 : 0;
-        return dp[n][m] === 1;
+    // If the current pattern character is '*'.
+    else if (pat[m - 1] === '*') {
+
+        // Case 1: '*' matches an empty sequence.
+        // Case 2: '*' matches the current text character.
+        ans = wildCardRec(txt, pat, n, m - 1, dp) ||
+              (n > 0 && wildCardRec(txt, pat, n - 1, m, dp));
     }
 
-    dp[n][m] = 0;
-    return false;
+    dp[n][m] = ans ? 1 : 0;
+    return ans;
 }
 
 function wildCard(txt, pat) {
-    const n = txt.length;
-    const m = pat.length;
-    const dp = Array.from({ length: n + 1 }, () => Array(m + 1).fill(-1));
+    let n = txt.length;
+    let m = pat.length;
+
+    let dp = Array.from({ length: n + 1 }, () =>
+        Array(m + 1).fill(-1)
+    );
+
+    // An empty text matches only a pattern of '*'.
+    dp[0][0] = 1;
+
+    for (let j = 1; j <= m; j++) {
+        dp[0][j] = (dp[0][j - 1] === 1 && pat[j - 1] === '*') ? 1 : 0;
+    }
+
     return wildCardRec(txt, pat, n, m, dp);
 }
 
-
 // Driver code
-//Driver Code Starts
-const txt = "abcde";
-const pat = "a?c*";
+let txt = "abcde";
+let pat = "a?c*";
+
 console.log(wildCard(txt, pat) ? "true" : "false");
 
-//Driver Code Ends
-
-Outputtrue[Better Approach 2] Bottom Up DP (Tabulation) - O(n*m) Time and O(n*m) SpaceThe idea is to convert the recursive relation into a bottom-up table form.We create a 2D DP table dp[i][j], where each cell represents whether the first i characters of the pattern match the first j characters of the text.The base case is that an empty pattern matches an empty text, so dp[0][0] = true.If the pattern begins with *, it can match an empty string, so we propagate that condition along the first column.Then, we fill the table iteratively:When the current pattern character matches the current text character or is a ?, we take the diagonal value dp[i-1][j-1].When it is *, we can either ignore it (take dp[i-1][j]) or let it match one more character (take dp[i][j-1]).By the end, dp[n][m] gives the final answer whether the entire pattern matches the text.
+Outputtrue[Better Approach 2] Tabulation - O(n*m) Time and O(n*m) SpaceThe memoization approach can be converted into tabulation by filling the DP table iteratively instead of using recursion.Create a dp[n+1][m+1] table, where dp[i][j] indicates whether the first i characters of the text match the first j characters of the pattern.Base Cases:dp[0][0] = true, as two empty strings match.dp[i][0] = false for i > 0, as a non-empty text cannot match an empty pattern.dp[0][j] is true only if all characters in the pattern prefix are *, since * can match an empty sequence.Fill the DP table row by row using the following conditions:Characters match or pattern has ?: Set dp[i][j] = dp[i-1][j-1].Pattern has *: It can either match an empty sequence or include the current text character. Set dp[i][j] = dp[i][j-1] || dp[i-1][j].If the characters do not match: Set dp[i][j] = false, as the current text and pattern prefixes cannot match.The final answer is stored in dp[n][m].
             C++
 
-    //Driver Code Starts
-#include <iostream>
+    #include <iostream>
 #include <string>
 #include <vector>
 using namespace std;
-//Driver Code Ends
-
 
 bool wildCard(string &txt, string &pat) {
     int n = txt.size();
@@ -640,8 +603,6 @@ bool wildCard(string &txt, string &pat) {
     return dp[n][m];
 }
 
-
-//Driver Code Starts
 int main() {
     string txt = "abcde";
     string pat = "a?c*";
@@ -649,17 +610,12 @@ int main() {
     cout << (match ? "true" : "false");
 }
 
-//Driver Code Ends
-
 
             Java
 
-    //Driver Code Starts
-import java.util.Arrays;
+    import java.util.Arrays;
 
 class GFG {
-//Driver Code Ends
-
     
     static boolean wildCard(String txt, String pat) {
         int n = txt.length();
@@ -693,8 +649,6 @@ class GFG {
         return dp[n][m];
     }
 
-//Driver Code Starts
-
     public static void main(String[] args) {
         String txt = "abcde";
         String pat = "a?c*";
@@ -702,8 +656,6 @@ class GFG {
         System.out.println(match ? "true" : "false");
     }
 }
-
-//Driver Code Ends
 
 
             Python
@@ -735,25 +687,18 @@ class GFG {
     
     return dp[n][m]
 
-
 if __name__ == "__main__":
-#Driver Code Starts
     txt = "abcde"
     pat = "a?c*"
     match = wildCard(txt, pat)
     print("true" if match else "false")
 
-#Driver Code Ends
-
 
             C#
 
-    //Driver Code Starts
-using System;
+    using System;
 
 class GFG
-//Driver Code Ends
-
 {
     static bool wildCard(string txt, string pat)
     {
@@ -787,8 +732,6 @@ class GFG
         return dp[n, m];
     }
 
-
-//Driver Code Starts
     public static void Main()
     {
         string txt = "abcde";
@@ -799,7 +742,6 @@ class GFG
         Console.WriteLine(match ? "true" : "false");
     }
 }
-//Driver Code Ends
 
 
             JavaScript
@@ -836,26 +778,19 @@ class GFG
     return dp[n][m];
 }
 
-
 // Driver code
-//Driver Code Starts
 const txt = "abcde";
 const pat = "a?c*";
 const match = wildCard(txt, pat);
 console.log(match ? "true" : "false");
 
-//Driver Code Ends
-
-Outputtrue[Efficient Approach] Space Optimized DP - O(n*m) Time and O(m) SpaceIn the above approach, we can optimize further by observing that dp[i][j] depends only on the previous row (i-1) and the current row.This means we don’t need to store the entire 2D DP table.We use two 1D arrays — one (prev) for the previous row and another (curr) for the current row. For each character in the pattern and text, we fill curr[j] using values from prev and already computed entries in curr.The base cases handle situations like matching an empty text or patterns that consist only of *.After completing one row, we assign prev = curr and move on to the next pattern character. Finally, the result for the entire match is available in prev[m].
+Outputtrue[Efficient Approach] Space Optimized DP - O(n*m) Time and O(m) SpaceIn the tabulation approach, each DP state depends only on the previous row and the values already calculated in the current row. Therefore, instead of storing the entire 2D DP table, we can optimize the space by using two 1D arrays.prev[] stores the results of the previous row.curr[] stores the results of the current row.For each character in the text, calculate the current row using the following conditions:Characters match or pattern has ?: Set curr[j] = prev[j-1].Pattern has *: It can either match an empty sequence or include the current text character. Set curr[j] = curr[j-1] || prev[j].Characters do not match: Set curr[j] = false.For the base cases, curr[0] is true only when the text is empty. When the text is empty, the remaining pattern can match only if all its characters are *.After calculating all values in the current row, assign curr to prev and move to the next text character.After processing the entire text, the final answer is stored in prev[m].
             C++
 
-    //Driver Code Starts
-#include <iostream>
+    #include <iostream>
 #include <string>
 #include <vector>
 using namespace std;
-//Driver Code Ends
-
 
 bool wildCard(string &txt, string &pat) {
     int n = txt.size();
@@ -889,8 +824,6 @@ bool wildCard(string &txt, string &pat) {
     return prev[m];
 }
 
-
-//Driver Code Starts
 int main() {
     string txt = "abcde";
     string pat = "a?c*";
@@ -898,17 +831,12 @@ int main() {
     cout << (match ? "true" : "false");
 }
 
-//Driver Code Ends
-
 
             Java
 
-    //Driver Code Starts
-import java.util.Arrays;
+    import java.util.Arrays;
 
 class GFG {
-//Driver Code Ends
-
     
     static boolean wildCard(String txt, String pat) {
         int n = txt.length();
@@ -946,8 +874,6 @@ class GFG {
         return prev[m];
     }
 
-
-//Driver Code Starts
     public static void main(String[] args) {
         String txt = "abcde";
         String pat = "a?c*";
@@ -955,8 +881,6 @@ class GFG {
         System.out.println(match ? "true" : "false");
     }
 }
-
-//Driver Code Ends
 
 
             Python
@@ -990,25 +914,18 @@ class GFG {
         prev = curr
     return prev[m]
 
-
 if __name__ == "__main__":
-#Driver Code Starts
     txt = "abcde"
     pat = "a?c*"
     match = wildCard(txt, pat)
     print("true" if match else "false")
 
-#Driver Code Ends
-
 
             C#
 
-    //Driver Code Starts
-using System;
+    using System;
 
 class GFG {
-//Driver Code Ends
-
     
     static bool wildCard(string txt, string pat) {
         int n = txt.Length;
@@ -1042,15 +959,12 @@ class GFG {
     }
 
     public static void Main(string[] args) {
-
-//Driver Code Starts
         string txt = "abcde";
         string pat = "a?c*";
         bool match = wildCard(txt, pat);
         Console.WriteLine(match ? "true" : "false");
     }
 }
-//Driver Code Ends
 
 
             JavaScript
@@ -1087,24 +1001,17 @@ class GFG {
     return prev[m];
 }
 
-
 // Driver code
-//Driver Code Starts
 const txt = "abcde";
 const pat = "a?c*";
 const match = wildCard(txt, pat);
 console.log(match ? "true" : "false");
 
-//Driver Code Ends
-
-Outputtrue[Expected Approach] Simple Traversal - O(n * m) Time and O(1) SpaceIn this approach, we match the text and pattern using two pointers, handling * and ? without extra space. The * can represent any sequence of characters, while ? matches exactly one. When we encounter a *, we record its position in the pattern and the corresponding position in the text. If a mismatch occurs later, we backtrack by returning to the last * — we move the pattern pointer to just after * and advance the text pointer by one from the last recorded match position. This effectively treats the * as matching one more character in the text, allowing us to explore all valid possibilities efficiently.
+Outputtrue[Expected Approach] Two Pointers with Backtracking - O(n * m) Time and O(1) SpaceThe idea is to use two pointers to match the text and pattern from left to right. We also keep track of the most recent * so that we can try a different match whenever a mismatch occurs.We use two additional variables:startIndex stores the position of the last * in the pattern.match stores the current position in the text where * starts matching.Detailed steps:If characters match or the pattern contains ?: Move both pointers forward, as ? can match any single character.If the pattern contains *: Store its position and the current text position. Initially, assume * matches an empty sequence and move the pattern pointer forward.If a mismatch occurs and a previous * exists: Go back to the position just after the last * and let it match one more character. Then continue matching.If a mismatch occurs and no previous * exists: Return false, as the pattern cannot match the text.After processing the text, skip any remaining * characters in the pattern, since they can match an empty sequence.Finally, if the entire pattern has been processed, return true; otherwise, return false.
             C++
 
-    //Driver Code Starts
-#include <iostream>
+    #include <iostream>
 using namespace std;
-//Driver Code Ends
-
 
 bool wildCard(string &txt, string &pat) {
     int n = txt.length();
@@ -1159,23 +1066,17 @@ bool wildCard(string &txt, string &pat) {
     return j == m;
 }
 
-
-//Driver Code Starts
 int main() {
     string txt = "abcde";
     string pat = "a?c*";
     
     cout << (wildCard(txt, pat) ? "true" : "false");
 }
-//Driver Code Ends
 
 
             Java
 
-    //Driver Code Starts
-class GFG {
-//Driver Code Ends
-
+    class GFG {
     
     static boolean wildCard(String txt, String pat) {
         int n = txt.length();
@@ -1231,8 +1132,6 @@ class GFG {
         return j == m;
     }
 
-//Driver Code Starts
-
     public static void main(String[] args) {
         String txt = "abcde";
         String pat = "a?c*";
@@ -1240,8 +1139,6 @@ class GFG {
         System.out.println(wildCard(txt, pat) ? "true" : "false");
     }
 }
-
-//Driver Code Ends
 
 
             Python
@@ -1296,23 +1193,17 @@ class GFG {
     return j == m
 
 
-
 if __name__ == "__main__":
-#Driver Code Starts
     txt = "abcde"
     pat = "a?c*"
     print("true" if wildCard(txt, pat) else "false")
-#Driver Code Ends
 
 
             C#
 
-    //Driver Code Starts
-using System;
+    using System;
 
 class GFG {
-//Driver Code Ends
-
     
     static bool wildCard(string txt, string pat) {
         int n = txt.Length;
@@ -1367,8 +1258,6 @@ class GFG {
         return j == m;
     }
 
-
-//Driver Code Starts
     static void Main(string[] args) {
         string txt = "abcde";
         string pat = "a?c*";
@@ -1376,7 +1265,6 @@ class GFG {
         Console.WriteLine(wildCard(txt, pat) ? "true" : "false");
     }
 }
-//Driver Code Ends
 
 
             JavaScript
@@ -1434,12 +1322,9 @@ class GFG {
     return j === m;
 }
 
-
 // Driver code
-//Driver Code Starts
 let txt = "abcde";
 let pat = "a?c*";
 console.log(wildCard(txt, pat) ? "true" : "false");
-//Driver Code Ends
 
 Outputtrue

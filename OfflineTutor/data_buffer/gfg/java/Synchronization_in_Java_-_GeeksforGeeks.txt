@@ -1,55 +1,32 @@
 # Synchronization in Java - GeeksforGeeks
 
-Synchronization in Java controls access to shared resources when multiple threads execute concurrently. It helps prevent race conditions and maintains consistent shared data by coordinating access to critical sections.Controls concurrent access to shared mutable resources.Helps maintain data consistency when multiple threads modify the same state.Example: Two ATMs Accessing the Same Bank AccountSuppose a bank account has ₹10,000, and two people try to withdraw money from the same account at the same time:Account Balance = ₹10,000ATM 1 -> Withdraw ₹6,000ATM 2 -> Withdraw ₹5,000Without synchronization, both threads may check the ₹10,000 balance simultaneously and proceed with their withdrawals, causing incorrect account data.With synchronization, only one thread can execute the withdrawal operation at a time:ATM 1 -> Locks Account               Checks Balance = ₹10,000               Withdraws ₹6,000              New Balance = ₹4,000             Unlocks AccountATM 2 -> Locks Account                Checks Balance = ₹4,000               Withdrawal of ₹5,000 rejected              Unlocks Account
-            Java
-
-    class BankAccount {
-    private int balance = 10000;
-
-    public synchronized void withdraw(int amount) {
-        if (balance >= amount) {
-            balance -= amount;
-            System.out.println("Withdrawn: " + amount);
-        } else {
-            System.out.println("Insufficient balance");
-        }
-    }
-}
-
-Here, the synchronized keyword ensures that only one thread at a time can execute withdraw() on the same BankAccount object.Why Synchronization is NeededWhen multiple threads access and modify the same shared resource simultaneously, their operations may interfere with each other and produce inconsistent results. This situation is known as a race condition.Prevents multiple threads from modifying critical shared data at the same time.Helps maintain data consistency and predictable program behavior.Protects critical sections that access shared mutable resources.Ways to Achieve SynchronizationThere are three main ways to achieve synchronization. 1. Synchronized MethodsSynchronized methods are used to lock an entire method so that only one thread can execute it at a time for a particular object. This ensures safe access to shared data but may reduce performance due to full method locking.Locks the whole method, not just a part of it. Uses the object-level lock (instance lock).
+Synchronization in Java controls access to shared resources when multiple threads execute concurrently. It helps prevent race conditions by coordinating access to critical sections.Provides object-level and class-level locking through the synchronized keyword.Establishes memory visibility guarantees between threads acquiring and releasing the same lock.Why Synchronization is NeededConsider a bank account with a balance of ₹10,000. Two people attempt to withdraw money simultaneously.Without synchronization:ATM 1 checks the balance and attempts to withdraw ₹6,000.ATM 2 checks the same balance and attempts to withdraw ₹5,000.Both withdrawals may proceed, resulting in inconsistent account data.With synchronization, assuming ATM 1 acquires the lock first: Ways to Achieve SynchronizationThere are three main ways to achieve synchronization. 1. Synchronized MethodsSynchronized methods are used to lock an entire method so that only one thread can execute it at a time for a particular object. This ensures safe access to shared data but may reduce performance due to full method locking.Locks the whole method, not just a part of it. Uses the object-level lock (instance lock).
             Java
 
     class Counter{
-    
-    // Shared variable
-    private int c = 0; 
+    private int c = 0;
 
-    // Synchronized method to increment counter
     public synchronized void inc(){
-        c++; 
-        
+        c++;
     }
 
-    // Synchronized method to get counter value
     public synchronized int get(){
-        return c; 
-        
+        return c;
     }
 }
 
-public class Geeks{
-    
-    public static void main(String[] args){
-        
-        // Shared resource
-        Counter cnt = new Counter(); 
+public class Geeks {
+    public static void main(String[] args)
+        throws InterruptedException{
 
-        Thread t1 = new Thread(() -> {
+        Counter cnt = new Counter();
+
+        Thread t1 = new Thread(() ->{
             for (int i = 0; i < 1000; i++)
                 cnt.inc();
         });
 
-        Thread t2 = new Thread(() -> {
+        Thread t2 = new Thread(() ->{
             for (int i = 0; i < 1000; i++)
                 cnt.inc();
         });
@@ -57,20 +34,15 @@ public class Geeks{
         t1.start();
         t2.start();
 
-        try {
-            t1.join();
-            t2.join();
-        }
-        catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        t1.join();
+        t2.join();
 
         System.out.println("Counter: " + cnt.get());
     }
 }
 
 OutputCounter: 2000
-Explanation: Both threads increment the same counter concurrently. Since the inc() and get() methods are synchronized, only one thread can access them at a time, ensuring the correct final count.2. Synchronized BlocksSynchronized blocks allow locking only a specific section of code instead of the entire method. This makes the program more efficient by reducing the scope of synchronization.Locks only the critical section of code, not the entire method. Provides better performance due to fine-grained control.
+Explanation:Both threads increment the same counter object.The synchronized inc() method prevents overlapping counter updates.The synchronized get() method ensures safe access to the counter.join() waits for both threads to complete.2. Synchronized BlocksSynchronized blocks allow locking only a specific section of code instead of the entire method. This makes the program more efficient by reducing the scope of synchronization.Locks only the critical section of code, not the entire method. Provides better performance due to fine-grained control.
             Java
 
     class Counter{
@@ -113,289 +85,44 @@ public class Geeks {
 }
 
 OutputCounter: 2000
-Explanation: The synchronized block ensures mutual exclusion only for the increment statement, reducing the locking overhead.3. Static SynchronizationStatic synchronization is used when static data or methods need to be protected in a multithreaded environment. It ensures that only one thread can access the class-level resource at a time.Locks at the class level instead of the object level. Shared across all instances of the class.
-            Java
-
-    class Table{
-    
-    synchronized static void printTable(int n){
-        
-        for (int i = 1; i <=3; i++){
-            
-            System.out.println(n * i);
-            try {
-            } catch (Exception e) {
-                System.out.println(e);
-            }
-        }
-    }
-}
-
-class Thread1 extends Thread{
-    
-    public void run() {
-        Table.printTable(1);
-    }
-}
-
-class Thread2 extends Thread {
-    public void run() {
-        Table.printTable(10);
-    }
-}
-
-public class GFG{
-    
-    public static void main(String[] args){
-        
-        Thread1 t1 = new Thread1();
-        Thread2 t2 = new Thread2();
-        t1.start();
-        t2.start();
-    }
-}
-
-Output1
-2
-3
-10
-20
-30
-Explanation: Both threads t1 and t2 call the static synchronized method printTable(). The lock is applied to the Table.class object, ensuring that only one thread can access the method at a time, even if no object instance is shared.Types of SynchronizationThere are two type of synchronizations in Java which are listed below:1. Process SynchronizationProcess synchronization is a fundamental concept in operating systems that ensures multiple processes or threads can execute safely while sharing common resources. Process Synchronization is a technique used to coordinate the execution of multiple processes. It ensures that the shared resources are safe and in order.Prevents race conditions by controlling access to shared resources. Ensures data consistency and integrity in concurrent execution. Uses mechanisms like semaphores, mutex locks, and monitors for coordination.
-            Java
-
-    class BankAccount{
-
-    // Shared resource (bank balance)
-    private int balance = 1000;
-
-    // Synchronized method for deposit operation
-    public synchronized void deposit(int amount){
-        
-        balance += amount;
-        System.out.println("Deposited: " + amount
-                           + ", Balance: " + balance);
-    }
-
-    // Synchronized method for withdrawal operation
-    public synchronized void withdraw(int amount){
-        
-        if (balance >= amount) {
-            balance -= amount;
-            System.out.println("Withdrawn: " + amount
-                               + ", Balance: " + balance);
-        }
-        else {
-            System.out.println(
-                "Insufficient balance to withdraw: "
-                + amount);
-        }
-    }
-
-    public int getBalance() { return balance; }
-}
-
-// Main class
-public class Geeks{
-    
-    public static void main(String[] args){
-        
-        BankAccount account
-            = new BankAccount(); // Shared resource
-
-        // Thread 1 to deposit money into the account
-        Thread t1 = new Thread(() -> {
-            for (int i = 0; i < 3; i++) {
-                account.deposit(200);
-                try {
-                    Thread.sleep(50); // Simulate some delay
-                }
-                catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-            }
-        });
-
-        // Thread 2 to withdraw money from the account
-        Thread t2 = new Thread(() -> {
-            for (int i = 0; i < 3; i++) {
-                account.withdraw(100);
-                try {
-                    Thread.sleep(
-                        100); // Simulate some delay
-                }
-                catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-            }
-        });
-
-        // Start both threads
-        t1.start();
-        t2.start();
-
-        // Wait for threads to finish
-        try {
-            t1.join();
-            t2.join();
-        }
-        catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-
-        // Print final balance
-        System.out.println("Final Balance: "
-                           + account.getBalance());
-    }
-}
-
-OutputDeposited: 200, Balance: 1200
-Withdrawn: 100, Balance: 1100
-Deposited: 200, Balance: 1300
-Deposited: 200, Balance: 1500
-Withdrawn: 100, Balance: 1400
-Withdrawn: 100, Balance: 1300
-Final Balance: 1300
-Explanation: Two threads perform deposit and withdrawal operations simultaneously. The synchronized methods prevent race conditions, ensuring consistent balance updates.2. Thread Synchronization in JavaThread Synchronization is used to coordinate and ordering of the execution of the threads in a multi-threaded program. There are two types of thread synchronization are mentioned below:Mutual ExclusiveCooperation (Inter-thread communication in Java)Example: Ticket Booking System
-            Java
-
-    class TicketBooking{
-    
-    // Shared resource (available tickets)
-    private int availableTickets
-        = 10; 
-
-    // Synchronized method for booking tickets
-    public synchronized void bookTicket(int tickets){
-        
-        if (availableTickets >= tickets){
-            
-            availableTickets -= tickets;
-            System.out.println(
-                "Booked " + tickets
-                + " tickets, Remaining tickets: "
-                + availableTickets);
-        }
-        else{
-            System.out.println(
-                "Not enough tickets available to book "
-                + tickets);
-        }
-    }
-
-    public int getAvailableTickets(){
-        
-        return availableTickets;
-    }
-}
-
-public class Geeks{
-    
-    public static void main(String[] args){
-        
-        // Shared resource
-        TicketBooking booking
-            = new TicketBooking(); 
-
-        // Thread 1 to book tickets
-        Thread t1 = new Thread(() -> {
-            for (int i = 0; i < 2; i++) {
-                
-                // Trying to book 2
-                // tickets each time
-                booking.bookTicket(2); 
-                                       
-                try{
-                    
-                    // Simulate delay
-                    Thread.sleep(50); 
-                }
-                catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-            }
-        });
-
-        // Thread 2 to book tickets
-        Thread t2 = new Thread(() -> {
-            for (int i = 0; i < 2; i++){
-                
-                // Trying to book 3
-                // tickets each time
-                booking.bookTicket(3); 
-                                       
-                try{
-                    
-                    // Simulate delay
-                    Thread.sleep(40);
-                }
-                catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-            }
-        });
-
-        // Start both threads
-        t1.start();
-        t2.start();
-
-        // Wait for threads to finish
-        try {
-            t1.join();
-            t2.join();
-        }
-        catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-
-        // Print final remaining tickets
-        System.out.println("Final Available Tickets: "
-                           + booking.getAvailableTickets());
-    }
-}
-
-OutputBooked 2 tickets, Remaining tickets: 8
-Booked 3 tickets, Remaining tickets: 5
-Booked 3 tickets, Remaining tickets: 2
-Booked 2 tickets, Remaining tickets: 0
-Final Available Tickets: 0
-Explanation: The synchronized bookTicket() method ensures that only one thread books tickets at a time, preventing overbooking and ensuring correct availability.Volatile KeywordThe volatile keyword in Java ensures that all threads have a consistent view of a variable's value. It prevents caching of the variable's value by threads, ensuring that updates to the variable are immediately visible to other threads.Working of Volatile ModifierIt applies only to variables. volatile guarantees visibility i.e. any write to a volatile variable is immediately visible to other threads. It does not guarantee atomicity, meaning operations like count++ (read-modify-write operations) can still result in inconsistent values
+Explanation:synchronized(this) protects the counter increment.The synchronized get() method uses the same object-level lock.Both read and update operations follow the same synchronization strategy.3. Static SynchronizationStatic synchronization is used when static data or methods need to be protected in a multithreaded environment. It ensures that only one thread can access the class-level resource at a time.Locks at the class level instead of the object level. Shared across all instances of the class.
             Java
 
     class Counter {
-    private volatile boolean running = true;
+    private static int count = 0;
 
-    public void stop() {
-        running = false;
+    // Uses the Counter.class monitor
+    public static synchronized void increment() {
+        count++;
+
+        System.out.println(
+            Thread.currentThread().getName() + ": " + count
+        );
     }
 
-    public void start() {
-        new Thread(() -> {
-            while (running) {
-                System.out.println("Running...");
-                try {
-                    Thread.sleep(200);
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                }
-            }
-            System.out.println("Stopped.");
-        }).start();
+    public static synchronized int getCount() {
+        return count;
     }
 }
 
 public class Geeks {
-    public static void main(String[] args) throws InterruptedException {
-        Counter counter = new Counter();
-        counter.start();
+    public static void main(String[] args)
+        throws InterruptedException {
 
-        Thread.sleep(600); // Let it run briefly
-        counter.stop();    // Then stop the thread
+        Thread t1 = new Thread(Counter::increment, "Thread 1");
+        Thread t2 = new Thread(Counter::increment, "Thread 2");
+
+        t1.start();
+        t2.start();
+
+        t1.join();
+        t2.join();
+
+        System.out.println("Final Count: " + Counter.getCount());
     }
 }
 
-OutputRunning...
-Running...
-Running...
-Stopped.
-Explanation: The volatile variable running ensures that updates made by one thread (in stop()) are visible to the thread running the loop in start().volatile vs synchronizedvolatilesynchronizedProvides visibility of reads and writes to a variable across threads.Provides mutual exclusion and establishes visibility guarantees around the synchronized region.Does not use an intrinsic lock for accessing the variable.Uses an object's intrinsic monitor lock.Does not make compound operations such as count++ atomic.Can protect compound operations when all accesses to the shared state follow the same synchronization strategy.Applied to variables.Applied to methods or blocks.Does not prevent multiple threads from accessing the variable simultaneously.Allows only one thread at a time to execute code guarded by the same monitor.Suitable for simple state flags where atomic compound updates are not required.Suitable for critical sections that require coordinated access to shared mutable state.
+OutputThread 1: 1
+Thread 2: 2
+Final Count: 2
+Explanation:Both threads access the shared static variable count.Static synchronized methods acquire the Counter.class monitor.The execution order may vary depending on which thread acquires the lock first.Thread SynchronizationThread synchronization coordinates threads through two common mechanisms:Mutual exclusion restricts simultaneous execution of critical sections protected by the same lock.Inter-thread communication allows threads to coordinate execution using methods such as wait(), notify(), and notifyAll().Difference Between volatile and synchronizedThe volatile keyword provides memory visibility guarantees for shared variables. A write to a volatile variable happens-before every subsequent read of that variable.volatilesynchronizedProvides memory visibility guarantees.Provides mutual exclusion and memory visibility.Does not acquire an intrinsic monitor lock.Acquires an intrinsic monitor lock.Does not make compound operations such as count++ atomic.Can protect compound operations using a common lock.Applied to fields.Applied to methods and blocks.Suitable for simple shared state flags.Suitable for protecting critical sections.For more details, refer to Volatile Keyword in Java.Note: Incorrect synchronization can lead to thread contention or deadlocks. Keep critical sections short and acquire multiple locks in a consistent order.

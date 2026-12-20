@@ -1,0 +1,124 @@
+# Locks in Java Multithreaded - GeeksforGeeks
+
+A lock in Java is a synchronization mechanism that controls access to shared resources in multithreaded applications. Java provides explicit locking mechanisms through the java.util.concurrent.locks package.Supports interruptible, timed and non-blocking lock acquisition.Requires explicit lock management, unlike the synchronized keyword.Example: Protecting a shared counter using a lock.
+            Java
+
+    import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
+
+class Counter{
+    private final Lock lock = new ReentrantLock();
+    int count = 0;
+
+    void increment(){
+        lock.lock();
+        try {
+            count++;
+        } finally{
+            lock.unlock();
+        }
+    }
+}
+
+public class Geeks{
+    public static void main(String[] args)
+            throws InterruptedException{
+
+        Counter c = new Counter();
+
+        Thread t1 = new Thread(c::increment);
+        Thread t2 = new Thread(c::increment);
+
+        t1.start();
+        t2.start();
+
+        t1.join();
+        t2.join();
+
+        System.out.println(c.count);
+    }
+}
+
+Output2
+Explanation: The lock allows only one thread at a time to update the shared counter. The finally block ensures that the lock is released even if an exception occurs.Syntax of LockLock lock = new ReentrantLock();lock.lock();try {    // Critical section} finally {    lock.unlock();}Always release an acquired lock inside a finally block to prevent the lock from remaining held when an exception occurs.Types of Locks in JavaJava provides different locking mechanisms based on resource access requirements. 1. ReentrantLockReentrantLock is an exclusive lock that allows the owning thread to acquire the same lock multiple times without blocking itself.Only one thread can hold the lock at a time.Each successful acquisition must have a corresponding release.Example: Demonstrating reentrancy.
+            Java
+
+    import java.util.concurrent.locks.ReentrantLock;
+
+public class Geeks{
+    public static void main(String[] args){
+        ReentrantLock lock = new ReentrantLock();
+
+        lock.lock();
+        try{
+            System.out.println(lock.getHoldCount());
+
+            lock.lock();
+            try{
+                System.out.println(lock.getHoldCount());
+            } finally{
+                lock.unlock();
+            }
+
+            System.out.println(lock.getHoldCount());
+        } finally{
+            lock.unlock();
+        }
+
+        System.out.println(lock.getHoldCount());
+    }
+}
+
+Output1
+2
+1
+0
+Explanation: Each acquisition increases the hold count, while each release decreases it. The lock becomes available to other threads when the count reaches zero.2. ReadWriteLockThe ReadWriteLock interface maintains separate locks for reading and writing. ReentrantReadWriteLock is its commonly used implementation.Multiple threads can hold the read lock simultaneously when no writer holds the write lock.The write lock provides exclusive access to the resource.Example: Protecting shared data using read and write locks.
+            Java
+
+    import java.util.concurrent.locks.ReentrantReadWriteLock;
+
+class SharedData {
+    private int value;
+    private final ReentrantReadWriteLock lock =
+        new ReentrantReadWriteLock();
+
+    void write(int n) {
+        lock.writeLock().lock();
+        try {
+            value = n;
+        } finally {
+            lock.writeLock().unlock();
+        }
+    }
+
+    int read() {
+        lock.readLock().lock();
+        try {
+            return value;
+        } finally {
+            lock.readLock().unlock();
+        }
+    }
+}
+
+public class Geeks {
+    public static void main(String[] args)
+            throws InterruptedException {
+
+        SharedData data = new SharedData();
+
+        Thread writer = new Thread(() -> data.write(100));
+        Thread reader = new Thread(() ->
+            System.out.println(data.read()));
+
+        writer.start();
+        writer.join();
+
+        reader.start();
+        reader.join();
+    }
+}
+
+Output100
+Explanation: The write lock protects data modification, while the read lock protects data retrieval. Calling join() ensures the write completes before the read begins.3. StampedLockStampedLock provides read, write and optimistic read modes. It is useful in certain read-heavy applications but does not support reentrancy. Optimistic reads must be validated before their results are used.Methods of the Lock InterfaceMethodDescriptionlock()Acquires the lock, waiting if necessary.unlock()Releases the lock.tryLock()Attempts to acquire the lock without waiting.tryLock(long time, TimeUnit unit)Attempts to acquire the lock within a specified time.lockInterruptibly()Allows interruption while waiting to acquire the lock.newCondition()Creates an associated Condition object for thread coordination, if supported.Lock vs synchronized KeywordFeatureLocksynchronizedLock ManagementExplicitAutomaticNon-blocking AcquisitionSupportedNot supportedTimed AcquisitionSupportedNot supportedInterruptible AcquisitionSupportedNot supportedReentrancyDepends on implementationSupportedThread CoordinationConditionwait() and notify()Use synchronized for simple locking requirements and explicit locks when advanced concurrency control is required.

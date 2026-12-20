@@ -1,0 +1,62 @@
+# Java.io.BufferedWriter class in Java - GeeksforGeeks
+
+The BufferedWriter class in Java is used to write text efficiently to character-based output streams. It stores characters in a buffer before writing them to the destination, reducing I/O operations.Provides methods such as write(), newLine(), and flush() for writing text.Supports a default or custom buffer size.Example: Program uses BufferedWriter to write multiple lines of text to output.txt.
+            Java
+
+    import java.io.*;
+
+public class GFG {
+    public static void main(String[] args)
+    {
+
+        // Automatically closes the writer
+        try (BufferedWriter writer = new BufferedWriter(
+                 new FileWriter("output.txt"))) {
+
+            // Write text to the file
+            writer.write("Hello, World!");
+            writer.newLine();
+            writer.write(
+                "This is written using BufferedWriter.");
+
+            System.out.println(
+                "File written successfully.");
+        }
+        catch (IOException e) {
+            System.out.println("An error occurred: "
+                               + e.getMessage());
+        }
+    }
+}
+
+Output (Console):File written successfully.Content of output.txt:Hello, World!This is written using BufferedWriter.Explanation:FileWriter opens output.txt for writing.BufferedWriter buffers characters before writing them to the file.write() writes text, while newLine() inserts a line separator.Try-with-resources automatically flushes and closes the writer.Declaration of BufferedWriter ClassThe BufferedWriter class extends the Writer class and provides buffered character output functionality.public class BufferedWriter extends WriterSyntax:// Using the default buffer sizeBufferedWriter bw = new BufferedWriter(new FileWriter("file.txt"));// Using a custom buffer sizeBufferedWriter bw = new BufferedWriter(new FileWriter("file.txt"), 8192);Writing User Input to a FileExample: Program reads text from the console and saves it to userInput.txt.
+            Java
+
+    import java.io.*;
+
+public class GFG {
+    public static void main(String[] args)
+        throws IOException
+    {
+
+        BufferedReader reader = new BufferedReader(
+            new InputStreamReader(System.in));
+
+        // Read user input
+        System.out.print("Enter text to save in file: ");
+        String text = reader.readLine();
+
+        // Automatically closes the writer
+        try (BufferedWriter writer = new BufferedWriter(
+                 new FileWriter("userInput.txt"))) {
+
+            writer.write(text);
+        }
+
+        System.out.println(
+            "Text written successfully to userInput.txt");
+    }
+}
+
+Output (Console):Enter text to save in file: Hello Java
+Text written successfully to userInput.txtContent of userInput.txt:Hello JavaExplanation:BufferedReader reads the user's input from the console.BufferedWriter writes the entered text to userInput.txt.Try-with-resources closes the writer automatically and flushes buffered characters.Note: Both examples use the class name GFG. Run them separately or rename one class when saving both programs in the same project.Methods of BufferedWriter ClassThe following table lists commonly used methods of BufferedWriter, including inherited methods.MethodDescriptionwrite(int c)Writes a single character.write(char[] cbuf)Writes all characters from an array.write(char[] cbuf, int off, int len)Writes len characters from an array starting at off.write(String s)Writes the entire string.write(String s, int off, int len)Writes len characters from a string starting at off.newLine()Writes a platform-dependent line separator.flush()Flushes buffered characters to the underlying writer.close()Closes the writer after flushing its buffered content and releases associated resources.

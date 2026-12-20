@@ -1,15 +1,12 @@
 # Sort by Set Bit Count - GeeksforGeeks
 
-Given an array of integers, sort the array (in descending order) according to count of set bits in binary representation of array elements.Note: For integers having same number of set bits in their binary representation, sort according to their position in the original array i.e., a stable sort.Examples:Input: arr[] = [5, 2, 3, 9, 4, 6, 7, 15, 32]Output: 15 7 5 3 9 6 2 4 32Explanation: The integers in their binary representation are:    15 - 1111    7  - 0111       5  - 0101    3  - 0011    9  - 1001    6  - 0110    2  - 0010    4  - 0100    32 - 100000Hence the non-increasing sorted order is: {15}, {7}, {5, 3, 9, 6}, {2, 4, 32}.Input: arr[] = [1, 2, 3, 4, 5, 6]Output: 3 5 6 1 2 4Explanation: The integers in their binary representation are:    3  - 0011    5  - 0101    6  - 0110    1  - 0001    2  - 0010    4  - 0100hence the non-increasing sorted order is {3, 5, 6}, {1, 2, 4}.Try It YourselfTable of Content[Naive Approach] Using Inbuilt Sort Function - O(n * log n) Time and O(1) Space[Expected Approach] Using Counting Sort - O(n) Time and O(n) Space[Naive Approach] Using Inbuilt Sort Function - O(n * log n) Time and O(1) SpaceThe idea is to use the inbuilt sort function and custom comparator to sort the array according to set-bit count. Dry run for arr[] = [5, 4, 7, 15] : Compute set bits for each element.5 (binary : 101) = 2 bits,  4 (binary : 100) = 1 bit,  7 (binary : 111) = 3 bits and 15 (binary : 1111) = 4 bitsGroup elements based on set bits (preserving original order).4 bits = [15],   3 bits = [7],   2 bits = [5],   1 bit  = [4]Arrange groups in descending order of set bits.[15] + [7] + [5] + [4]Final output: 15 7 5 4
+Given an array arr[] of integers, sort its elements in descending order of the number of set bits in their binary representations.Note: If two elements have the same number of set bits, preserve their relative order from the original array (stable sorting).Examples:Input: arr[] = [5, 2, 3, 9, 4, 6, 7, 15, 32]Output: [15, 7, 5, 3, 9, 6, 2, 4, 32]Explanation: The integers in their binary representation are:15 - 11117  - 01115  - 01013  - 00119  - 10016  - 01102  - 00104  - 010032 - 100000hence the non-increasing sorted order is: [15], [7], [5, 3, 9, 6], [2, 4, 32]Input: arr[] = [1, 2, 3, 4, 5, 6]Output: [3, 5, 6, 1, 2, 4]Explanation: The integers in their binary representation are:3  - 00115  - 01016  - 01101  - 00012  - 00104  - 0100hence the non-increasing sorted order is: [3, 5, 6], [1, 2, 4]Try It YourselfTable of Content[Naive Approach] Built-in Sort - O(n log n) Time and O(n) Space[Expected Approach] Bit Count Buckets - O(n) Time and O(n) Space[Naive Approach] Built-in Sort - O(n log n) Time and O(n) SpaceThe idea is to use the inbuilt sort function and custom comparator to sort the array according to set-bit count. Inbuilt Sorting Functions in Different LanguagesC: qsort() with a custom comparator and original indices to preserve stable ordering.C++: stable_sort() with a custom comparator.Java: Arrays.sort() with a custom comparator.Python: sorted() with a custom key function.C#: OrderByDescending() with a custom key selector.JavaScript: sort() with a custom comparator.Let us understand with an example:Input: arr[] = [5, 2, 3, 9, 4, 6, 7, 15, 32]Count set bits for each element: 5 -> 2, 2 -> 1, 3 -> 2, 9 -> 2, 4 -> 1, 6 -> 2, 7 -> 3, 15 -> 4, 32 -> 1.Group elements by set-bit count while preserving their original order: 4 bits -> [15], 3 bits -> [7], 2 bits -> [5, 3, 9, 6], 1 bit -> [2, 4, 32].Arrange groups in descending order of set-bit count: [15] + [7] + [5, 3, 9, 6] + [2, 4, 32].Output: [15, 7, 5, 3, 9, 6, 2, 4, 32].
             C++
 
     #include <bits/stdc++.h>
 using namespace std;
 
-// Function to count set bits in an integer
-// Since, we are dealing with intergers only
-// so maximum bits in int can be 32
-// therefore time complexity of this function is O(1) i.e. constant.
+// Function to count set bits
 int countBits(int n)
 {
     int cnt = 0;
@@ -37,16 +34,30 @@ vector<int> sortBySetBitCount(vector<int> &arr)
     return arr;
 }
 
-
-// Main function
 int main()
 {
     vector<int> arr = {5, 2, 3, 9, 4, 6, 7, 15, 32};
     vector<int> res = sortBySetBitCount(arr);
-    
-    // Print result
-    for (int i = 0; i < arr.size(); i++)
-        cout << res[i] << " ";
+    cout << "[";
+    for (int i = 0; i < res.size(); i++)
+    {
+        cout << res[i];
+        if (i != res.size() - 1)
+            cout << ", ";
+    }
+    cout << "]";
+
+    return 0;
+}
+
+
+            C
+
+    #include <stdio.h>
+
+int main() {
+
+    // code
     return 0;
 }
 
@@ -57,200 +68,135 @@ int main()
 
 class GFG {
 
-    // Function to count set bits in an integer
-    // Since, we are dealing with integers only
-    // so maximum bits in int can be 32
-    // therefore time complexity of this function is O(1)
-    // i.e. constant.
+    // Function to count set bits
     static int countBits(int n)
     {
-        int cnt = 0;
-        while (n > 0) {
-            cnt += (n & 1);
-            n = n >> 1;
-        }
-        return cnt;
+        return Integer.bitCount(n);
     }
 
-    // Function to sort array based on set bit count
+    // Function to sort by set-bit count
     static ArrayList<Integer> sortBySetBitCount(int[] arr)
     {
 
-        // Convert int[] to Integer[] for custom comparator
-        Integer[] arrInteger = new Integer[arr.length];
+        // Convert array to Integer objects
+        Integer[] temp = Arrays.stream(arr).boxed().toArray(
+            Integer[] ::new);
 
-        for (int i = 0; i < arr.length; i++) {
-            arrInteger[i] = arr[i];
-        }
+        // Stable sort by descending set-bit count
+        Arrays.sort(temp,
+                    (a, b)
+                        -> Integer.compare(countBits(b),
+                                           countBits(a)));
 
-        // custom comparator
-        Arrays.sort(arrInteger, (a, b) -> {
-            int count1 = countBits(a);
-            int count2 = countBits(b);
-
-            // descending order of set bits
-            if (count1 != count2) {
-                return count2 - count1;
-            }
-
-            // maintain original order (stable behavior)
-            return 0;
-        });
-
-        // Convert array to ArrayList and return
-        return new ArrayList<>(Arrays.asList(arrInteger));
+        return new ArrayList<>(Arrays.asList(temp));
     }
 
     public static void main(String[] args)
     {
-
         int[] arr = { 5, 2, 3, 9, 4, 6, 7, 15, 32 };
 
-        ArrayList<Integer> result = sortBySetBitCount(arr);
+        ArrayList<Integer> res = sortBySetBitCount(arr);
 
-        // Print result
-        for (int x : result) {
-            System.out.print(x + " ");
-        }
+        System.out.println(res);
     }
 }
 
 
             Python
 
-    # Function to count set bits in an integer
-# Since we are dealing with integers only,
-# the maximum number of bits in an integer is 32.
-# Therefore, the time complexity is O(1).
+    # Function to count set bits
 def countBits(n):
-    cnt = 0
+    return bin(n).count('1')
 
-    while n > 0:
-        cnt += (n & 1)
-        n = n >> 1
-
-    return cnt
-
-
-# Function to sort an array according to set bit count
+# Function to sort by set-bit count
 def sortBySetBitCount(arr):
-    
-    # Stable sort preserves the order of elements
-    # having the same set bit count.
-    arr.sort(key=lambda x: countBits(x), reverse=True)
-    return arr
 
+    # Stable sort by descending set-bit count
+    arr.sort(key=lambda x: countBits(x), reverse=True)
+
+    return arr
 
 if __name__ == "__main__":
     arr = [5, 2, 3, 9, 4, 6, 7, 15, 32]
+
     res = sortBySetBitCount(arr)
 
-    print(*res)
+    print(res)
 
 
             C#
 
     using System;
 using System.Collections.Generic;
+using System.Linq;
 
-class GFG {
-
-    // Function to count set bits in an integer
-    // Since, we are dealing with integers only
-    // so maximum bits in int can be 32
-    // therefore time complexity of this function is O(1)
-    // i.e. constant.
-    static int countBits(int n)
+class GFG
+{
+    // Function to count set bits
+    static int CountBits(int n)
     {
         int cnt = 0;
-        while (n > 0) {
+
+        while (n > 0)
+        {
             cnt += (n & 1);
-            n = n >> 1;
+            n >>= 1;
         }
+
         return cnt;
     }
 
-    // Function to sort an array according to bit count
-    static List<int> sortBySetBitCount(int[] arr)
+    // Function to sort by set-bit count
+    public List<int> sortBySetBitCount(int[] arr)
     {
-        // store value and original index
-        var list = new List<(int val, int idx)>();
-
-        for (int i = 0; i < arr.Length; i++) {
-            list.Add((arr[i], i));
-        }
-
-        list.Sort((a, b) = > {
-            int count1 = countBits(a.val);
-            int count2 = countBits(b.val);
-
-            // descending order of set bits
-            if (count1 != count2)
-                return count2 - count1;
-
-            // preserve original order (stability) if count
-            // of bits are same
-            return a.idx - b.idx;
-        });
-
-        // extract result
-        List<int> res = new List<int>();
-        foreach(var item in list) res.Add(item.val);
-
-        return res;
+        // Stable sort in descending order
+        return arr.OrderByDescending(x => CountBits(x))
+                  .ToList();
     }
 
-    // Main function
     static void Main()
     {
-        int[] arr = { 5, 2, 3, 9, 4, 6, 7, 15, 32 };
+        int[] arr = {5, 2, 3, 9, 4, 6, 7, 15, 32};
 
-        List<int> res = sortBySetBitCount(arr);
+        GFG ob = new GFG();
+        List<int> res = ob.sortBySetBitCount(arr);
 
-        // Print result
-        foreach(int x in res) Console.Write(x + " ");
+        Console.WriteLine("[" + string.Join(", ", res) + "]");
     }
 }
 
 
             JavaScript
 
-    // Function to count set bits in an integer
-// Since, we are dealing with integers only
-// so maximum bits in int can be 32
-// therefore time complexity of this function is O(1) i.e. constant.
-function countBits(n) {
+    // Function to count set bits
+function countBits(n)
+{
     let cnt = 0;
+
     while (n > 0) {
         cnt += (n & 1);
-        n = n >> 1;
+        n = n >>> 1;
     }
+
     return cnt;
 }
 
-// Function to sort an array according to bit count
-function sortBySetBitCount(arr) {
+// Function to sort by set-bit count
+function sortBySetBitCount(arr)
+{
 
-    // custom comparator of sort
-    arr.sort((a, b) => {
-        let cnt1 = countBits(a);
-        let cnt2 = countBits(b);
-        
-        // descending order of set bits
-        return cnt2 - cnt1; 
-    });
+    // Stable sort by descending set-bit count
+    arr.sort((a, b) => countBits(b) - countBits(a));
 
     return arr;
 }
 
-// Driver code
-let arr = [5, 2, 3, 9, 4, 6, 7, 15, 32];
+// Driver Code
+let arr = [ 5, 2, 3, 9, 4, 6, 7, 15, 32 ];
 let res = sortBySetBitCount(arr);
+console.log("[" + res.join(", ") + "]");
 
-// Print result
-console.log(res.join(" "));
-
-Output15 7 5 3 9 6 2 4 32 [Expected Approach] Using Counting Sort - O(n) Time and O(n) SpaceThe idea is to use counting sort to arrange the elements in descending order of count of set-bits. For any integer, assuming the minimum and maximum set-bits can be 1 and 31 respectively, create an array count[][] of size 32, where each element count[i] stores the elements of given array with count of their set bits equal to i. After inserting all the elements, traverse count[][] in reverse order, and store the elements at each index in the given array.Dry run for arr[] = [5, 4, 7, 15] : Compute set bits and place into buckets:5 (binary : 101) = 2 bits,  count[2]  = [5]4 (binary : 100) = 1 bit,   count[1]  = [4]7 (binary : 111) = 3 bits,   count[3]  = [7]15 (binary : 1111) = 4 bits,   count[4]  = [15]Buckets after filling:count[4] = [15],   count[3] = [7],   count[2] = [5],   count[1] = [4],   others   = []Build result (from highest bit count to lowest):For i=31 = []For i=30 = []...For i=4  = [15]For i=3  = [15, 7]For i=2  = [15, 7, 5]For i=1  = [15, 7, 5, 4]For i=0 = no changeFinal output is : 15 7 5 4
+Output[15, 7, 5, 3, 9, 6, 2, 4, 32][Expected Approach] Bit Count Buckets - O(n) Time and O(n) SpaceThe idea is based o Bucket Sort. We group elements based on their set-bit counts and arrange them in descending order.Create buckets to store elements having the same number of set bits.Insert each element into its corresponding bucket while preserving the original order.Traverse the buckets in descending order of set-bit count to build the sorted array.Let us understand with an example:Input: arr[] = [5, 2, 3, 9, 4, 6, 7, 15, 32]Step 1: Compute set bits and place elements into buckets.5  (101)    = 2 bits, count[2] = [5]2  (10)     = 1 bit,  count[1] = [2]3  (11)     = 2 bits, count[2] = [5, 3]9  (1001)   = 2 bits, count[2] = [5, 3, 9]4  (100)    = 1 bit,  count[1] = [2, 4]6  (110)    = 2 bits, count[2] = [5, 3, 9, 6]7  (111)    = 3 bits, count[3] = [7]15 (1111)   = 4 bits, count[4] = [15]32 (100000) = 1 bit,  count[1] = [2, 4, 32]Step 2: Display buckets after filling.count[4] = [15]count[3] = [7]count[2] = [5, 3, 9, 6]count[1] = [2, 4, 32]Others   = []Step 3: Build the result from highest to lowest set-bit count.For i = 31 down to 5 -> No elements are added.For i = 4 -> [15]For i = 3 -> [15, 7]For i = 2 -> [15, 7, 5, 3, 9, 6]For i = 1 -> [15, 7, 5, 3, 9, 6, 2, 4, 32]For i = 0 -> No changeFinal Output: [15, 7, 5, 3, 9, 6, 2, 4, 32].
             C++
 
     #include <bits/stdc++.h>
@@ -301,15 +247,83 @@ vector<int> sortBySetBitCount(vector<int> &arr)
     return res;
 }
 
-// Main function
 int main()
 {
     vector<int> arr = {5, 2, 3, 9, 4, 6, 7, 15, 32};
     vector<int> res = sortBySetBitCount(arr);
+    cout << "[";
+    for (int i = 0; i < res.size(); i++)
+    {
+        cout << res[i];
+        if (i != res.size() - 1)
+            cout << ", ";
+    }
+    cout << "]";
+
+    return 0;
+}
+
+
+            C
+
+    #include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+// Function to count set bits in an integer
+int countBits(int n)
+{
+    int cnt = 0;
+    while (n > 0)
+    {
+        cnt += (n & 1);
+        n = n >> 1;
+    }
+    return cnt;
+}
+
+// Function to sort an array according to bit count
+void sortBySetBitCount(int arr[], int n)
+{
+    // Create a 2d array to map array elements
+    // to their corresponding set bit count
+    int count[32][100] = {0};
+    int index[32] = {0};
+
+    // insert elements in the 2d array
+    for (int i = 0; i < n; i++)
+    {
+        int setBit = countBits(arr[i]);
+        count[setBit][index[setBit]++] = arr[i];
+    }
+
+    // array to store ans
+    int res[n];
+    int k = 0;
+
+    // Traverse through all bit counts
+    for (int i = 31; i >= 0; i--)
+    {
+        // Traverse through all elements
+        // of current bit count
+        for (int j = 0; j < index[i]; j++)
+        {
+            res[k++] = count[i][j];
+        }
+    }
 
     // Print result
-    for (int i = 0; i < arr.size(); i++)
-        cout << res[i] << " ";
+    for (int i = 0; i < n; i++)
+    {
+        printf("%d ", res[i]);
+    }
+}
+
+int main()
+{
+    int arr[] = {5, 2, 3, 9, 4, 6, 7, 15, 32};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    sortBySetBitCount(arr, n);
     return 0;
 }
 
@@ -318,73 +332,65 @@ int main()
 
     import java.util.*;
 
-class GfG {
+class GFG {
 
-    // Function to count set bits in an integer
+    // Function to count set bits
     static int countBits(int n)
     {
         int cnt = 0;
+
         while (n > 0) {
             cnt += (n & 1);
-            n = n >> 1;
+            n >>= 1;
         }
+
         return cnt;
     }
 
-    // Function to sort an array according to bit count
+    // Function to sort by set-bit count
     static ArrayList<Integer> sortBySetBitCount(int[] arr)
     {
-        int n = arr.length;
 
-        // Create a 2d array to map array elements
-        // to their corresponding set bit count
-        ArrayList<ArrayList<Integer> > count = new ArrayList<>();
+        // Create buckets for set-bit counts
+        ArrayList<ArrayList<Integer> > count
+            = new ArrayList<>();
 
         for (int i = 0; i < 32; i++) {
             count.add(new ArrayList<>());
         }
 
-        // insert elements in the 2d array
-        for (int i = 0; i < n; i++) {
-            int setBit = countBits(arr[i]);
-            count.get(setBit).add(arr[i]);
+        // Group elements by set-bit count
+        for (int x : arr) {
+            int setBit = countBits(x);
+            count.get(setBit).add(x);
         }
 
-        // array to store ans
-        ArrayList<Integer> res = new ArrayList<Integer>();
+        ArrayList<Integer> res = new ArrayList<>();
 
-        // Traverse through all bit counts
+        // Traverse buckets in descending order
         for (int i = 31; i >= 0; i--) {
-            
-            // Traverse through all elements
-            // of current bit count
-            ArrayList<Integer> curr = count.get(i);
-            for (int k = 0; k < curr.size(); k++) {
-                res.add(curr.get(k));
+            for (int x : count.get(i)) {
+                res.add(x);
             }
         }
 
         return res;
     }
 
-    // Main function
     public static void main(String[] args)
     {
         int[] arr = { 5, 2, 3, 9, 4, 6, 7, 15, 32 };
 
         ArrayList<Integer> res = sortBySetBitCount(arr);
 
-        // Print result
-        for (int i = 0; i < arr.length; i++)
-            System.out.print(res.get(i) + " ");
+        System.out.println(res);
     }
 }
 
 
             Python
 
-    # Function to count set bits in an integer
-def countBits(n):
+    def countBits(n):
     cnt = 0
     while n > 0:
         cnt += (n & 1)
@@ -394,39 +400,32 @@ def countBits(n):
 # Function to sort an array according to bit count
 def sortBySetBitCount(arr):
     n = len(arr)
-
+    
     # Create a 2d array to map array elements
     # to their corresponding set bit count
     count = [[] for _ in range(32)]
-
+    
     # insert elements in the 2d array
     for i in range(n):
         setBit = countBits(arr[i])
         count[setBit].append(arr[i])
-
+    
     # list to store ans
     res = []
-
+    
     # Traverse through all bit counts
     for i in range(31, -1, -1):
-        
         # Traverse through all elements
         # of current bit count
         for k in range(len(count[i])):
             res.append(count[i][k])
-
+    
     return res
 
-
-# Driver Code
-if __name__ == "__main__":
+if __name__ == '__main__':
     arr = [5, 2, 3, 9, 4, 6, 7, 15, 32]
-    
     res = sortBySetBitCount(arr)
-    
-    # Print result
-    for i in range(len(arr)):
-        print(res[i], end=" ")
+    print(res)
 
 
             C#
@@ -434,60 +433,61 @@ if __name__ == "__main__":
     using System;
 using System.Collections.Generic;
 
-class GfG {
-
-    // Function to count set bits in an integer
-    static int countBits(int n) {
+class GFG
+{
+    // Function to count set bits
+    static int CountBits(int n)
+    {
         int cnt = 0;
-        while (n > 0) {
+
+        while (n > 0)
+        {
             cnt += (n & 1);
-            n = n >> 1;
+            n >>= 1;
         }
+
         return cnt;
     }
-    
-    // Function to sort an array according to bit count
-    static List<int> sortBySetBitCount(int[] arr) {
-        int n = arr.Length;
-        
-        // Create a 2d array to map array elements
-        // to their corresponding set bit count
+
+    // Function to sort by set-bit count
+    static List<int> sortBySetBitCount(int[] arr)
+    {
+        // Create buckets for set-bit counts
         List<List<int>> count = new List<List<int>>();
-        for (int i = 0; i < 32; i++) {
+
+        for (int i = 0; i < 32; i++)
+        {
             count.Add(new List<int>());
         }
-        
-        // insert elements in the 2d array
-        for (int i = 0; i < n; i++) {
-            int setBit = countBits(arr[i]);
-            count[setBit].Add(arr[i]);
+
+        // Group elements by set-bit count
+        foreach (int x in arr)
+        {
+            int setBit = CountBits(x);
+            count[setBit].Add(x);
         }
-        
-        // list to store ans
+
         List<int> res = new List<int>();
-        
-        // Traverse through all bit counts
-        for (int i = 31; i >= 0; i--) {
-            
-            // Traverse through all elements 
-            // of current bit count
-            for (int k = 0; k < count[i].Count; k++) {
-                res.Add(count[i][k]);
+
+        // Traverse buckets in descending order
+        for (int i = 31; i >= 0; i--)
+        {
+            foreach (int x in count[i])
+            {
+                res.Add(x);
             }
         }
-        
+
         return res;
     }
-    
-    // Main function
-    static void Main() {
+
+    static void Main()
+    {
         int[] arr = {5, 2, 3, 9, 4, 6, 7, 15, 32};
-        
+
         List<int> res = sortBySetBitCount(arr);
-        
-        // Print result
-        for (int i = 0; i < arr.Length; i++)
-            Console.Write(res[i] + " ");
+
+        Console.WriteLine("[" + string.Join(", ", res) + "]");
     }
 }
 
@@ -512,10 +512,7 @@ function sortBySetBitCount(arr)
 
     // Create a 2d array to map array elements
     // to their corresponding set bit count
-    let count = [];
-    for (let i = 0; i < 32; i++) {
-        count.push([]);
-    }
+    let count = Array.from({length : 32}, () => []);
 
     // insert elements in the 2d array
     for (let i = 0; i < n; i++) {
@@ -528,7 +525,6 @@ function sortBySetBitCount(arr)
 
     // Traverse through all bit counts
     for (let i = 31; i >= 0; i--) {
-
         // Traverse through all elements
         // of current bit count
         for (let k = 0; k < count[i].length; k++) {
@@ -539,16 +535,9 @@ function sortBySetBitCount(arr)
     return res;
 }
 
-// Driver code
+// Driver Code
 let arr = [ 5, 2, 3, 9, 4, 6, 7, 15, 32 ];
-
 let res = sortBySetBitCount(arr);
+console.log("[" + res.join(", ") + "]");
 
-// Print result
-let ans = "";
-for (let i = 0; i < arr.length; i++)
-    ans += res[i] + " ";
-    
-console.log(ans.trim());
-
-Output15 7 5 3 9 6 2 4 32
+Output[15, 7, 5, 3, 9, 6, 2, 4, 32]

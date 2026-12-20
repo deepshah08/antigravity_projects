@@ -1,0 +1,34 @@
+# final, finally and finalize in Java - GeeksforGeeks
+
+In Java, final, finally, and finalize() are three distinct concepts used for different purposes. Although their names are similar, they differ in syntax, behavior, and usage.final prevents variable reassignment, method overriding, and class inheritance.finally executes code when control leaves a try statement under normal execution conditions.finalize() is a legacy cleanup method that is deprecated for removal and should not be used in modern Java applications.final KeywordThe final keyword is used with variables, methods, and classes to apply restrictions.A final variable cannot be reassigned after initialization.A final method cannot be overridden by a subclass.A final class cannot be extendedSyntax:final dataType variableName = value;Example: Program to demonstrates the value of the variable cannot be changed once initialized.
+            Java
+
+    class Geeks{
+    public static void main(String[] args){
+        final int value = 100;
+        System.out.println("Value: " + value);
+
+        // value = 200; // Compile-time error
+    }
+}
+
+OutputValue: 100
+Explanation: The variable value is declared final, so it cannot be reassigned after initialization. Uncommenting value = 200; produces a compilation error such as:Note: cannot assign a value to final variable valuefinally BlockThe finally block is used in exception handling. It normally executes when control leaves the associated try or catch block, whether an exception occurs or not.Commonly used for cleanup operations.May not execute if the JVM terminates or execution never reaches the block.Syntax:try{    // Code that may throw an exception} catch (ExceptionType e){    // Handle the exception} finally{    // Cleanup code}
+            Java
+
+    class Geeks{
+    public static void main(String[] args){
+        try{
+            int result = 10 / 0;
+            System.out.println(result);
+        } catch (ArithmeticException e){
+            System.out.println("Exception caught");
+        } finally {
+            System.out.println("Finally block executed");
+        }
+    }
+}
+
+OutputException caught
+Finally block executed
+Explanation: Dividing an integer by zero throws an ArithmeticException. The catch block handles the exception, and the finally block executes afterward.Note: A finally block is not guaranteed to execute if the JVM terminates unexpectedly or System.exit() terminates the JVM before the block runs. For closing resources, try-with-resources is generally preferred.finalize() MethodThe finalize() method is a legacy method defined in the Object class. It was historically used to perform cleanup before garbage collection, but its execution is not guaranteed.It was deprecated in Java 9 and deprecated for removal in Java 18.It may execute late or never execute, depending on the JVM and runtime configuration.Modern Java programs should use try-with-resources and AutoCloseable for resource cleanup instead.Syntax@Overrideprotected void finalize() throws Throwable{    // Legacy cleanup logic}The syntax is shown only for understanding older Java code. New applications should not implement finalize().Difference Between final, finally and finalize() in JavaFeaturefinalfinallyfinalize()TypeKeywordBlock used in exception handlingMethod of the Object classPurposeRestricts reassignment, overriding, or inheritanceExecutes cleanup or completion codeLegacy object-finalization mechanismUsed WithVariables, methods, classestry and catchObjectsExecutionRestrictions enforced by JavaNormally executes when control leaves the try statementExecution is not guaranteedCurrent StatusSupportedSupportedDeprecated for removal since Java 18

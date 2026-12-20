@@ -1,0 +1,59 @@
+# ServerSocket Class in Java - GeeksforGeeks
+
+The ServerSocket class in Java belongs to the java.net package and is used to listen for incoming TCP client connections. It accepts connection requests and returns a Socket object for communicating with the connected client.Supports binding to a specific local IP address and port.Provides methods for configuring connection timeouts, receive buffer sizes, and socket options.Class Declarationpublic class ServerSocket extends Object implements CloseableConstructors of ServerSocket ClassThe ServerSocket class provides four public constructors:ServerSocket() creates an unbound server socket.ServerSocket(int port) creates a server socket bound to the specified port.ServerSocket(int port, int backlog) creates a server socket with the requested connection backlog.ServerSocket(int port, int backlog, InetAddress bindAddr) creates a server socket bound to the specified local address and port with the requested backlog.Working of ServerSocketCreates a server socket and binds it to a local address and port.Calls accept() to wait for an incoming client connection.Returns a connected Socket when a client establishes a connection.Exchanges data through the connected socket's input and output streams.Closes the sockets when communication is complete.Server-Side ImplementationThe following program listens on port 6666, accepts a client connection, and reads a message sent by the client.Save the file as MyServer.java.
+            Java
+
+    import java.io.DataInputStream;
+import java.io.IOException;
+import java.net.ServerSocket;
+import java.net.Socket;
+
+public class MyServer{
+    public static void main(String[] args){
+
+        try (ServerSocket server = new ServerSocket(6666)){
+
+            System.out.println("Server listening on port 6666...");
+
+            try (Socket socket = server.accept();
+                 DataInputStream input = new DataInputStream(
+                     socket.getInputStream())){
+
+                System.out.println("Client connected");
+
+                String message = input.readUTF();
+                System.out.println("Message: " + message);
+            }
+
+        } catch (IOException e){
+            System.out.println("Server Error: " + e.getMessage());
+        }
+    }
+}
+
+Explanation:ServerSocket(6666) creates a listening socket on port 6666.accept() blocks until a client connects.readUTF() reads the message sent by the client.Try-with-resources automatically closes the input stream, connected socket, and server socket.Client-Side ImplementationThe client uses the Socket class to connect to the server and send a message.Save the file as MyClient.java.
+            Java
+
+    import java.io.DataOutputStream;
+import java.io.IOException;
+import java.net.Socket;
+
+public class MyClient{
+    public static void main(String[] args){
+
+        try (Socket socket = new Socket("localhost", 6666);
+             DataOutputStream out = new DataOutputStream(
+                 socket.getOutputStream())){
+
+            out.writeUTF("Hello GFG Readers!");
+            out.flush();
+
+            System.out.println("Message sent successfully");
+
+        } catch (IOException e){
+            System.out.println("Client Error: " + e.getMessage());
+        }
+    }
+}
+
+Explanation: The client connects to the server on port 6666 and sends a message using writeUTF(). The flush() method flushes the output stream before the connection is closed.Running the ApplicationSave both Java files in the same directory and open two terminals.Step 1: Compile Both Programsjavac MyServer.java MyClient.javaStep 2: Run the Serverjava MyServerStep 3: Run the ClientExecute the following command in the second terminal:java MyClientServer Output:Server listening on port 6666...Client connectedMessage: Hello GFG Readers!Client Output:Message sent successfullyFor a detailed explanation of client-server communication, refer to Socket Programming in Java.Methods of ServerSocket Class1. Connection Management MethodsMethodDescriptionaccept()Waits for an incoming connection and returns a connected Socket.bind(SocketAddress endpoint)Binds the server socket to a local address.bind(SocketAddress endpoint, int backlog)Binds the server socket with the requested connection backlog.close()Closes the server socket.isBound()Checks whether the server socket has been bound.isClosed()Checks whether the server socket is closed.2. Address and Port MethodsMethodDescriptiongetInetAddress()Returns the local address to which the server socket is bound.getLocalPort()Returns the local port number.getLocalSocketAddress()Returns the local socket address.getChannel()Returns the associated ServerSocketChannel, if available.toString()Returns a string representation of the server socket.3. Configuration MethodsMethodDescriptiongetReceiveBufferSize()Returns the receive buffer size setting.setReceiveBufferSize(int size)Sets the proposed receive buffer size for accepted sockets.getReuseAddress()Checks whether address reuse is enabled.setReuseAddress(boolean on)Enables or disables address reuse.getSoTimeout()Returns the configured accept timeout in milliseconds.setSoTimeout(int timeout)Sets the timeout for accept() operations.setPerformancePreferences(int connectionTime, int latency, int bandwidth)Specifies relative network performance preferences.setOption(SocketOption<T> name, T value)Sets a supported socket option.getOption(SocketOption<T> name)Retrieves the value of a socket option.supportedOptions()Returns the supported socket optionsLegacy setSocketFactory() MethodThe setSocketFactory(SocketImplFactory fac) method was used to install a custom server socket implementation factory for an application. It has been deprecated since Java 17.Modern applications can use ServerSocketFactory from the javax.net package when a factory-based socket creation mechanism is required.ServerSocketFactory factory = ServerSocketFactory.getDefault();ServerSocket server = factory.createServerSocket(5000);The ServerSocketFactory provides a higher-level abstraction for creating server sockets but is not a direct replacement for all capabilities of setSocketFactory().Limitations of ServerSocketThe accept() method blocks by default until a client connects.Handling multiple clients concurrently requires an additional mechanism, such as threads or an ExecutorService.Standard ServerSocket communication does not provide built-in encryption. SSLServerSocket can be used for TLS-based communication.

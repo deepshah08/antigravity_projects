@@ -1,0 +1,71 @@
+# Input/Output in Java - GeeksforGeeks
+
+Java I/O (Input/Output) provides classes in the java.io package to read and write data. It allows programs to communicate with external sources such as files, keyboards and network connections.Supports byte streams for binary data and character streams for text data.Provides buffering mechanisms to improve input and output performance.Standard StreamsJava provides three predefined streams to handle standard input, output and error messages.Standard  StreamSystem.in reads input from the standard input stream, typically the keyboard.System.out writes normal output, typically to the console.System.err writes error messages separately from normal output.Note: System.out and System.err are PrintStream objects. Both provide the print(), println(), and printf() methods.
+            Java
+
+    import java.util.Scanner;
+public class Geeks{
+    public static void main(String[] args){
+
+        // Read input using System.in
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter your age:");
+        int age = sc.nextInt();
+
+        // Display normal output
+        System.out.println("Age: " + age);
+
+        // Display error message
+        if (age < 0) {
+            System.err.println("Invalid age!");
+        }
+
+        sc.close();
+    }
+}
+
+Output:Enter your age:-5Age: -5Invalid age!Explanation:System.in provides input to the Scanner object.System.out displays the entered age.System.err displays an error message if the age is negative.Note: System.in.read() reads a single byte, not a complete Unicode character. Classes such as Scanner and BufferedReader simplify text input handling.Types of StreamsJava I/O streams are classified into byte streams and character streams based on the type of data they handle. Both categories support input and output operations.Classification of Java I/O Streams1. Byte StreamsByte streams handle input and output in units of 8-bit bytes. They are suitable for processing binary data such as images, audio and video files.Common byte stream classes include:ClassDescriptionInputStreamBase class for reading bytes.OutputStreamBase class for writing bytes.FileInputStreamReads bytes from a file.FileOutputStreamWrites bytes to a file.BufferedInputStreamSupports buffered byte input.BufferedOutputStreamSupports buffered byte output.Example: Java program to copy the contents of a file using byte streams.Create a file named sourcefile.txt with the following content:Welcome to GeeksforGeeks.
+            Java
+
+    import java.io.*;
+public class Geeks{
+    public static void main(String[] args) throws IOException{
+
+        // Open input and output streams
+        try (FileInputStream input = new FileInputStream("sourcefile.txt");
+             FileOutputStream output = new FileOutputStream("targetfile.txt")){
+            int data;
+
+            // Copy data byte by byte
+            while ((data = input.read()) != -1){
+                output.write(data);
+            }
+        }
+        System.out.println("File copied successfully.");
+    }
+}
+
+Output:File copied successfully.Content of targetfile.txtWelcome to GeeksforGeeks.Explanation: FileInputStream reads bytes from the source file, and FileOutputStream writes them to the destination file. The try-with-resources statement automatically closes both streams.2. Character StreamsCharacter streams handle text data using 16-bit UTF-16 code units. They support character encoding and decoding when reading or writing text.Common byte stream classes include:ClassDescriptionReaderBase class for character input.WriterBase class for character output.FileReaderReads text from a file.FileWriterWrites text to a file.BufferedReaderSupports buffered character input.BufferedWriterSupports buffered character output.Example: Program to write and read text using character streams.
+            Java
+
+    import java.io.*;
+public class Geeks{
+    public static void main(String[] args) throws IOException{
+
+        // Write text to a file
+        try (FileWriter writer = new FileWriter("test.txt")){
+            writer.write("Welcome to GeeksforGeeks.");
+        }
+
+        // Read text from the file
+        try (FileReader reader = new FileReader("test.txt")){
+            int data;
+            while ((data = reader.read()) != -1){
+                System.out.print((char) data);
+            }
+        }
+    }
+}
+
+Output:Welcome to GeeksforGeeks.Explanation: FileWriter creates or overwrites the file and writes text to it. FileReader reads the stored text and displays it on the console.Difference Between Byte Streams and Character StreamsByte StreamsCharacter StreamsProcess 8-bit bytes.Process 16-bit UTF-16 code units.Suitable for binary data.Suitable for text data.Use InputStream and OutputStream.Use Reader and Writer.Do not perform character encoding or decoding.Support character encoding and decoding.Commonly used for images, audio and video.Commonly used for text, CSV and source code files.Related Articles:FileInputStream and FileOutputStreamFile Handling Using FileWriter and FileReader.InputStream Class and OutputStream Class.

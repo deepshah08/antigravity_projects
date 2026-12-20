@@ -1,0 +1,95 @@
+# this Keyword in Java - GeeksforGeeks
+
+The this keyword is a reference to the current object. It is mainly used to distinguish instance variables from local variables or parameters with the same name.Allows access to instance members and supports passing or returning the current object.Supports constructor chaining using this().Cannot be used in a static context.
+            Java
+
+    class Student{
+    int id;
+    String name;
+
+    // Constructor
+    Student(int id, String name){
+        this.id = id;
+        this.name = name;
+    }
+    void display(){
+        System.out.println("ID: " + id);
+        System.out.println("Name: " + name);
+    }
+    public static void main(String[] args){
+        Student s = new Student(101, "Geeks");
+        s.display();
+    }
+}
+
+OutputID: 101
+Name: Geeks
+Explanation: this.id and this.name refer to the instance variables, while id and name refer to the constructor parameters.Understanding the this Keyword in JavaUses of this KeywordThe this keyword has several uses when working with instance variables, methods, and constructors.1. Refer to Instance VariablesWhen a parameter and an instance variable have the same name, this identifies the instance variable.this.id = id;this.name = name;Here, this identifies the instance variables of the current object, as demonstrated in the introductory example.2. Invoke Another Constructor of the Same ClassThe this() syntax allows one constructor to invoke another constructor of the same class. This is known as constructor chaining.
+            Java
+
+    class Geeks{
+    int a, b;
+
+    // No-argument constructor
+    Geeks(){
+        this(10, 20);
+    }
+
+    // Parameterized constructor
+    Geeks(int a, int b) {
+        this.a = a;
+        this.b = b;
+    }
+    public static void main(String[] args){
+        Geeks obj = new Geeks();
+        System.out.println(obj.a);
+        System.out.println(obj.b);
+    }
+}
+
+Output10
+20
+Explanation: The no-argument constructor invokes the parameterized constructor using this(10, 20) to initialize the instance variables.3. Return the Current ObjectAn instance method can return this to support method chaining.
+            Java
+
+    class Geeks{
+    int value;
+    Geeks setValue(int value){
+        this.value = value;
+        return this;
+    }
+    void display(){
+        System.out.println(value);
+    }
+    public static void main(String[] args){
+        Geeks obj = new Geeks();
+
+        // Method chaining
+        obj.setValue(100).display();
+    }
+}
+
+Output100
+Explanation: The setValue() method returns the current object, allowing display() to be called directly on the returned reference.4. Pass the Current Object as a Method ArgumentThe this keyword can be passed to a method that accepts an object reference.void send() {    display(this);}Here, display() receives a reference to the current object.5. Invoke an Instance MethodThe this keyword can explicitly invoke an instance method of the current object.void display() {    this.show();}In this example, this.show() and show() are equivalent. Using this is optional.6. Pass the Current Object as a Constructor ArgumentThe this keyword can be passed to another class's constructor.
+            Java
+
+    class Helper{
+    Geeks obj;
+    Helper(Geeks obj){
+        this.obj = obj;
+    }
+}
+class Geeks{
+    int value = 10;
+    void createHelper(){
+        Helper h = new Helper(this);
+        System.out.println(h.obj.value);
+    }
+    public static void main(String[] args){
+        Geeks obj = new Geeks();
+        obj.createHelper();
+    }
+}
+
+Output10
+Explanation: The createHelper() method passes the current Geeks object to the Helper constructor after its initialization is complete.Important Points About this Keywordthis refers to the current object, whereas this() invokes another constructor of the same class.A constructor cannot directly or indirectly invoke itself using this().Passing this outside an object during construction should be avoided when it can expose a partially initialized object.

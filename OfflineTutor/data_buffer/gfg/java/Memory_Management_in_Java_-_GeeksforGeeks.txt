@@ -1,0 +1,39 @@
+# Memory Management in Java - GeeksforGeeks
+
+Memory management in Java is the process of allocating, organizing, and reclaiming memory during program execution. The Java Virtual Machine (JVM) manages memory through different runtime data areas and garbage collection.Automatically allocates memory for objects and manages method execution.Reclaims memory occupied by unreachable objects through garbage collection.JVM Memory StructureThe JVM organizes memory into runtime data areas based on the type of information they store and how threads access them.Shared memory areas include the heap and method area.Thread-specific areas include JVM stacks, PC registers and native method stacks when provided by the JVM. JVM Architecture and Memory StructureJVM Runtime Data AreasEach runtime data area serves a specific purpose, from storing objects and class information to tracking method execution.Method AreaThe method area stores per-class structures required during program execution.Stores runtime constant pools, field and method information, and method code.Shared among all threads and created when the JVM starts.Its physical memory organization depends on the JVM implementation.Heap MemoryThe heap is the runtime memory area from which memory for objects and arrays is allocated.Shared among all threads.Stores objects containing their instance fields.Garbage collection reclaims memory occupied by unreachable objects.JVM StackEach thread has its own JVM stack that contains stack frames for method execution.A new frame is created when a method is invoked.Each frame contains local variables, an operand stack, and information required for method execution.The frame is removed when the method completes.Program Counter (PC) RegisterEach thread has its own PC register.Holds the address of the currently executing JVM instruction for a non-native method.Its value is undefined when the thread executes a native method.Native Method StacksNative method stacks support the execution of native methods written in languages such as C and C++.Store information required for native method calls.Are typically allocated separately for each thread when supported by the JVM implementation.How Memory Is Managed During Program ExecutionConsider a student application that updates a student's marks. The following example illustrates how static fields, instance fields, local variables and object references are managed.
+            Java
+
+    class Student{
+
+    // Static field
+    static int maxMarks = 100;
+
+    // Instance field
+    int marks = 10;
+
+    void addBonus(){
+
+        // Local variable
+        int bonus = 10;
+        marks += bonus;
+    }
+}
+
+public class GFG{
+    public static void main(String[] args){
+
+        // Create an object
+        Student student = new Student();
+
+        System.out.println(Student.maxMarks);
+        System.out.println(student.marks);
+
+        student.addBonus();
+        System.out.println(student.marks);
+    }
+}
+
+Output100
+10
+20
+Explanation:The JVM loads the required classes and maintains their metadata in the method area.The static field maxMarks belongs to the Student class and is initialized to 100.Calling main() creates a stack frame for its execution.new Student() creates an object in the heap containing the instance field marks.The local variable student holds a reference to the object in the main() stack frame.Calling addBonus() creates another stack frame containing the local variable bonus.The statement marks += bonus updates the instance field from 10 to 20.When addBonus() completes, its stack frame is removed. The updated object remains accessible through student.Note: Static fields are associated with their declaring class. Their physical storage depends on the JVM implementation. JVM optimizations can also eliminate certain object allocations.Role of Garbage CollectionAn object becomes eligible for garbage collection when it is no longer reachable from any live thread through a chain of strong references, assuming no special reference handling applies. The JVM determines when to reclaim its memory.For example, consider the following statements inside a method.Student s1 = new Student();Student s2 = s1;s1 = null;s2 = null;Initially, both s1 and s2 refer to the same object.After s1 = null, the object remains accessible through s2.After s2 = null, the object becomes eligible for garbage collection if no other reachable references exist.Note: Eligibility for garbage collection does not guarantee immediate memory reclamation.Other JVM Components Involved in Program ExecutionSeveral JVM components work alongside runtime data areas to load classes, execute instructions and support native operations.Class Loader loads the required classes and interfaces into the JVM.Interpreter executes bytecode instructions.JIT Compiler converts frequently executed bytecode into native machine code to improve performance.Java Native Interface (JNI) enables communication between Java code and native code.Native Method Libraries contain platform-specific implementations, such as .dll files on Windows and .so files on Linux.Heap Vs Stack Memory he heap manages object storage, while the JVM stack manages method execution.FeatureHeapStackStorageObjects and arraysMethod frames, local variables, and intermediate resultsSharingShared among threadsSeparate for each threadAllocationManaged by the JVM during object and array creationManaged during method invocationDeallocationManaged through garbage collectionFrames are removed when methods completeLifetimeDepends on object reachability and garbage collectionDepends on method executionOrganizationDepends on the JVM and garbage collector implementationFrames follow LIFO orderMemory ErrorOutOfMemoryErrorStackOverflowError or OutOfMemoryError

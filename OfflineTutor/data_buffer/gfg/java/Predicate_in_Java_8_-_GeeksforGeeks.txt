@@ -1,0 +1,80 @@
+# Predicate in Java 8 - GeeksforGeeks
+
+The Predicate<T> interface is a functional interface introduced in Java 8 and available in the java.util.function package. It accepts a single argument and returns a boolean result based on a specified condition.Supports lambda expressions and method references.Provides methods for combining and negating conditions.Example: Checking whether a number is even using Predicate.
+            Java
+
+    import java.util.function.Predicate;
+
+public class Geeks{
+    public static void main(String[] args){
+        Predicate<Integer> isEven = n -> n % 2 == 0;
+
+        System.out.println(isEven.test(20));
+        System.out.println(isEven.test(15));
+    }
+}
+
+Outputtrue
+false
+Explanation: The test() method evaluates the specified condition and returns true for even numbers and false for odd numbers.Syntax of Predicate Interface@FunctionalInterfacepublic interface Predicate<T>Here, T represents the type of input accepted by the predicate.The interface contains a single abstract method:boolean test(T t);Methods of Predicate InterfaceThe Predicate interface provides abstract, default and static methods for evaluating and combining conditions.1. test() MethodEvaluates the predicate on the given input and returns a boolean result.Syntax:boolean test(T t)2. and() MethodCombines two predicates using the logical AND operator. Both conditions must be true for the combined predicate to return true.Syntax:default Predicate<T> and(Predicate<? super T> other)3. or() MethodCombines two predicates using the logical OR operator. At least one condition must be true.Syntax:default Predicate<T> or(Predicate<? super T> other)4. negate() MethodReturns a predicate that reverses the result of the original predicate.Syntax:default Predicate<T> negate()5. isEqual() MethodReturns a predicate that performs a null-safe equality comparison using Objects.equals().Syntax:static <T> Predicate<T> isEqual(Object targetRef)6. not() MethodIntroduced in Java 11, this static method returns the negation of a supplied predicate. It is particularly useful with method references.Syntax:static <T> Predicate<T> not(Predicate<? super T> target)Example of Predicate Methods
+            Java
+
+    import java.util.function.Predicate;
+
+public class Geeks{
+    public static void main(String[] args){
+        Predicate<Integer> greater = n -> n > 10;
+        Predicate<Integer> even = n -> n % 2 == 0;
+
+        System.out.println(greater.test(20));
+        System.out.println(greater.and(even).test(20));
+        System.out.println(greater.or(even).test(8));
+        System.out.println(even.negate().test(7));
+        System.out.println(Predicate.isEqual("Java").test("Java"));
+        System.out.println(Predicate.not(String::isEmpty).test("Java"));
+    }
+}
+
+Outputtrue
+true
+true
+true
+true
+true
+Explanation: The program evaluates individual conditions, combines predicates, reverses results and performs equality checks.Note: Both and() and or() use short-circuit evaluation. The second predicate is evaluated only when necessary.Using Predicate with Stream APIPredicates are commonly used with the Stream API to filter collection elements based on a condition. The filter() method retains elements for which the predicate returns true. Example: Filtering users based on their roles.
+            Java
+
+    import java.util.Arrays;
+import java.util.List;
+import java.util.function.Predicate;
+
+class User{
+    String name;
+    String role;
+
+    User(String name, String role){
+        this.name = name;
+        this.role = role;
+    }
+}
+
+public class Geeks{
+    public static void main(String[] args){
+        List<User> users = Arrays.asList(
+            new User("John", "admin"),
+            new User("Peter", "member"),
+            new User("David", "admin")
+        );
+
+        Predicate<User> isAdmin =
+            user -> "admin".equals(user.role);
+
+        users.stream()
+             .filter(isAdmin)
+             .forEach(user -> System.out.println(user.name));
+    }
+}
+
+OutputJohn
+David
+Explanation: The predicate checks each user's role. The filter() method retains users with the admin role, and forEach() prints their names.Applications of Predicate InterfaceFiltering elements using the Stream API.Validating user input and application data.Removing elements from collections using removeIf().Checking conditions using anyMatch(), allMatch() and noneMatch().Creating reusable conditions using method references.

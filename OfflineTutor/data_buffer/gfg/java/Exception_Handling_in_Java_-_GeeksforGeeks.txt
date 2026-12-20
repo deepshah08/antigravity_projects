@@ -1,0 +1,81 @@
+# Exception Handling in Java - GeeksforGeeks
+
+Exception handling in Java is a mechanism used to handle unexpected conditions during program execution. It allows programs to respond to exceptions using appropriate error-handling logic.Separates exception-handling code from normal program logic.Supports checked and unchecked exceptions through Java's exception-handling mechanism.gfg-carousel:not(:defined){display:block;aspect-ratio:2/1;overflow:hidden}Java Exception HierarchyIn Java, all exceptions and errors inherit from the Throwable class. Its two main subclasses are Exception and Error. Types of ExceptionsJava exceptions are classified into two types based on whether the compiler requires them to be handled or declared.1. Checked ExceptionsChecked exceptions are verified by the compiler at compile time. The programmer must either handle them using a try-catch block or declare them using the throws keyword.Commonly occur during file handling, database operations, and other external operations.Examples include IOException, SQLException, and ClassNotFoundException.2. Unchecked ExceptionsUnchecked exceptions are not subject to compile-time handling requirements. They usually occur due to programming mistakes or invalid operations during execution.Handling them using try-catch is optional.Examples include ArithmeticException, NullPointerException, and ArrayIndexOutOfBoundsException.Note: Java also supports user-defined exceptions. These can be checked or unchecked depending on whether they extend Exception (excluding RuntimeException) or RuntimeException, respectively.Basic try-catch BlockThe try block contains code that may throw an exception, while the catch block handles a matching exception.Syntax:try{    // Code that may throw an exception} catch (ExceptionType e){    // Exception handling code}
+            Java
+
+    class Geeks{
+    public static void main(String[] args){
+        int n = 10;
+        int m = 0;
+        try{
+            int ans = n / m;
+            System.out.println("Answer: " + ans);
+        } catch (ArithmeticException e){
+            System.out.println("Error: Division by zero!");
+        }
+        System.out.println("Program continues...");
+    }
+}
+
+OutputError: Division by zero!
+Program continues...
+Explanation: Division by zero throws an ArithmeticException. The catch block handles it, allowing execution to continue after the try-catch statement.finally BlockThe finally block is used for cleanup operations. It normally executes after the try-catch processing, whether an exception occurs or not.
+            Java
+
+    class Geeks{
+    public static void main(String[] args){
+        int[] numbers = {1, 2, 3};
+
+        try{
+            System.out.println(numbers[5]);
+        } catch(ArrayIndexOutOfBoundsException e){
+            System.out.println("Exception caught.");
+        } finally{
+            System.out.println("Finally block executed.");
+        }
+    }
+}
+
+OutputException caught.
+Finally block executed.
+Explanation: Accessing index 5 throws an exception. The catch block handles it, and the finally block executes afterward.Note: A finally block is not guaranteed to execute if the JVM terminates, such as through System.exit(), or if execution never reaches it.throw and throws KeywordsJava provides throw and throws for explicitly throwing and declaring exceptions.1. throw KeywordThe throw keyword explicitly throws an exception.Syntax:throw new ExceptionType("message");
+            Java
+
+    class Geeks{
+    static void checkAge(int age){
+        if (age < 18){
+            throw new IllegalArgumentException(
+                "Age must be 18 or above"
+            );
+        }
+    }
+    public static void main(String[] args){
+        try {
+            checkAge(15);
+        }catch(IllegalArgumentException e){
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
+OutputAge must be 18 or above
+Explanation: The checkAge() method throws an IllegalArgumentException when the age is below 18, and the catch block handles it.2. throws KeywordThe throws keyword is used in a method declaration to specify exceptions that the method may propagate to its caller.Syntax:returnType methodName() throws ExceptionType{    // Method body}
+            Java
+
+    import java.io.IOException;
+
+class Geeks{
+    static void readData() throws IOException{
+        throw new IOException("Unable to read data");
+    }
+    public static void main(String[] args){
+        try {
+            readData();
+        }catch (IOException e){
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
+OutputUnable to read data
+Explanation: The readData() method declares an IOException using throws. The exception is handled by the calling method.How Exception Handling WorksWhen an exception is thrown, Java searches for a matching exception handler.Working of Exception Handling in JavaThe exception-handling process follows these steps:The JVM executes the statements inside the try block.If an exception occurs, the remaining statements in that try block are skipped.Java searches for a compatible catch block, including handlers in calling methods if necessary.If a matching handler is found, it handles the exception.After applicable finally blocks execute, control continues at the appropriate point.If no matching handler is found, the exception remains uncaught and typically causes the affected thread to terminate, with a stack trace printed by the default handler.Exception Vs Error in JavaExceptionErrorRepresents conditions an application may handle.Represents serious problems, often related to the runtime environment.Can be checked or unchecked.Is unchecked.Can be caught and handled when appropriate.Can technically be caught, but recovery is generally not recommended.Examples: IOException, ArithmeticExceptionExamples: OutOfMemoryError, StackOverflowErrorRelated Articles:Nested try-catch in JavaMultiple Catch Blocks in JavaUser-defined Exceptions in Java

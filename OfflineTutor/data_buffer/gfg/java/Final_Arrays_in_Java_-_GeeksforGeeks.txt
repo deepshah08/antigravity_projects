@@ -1,84 +1,54 @@
 # Final Arrays in Java - GeeksforGeeks
 
-The final keyword makes a variable's reference constant, not its contents. When an array is declared as final, you cannot reassign it to point to a new array. However, you can still modify the elements within the array.A final array must be initialized once and cannot be reassigned later.Helps maintain a fixed reference, improving code safety and predictability.Final Array meansIf an array is final, it means we can not make it point to a new array, but we can change the elements inside it.Example: final int[] arr = {10, 20, 30};Array object in heapModifying elements inside the array is allowedarr[2] = 99;Modify array valuesReassigning the array reference is NOT allowedarr = new int[]{600, 700, 800};  // Compilation errorExplanation: Here we have declared an array arr as final, which means we can not point arr to a different array, but we can change the value inside the array.Examples of Final Arrays in JavaLet's now see some examples for better understanding.Example 1: Modifying Elements of a Final Array
+A final array is an array whose reference cannot be reassigned after initialization. The final keyword restricts changes to the array reference, not its elements.Array elements can be modified even when the reference is final.A final array is not immutable or inherently thread-safe.Example: Program to demonstrate modifying elements of a final array.
             Java
 
-    import java.util.*;
+    class Geeks{
+    public static void main(String[] args){
 
-class Geeks {
-    public static void main(String[] args)
-    {
+        final int[] arr = {10, 20, 30};
 
-        final int[] arr = {10,20,30};
-
+        // Modify an array element
         arr[2] = 99;
 
-        for (int i = 0; i < arr.length; i++) {
+        for (int i = 0; i < arr.length; i++){
             System.out.print(arr[i] + " ");
         }
     }
 }
 
-Output10 20 99 Explanation: The above example shows that we can change the values inside the final array but we can not replace the whole array.Example 2: Modifying Object State Referenced by a Final Variable
+Output10 20 99 Explanation:final prevents arr from referring to another array after initialization.arr[2] = 99 modifies the element at index 2 without changing the reference.Declaration of a Final ArrayA final array is declared using the final keyword before the array type.Syntax:final dataType[] arrayName = {value1, value2, ...};A final array can also be declared first and initialized later, provided it is assigned only once before use.Working of Final ArraysWhen an array reference is declared as final, the reference cannot be changed after initialization. However, the elements of the referenced array remain modifiable.1. Initializing a Final Arrayfinal int[] arr = {10, 20, 30}; The variable arr refers to an array object containing three elements.2. Modifying Array Elementsarr[2] = 99; The element at index 2 changes from 30 to 99 without changing the array reference.3. Reassigning the Array Referencearr = new int[]{600, 700, 800}; // Compilation error Compilation Error: Java does not allow reassignment of a final variable after initialization. The compiler rejects the assignment because arr already refers to an array.Examples of Final Arrays1. Reassigning a Final ArrayA final array reference cannot be reassigned, even when the new reference has the same array type.
             Java
 
-    class Geeks {
-  
-    int p = 20;
-    public static void main(String args[])
-    {
-        final Geeks t = new Geeks();
-        t.p = 30;
-        System.out.println(t.p);
-    }
-}
+    class Geeks{
+    public static void main(String[] args){
 
-Output30
-Explanation: The above example shows that we can change values inside a final object, but  can not replace the object itself.Example 3: Final Array Reference and Reassignment.Here is Java Program to Illustrate Reassignment Error in Final Array
-            Java
+        final int[] arr1 = {1, 2, 3};
+        int[] arr2 = {10, 20, 30};
 
-    // Main class
-class Geeks {
-
-    // Main driver method
-    public static void main(String args[])
-    {
-        // Declaring a final array
-        final int arr1[] = { 1, 2, 3, 4, 5 };
-
-        // Declaring normal integer array
-        int arr2[] = { 10, 20, 30, 40, 50 };
-
-        // Assigning values to each other
-        arr2 = arr1;
+        // Attempt to reassign the final reference
         arr1 = arr2;
-
-        // Now iterating over normal integer array
-        for (int i = 0; i < arr2.length; i++)
-
-            // Printing the elements of above array
-            System.out.println(arr2[i]);
     }
 }
 
-Output:Explanation: In the above example, we are trying to change a final array that why we are getting an error.Example 4:  Modifying Elements in a Final Array and Attempting ReassignmentHere is demonstrating how to change value inside a final array
+Compilation Error:  Explanation: Since arr1 is declared as final, assigning another array reference to it causes a compilation error.2. Modifying a Final Array Through Another ReferenceA final array can be accessed and modified through another reference pointing to the same array object.
             Java
 
-    // Import Arrays class for toString() method
-import java.util.Arrays; 
+    import java.util.Arrays;
 
-public class Geeks {
-  
-    public static void main(String[] args)
-    {
-        final int[] numbers = { 1, 2, 3, 4, 5 };
+class Geeks{
+    public static void main(String[] args){
 
-        // Assigning new element into the array
-        numbers[0] = 10;
-        System.out.println(
-            "Array after modifying first element: "
-            + Arrays.toString(numbers));
+        final int[] arr1 = {10, 20, 30};
+
+        // Both references point to the same array
+        int[] arr2 = arr1;
+
+        arr2[0] = 100;
+
+        System.out.println(Arrays.toString(arr1));
     }
 }
 
-Output:Output Explanation: The above example shows that we can change the values inside a final array but we can not assign a new array to it.What we can and cannot do with final arrays and objects in Java: OperationAllowed or NotExplanationModify element in final arrayYesArray contents are mutable.Reassign final array to new arrayNoThe reference is final and it cannot point to a new object.Modify object state in final variableYesObject fields can be updated.Reassign final object referenceNoFinal variables cannot point to new instances.
+Output[100, 20, 30]
+Explanation:arr2 = arr1 makes both references point to the same array object.Modifying arr2[0] also changes the value observed through arr1.The reference stored in arr1 remains unchanged.Important Points About Final ArraysA final array reference can be initialized only once.Array elements remain mutable unless additional restrictions are imposed.Another reference can modify the same array object.Declaring an array reference as final does not make the array immutable or thread-safe.Note: To prevent unintended modifications, use defensive copying or suitable immutable collection APIs. The final keyword alone does not protect array contents.

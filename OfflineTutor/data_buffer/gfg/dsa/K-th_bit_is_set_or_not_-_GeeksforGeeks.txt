@@ -1,33 +1,39 @@
 # K-th bit is set or not - GeeksforGeeks
 
-Given a number n and a bit position k, check if the kth bit of n is set or not. A bit is called set if it is 1 at that position. Note: Indexing starts with 0 from LSB (least significant bit) side in the binary representation of the number.Examples: Input: n = 7, k = 2Output: trueExplanation: 7 is represented as 111 in binary and bit at position 2 is set.Input: n = 5, k = 1Output:  falseExplanation: 5 is represented as 101 in binary and bit at position 1 is not set.Try It YourselfTable of Content[Approach 1] Using Left Shift Operator - O(k) Time and O(1) Space[Approach 2] Using Right Shift Operator - O(k) Time and O(1) Space[Approach 1] Using Left Shift Operator - O(k) Time and O(1) SpaceThe idea is to leverage bitwise operations to check if a specific bit is set. Create a number that has only the k-th bit set (by left-shifting 1 by k positions). Then we perform a bitwise AND operation between this number and the given number n. If the result is non-zero, it means the k-th bit in n is set to 1, otherwise it's 0.
+Given a positive integer n and a non-negative integer k, check whether the k-th bit of n is set. A bit is called set if its value is 1.Note: Indexing starts from 0 at the least significant bit (LSB).Examples: Input: n = 4, k = 0Output: falseExplanation: Binary representation of 4 is 100, in which 0th index bit from LSB is not set. So, return false.Input: n = 4, k = 2Output: trueExplanation: Binary representation of 4 is 100, in which 2nd index bit from LSB is set. So, return true.Input: n = 500, k = 3Output: falseExplanation: Binary representation of 500 is 111110100, in which 3rd index bit from LSB is not set. So, return false.Try It YourselfTable of ContentLeft Shift Operator - O(1) Time and O(1) SpaceRight Shift Operator - O(1) Time and O(1) SpaceLeft Shift Operator - O(1) Time and O(1) SpaceCreate a number that has only the k-th bit set (by left-shifting 1 by k). Then perform a bitwise AND between the above generated number and n.If the result is non-zero, it means the k-th bit in n is set to 1, otherwise it's 0.Let us understand this with an example:Input: n = 5, k = 2Binary representation of n = 5 is 101.Left-shift 1 by 2 positions to create a bitmask, val = 1 << 2 = 4 (binary 100).Perform bitwise AND between n and val. 101  (n = 5)& 100  (val = 4)-------------   100  (4)Since (n & val) != 0, the k-th bit is set. Hence, return true.
             C++
 
     #include <iostream>
 using namespace std;
 
-bool checkKthBit(int n, int k) {
-    
-    // Value whose only kth bit 
-    // is set. 
-    int val = (1<<k);
-    
-    // If AND operation of n and 
+bool checkKthBit(int n, int k)
+{
+
+    // Value whose only kth bit
+    // is set.
+    int val = (1 << k);
+
+    // If AND operation of n and
     // value is non-zero, it means
-    // k'th bit is set 
-    if ((n&val) != 0) {
+    // kth bit is set
+    if ((n & val) != 0)
+    {
         return true;
-    } 
-    
+    }
+
     return false;
 }
 
-int main() {
-    int n = 7, k = 2;
+int main()
+{
+    int n = 4, k = 2;
 
-    if (checkKthBit(n, k)) {
+    if (checkKthBit(n, k))
+    {
         cout << "true" << endl;
-    } else {
+    }
+    else
+    {
         cout << "false" << endl;
     }
     return 0;
@@ -36,30 +42,33 @@ int main() {
 
             Java
 
-    class GfG {
+    class GFG {
 
-    static boolean checkKthBit(int n, int k) {
-        
-        // Value whose only kth bit 
-        // is set. 
+    static boolean checkKthBit(int n, int k)
+    {
+
+        // Value whose only kth bit
+        // is set.
         int val = (1 << k);
-        
-        // If AND operation of n and 
+
+        // If AND operation of n and
         // value is non-zero, it means
-        // k'th bit is set 
+        // k'th bit is set
         if ((n & val) != 0) {
             return true;
-        } 
-        
+        }
+
         return false;
     }
 
-    public static void main(String[] args) {
-        int n = 7, k = 2;
+    public static void main(String[] args)
+    {
+        int n = 4, k = 2;
 
         if (checkKthBit(n, k)) {
             System.out.println("true");
-        } else {
+        }
+        else {
             System.out.println("false");
         }
     }
@@ -83,7 +92,7 @@ int main() {
     return False
 
 if __name__ == "__main__":
-    n, k = 7, 2
+    n, k = 4, 2
 
     if checkKthBit(n, k):
         print("true")
@@ -95,30 +104,33 @@ if __name__ == "__main__":
 
     using System;
 
-class GfG {
+class GFG {
 
-    static bool checkKthBit(int n, int k) {
-        
-        // Value whose only kth bit 
-        // is set. 
+    static bool checkKthBit(int n, int k)
+    {
+
+        // Value whose only kth bit
+        // is set.
         int val = (1 << k);
-        
-        // If AND operation of n and 
+
+        // If AND operation of n and
         // value is non-zero, it means
-        // k'th bit is set 
+        // k'th bit is set
         if ((n & val) != 0) {
             return true;
-        } 
-        
+        }
+
         return false;
     }
 
-    static void Main() {
-        int n = 7, k = 2;
+    static void Main()
+    {
+        int n = 4, k = 2;
 
         if (checkKthBit(n, k)) {
             Console.WriteLine("true");
-        } else {
+        }
+        else {
             Console.WriteLine("false");
         }
     }
@@ -127,56 +139,65 @@ class GfG {
 
             JavaScript
 
-    function checkKthBit(n, k) {
-    
-    // Value whose only kth bit 
-    // is set. 
+    function checkKthBit(n, k)
+{
+
+    // Value whose only kth bit
+    // is set.
     let val = (1 << k);
-    
-    // If AND operation of n and 
+
+    // If AND operation of n and
     // value is non-zero, it means
-    // k'th bit is set 
+    // k'th bit is set
     if ((n & val) !== 0) {
         return true;
-    } 
-    
+    }
+
     return false;
 }
 
-let n = 7, k = 2;
+// Driver Code
+let n = 4, k = 2;
 
 if (checkKthBit(n, k)) {
     console.log("true");
-} else {
+}
+else {
     console.log("false");
 }
 
 Outputtrue
-[Approach 2] Using Right Shift Operator - O(k) Time and O(1) SpaceThe idea is to shift the bits of the given number to the right by k positions, which brings the k-th bit to the rightmost position (0th position). Then we perform a bitwise AND operation with 1. If this result is non-zero (meaning the bit is 1), then the k-th bit in the original number was set, otherwise it wasn't.
+Right Shift Operator - O(1) Time and O(1) SpaceThe idea is to use the right shift operator to bring the k-th bit to the rightmost position.Right-shift n by k positions using n >> k.Perform a bitwise AND (&) between the shifted number and 1.If the result is 1, return true. Otherwise, return false.Let us understand this with an example.Input: n = 5, k = 2Binary representation of n = 5 is 101.Right-shift n by 2 positions, n = 5 >> 2 = 1 (binary 001).Perform bitwise AND between the shifted number and 1.001  (n = 1)& 001  (1)--------   001  (1)Since (n & 1) != 0, the k-th bit is set. Hence, return true.
             C++
 
     #include <iostream>
 using namespace std;
 
-bool checkKthBit(int n, int k) {
-    
-    // Right shift n by k 
+bool checkKthBit(int n, int k)
+{
+
+    // Right shift n by k
     n = n >> k;
-    
-    // If 0th bit is set 
-    if ((n & 1) != 0) {
+
+    // If 0th bit is set
+    if ((n & 1) != 0)
+    {
         return true;
     }
-    
+
     return false;
 }
 
-int main() {
-    int n = 7, k = 2;
+int main()
+{
+    int n = 4, k = 2;
 
-    if (checkKthBit(n, k)) {
+    if (checkKthBit(n, k))
+    {
         cout << "true" << endl;
-    } else {
+    }
+    else
+    {
         cout << "false" << endl;
     }
     return 0;
@@ -185,27 +206,30 @@ int main() {
 
             Java
 
-    class GfG {
+    class GFG {
 
-    static boolean checkKthBit(int n, int k) {
-        
-        // Right shift n by k 
+    static boolean checkKthBit(int n, int k)
+    {
+
+        // Right shift n by k
         n = n >> k;
-        
-        // If 0th bit is set 
+
+        // If 0th bit is set
         if ((n & 1) != 0) {
             return true;
         }
-        
+
         return false;
     }
 
-    public static void main(String[] args) {
-        int n = 7, k = 2;
+    public static void main(String[] args)
+    {
+        int n = 4, k = 2;
 
         if (checkKthBit(n, k)) {
             System.out.println("true");
-        } else {
+        }
+        else {
             System.out.println("false");
         }
     }
@@ -226,7 +250,7 @@ int main() {
     return False
 
 if __name__ == "__main__":
-    n, k = 7, 2
+    n, k = 4, 2
 
     if checkKthBit(n, k):
         print("true")
@@ -238,27 +262,30 @@ if __name__ == "__main__":
 
     using System;
 
-class GfG {
+class GFG {
 
-    static bool checkKthBit(int n, int k) {
-        
-        // Right shift n by k 
+    static bool checkKthBit(int n, int k)
+    {
+
+        // Right shift n by k
         n = n >> k;
-        
-        // If 0th bit is set 
+
+        // If 0th bit is set
         if ((n & 1) != 0) {
             return true;
         }
-        
+
         return false;
     }
 
-    static void Main() {
-        int n = 7, k = 2;
+    static void Main()
+    {
+        int n = 4, k = 2;
 
         if (checkKthBit(n, k)) {
             Console.WriteLine("true");
-        } else {
+        }
+        else {
             Console.WriteLine("false");
         }
     }
@@ -267,24 +294,27 @@ class GfG {
 
             JavaScript
 
-    function checkKthBit(n, k) {
-    
-    // Right shift n by k 
+    function checkKthBit(n, k)
+{
+
+    // Right shift n by k
     n = n >> k;
-    
-    // If 0th bit is set 
+
+    // If 0th bit is set
     if ((n & 1) !== 0) {
         return true;
     }
-    
+
     return false;
 }
 
-let n = 7, k = 2;
+// Driver Code
+let n = 4, k = 2;
 
 if (checkKthBit(n, k)) {
     console.log("true");
-} else {
+}
+else {
     console.log("false");
 }
 

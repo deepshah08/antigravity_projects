@@ -1,6 +1,204 @@
 # Minimize the maximum difference between the heights - GeeksforGeeks
 
-Given an array arr[] representing the heights of towers and a positive integer k, we can modify each tower’s height exactly once by either adding k or subtracting k. After these modifications, find the minimum possible difference between the tallest and the shortest tower.Note: It is compulsory to increase or decrease the height by k for each tower. After the operation, the resultant array should not contain any negative integers.Examples: Input: k = 2, arr[] = [1, 5, 8, 10]Output: 5Explanation:  The array can be modified as [1+k, 5-k, 8-k, 10-k]= [3, 3, 6, 8]. The difference between the largest and the smallest is 8 - 3 = 5.Input: k = 3, arr[] = [3, 9, 12, 16, 20]Output: 11Explanation: The array can be modified as [3+k, 9+k, 12-k, 16-k, 20-k] = [6, 12, 9, 13, 17]. The difference between the largest and the smallest is 17 - 6 = 11.Try It Yourself[Approach] Using Sorting - O(n logn) Time and O(1) SpaceWe bring the towers closer by increasing the shorter ones and decreasing the taller ones. After sorting, we try splitting the array at some point: towers on the left are increased by +k, and towers on the right are decreased by -k.Why this works: The new minimum and maximum can only come from these boundaries. So by checking all split points, we cover every case and guarantee the minimum possible difference.Steps to solve the problem:Sort the array arr in non-decreasing order.Initialize ans = arr[n-1] - arr[0].Precompute smallest = arr[0] + k and largest = arr[n-1] - k.Loop for i = 1 to n-1:=> If arr[i] - k < 0, continue (heights can’t be negative).=> minH = min(smallest, arr[i] - k).=> maxH = max(largest, arr[i-1] + k).=> ans = min(ans, maxH - minH).Return ans.
+Given an array arr[] representing the heights of n towers and a positive integer k. For each tower, perform exactly one of the following operations exactly once:Increase its height by k, orDecrease its height by k.After performing the operation on every tower, the height of any tower must not become negative.Return the minimum possible difference between the heights of the tallest and the shortest towers after modifying all the towers.Examples: Input: k = 2, arr[] = [1, 5, 8, 10]Output: 5Explanation:  The array can be modified as [1+k, 5+k, 8-k, 10-k]= [3, 7, 6, 8]. The difference between the largest and the smallest is 8 - 3 = 5.Input: k = 3, arr[] = [3, 9, 12, 16, 20]Output: 11Explanation: The array can be modified as [3+k, 9+k, 12-k, 16-k, 20-k] = [6, 12, 9, 13, 17]. The difference between the largest and the smallest is 17 - 6 = 11.Try It YourselfTable of Content[Naive Approach] Try All Choices  O((2^n) * n) Time and O(n) Space[Expected Approach] Sorting - O(n log n) Time and O(1) Space[Naive Approach] Try All Choices  O((2^n) * n) Time and O(n) SpaceTry all conflagrations by recursively considering both possible operations, +k and -k, for every tower.  For each configuration, calculate the difference between the maximum and minimum modified heights. Return the minimum difference obtained among all configurations.Detailed Steps:Start from the first tower and consider increasing its height by k.Recursively process the remaining towers.Similarly, consider decreasing its height by k and recursively process the remaining towers.Continue this for every tower, generating all possible combinations of +k and -k.When all towers are processed, find the difference between the maximum and minimum modified heights.Keep track of the minimum difference among all configurations.Return the minimum difference obtained.
+            C++
+
+    #include <bits/stdc++.h>
+using namespace std;
+
+int solve(int idx, vector<int>& arr, int k,
+          vector<int>& modified) {
+    if (idx == arr.size()) {
+        int low = *min_element(modified.begin(), modified.end());
+        int high = *max_element(modified.begin(), modified.end());
+
+        return high - low;
+    }
+
+    // Try increasing the current tower.
+    modified[idx] = arr[idx] + k;
+    int add = solve(idx + 1, arr, k, modified);
+    
+    // Try decreasing the current tower.
+    modified[idx] = arr[idx] - k;
+    int subtract = solve(idx + 1, arr, k, modified);
+
+    return min(add, subtract);
+}
+
+int getMinDiff(vector<int>& arr, int k) {
+    vector<int> modified(arr.size());
+
+    return solve(0, arr, k, modified);
+}
+
+int main() {
+    vector<int> arr = {1, 5, 8, 10};
+    int k = 2;
+
+    cout << getMinDiff(arr, k) << endl;
+
+    return 0;
+}
+
+
+            Java
+
+    class GFG {
+    static int solve(int idx, int[] arr, int k, int[] modified) {
+        if (idx == arr.length) {
+            int low = Integer.MAX_VALUE;
+            int high = Integer.MIN_VALUE;
+
+            for (int x : modified) {
+                low = Math.min(low, x);
+                high = Math.max(high, x);
+            }
+
+            return high - low;
+        }
+        
+        // Try increasing the current tower.
+        modified[idx] = arr[idx] + k;
+        int add = solve(idx + 1, arr, k, modified);
+        
+        // Try decreasing the current tower.
+        modified[idx] = arr[idx] - k;
+        int subtract = solve(idx + 1, arr, k, modified);
+
+        return Math.min(add, subtract);
+    }
+
+    static int getMinDiff(int[] arr, int k) {
+        int[] modified = new int[arr.length];
+
+        return solve(0, arr, k, modified);
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {1, 5, 8, 10};
+        int k = 2;
+
+        System.out.println(getMinDiff(arr, k));
+    }
+}
+
+
+            Python
+
+    def solve(idx, arr, k, modified):
+    if idx == len(arr):
+        return max(modified) - min(modified)
+
+    # Try increasing the current tower.
+    modified[idx] = arr[idx] + k
+    add = solve(idx + 1, arr, k, modified)
+    
+    # Try decreasing the current tower.
+    modified[idx] = arr[idx] - k
+    subtract = solve(idx + 1, arr, k, modified)
+
+    return min(add, subtract)
+
+
+def getMinDiff(arr, k):
+    modified = [0] * len(arr)
+
+    return solve(0, arr, k, modified)
+
+
+if __name__ == "__main__":
+    arr = [1, 5, 8, 10]
+    k = 2
+
+    print(getMinDiff(arr, k))
+
+
+            C#
+
+    using System;
+
+class GFG
+{
+    static int solve(int idx, int[] arr, int k, int[] modified)
+    {
+        if (idx == arr.Length)
+        {
+            int low = int.MaxValue;
+            int high = int.MinValue;
+
+            foreach (int x in modified)
+            {
+                low = Math.Min(low, x);
+                high = Math.Max(high, x);
+            }
+
+            return high - low;
+        }
+        
+        // Try increasing the current tower.
+        modified[idx] = arr[idx] + k;
+        int add = solve(idx + 1, arr, k, modified);
+        
+        // Try decreasing the current tower.
+        modified[idx] = arr[idx] - k;
+        int subtract = solve(idx + 1, arr, k, modified);
+
+        return Math.Min(add, subtract);
+    }
+
+    static int getMinDiff(int[] arr, int k)
+    {
+        int[] modified = new int[arr.Length];
+
+        return solve(0, arr, k, modified);
+    }
+
+    static void Main()
+    {
+        int[] arr = {1, 5, 8, 10};
+        int k = 2;
+
+        Console.WriteLine(getMinDiff(arr, k));
+    }
+}
+
+
+            JavaScript
+
+    function solve(idx, arr, k, modified) {
+    if (idx === arr.length) {
+        let low = Math.min(...modified);
+        let high = Math.max(...modified);
+
+        return high - low;
+    }
+    
+    // Try increasing the current tower.
+    modified[idx] = arr[idx] + k;
+    let add = solve(idx + 1, arr, k, modified);
+    
+    // Try decreasing the current tower.
+    modified[idx] = arr[idx] - k;
+    let subtract = solve(idx + 1, arr, k, modified);
+
+    return Math.min(add, subtract);
+}
+
+function getMinDiff(arr, k) {
+    let modified = new Array(arr.length);
+
+    return solve(0, arr, k, modified);
+}
+
+// Driver Code
+const arr = [1, 5, 8, 10];
+const k = 2;
+
+console.log(getMinDiff(arr, k));
+
+Output5
+[Expected Approach] Sorting - O(n log n) Time and O(1) SpaceFirst sort the array so that the tower heights are in increasing order. Consider every possible partition of the sorted array such everything on the left is increased by k and on right decreased by k.For a partition at index i:Increase the heights of arr[0...i-1] by k.Decrease the heights of arr[i...n-1] by k. If arr[i] - k becomes negative, that partition is invalid and is skipped.Since the array is sorted, after applying the operations:The minimum height can only be min(arr[0] + k, arr[i] - k).The maximum height can only be max(arr[i - 1] + k, arr[n - 1] - k).Compute the difference (maximum - minimum) for every valid partition and keep the minimum value obtained.Consider: arr[] = [1, 5, 8, 10], k = 2After sorting, place the partition after 5. Increase the towers before the partition by k and decrease the towers after the partition by k. The modified heights become: 3   7   6   8Now, compute the minimum and maximum heights:Minimum height = min(1 + 2, 8 - 2) = 3Maximum height = max(5 + 2, 10 - 2) = 8So, the difference between the tallest and the shortest tower is: 8 - 3 = 5The same process is repeated for every possible partition of the sorted array, and the minimum difference obtained is returned as the answer.
             C++
 
     #include <algorithm>
@@ -47,7 +245,7 @@ int main() {
 #include <stdlib.h>
 #include <stdbool.h>
 
-#include <stdlib.h> // For qsort
+#include <stdlib.h> 
 
 int compare(const void *a, const void *b)
 {
@@ -94,7 +292,7 @@ int main()
 
     import java.util.Arrays;
 
-class GfG {
+class GFG {
 
     static int getMinDiff(int[] arr, int k) {
         int n = arr.length;
@@ -159,7 +357,7 @@ if __name__ == "__main__":
 
     using System;
 
-class GfG {
+class GFG {
     
     public static int getMinDiff(int[] arr, int k) {
         int n = arr.Length;

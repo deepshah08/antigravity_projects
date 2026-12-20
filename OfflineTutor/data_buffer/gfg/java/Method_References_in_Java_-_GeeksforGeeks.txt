@@ -1,0 +1,133 @@
+# Method References in Java - GeeksforGeeks
+
+Java Method References provide a shorthand for referring to existing methods using the double colon (::) operator. Introduced in Java 8, they can replace lambda expressions that simply call an existing method.They work with functional interfaces such as Consumer, Function, and Supplier.They support references to static methods, instance methods, and constructors.
+            Java
+
+    import java.util.Arrays;
+
+public class Geeks{
+
+    public static void print(String s){
+        System.out.println(s);
+    }
+
+    public static void main(String[] args) {
+
+        String[] names = {"Geek1", "Geek2", "Geek3"};
+
+        // Reference the static print method
+        Arrays.stream(names).forEach(Geeks::print);
+    }
+}
+
+OutputGeek1
+Geek2
+Geek3
+Explanation:Geeks::print references the static print() method without invoking it immediately.forEach() invokes the referenced method for each element of the stream.Each name is passed to print() and displayed.Syntax:Java supports four forms of method references.ClassName::staticMethod       // Static methodobjectReference::methodName   // Instance method of a specific objectClassName::instanceMethod     // Instance method of an arbitrary objectClassName::new                // ConstructorTypes of Method References1. Reference to a Static MethodA static method reference refers to an existing static method of a class.
+            Java
+
+    import java.util.Arrays;
+import java.util.List;
+
+class MathUtil{
+    static void square(int n){
+        System.out.println(n * n);
+    }
+}
+
+class GFG {
+    public static void main(String[] args){
+
+        List<Integer> list = Arrays.asList(2, 3, 4);
+
+        list.forEach(MathUtil::square);
+    }
+}
+
+Output4
+9
+16
+Explanation:MathUtil::square references the static square() method.forEach() passes each list element to that method.Equivalent lambda expression:list.forEach(n -> MathUtil.square(n));2. Reference to an Instance Method of a Particular ObjectThis type refers to an instance method of an existing object.
+            Java
+
+    import java.util.Arrays;
+import java.util.List;
+
+class Printer{
+    void print(String msg){
+        System.out.println(msg);
+    }
+}
+
+class GFG {
+    public static void main(String[] args){
+
+        Printer printer = new Printer();
+
+        List<String> data = Arrays.asList("Java", "Spring", "Boot");
+
+        data.forEach(printer::print);
+    }
+}
+
+OutputJava
+Spring
+Boot
+Explanation:printer::print references the print() method of the existing printer object.forEach() invokes the method for each string.Equivalent lambda expression:data.forEach(msg -> printer.print(msg));3. Reference to an Instance Method of an Arbitrary ObjectThis type uses a class name to reference an instance method. The receiver object is supplied when the functional interface method is invoked.
+            Java
+
+    import java.util.Arrays;
+import java.util.List;
+
+class GFG{
+    public static void main(String[] args){
+
+        List<String> names = Arrays.asList("java", "spring", "microservice");
+
+        names.stream().map(String::toUpperCase).forEach(System.out::println);
+    }
+}
+
+OutputJAVA
+SPRING
+MICROSERVICE
+Explanation:String::toUpperCase references the instance method of the String class.map() supplies each string as the receiver and invokes toUpperCase().forEach() prints the transformed strings.Equivalent lambda expression:.map(name -> name.toUpperCase())This reference type also works outside streams when the functional interface provides a compatible receiver argument.4. Reference to a ConstructorA constructor reference creates an object when the corresponding functional interface method is invoked.
+            Java
+
+    import java.util.function.Supplier;
+
+class Student{
+    Student(){
+        System.out.println("Student object created");
+    }
+}
+
+class GFG{
+    public static void main(String[] args){
+
+        Supplier<Student> supplier = Student::new;
+
+        supplier.get();
+    }
+}
+
+OutputStudent object created
+Explanation:Student::new references the constructor of Student.Supplier<Student> provides the get() method.Calling supplier.get() creates a new Student object.Equivalent lambda expression:Supplier<Student> supplier = () -> new Student();Method References and Functional InterfacesA method reference must be compatible with the abstract method of its target functional interface. The parameter types, return type, and applicable receiver must match.
+            Java
+
+    import java.util.Arrays;
+import java.util.List;
+
+class GFG{
+    public static void main(String[] args){
+
+        List<String> list = Arrays.asList("Banana", "Apple", "Mango");
+
+        list.sort(String::compareToIgnoreCase);
+
+        System.out.println(list);
+    }
+}
+
+Output[Apple, Banana, Mango]
+Explanation:List.sort() accepts a Comparator<String>.String::compareToIgnoreCase is compatible with the comparator's two-argument comparison method.The list is sorted alphabetically without considering letter case.Related Article: Functional Interfaces in Java

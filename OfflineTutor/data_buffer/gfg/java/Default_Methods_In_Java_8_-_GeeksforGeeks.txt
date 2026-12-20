@@ -1,0 +1,91 @@
+# Default Methods In Java 8 - GeeksforGeeks
+
+Java 8 introduced default methods to allow interfaces to provide method implementations. They help extend existing interfaces without requiring changes to all implementing classes.Default methods use the default keyword and have a method body.Implementing classes can inherit or override these methods.Java provides rules to resolve conflicts between inherited default methods.Example: The following program demonstrates how a class inherits and uses a default method from an interface.
+            Java
+
+    interface Vehicle {
+    void start();
+
+    default void service()
+    {
+        System.out.println("Vehicle service is required");
+    }
+}
+
+public class GFG implements Vehicle {
+
+    @Override public void start()
+    {
+        System.out.println("Vehicle started");
+    }
+
+    public static void main(String[] args)
+    {
+        GFG obj = new GFG();
+
+        obj.start();
+        obj.service();
+    }
+}
+
+OutputVehicle started
+Vehicle service is required
+Explanation:Vehicle declares the abstract method start() and defines the default method service().GFG implements start() and inherits service() without overriding it.The object calls both methods to display their messages.Syntaxinterface InterfaceName {     default void methodName() {        // Method implementation    }}Resolving Default Method ConflictsJava follows these rules when inherited methods have the same signature:A method inherited from a class takes precedence over an interface default method.A more specific interface's default method takes precedence over one from its parent interface.If two unrelated interfaces provide conflicting default methods, the implementing class must resolve the conflict unless a class or superclass already provides a suitable implementation.Example: Resolving a Default Method Conflict
+            Java
+
+    interface Printer {
+    default void print(){
+        System.out.println("Printing from Printer");
+    }
+}
+
+interface Scanner{
+    default void print(){
+        System.out.println("Printing from Scanner");
+    }
+}
+
+public class GFG implements Printer, Scanner {
+
+    @Override public void print(){
+        System.out.println("Custom print method");
+
+        // Call specific interface implementations
+        Printer.super.print();
+        Scanner.super.print();
+    }
+
+    public static void main(String[] args){
+        GFG obj = new GFG();
+        obj.print();
+    }
+}
+
+OutputCustom print method
+Printing from Printer
+Printing from Scanner
+Explanation:Printer and Scanner define default methods with the same signature.GFG overrides print() to resolve the conflict.Printer.super.print() calls the default implementation inherited from Printer.Scanner.super.print() calls the default implementation inherited from Scanner.Note: InterfaceName.super.methodName() is used to invoke an inherited default implementation from an appropriate direct superinterface. It cannot call arbitrary interface methods.Example: Class Method Takes PrecedenceThe following program demonstrates how an inherited class method takes precedence over an interface default method.
+            Java
+
+    interface Message{
+    default void show(){
+        System.out.println("Message from interface");
+    }
+}
+
+class Parent{
+    public void show(){
+        System.out.println("Message from parent class");
+    }
+}
+
+public class GFG extends Parent implements Message{
+
+    public static void main(String[] args){
+        GFG obj = new GFG();
+        obj.show();
+    }
+}
+
+OutputMessage from parent class
+Explanation:Message provides a default implementation of show().Parent defines a public show() method.GFG inherits the class method, which takes precedence over the interface default method.This example also shows that a suitable inherited class implementation can resolve a default-method conflict without requiring the implementing class to override the method.

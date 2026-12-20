@@ -1,19 +1,23 @@
 # Cycle Sort - GeeksforGeeks
 
-Cycle Sort is an in-place, unstable, comparison-based sorting algorithm that is optimal in terms of the minimum number of memory writes. The idea is to divide the array into cycles, where each cycle consists of elements that belong to each other’s correct positions, and then rotate these cycles to place all elements correctly.In Cycle Sort, each element is written at most once to its correct position, making it useful in situations where write operations are costly.Example:Input: arr[] = [2, 4, 5, 1, 3]Output: [1,2,3,4,5]Explanation:2 -> correct index 14 -> correct index 35 -> correct index 4 1 -> correct index 0  3 -> correct index 2 These form cycles: Cycle 1: 2 -> 4 -> 1 -> 2 , Cycle 2: 5 -> 3 -> 5. After rotating these cycles, array becomes: [1, 2, 3, 4, 5]   Cycle Sort Approach - O(n^2) Time O(1) SpaceThe main idea is simple:For every element, count how many elements are smaller than it.This count gives its correct position in the sorted array.If the element is not already at its correct position, place it there.While placing, another element gets displaced -repeat the same process for that element.This continues until we come back to the starting point, forming a cycle.
+Cycle Sort is an in-place, unstable, comparison-based sorting algorithm that is optimal in terms of the minimum number of writes to the original array.The idea is to divide the array into cycles, where each cycle consists of elements that belong to each other’s correct positions, and then rotate these cycles to place all elements correctly.In Cycle Sort, each element is written at most once to its correct position, making it useful in situations where write operations are costly.Example:Input: arr[] = [2, 4, 5, 1, 3]Output: [1,2,3,4,5]Explanation:2 -> correct index 14 -> correct index 35 -> correct index 4 1 -> correct index 0  3 -> correct index 2 These form cycles: Cycle 1: 2 -> 4 -> 1 -> 2 , Cycle 2: 5 -> 3 -> 5. After rotating these cycles, array becomes: [1, 2, 3, 4, 5] Table of ContentCycle Sort Approach - O(n ^ 2) Time O(1) SpaceCycle Sort for Fixed Range - O(n) Time and O(1) SpaceCycle Sort Approach - O(n ^ 2) Time O(1) SpaceThe idea is to place each element directly at its correct position by counting the smaller elements.For every element, count how many elements are smaller than it. This count gives its correct position in the sorted array.If the element is not already at its correct position, place it there. While placing, another element gets displaced -repeat the same process for that element.This continues until we come back to the starting point, forming a cycle.gfg-carousel:not(:defined){display:block;aspect-ratio:2/1;overflow:hidden}
             C++
 
-    using namespace std;
+    #include <algorithm>
+#include <iostream>
+#include <vector>
+using namespace std;
 
 // Function sort the array using Cycle sort
 void cycleSort(vector<int> &arr)
 {
-     int n = arr.size();
-     
+    int n = arr.size();
+
     // traverse array elements and put it to on
     // the right place
-    for (int cycle_start = 0; cycle_start <= n - 2; cycle_start++) {
-        
+    for (int cycle_start = 0; cycle_start <= n - 2; cycle_start++)
+    {
+
         // initialize item as starting point
         int item = arr[cycle_start];
 
@@ -33,12 +37,14 @@ void cycleSort(vector<int> &arr)
             pos += 1;
 
         // put the item to its right position
-        if (pos != cycle_start) {
+        if (pos != cycle_start)
+        {
             swap(item, arr[pos]);
         }
 
         // Rotate rest of the cycle
-        while (pos != cycle_start) {
+        while (pos != cycle_start)
+        {
             pos = cycle_start;
 
             // Find position where we put the element
@@ -51,17 +57,17 @@ void cycleSort(vector<int> &arr)
                 pos += 1;
 
             // put the item to it's right position
-            if (item != arr[pos]) {
+            if (item != arr[pos])
+            {
                 swap(item, arr[pos]);
             }
         }
     }
-
 }
 
 int main()
 {
-    vector<int> arr = {3,5,2,1,4};
+    vector<int> arr = {3, 5, 2, 1, 4};
     int n = arr.size();
     cycleSort(arr);
 
@@ -74,17 +80,17 @@ int main()
             Java
 
     class GFG {
-    
+
     // Function sort the array using Cycle sort
     public static void cycleSort(int arr[])
     {
         int n = arr.length;
-          
+
         // traverse array elements and put it to on
         // the right place
         for (int cycle_start = 0; cycle_start <= n - 2;
              cycle_start++) {
-                 
+
             // initialize item as starting point
             int item = arr[cycle_start];
 
@@ -136,7 +142,7 @@ int main()
 
     public static void main(String[] args)
     {
-        int arr[] = {3,5,2,1,4};
+        int arr[] = { 3, 5, 2, 1, 4 };
         int n = arr.length;
         cycleSort(arr);
         for (int i = 0; i < n; i++)
@@ -216,14 +222,17 @@ class GFG {
     {
         int n = arr.Length;
 
-        // traverse array elements and put it to on the right place
-        for (int cycle_start = 0; cycle_start <= n - 2; cycle_start++) {
-            
+        // traverse array elements and put it to on the
+        // right place
+        for (int cycle_start = 0; cycle_start <= n - 2;
+             cycle_start++) {
+
             // initialize item as starting point
             int item = arr[cycle_start];
 
             // Find position where we put the item.
-            // We basically count all smaller elements on right side of item.
+            // We basically count all smaller elements on
+            // right side of item.
             int pos = cycle_start;
             for (int i = cycle_start + 1; i < n; i++)
                 if (arr[i] < item)
@@ -269,7 +278,7 @@ class GFG {
 
     public static void Main()
     {
-        int[] arr = {3,5,2,1,4};
+        int[] arr = { 3, 5, 2, 1, 4 };
         int n = arr.Length;
 
         cycleSort(arr);
@@ -283,18 +292,22 @@ class GFG {
             JavaScript
 
     // Function to sort the array using Cycle Sort
-function cycleSort(arr) {
-    
+function cycleSort(arr)
+{
+
     const n = arr.length;
-    
-    // traverse array elements and put it to on the right place
-    for (let cycle_start = 0; cycle_start <= n - 2; cycle_start++) {
-        
+
+    // traverse array elements and put it to on the right
+    // place
+    for (let cycle_start = 0; cycle_start <= n - 2;
+         cycle_start++) {
+
         // initialize item as starting point
         let item = arr[cycle_start];
 
         // Find position where we put the item.
-        // We basically count all smaller elements on right side of item.
+        // We basically count all smaller elements on right
+        // side of item.
         let pos = cycle_start;
         for (let i = cycle_start + 1; i < n; i++) {
             if (arr[i] < item) {
@@ -303,7 +316,8 @@ function cycleSort(arr) {
         }
 
         // If item is already in correct position
-        if (pos === cycle_start) continue;
+        if (pos === cycle_start)
+            continue;
 
         // Ignore duplicates
         while (item === arr[pos]) {
@@ -344,7 +358,7 @@ function cycleSort(arr) {
 }
 
 // Driver code
-const arr = [3,5,2,1,4];
+const arr = [ 3, 5, 2, 1, 4 ];
 const n = arr.length;
 cycleSort(arr);
 
@@ -354,34 +368,42 @@ for (let i = 0; i < n; i++) {
 }
 console.log(result.trim());
 
-Output1 2 3 4 5 Cycle Sort for Range [1…N] or [0…N] - O(n) Time O(1) SpaceThis method is a special optimized version of Cycle Sort that works only when array elements are in the range 1 to N or 0 to N. In this case, we do not need to explicitly detect cycles; instead, we directly place elements at their correct indices using swapping.If elements are in range 1 to N, then: Correct index of an element = value - 1Example: 1 -> index 0, 2 -> index 1, …, N -> index N-1If elements are in range 0 to N, then: Correct index of an element = value itself
+Output1 2 3 4 5 Time Complexity: O(n ^ 2), as the algorithm repeatedly scans the remaining elements to find their correct positions.Auxiliary Space: O(1), as only a constant amount of extra space is used.Cycle Sort for Fixed Range - O(n) Time and O(1) SpaceWhen an array of size n contains distinct integers in the range [1, n] or [0, n − 1], the correct position of each element can be calculated directly without counting smaller elements.For range [1, n]: Correct index = arr[i] − 1.For range [0, n − 1]: Correct index = arr[i].If an element is not at its correct index, swap it with the element at that index. Otherwise, move to the next element.
             C++
 
-    using namespace std;
+    #include <algorithm>
+#include <iostream>
+#include <vector>
+using namespace std;
 
 // Function to perform Cycle Sort
-void cycleSort(vector<int> &arr) {
+void cycleSort(vector<int> &arr)
+{
     int n = arr.size();
     int i = 0;
 
     // Traverse array
-    while (i < n) {
-        
+    while (i < n)
+    {
+
         // Correct index of current element
         int correct = arr[i] - 1;
 
         // If element is not at correct position, swap
-        if (arr[i] != arr[correct]) {
+        if (arr[i] != arr[correct])
+        {
             swap(arr[i], arr[correct]);
         }
         // Otherwise move to next index
-        else {
+        else
+        {
             i++;
         }
     }
 }
 
-int main() {
+int main()
+{
     vector<int> arr = {3, 2, 4, 5, 1};
     int n = arr.size();
 
@@ -399,14 +421,15 @@ int main() {
     class GFG {
 
     // Function to perform Cycle Sort
-    static void cycleSort(int[] arr) {
-        
+    static void cycleSort(int[] arr)
+    {
+
         int n = arr.length;
         int i = 0;
 
         // Traverse array
         while (i < n) {
-            
+
             // Correct index of current element
             int correct = arr[i] - 1;
 
@@ -415,8 +438,8 @@ int main() {
                 int temp = arr[i];
                 arr[i] = arr[correct];
                 arr[correct] = temp;
-            } 
-            
+            }
+
             // Else move to next index
             else {
                 i++;
@@ -424,8 +447,9 @@ int main() {
         }
     }
 
-    public static void main(String[] args) {
-        int[] arr = {3, 2, 4, 5, 1};
+    public static void main(String[] args)
+    {
+        int[] arr = { 3, 2, 4, 5, 1 };
         int n = arr.length;
 
         cycleSort(arr);
@@ -476,13 +500,14 @@ if __name__ == "__main__":
 class GFG {
 
     // Function to perform Cycle Sort
-    static void cycleSort(int[] arr) {
+    static void cycleSort(int[] arr)
+    {
         int n = arr.Length;
         int i = 0;
 
         // Traverse array
         while (i < n) {
-            
+
             // Correct index
             int correct = arr[i] - 1;
 
@@ -491,23 +516,23 @@ class GFG {
                 int temp = arr[i];
                 arr[i] = arr[correct];
                 arr[correct] = temp;
-            } 
+            }
             else {
-                
+
                 // Move to next index
                 i++;
             }
         }
     }
 
-    static void Main() {
-        int[] arr = {3, 2, 4, 5, 1};
+    static void Main()
+    {
+        int[] arr = { 3, 2, 4, 5, 1 };
         int n = arr.Length;
 
         cycleSort(arr);
 
-        foreach (int x in arr)
-            Console.Write(x + " ");
+        foreach(int x in arr) Console.Write(x + " ");
     }
 }
 
@@ -515,21 +540,24 @@ class GFG {
             JavaScript
 
     // Function to perform Cycle Sort
-function cycleSort(arr) {
+function cycleSort(arr)
+{
     let i = 0;
     let n = arr.length;
 
     // Traverse array
     while (i < n) {
-        
+
         // Correct index of current element
         let correct = arr[i] - 1;
 
         // Swap if not in correct position
         if (arr[i] !== arr[correct]) {
-            [arr[i], arr[correct]] = [arr[correct], arr[i]];
-        } else {
-            
+            [arr[i], arr[correct]] =
+                [ arr[correct], arr[i] ];
+        }
+        else {
+
             // Move to next index
             i++;
         }
@@ -537,10 +565,10 @@ function cycleSort(arr) {
 }
 
 // Driver code
-let arr = [3, 2, 4, 5, 1];
+let arr = [ 3, 2, 4, 5, 1 ];
 
 cycleSort(arr);
 
 console.log(arr.join(" "));
 
-Output1 2 3 4 5 Advantage of Cycle SortAuxiliary Space is O(1) in-place sorting algorithm. A minimum number of writes to the memory Cycle sort is useful when the array is stored in EEPROM or FLASH. The idea of Cycle Sort is used in problems like Minimum Missing Positive and Min Swaps to SortDisadvantage  of Cycle SortTime complexity is O(n²) for general caseNot stableNot suitable for large datasets
+Output1 2 3 4 5 Time Complexity: O(n), as each swap places at least one element at its correct position.Auxiliary Space: O(1)Note: This optimized cyclic placement technique requires the elements to belong to the specified range. Unlike standard Cycle Sort, it does not guarantee the minimum number of memory writes.Advantages of Cycle SortMinimizes memory write operations.Requires constant auxiliary space.Useful for storage technologies with limited write endurance, such as EEPROM and flash memory.Disadvantages of Cycle SortHas O(n²) time complexity in the general case.Does not preserve the relative order of equal elements.Inefficient for large datasets compared to O(n log n) sorting algorithms.Cycle Sort Practice QuestionsMissing in ArraySmallest Positive MissingMissing And RepeatingMinimum Swaps to SortDuplicates in Limited Range Array

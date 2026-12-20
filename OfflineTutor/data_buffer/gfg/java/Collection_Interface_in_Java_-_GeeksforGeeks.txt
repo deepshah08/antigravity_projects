@@ -1,51 +1,46 @@
 # Collection Interface in Java - GeeksforGeeks
 
-The Collection interface in Java is the root interface of the collection hierarchy in the Java Collections Framework. It represents a group of objects and provides common methods to manage and process elements.It supports operations such as adding, removing, searching, and iterating over elements.Interfaces such as List, Set, and Queue extend Collection directly or indirectly.
+The Collection interface in Java represents a group of objects and serves as the root interface of the collection hierarchy in the Java Collections Framework. It belongs to the java.util package.Provides common methods for adding, removing and searching elements.Extends Iterable, allowing elements to be traversed using an iterator or enhanced for loop.Example: Performing basic Collection operations.
             Java
 
     import java.util.ArrayList;
 import java.util.Collection;
-public class Geeks{
-    public static void main(String[] args){
 
-        // Create a collection using ArrayList
+class Geeks{
+    public static void main(String[] args){
         Collection<String> fruits = new ArrayList<>();
 
-        // Add elements
         fruits.add("Apple");
         fruits.add("Banana");
         fruits.add("Mango");
 
-        // Remove an element
         fruits.remove("Banana");
-        System.out.println("After Removal: " + fruits);
-        System.out.println("Contains Apple: " + fruits.contains("Apple"));
-        System.out.println("Size: " + fruits.size());
 
-        // Iterate over elements
-        for (String fruit : fruits){
-            System.out.println(fruit);
-        }
+        System.out.println(fruits);
+        System.out.println(fruits.contains("Apple"));
+        System.out.println(fruits.size());
     }
 }
 
-OutputAfter Removal: [Apple, Mango]
-Contains Apple: true
-Size: 2
-Apple
-Mango
-Explanation: The program creates an ArrayList object using a Collection reference. It adds and removes elements, checks whether an element exists, retrieves the collection size, and traverses the elements using an enhanced for loop.Hierarchy of Collection InterfaceThe Collection interface is part of a hierarchy that extends Iterable, which means collections can be traversed.Hierarchy of Collection InterfaceNote: The Map interface belongs to the Java Collections Framework but does not extend Collection.Declaration of Collection InterfaceThe Collection interface extends the Iterable interface, allowing its elements to be traversed.Syntax:public interface Collection<E> extends Iterable<E>Here, E represents the type of elements stored in the collection.Object Creation:Collection<String> fruits = new ArrayList<>();Since Collection is an interface, it cannot be instantiated directly. Instead, an object of an implementing class such as ArrayList is created and assigned to a Collection reference.Sub-Interfaces of Collection Interface1. List InterfaceThe List interface represents an ordered collection that allows duplicate elements.Elements can be accessed using an index.Common implementations include ArrayList, LinkedList,Vector, Stack.2. Set InterfaceThe Set interface represents a collection that does not allow duplicate elements.HashSet does not guarantee iteration order.LinkedHashSet maintains insertion order, while TreeSet maintains sorted order.3. SortedSet InterfaceThe SortedSet interface extends Set and maintains elements in sorted order.Supports operations on ranges of elements.TreeSet is a commonly used implementation.4. NavigableSet InterfaceThe NavigableSet interface extends SortedSet and provides methods for finding nearby elements.Supports methods such as lower(), floor(), ceiling(), and higher().TreeSet implements NavigableSet.5. Queue InterfaceThe Queue interface stores elements for processing in a particular order.Many implementations follow FIFO (First-In-First-Out).PriorityQueue processes elements according to priority rather than insertion order.6. Deque InterfaceThe Deque interface extends Queue and supports inserting and removing elements from both ends.Can be used as a queue or stack.Common implementations include ArrayDeque and LinkedList.Note: Java 21 introduced SequencedCollection and SequencedSet to represent collections with a defined encounter order. These interfaces are part of the current Collection hierarchyOperations on Collection ObjectsThe Collection interface provides several methods for manipulating elements.Adding elements: add() and addAll() insert elements into a collection.Removing elements: remove(), removeAll(), and clear() remove elements.Searching elements: contains() and containsAll() check whether elements exist.Accessing elements: Collection does not provide index-based access; use an enhanced for loop or Iterator to traverse elements.Iterating Over a CollectionCollection extends Iterable, allowing elements to be traversed using an enhanced for loop or Iterator.Example: Iterating using an Iterator.
+Output[Apple, Mango]
+true
+2
+Explanation: The program uses a Collection reference to store, remove and search elements in an ArrayList.Declaration of Collection Interfacepublic interface Collection<E> extends Iterable<E>Here, E represents the type of elements stored in the collection.Since Collection is an interface, it cannot be instantiated directly. Objects are created using implementing classes such as ArrayList.Syntax:Collection<String> fruits = new ArrayList<>();Hierarchy of Collection InterfaceCollection extends the Iterable interface. Its main subinterfaces are List, Set and Queue, along with the sequenced collection interfaces introduced in Java 21. Note: The Map interface belongs to the Java Collections Framework but does not extend Collection.Subinterfaces of CollectionThe subinterfaces define different rules for storing, ordering and accessing elements.1. List InterfaceThe List interface maintains element order, allows duplicates and supports index-based access.Common implementations include ArrayList, LinkedList and Vector.2. Set InterfaceThe Set interface stores unique elements. Ordering depends on the implementation.Common implementations include HashSet, LinkedHashSet and TreeSet.3. Queue InterfaceThe Queue interface stores elements for processing. Many implementations follow FIFO order, while PriorityQueue processes elements according to priority.4. Other SubinterfacesInterfaceDescriptionSortedSetMaintains elements in sorted order.NavigableSetSupports navigation between sorted elements.DequeSupports insertion and removal at both ends.SequencedCollectionSupports a defined encounter order and operations at both ends.SequencedSetMaintains unique elements with a defined encounter order.Iterating Over a CollectionCollection elements can be traversed using an enhanced for loop, Iterator or forEach() method.Example: Traversing a collection using an Iterator.
             Java
 
     import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
-public class Geeks{
+
+class Geeks{
     public static void main(String[] args){
         Collection<String> fruits = new ArrayList<>();
+
         fruits.add("Apple");
-        fruits.add("Banana");
+        fruits.add("Mango");
+
         Iterator<String> it = fruits.iterator();
+
         while (it.hasNext()) {
             System.out.println(it.next());
         }
@@ -53,5 +48,5 @@ public class Geeks{
 }
 
 OutputApple
-Banana
-Explanation: The iterator() method returns an Iterator that traverses the collection using hasNext() and next().Methods of Collection InterfaceMethodDescriptionadd(E e)Adds an element to the collection (optional).addAll(Collection<? extends E> c)Adds all elements from another collection.clear()Removes all elements.contains(Object o)Checks if the collection contains the specified element. Takes Object as a parameter because it uses the equals(Object obj) method to check equality.containsAll(Collection<?> c)Checks if all elements exist.remove(Object o)Removes the first occurrence of the specified element. Takes Object as a parameter because it uses equals(Object obj) to identify the element to remove.removeAll(Collection<?> c)Removes all elements present in another collection.retainAll(Collection<?> c)Retains only elements present in another collection.removeIf(Predicate<? super E> filter)Removes elements satisfying a predicate.size()Returns the number of elements.isEmpty()Checks if the collection is empty.iterator()Returns an iterator over the elements.stream()Returns a sequential stream.parallelStream()Returns a parallel stream.toArray()Converts the collection to an array.
+Mango
+Explanation: The hasNext() method checks whether another element exists, while next() retrieves it.To learn more, refer to Iterating through Collection Objects in Java.Methods of Collection InterfaceCollection methods can be categorized according to their functionality.CategoryMethodsAdding Elementsadd(), addAll()Removing Elementsremove(), removeAll(), removeIf(), clear()Searching Elementscontains(), containsAll()Size and Statussize(), isEmpty()Retaining ElementsretainAll()Traversaliterator(), forEach(), spliterator()Stream Operationsstream(), parallelStream()Array ConversiontoArray()Equality and Hashingequals(), hashCode()Note: Modification methods such as add(), remove() and clear() are optional operations. Collections that do not support these operations may throw UnsupportedOperationException. Characteristics of Collection InterfaceSupports generics to provide compile-time type safety.Does not provide index-based access to elements.Ordering, duplicate elements and null support depend on the implementation.Thread safety depends on the implementing class.

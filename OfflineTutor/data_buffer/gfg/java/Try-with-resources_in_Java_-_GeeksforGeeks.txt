@@ -1,0 +1,98 @@
+# Try-with-resources in Java - GeeksforGeeks
+
+The try-with-resources statement automatically closes resources such as files, database connections and sockets after execution. Introduced in Java 7, it simplifies resource management and helps prevent resource leaks.Supports resources that implement the AutoCloseable interface, including Closeable.Eliminates the need for a separate finally block to close resources manually.Example: Program to writes text to a file using try-with-resources.
+            Java
+
+    import java.io.FileWriter;
+import java.io.IOException;
+
+class GFG{
+    public static void main(String[] args){
+        try (FileWriter writer = new FileWriter("input.txt")) {
+            writer.write("Hello, Geeks!");
+            System.out.println("File written successfully.");
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
+OutputFile written successfully.
+File Content (input.txt):Hello, Geeks!Explanation: FileWriter writes the text to input.txt. When execution leaves the try block, Java automatically closes the writer, even if an exception occurs.Syntaxtry (ResourceType resource = new ResourceType()) {    // Use the resource} catch (ExceptionType e) {    // Handle the exception}HereResourceType: A class that implements the AutoCloseable interface.resource: The resource declared and initialized inside the parentheses.try: Contains statements that use the resource.catch: Handles exceptions that occur during resource initialization, usage, or closure.How Does Try-with-resources Work? Resources are initialized from left to right before the try block executes.The try block performs operations using the initialized resources.Resources are automatically closed in reverse order of initialization, even if an exception occurs.Associated catch and finally blocks execute after the resources have been closed, when applicable.Multiple Resources in Try-with-resourcesMultiple resources can be declared in the same try-with-resources statement by separating them with semicolons (;). Java closes them in reverse order of initialization.Example: Copying content from input.txt to output.txt using input and output streams.Run the first example to create input.txt before executing this program.
+            Java
+
+    import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
+class GFG{
+    public static void main(String[] args){
+        try (FileInputStream fis = new FileInputStream("input.txt");
+             FileOutputStream fos = new FileOutputStream("output.txt")){
+
+            byte[] buffer = new byte[1024];
+            int bytesRead;
+
+            while ((bytesRead = fis.read(buffer)) != -1){
+                fos.write(buffer, 0, bytesRead);
+            }
+
+        } catch (IOException e){
+            System.out.println(e.getMessage());
+            return;
+        }
+
+        System.out.println("File copied successfully.");
+    }
+}
+
+OutputFile copied successfully.
+File Content (input.txt):Hello, Geeks!Explanation:FileInputStream reads data from input.txt, while FileOutputStream writes it to output.txt.The buffer copies data in chunks without changing its contents.Both streams are automatically closed, first fos and then fis.Exception Handling in Try-with-resourcesTry-with-resources preserves exceptions that occur during resource usage and closure through primary and suppressed exceptions.If the try block throws an exception, it becomes the primary exception.If closing a resource also throws an exception, it is recorded as a suppressed exception.If only resource closure throws an exception, that exception is propagated.Example: Program to demonstrates how Java handles exceptions during resource usage and closure.
+            Java
+
+    class GFG{
+    public static void main(String[] args){
+
+        try (AutoCloseable resource = () ->{
+            throw new Exception("Error while closing");
+        }){
+            throw new Exception("Error in try block");
+
+        } catch (Exception e){
+            System.out.println("Primary: " + e.getMessage());
+
+            for (Throwable suppressed : e.getSuppressed()){
+                System.out.println("Suppressed: " +
+                        suppressed.getMessage());
+            }
+        }
+    }
+}
+
+OutputPrimary: Error in try block
+Suppressed: Error while closing
+Explanation:The try block throws an exception with the message Error in try block.The resource's close() method also throws an exception.Java preserves the original exception and stores the closure exception as suppressed, which is retrieved using getSuppressed().Try-with-resources Enhancement in Java 9Java 9 introduced support for using previously declared resource variables in try-with-resources, provided they are final or effectively final.Example: Reading the first byte from a file using an existing resource variable.
+            Java
+
+    import java.io.FileInputStream;
+import java.io.IOException;
+
+class GFG{
+    public static void main(String[] args){
+
+        try{
+            FileInputStream fis = new FileInputStream("input.txt");
+
+            // Use an existing effectively final resource
+            try (fis) {
+                System.out.println((char) fis.read());
+            }
+
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
+Output￿
+Explanation: fis is declared before the try-with-resources statement. Since it is effectively final, Java allows it to be used directly inside try (fis) and closes it automatically.Difference Between Try-finally and Try-with-resourcesTry-finallyTry-with-resourcesRequires manual resource closure.Automatically closes resources.Requires additional cleanup code.Reduces boilerplate code.Exceptions from finally may hide the original exception.Preserves the primary exception and records suppressed exceptions.Can perform general cleanup operations.Automatically closes resources implementing AutoCloseable.Available since early Java versions.Introduced in Java 7.Related Article: Exception Handling in Java.

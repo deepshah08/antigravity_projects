@@ -1,575 +1,506 @@
 # Nodes without Sibling - GeeksforGeeks
 
-Given a Binary Tree of n nodes, the task is to find all the nodes that don't have any siblings. Return a list of integers containing all the nodes that don't have a sibling in sorted order (Increasing).Two nodes are said to be siblings if they are present at the same level, and their parents are the same.Example:Input:  Output: 4 5 6Input:  Output: 10 20Try It YourselfTable of ContentUsing Recursion - O(n log n) Time and O(n) SpaceUsing Queue - O(n log n) Time and O(n) SpaceUsing Recursion - O(n log n) Time and O(n) SpaceThe idea is to recursively traverse the binary tree. For each node, If both its child nodes exists, then process both the left and right subtrees. If only left subtree exists, then append it to the result and process it recursively. If only right subtree exists, then append it to the result, and process it recursively. Finally sort the resultant array and return it.
+Given a Binary Tree, find all nodes that do not have a sibling. Return the nodes in increasing order.Note:The root node cannot have a parent, so it should not be included in the answer If every node has a sibling, return a list containing only [-1].Examples:Input: root = [37, 20, N, N, 113] Output: [20, 113]Explanation: Nodes 20 and 113 do not have any siblings.Input: root[] = [1, 2, 3, 4] Output: [4]Explanation: Node 4 does not have a sibling.Input: root[] = [37, 40, 13] Output: [-1]Explanation: Every node of the tree has a sibling.Try It YourselfTable of ContentRecursive Traversal (DFS) – O(n log n) Time and O(n) SpaceLevel Order Traversal (BFS) - O(n log n) Time and O(n) SpaceRecursive Traversal (DFS) – O(n log n) Time and O(n) SpaceThe idea is to recursively traverse the binary tree. For each node, If both its child nodes exists, then process both the left and right subtrees. If only left subtree exists, then append it to the result and process it recursively. If only right subtree exists, then append it to the result, and process it recursively. Finally sort the resultant array and return it.
             C++
 
-    // C++ Program to find nodes with no 
-// siblings in a given binary tree
-#include <bits/stdc++.h>
+    #include <algorithm>
+#include <iostream>
+#include <vector>
 using namespace std;
- 
-class Node {
-    public:
-        Node *left, *right;
-        int data;
-        Node(int x) {
-            data = x;
-            left = nullptr;
-            right = nullptr;
-        }
+
+class Node
+{
+  public:
+    int data;
+    Node *left;
+    Node *right;
+
+    Node(int val)
+    {
+        data = val;
+        left = right = nullptr;
+    }
 };
 
-void noSiblingRecur(Node* node, vector<int> &ans) {
-    
-    // base case
-    if (node == nullptr) return;
-    
-    // If this is an internal node, recur for left
-    // and right subtrees
-    if (node->left != nullptr && node->right != nullptr) {
-        noSiblingRecur(node->left, ans);
-        noSiblingRecur(node->right, ans);
-    }
-    
-    // If only left child exists, then
-    // append it to result and recur.
-    else if (node->left != nullptr) {
-        ans.push_back(node->left->data);
-        noSiblingRecur(node->left, ans);
-    }
-    
-    // If only right child exists, then
-    // append it to result and recur.
-    else if (node->right != nullptr) {
-        ans.push_back(node->right->data);
-        noSiblingRecur(node->right, ans);
-    }
+// Recursive function to find nodes without siblings.
+void dfs(Node *root, vector<int> &ans)
+{
+    // Stop if the current node is NULL.
+    if (root == nullptr)
+        return;
+
+    // If only the left child exists, add it to the result.
+    if (root->left != nullptr && root->right == nullptr)
+        ans.push_back(root->left->data);
+
+    // If only the right child exists, add it to the result.
+    else if (root->right != nullptr && root->left == nullptr)
+        ans.push_back(root->right->data);
+
+    // Recursively traverse the left subtree.
+    dfs(root->left, ans);
+
+    // Recursively traverse the right subtree.
+    dfs(root->right, ans);
 }
 
-vector<int> noSibling(Node* node) {
-        
+vector<int> noSibling(Node *root)
+{
+    // Create an empty result array.
     vector<int> ans;
-    
-    noSiblingRecur(node, ans);
-    
-    // if there are 0 nodes
-    // without any siblings
+
+    // Find nodes without siblings using DFS.
+    dfs(root, ans);
+
+    // Return {-1} if no such nodes are found.
     if (ans.empty())
-        ans.push_back(-1);
-    
-    // else sort the result
-    else
-        sort(ans.begin(), ans.end());
-    
+        return {-1};
+
+    // Sort the result in increasing order.
+    sort(ans.begin(), ans.end());
+
     return ans;
 }
 
-void printList(vector<int> v) {
-    int n = v.size();
-    for (int i=0; i<n; i++) {
-        cout << v[i] << " ";
-    }
-    cout<<endl;
-}
- 
-int main() {
-    
-    // Create a hard coded binary tree
-    //        1
-    //      /   \
-    //     2     3            
-    //      \   /
-    //      4  5     
-    //        /
-    //       6
-    Node *root = new Node(1);
-    root->left = new Node(2);
-    root->right = new Node(3);
-    root->left->right = new Node(4);
-    root->right->left = new Node(5);
-    root->right->left->left = new Node(6);
-    
+int main()
+{
+
+    // Create the binary tree.
+    Node *root = new Node(37);
+    root->left = new Node(20);
+    root->left->right = new Node(113);
+
     vector<int> ans = noSibling(root);
-    printList(ans);
-    
+
+    cout << "[";
+    for (int i = 0; i < ans.size(); i++)
+    {
+        cout << ans[i];
+        if (i + 1 < ans.size())
+            cout << ", ";
+    }
+    cout << "]";
+
     return 0;
 }
 
 
             Java
 
-    // Java Program to find nodes with no
-// siblings in a given binary tree
-import java.util.*;
+    import java.util.*;
 
 class Node {
     int data;
-    Node left, right;
-    Node(int x) {
-        data = x;
-        left = null;
-        right = null;
+    Node left;
+    Node right;
+
+    Node(int val)
+    {
+        data = val;
+        left = right = null;
     }
 }
 
-class GfG {
-    static void noSiblingRecur(Node node, ArrayList<Integer> ans) {
-        
-        // base case
-        if (node == null) return;
+class GFG {
 
-        // If this is an internal node, recur for left
-        // and right subtrees
-        if (node.left != null && node.right != null) {
-            noSiblingRecur(node.left, ans);
-            noSiblingRecur(node.right, ans);
-        }
+    // Recursive function to find nodes without siblings.
+    static void dfs(Node root, ArrayList<Integer> ans)
+    {
 
-        // If only left child exists, then
-        // append it to result and recur.
-        else if (node.left != null) {
-            ans.add(node.left.data);
-            noSiblingRecur(node.left, ans);
-        }
+        // Stop if the current node is null.
+        if (root == null)
+            return;
 
-        // If only right child exists, then
-        // append it to result and recur.
-        else if (node.right != null) {
-            ans.add(node.right.data);
-            noSiblingRecur(node.right, ans);
-        }
+        // If only the left child exists, add it to the
+        // result.
+        if (root.left != null && root.right == null)
+            ans.add(root.left.data);
+
+        // If only the right child exists, add it to the
+        // result.
+        else if (root.right != null && root.left == null)
+            ans.add(root.right.data);
+
+        // Recursively traverse the left subtree.
+        dfs(root.left, ans);
+
+        // Recursively traverse the right subtree.
+        dfs(root.right, ans);
     }
-    
-    static ArrayList<Integer> noSibling(Node node) {
-        
-        ArrayList<Integer> ans = new ArrayList<Integer>();
 
-        noSiblingRecur(node, ans);
+    public static ArrayList<Integer> noSibling(Node root)
+    {
 
-        // if there are 0 nodes
-        // without any siblings
-        if (ans.isEmpty())
+        // Create an empty result array.
+        ArrayList<Integer> ans = new ArrayList<>();
+
+        // Find nodes without siblings using DFS.
+        dfs(root, ans);
+
+        // Return {-1} if no such nodes are found.
+        if (ans.isEmpty()) {
             ans.add(-1);
+            return ans;
+        }
 
-        // else sort the result
-        else
-            Collections.sort(ans);
+        // Sort the result in increasing order.
+        Collections.sort(ans);
 
         return ans;
     }
-    
-    static void printList(ArrayList<Integer> v) {
-        for (int i : v) {
-            System.out.print(i + " ");
-        }
-        System.out.println();
-    }
 
-    public static void main(String[] args) {
-        
-        // Create a hard coded binary tree
-        //        1
-        //      /   \
-        //     2     3
-        //      \   /
-        //      4  5
-        //        /
-        //       6
-        Node root = new Node(1);
-        root.left = new Node(2);
-        root.right = new Node(3);
-        root.left.right = new Node(4);
-        root.right.left = new Node(5);
-        root.right.left.left = new Node(6);
+    public static void main(String[] args)
+    {
+
+        // Create the binary tree.
+        Node root = new Node(37);
+        root.left = new Node(20);
+        root.left.right = new Node(113);
 
         ArrayList<Integer> ans = noSibling(root);
-        printList(ans);
+
+        System.out.println(ans);
     }
 }
 
 
             Python
 
-    # Python Program to find nodes with no
-# siblings in a given binary tree
-
-class Node:
-    def __init__(self, data):
-        self.data = data
+    class Node:
+    def __init__(self, val):
+        self.data = val
         self.left = None
         self.right = None
 
-def noSiblingRecur(node, ans):
-    
-    # base case
-    if not node:
+# Recursive function to find nodes without siblings.
+def dfs(root, ans):
+    # Stop if the current node is None.
+    if not root:
         return
 
-    # If this is an internal node, recur for left
-    # and right subtrees
-    if node.left and node.right:
-        noSiblingRecur(node.left, ans)
-        noSiblingRecur(node.right, ans)
+    # If only the left child exists, add it to the result.
+    if root.left and not root.right:
+        ans.append(root.left.data)
 
-    # If only left child exists, then
-    # append it to result and recur.
-    elif node.left:
-        ans.append(node.left.data)
-        noSiblingRecur(node.left, ans)
+    # If only the right child exists, add it to the result.
+    elif root.right and not root.left:
+        ans.append(root.right.data)
 
-    # If only right child exists, then
-    # append it to result and recur.
-    elif node.right:
-        ans.append(node.right.data)
-        noSiblingRecur(node.right, ans)
-    
-def noSibling(node):
-    
+    # Recursively traverse the left subtree.
+    dfs(root.left, ans)
+
+    # Recursively traverse the right subtree.
+    dfs(root.right, ans)
+
+def noSibling(root):
+    # Create an empty result array.
     ans = []
 
-    noSiblingRecur(node, ans)
+    # Find nodes without siblings using DFS.
+    dfs(root, ans)
 
-    # if there are 0 nodes
-    # without any siblings
+    # Return {-1} if no such nodes are found.
     if not ans:
-        ans.append(-1)
+        return [-1]
 
-    # else sort the result
-    else:
-        ans.sort()
+    # Sort the result in increasing order.
+    ans.sort()
 
     return ans
 
-def printList(v):
-    print(" ".join(map(str, v)))
-
-if __name__ == "__main__":
-    
-    # Create a hard coded binary tree
-    #        1
-    #      /   \
-    #     2     3
-    #      \   /
-    #      4  5
-    #        /
-    #       6
-    root = Node(1)
-    root.left = Node(2)
-    root.right = Node(3)
-    root.left.right = Node(4)
-    root.right.left = Node(5)
-    root.right.left.left = Node(6)
+if __name__ == '__main__':
+    # Create the binary tree.
+    root = Node(37)
+    root.left = Node(20)
+    root.left.right = Node(113)
 
     ans = noSibling(root)
-    printList(ans)
+
+    print('[', end='')
+    for i in range(len(ans)):
+        print(ans[i], end='' if i == len(ans) - 1 else ', ')
+    print(']')
 
 
             C#
 
-    // C# Program to find nodes with no
-// siblings in a given binary tree
-using System;
+    using System;
 using System.Collections.Generic;
 
 class Node {
     public int data;
-    public Node left, right;
-    public Node(int x) {
-        data = x;
-        left = null;
-        right = null;
+    public Node left;
+    public Node right;
+
+    public Node(int val)
+    {
+        data = val;
+        left = right = null;
     }
 }
 
-class GfG {
-    static void NoSiblingRecur(Node node, List<int> ans) {
-        
-        // base case
-        if (node == null) return;
+class GFG {
+    // Recursive function to find nodes without siblings.
+    static void dfs(Node root, List<int> ans)
+    {
+        // Stop if the current node is null.
+        if (root == null)
+            return;
 
-        // If this is an internal node, recur for left
-        // and right subtrees
-        if (node.left != null && node.right != null) {
-            NoSiblingRecur(node.left, ans);
-            NoSiblingRecur(node.right, ans);
-        }
+        // If only the left child exists, add it to the
+        // result.
+        if (root.left != null && root.right == null)
+            ans.Add(root.left.data);
 
-        // If only left child exists, then
-        // append it to result and recur.
-        else if (node.left != null) {
-            ans.Add(node.left.data);
-            NoSiblingRecur(node.left, ans);
-        }
+        // If only the right child exists, add it to the
+        // result.
+        else if (root.right != null && root.left == null)
+            ans.Add(root.right.data);
 
-        // If only right child exists, then
-        // append it to result and recur.
-        else if (node.right != null) {
-            ans.Add(node.right.data);
-            NoSiblingRecur(node.right, ans);
-        }
+        // Recursively traverse the left subtree.
+        dfs(root.left, ans);
+
+        // Recursively traverse the right subtree.
+        dfs(root.right, ans);
     }
 
-    static List<int> noSibling(Node node) {
-        
+    public static List<int> noSibling(Node root)
+    {
+        // Create an empty result array.
         List<int> ans = new List<int>();
 
-        NoSiblingRecur(node, ans);
+        // Find nodes without siblings using DFS.
+        dfs(root, ans);
 
-        // if there are 0 nodes
-        // without any siblings
-        if (ans.Count == 0)
+        // Return {-1} if no such nodes are found.
+        if (ans.Count == 0) {
             ans.Add(-1);
+            return ans;
+        }
 
-        // else sort the result
-        else
-            ans.Sort();
+        // Sort the result in increasing order.
+        ans.Sort();
 
         return ans;
     }
-    
-    static void PrintList(List<int> v) {
-        foreach (int i in v) {
-            Console.Write(i + " ");
-        }
-        Console.WriteLine();
-    }
 
-    static void Main(string[] args) {
-        
-        // Create a hard coded binary tree
-        //        1
-        //      /   \
-        //     2     3
-        //      \   /
-        //      4  5
-        //        /
-        //       6
-        Node root = new Node(1);
-        root.left = new Node(2);
-        root.right = new Node(3);
-        root.left.right = new Node(4);
-        root.right.left = new Node(5);
-        root.right.left.left = new Node(6);
+    public static void Main()
+    {
+        // Create the binary tree.
+        Node root = new Node(37);
+        root.left = new Node(20);
+        root.left.right = new Node(113);
 
         List<int> ans = noSibling(root);
-        PrintList(ans);
+
+        Console.WriteLine("[" + string.Join(", ", ans)
+                          + "]");
     }
 }
 
 
             JavaScript
 
-    // JavaScript Program to find nodes with no
-// siblings in a given binary tree
-
-class Node {
-    constructor(data) {
-        this.data = data;
-        this.left = null;
-        this.right = null;
+    class Node {
+    constructor(val)
+    {
+        this.data = val;
+        this.left = this.right = null;
     }
 }
 
-function noSiblingRecur(node, ans) {
-    
-    // base case
-    if (!node) return;
+// Recursive function to find nodes without siblings.
+function dfs(root, ans)
+{
+    // Stop if the current node is NULL.
+    if (root === null)
+        return;
 
-    // If this is an internal node, recur for left
-    // and right subtrees
-    if (node.left && node.right) {
-        noSiblingRecur(node.left, ans);
-        noSiblingRecur(node.right, ans);
-    }
+    // If only the left child exists, add it to the result.
+    if (root.left !== null && root.right === null)
+        ans.push(root.left.data);
 
-    // If only left child exists, then
-    // append it to result and recur.
-    else if (node.left) {
-        ans.push(node.left.data);
-        noSiblingRecur(node.left, ans);
-    }
+    // If only the right child exists, add it to the result.
+    else if (root.right !== null && root.left === null)
+        ans.push(root.right.data);
 
-    // If only right child exists, then
-    // append it to result and recur.
-    else if (node.right) {
-        ans.push(node.right.data);
-        noSiblingRecur(node.right, ans);
-    }
+    // Recursively traverse the left subtree.
+    dfs(root.left, ans);
+
+    // Recursively traverse the right subtree.
+    dfs(root.right, ans);
 }
 
-function noSibling(node) {
-    
+function noSibling(root)
+{
+    // Create an empty result array.
     let ans = [];
 
-    noSiblingRecur(node, ans);
+    // Find nodes without siblings using DFS.
+    dfs(root, ans);
 
-    // if there are 0 nodes
-    // without any siblings
+    // Return {-1} if no such nodes are found.
     if (ans.length === 0)
-        ans.push(-1);
+        return [ -1 ];
 
-    // else sort the result
-    else
-        ans.sort((a, b) => a - b);
+    // Sort the result in increasing order.
+    ans.sort((a, b) => a - b);
 
     return ans;
 }
 
-function printList(v) {
-    console.log(v.join(" "));
-}
+// Driver Code
+// Create the binary tree.
+let root = new Node(37);
+root.left = new Node(20);
+root.left.right = new Node(113);
+let ans = noSibling(root);
+console.log("[" + ans.join(", ") + "]");
 
-// Create a hard coded binary tree
-//        1
-//      /   \
-//     2     3
-//      \   /
-//      4  5
-//        /
-//       6
-const root = new Node(1);
-root.left = new Node(2);
-root.right = new Node(3);
-root.left.right = new Node(4);
-root.right.left = new Node(5);
-root.right.left.left = new Node(6);
-
-const ans = noSibling(root);
-printList(ans);
-
-Output4 5 6 
-Time Complexity: O(n log n), time taken to sort the resultant array.Space Complexity: O(n), where n is the number of nodes in tree.Using Queue - O(n log n) Time and O(n) SpaceThe idea is to use level order traversal to traverse the nodes. For each node, If both its child nodes exists, then push both the nodes into the queue. If one of the child nodes exists, then append the child node into the resultant list and push it into the queue.
+Output[20, 113]Level Order Traversal (BFS) - O(n log n) Time and O(n) SpaceThe idea is to use level order traversal to traverse the nodes. For each node, If both children exist, push them into the queue.If only one child exists, add its value to the result and push it into the queue.Push the root node into a queue.Remove the front node and examine its children.Add the existing children to the queue, recording the child's value if it has no sibling.Repeat until the queue becomes empty.Sort the result in increasing order, or return [-1] if no nodes without siblings are found.Let us understand with an example:Input: root = [37, 20, N, N, 113] Node 37 has only the left child 20, so add 20 to the result.Node 20 has only the right child 113, so add 113 to the result.Node 113 has no children, so nothing is added.Output: [20, 113].
             C++
 
-    // C++ Program to find nodes with no 
-// siblings in a given binary tree
-#include <bits/stdc++.h>
+    #include <algorithm>
+#include <iostream>
+#include <vector>
+#include <queue>
 using namespace std;
- 
-class Node {
-    public:
-        Node *left, *right;
-        int data;
-        Node(int x) {
-            data = x;
-            left = nullptr;
-            right = nullptr;
-        }
+
+class Node
+{
+  public:
+    int data;
+    Node *left;
+    Node *right;
+
+    Node(int val)
+    {
+        data = val;
+        left = right = nullptr;
+    }
 };
 
-vector<int> noSibling(Node* node) {
-    
-    if (node == nullptr)
+vector<int> noSibling(Node *root)
+{
+
+    if (root == nullptr)
         return {-1};
-    
+
     // create an empty result array
     vector<int> ans;
-    
-    queue<Node*> q;
-    q.push(node);
-    
-    while (!q.empty()) {
-        
-        Node* curr = q.front();
+
+    queue<Node *> q;
+    q.push(root);
+
+    while (!q.empty())
+    {
+
+        Node *curr = q.front();
         q.pop();
-        
+
         // If this is an internal node, push the left
         // and right nodes into queue
-        if (curr->left != nullptr && curr->right != nullptr) {
+        if (curr->left != nullptr && curr->right != nullptr)
+        {
             q.push(curr->left);
             q.push(curr->right);
         }
-     
-        // If left child is NULL and right is not, 
+
+        // If left child is NULL and right is not,
         // append right node into result and push
         // it into queue.
-        else if (curr->right != nullptr) {
+        else if (curr->right != nullptr)
+        {
             ans.push_back(curr->right->data);
             q.push(curr->right);
         }
-     
-        // If right child is NULL and left is 
+
+        // If right child is NULL and left is
         // not, append left child to result
         // and push left node into queue.
-        else if (curr->left != nullptr) {
+        else if (curr->left != nullptr)
+        {
             ans.push_back(curr->left->data);
             q.push(curr->left);
         }
     }
-    
+
     // if there are 0 nodes
     // without any siblings
     if (ans.empty())
         ans.push_back(-1);
-    
+
     // else sort the result
     else
         sort(ans.begin(), ans.end());
-    
+
     return ans;
 }
 
-void printList(vector<int> v) {
-    int n = v.size();
-    for (int i=0; i<n; i++) {
-        cout << v[i] << " ";
-    }
-    cout<<endl;
-}
- 
-int main() {
-    
-    // Create a hard coded binary tree
-    //        1
-    //      /   \
-    //     2     3            
-    //      \   /
-    //      4  5     
-    //        /
-    //       6
-    Node *root = new Node(1);
-    root->left = new Node(2);
-    root->right = new Node(3);
-    root->left->right = new Node(4);
-    root->right->left = new Node(5);
-    root->right->left->left = new Node(6);
-    
+int main()
+{
+
+    // Create the binary tree.
+    Node *root = new Node(37);
+    root->left = new Node(20);
+    root->left->right = new Node(113);
+
     vector<int> ans = noSibling(root);
-    printList(ans);
-    
+
+    cout << "[";
+    for (int i = 0; i < ans.size(); i++)
+    {
+        cout << ans[i];
+        if (i + 1 < ans.size())
+            cout << ", ";
+    }
+    cout << "]";
+
     return 0;
 }
 
 
             Java
 
-    // Java Program to find nodes with no
-// siblings in a given binary tree
-import java.util.*;
+    import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.Queue;
 
 class Node {
-    int data;
-    Node left, right;
-    Node(int x) {
-        data = x;
-        left = null;
-        right = null;
+    public int data;
+    public Node left;
+    public Node right;
+
+    public Node(int val)
+    {
+        data = val;
+        left = right = null;
     }
 }
 
-class GfG {
+public class GFG {
+    public static ArrayList<Integer> noSibling(Node root)
+    {
 
-    static ArrayList<Integer> noSibling(Node node) {
-        if (node == null)
-            return new ArrayList<>(Arrays.asList(-1));
+        if (root == null)
+            return new ArrayList<Integer>() {
+                {
+                    {
+                        add(-1);
+                    }
+                }
+            };
 
         // create an empty result array
         ArrayList<Integer> ans = new ArrayList<>();
+
         Queue<Node> q = new LinkedList<>();
-        q.add(node);
+        q.add(root);
 
         while (!q.isEmpty()) {
-            Node curr = q.poll();
+
+            Node curr = q.peek();
+            q.poll();
 
             // If this is an internal node, push the left
             // and right nodes into queue
@@ -578,7 +509,7 @@ class GfG {
                 q.add(curr.right);
             }
 
-            // If left child is NULL and right is not, 
+            // If left child is NULL and right is not,
             // append right node into result and push
             // it into queue.
             else if (curr.right != null) {
@@ -586,7 +517,7 @@ class GfG {
                 q.add(curr.right);
             }
 
-            // If right child is NULL and left is 
+            // If right child is NULL and left is
             // not, append left child to result
             // and push left node into queue.
             else if (curr.left != null) {
@@ -602,84 +533,76 @@ class GfG {
 
         // else sort the result
         else
-            Collections.sort(ans);
+            ans.sort(null);
 
         return ans;
     }
 
-    static void printList(ArrayList<Integer> v) {
-        for (int i : v) {
-            System.out.print(i + " ");
-        }
-        System.out.println();
-    }
+    public static void main(String[] args)
+    {
 
-    public static void main(String[] args) {
-      
-        // Create a hard coded binary tree
-        //        1
-        //      /   \
-        //     2     3
-        //      \   /
-        //      4  5
-        //        /
-        //       6
-        Node root = new Node(1);
-        root.left = new Node(2);
-        root.right = new Node(3);
-        root.left.right = new Node(4);
-        root.right.left = new Node(5);
-        root.right.left.left = new Node(6);
+        // Create the binary tree.
+        Node root = new Node(37);
+        root.left = new Node(20);
+        root.left.right = new Node(113);
 
         ArrayList<Integer> ans = noSibling(root);
-        printList(ans);
+
+        System.out.print("[");
+        for (int i = 0; i < ans.size(); i++) {
+            System.out.print(ans.get(i));
+            if (i + 1 < ans.size())
+                System.out.print(", ");
+        }
+        System.out.print("]");
     }
 }
 
 
             Python
 
-    # Python Program to find nodes with no
-# siblings in a given binary tree
-from queue import Queue
+    from collections import deque
 
 class Node:
-    def __init__(self, data):
-        self.data = data
+    def __init__(self, val):
+        self.data = val
         self.left = None
         self.right = None
 
-def noSibling(node):
-    if not node:
+def noSibling(root):
+
+    if root is None:
         return [-1]
 
     # create an empty result array
     ans = []
-    q = Queue()
-    q.put(node)
 
-    while not q.empty():
-        curr = q.get()
+    q = deque()
+    q.append(root)
+
+    while q:
+
+        curr = q.popleft()
 
         # If this is an internal node, push the left
         # and right nodes into queue
-        if curr.left and curr.right:
-            q.put(curr.left)
-            q.put(curr.right)
+        if curr.left is not None and curr.right is not None:
+            q.append(curr.left)
+            q.append(curr.right)
 
-        # If left child is NULL and right is not, 
+        # If left child is None and right is not,
         # append right node into result and push
         # it into queue.
-        elif curr.right:
+        elif curr.right is not None:
             ans.append(curr.right.data)
-            q.put(curr.right)
+            q.append(curr.right)
 
-        # If right child is NULL and left is 
+        # If right child is None and left is
         # not, append left child to result
         # and push left node into queue.
-        elif curr.left:
+        elif curr.left is not None:
             ans.append(curr.left.data)
-            q.put(curr.left)
+            q.append(curr.left)
 
     # if there are 0 nodes
     # without any siblings
@@ -692,58 +615,56 @@ def noSibling(node):
 
     return ans
 
-def printList(v):
-    print(" ".join(map(str, v)))
+if __name__ == '__main__':
 
-if __name__ == "__main__":
-    
-    # Create a hard coded binary tree
-    #        1
-    #      /   \
-    #     2     3
-    #      \   /
-    #      4  5
-    #        /
-    #       6
-    root = Node(1)
-    root.left = Node(2)
-    root.right = Node(3)
-    root.left.right = Node(4)
-    root.right.left = Node(5)
-    root.right.left.left = Node(6)
+    # Create the binary tree.
+    root = Node(37)
+    root.left = Node(20)
+    root.left.right = Node(113)
 
     ans = noSibling(root)
-    printList(ans)
+
+    print('[', end='')
+    for i in range(len(ans)):
+        print(ans[i], end='')
+        if i + 1 < len(ans):
+            print(', ', end='')
+    print(']')
 
 
             C#
 
-    // C# Program to find nodes with no
-// siblings in a given binary tree
-using System;
+    using System;
 using System.Collections.Generic;
+using System.Linq;
 
-class Node {
+public class Node {
     public int data;
-    public Node left, right;
-    public Node(int x) {
-        data = x;
-        left = null;
-        right = null;
+    public Node left;
+    public Node right;
+
+    public Node(int val)
+    {
+        data = val;
+        left = right = null;
     }
 }
 
-class GfG {
-    static List<int> noSibling(Node node) {
-        if (node == null)
-            return new List<int> { -1 };
+public class GFG {
+    public static List<int> noSibling(Node root)
+    {
+
+        if (root == null)
+            return new List<int>{ -1 };
 
         // create an empty result array
         List<int> ans = new List<int>();
+
         Queue<Node> q = new Queue<Node>();
-        q.Enqueue(node);
+        q.Enqueue(root);
 
         while (q.Count > 0) {
+
             Node curr = q.Dequeue();
 
             // If this is an internal node, push the left
@@ -753,7 +674,7 @@ class GfG {
                 q.Enqueue(curr.right);
             }
 
-            // If left child is NULL and right is not, 
+            // If left child is NULL and right is not,
             // append right node into result and push
             // it into queue.
             else if (curr.right != null) {
@@ -761,7 +682,7 @@ class GfG {
                 q.Enqueue(curr.right);
             }
 
-            // If right child is NULL and left is 
+            // If right child is NULL and left is
             // not, append left child to result
             // and push left node into queue.
             else if (curr.left != null) {
@@ -782,80 +703,73 @@ class GfG {
         return ans;
     }
 
-    static void PrintList(List<int> v) {
-        foreach (int i in v) {
-            Console.Write(i + " ");
-        }
-        Console.WriteLine();
-    }
+    public static void Main()
+    {
 
-    static void Main(string[] args) {
-        
-        // Create a hard coded binary tree
-        //        1
-        //      /   \
-        //     2     3
-        //      \   /
-        //      4  5
-        //        /
-        //       6
-        Node root = new Node(1);
-        root.left = new Node(2);
-        root.right = new Node(3);
-        root.left.right = new Node(4);
-        root.right.left = new Node(5);
-        root.right.left.left = new Node(6);
+        // Create the binary tree.
+        Node root = new Node(37);
+        root.left = new Node(20);
+        root.left.right = new Node(113);
 
         List<int> ans = noSibling(root);
-        PrintList(ans);
+
+        Console.Write("[");
+        for (int i = 0; i < ans.Count; i++) {
+            Console.Write(ans[i]);
+            if (i + 1 < ans.Count)
+                Console.Write(", ");
+        }
+        Console.Write("]");
     }
 }
 
 
             JavaScript
 
-    // JavaScript Program to find nodes with no
-// siblings in a given binary tree
-
-class Node {
-    constructor(data) {
-        this.data = data;
+    class Node {
+    constructor(val)
+    {
+        this.data = val;
         this.left = null;
         this.right = null;
     }
 }
 
-function noSibling(node) {
-    if (node === null)
-        return [-1];
+function noSibling(root)
+{
+
+    if (root == null)
+        return [ -1 ];
 
     // create an empty result array
-    const ans = [];
-    const q = [];
-    q.push(node);
+    let ans = [];
+
+    let q = [];
+    q.push(root);
 
     while (q.length > 0) {
+
         let curr = q.shift();
 
         // If this is an internal node, push the left
         // and right nodes into queue
-        if (curr.left !== null && curr.right !== null) {
+        if (curr.left != null && curr.right != null) {
             q.push(curr.left);
             q.push(curr.right);
         }
 
-        // If left child is NULL and right is not, 
+        // If left child is NULL and right is not,
         // append right node into result and push
         // it into queue.
-        else if (curr.right !== null) {
+        else if (curr.right != null) {
             ans.push(curr.right.data);
             q.push(curr.right);
         }
 
-        // If right child is NULL and left is 
+        // If right child is NULL and left is
         // not, append left child to result
         // and push left node into queue.
-        else if (curr.left !== null) {
+        else if (curr.left != null) {
             ans.push(curr.left.data);
             q.push(curr.left);
         }
@@ -863,7 +777,7 @@ function noSibling(node) {
 
     // if there are 0 nodes
     // without any siblings
-    if (ans.length === 0)
+    if (ans.length == 0)
         ans.push(-1);
 
     // else sort the result
@@ -873,27 +787,20 @@ function noSibling(node) {
     return ans;
 }
 
-function printList(v) {
-    console.log(v.join(" "));
+// Driver Code
+// Create the binary tree.
+let root = new Node(37);
+root.left = new Node(20);
+root.left.right = new Node(113);
+
+let ans = noSibling(root);
+
+console.log("[");
+for (let i = 0; i < ans.length; i++) {
+    console.log(ans[i]);
+    if (i + 1 < ans.length)
+        console.log(", ");
 }
+console.log("]");
 
-// Create a hard coded binary tree
-//        1
-//      /   \
-//     2     3
-//      \   /
-//      4  5
-//        /
-//       6
-const root = new Node(1);
-root.left = new Node(2);
-root.right = new Node(3);
-root.left.right = new Node(4);
-root.right.left = new Node(5);
-root.right.left.left = new Node(6);
-
-const ans = noSibling(root);
-printList(ans);
-
-Output4 5 6 
-Time Complexity: (nlogn), time taken to sort the resultant array.Auxiliary Space: O(n), where n is the number of nodes in tree.
+Output[20, 113]

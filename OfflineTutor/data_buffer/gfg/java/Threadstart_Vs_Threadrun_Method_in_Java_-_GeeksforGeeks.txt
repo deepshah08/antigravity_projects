@@ -1,0 +1,64 @@
+# Thread.start() Vs Thread.run() Method in Java - GeeksforGeeks
+
+The start() and run() methods of the Thread class are used in Java multithreading. The start() method begins execution in a new thread, while directly calling run() executes the task in the current thread.The start() method can be called only once on a Thread object.The run() method defines the task to be executed by a thread.Thread.start() MethodThe start() method schedules a new thread for execution. The JVM executes its run() method in the newly started thread.Thread.run() MethodThe run() method of the Thread class contains the task performed by a thread. When called directly on a platform thread, it behaves like a regular method call without starting a new thread.Example: Demonstrating the difference between start() and run().
+            Java
+
+    class MyThread extends Thread{
+    @Override
+    public void run(){
+        System.out.println(Thread.currentThread().getName());
+    }
+}
+
+public class Geeks{
+    public static void main(String[] args)
+            throws InterruptedException{
+
+        MyThread t = new MyThread();
+
+        // Executes in the current thread
+        t.run();
+
+        // Executes in a separate thread
+        t.start();
+        t.join();
+    }
+}
+
+Outputmain
+Thread-0
+Explanation:run() executes the task in the main thread.start() executes the task in a separate thread.join() waits for the started thread to complete. Multiple Invocations of start() and run()Calling start() more than once on the same Thread object throws IllegalThreadStateException. However, an overridden run() method can be called multiple times like a regular method.
+            Java
+
+    class MyThread extends Thread{
+    @Override
+    public void run(){
+        System.out.println("Task executed");
+    }
+}
+
+public class Geeks{
+    public static void main(String[] args)
+            throws InterruptedException{
+
+        MyThread t = new MyThread();
+
+        t.run();
+        t.run();
+
+        t.start();
+        t.join();
+
+        try {
+            t.start();
+        } catch (IllegalThreadStateException e) {
+            System.out.println("Thread cannot be restarted");
+        }
+    }
+}
+
+OutputTask executed
+Task executed
+Task executed
+Thread cannot be restarted
+Explanation: Calling run() twice executes the task twice in the main thread. Calling start() again on the same Thread object throws an exception, even after its execution completes.Difference Between start() and run()Featurestart()run()Thread ExecutionStarts a new thread.Does not start a new thread.Execution ContextSeparate thread.Current thread when called directly on a platform thread.Multiple InvocationsAllowed only once per Thread object.Can be called multiple times.ConcurrencyEnables concurrent execution.Executes like a regular method call.Thread LifecycleInitiates the thread lifecycle.Does not start the thread lifecycle.Syntaxt.start()t.run()Use start() to execute tasks concurrently in Java Multithreading.Note: Directly invoking run() on a virtual thread does nothing.

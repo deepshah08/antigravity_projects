@@ -1,787 +1,795 @@
 # Segmented Sieve - GeeksforGeeks
 
-Given a number n, print all primes smaller than n. Input: N = 10Output: 2, 3, 5, 7Explanation : The output “2, 3, 5, 7” for input N = 10 represents the list of the prime numbers less than or equal to 10. Input: N = 5Output: 2, 3, 5 Explanation : The output “2, 3, 5” for input N = 5 represents the list of the prime numbers less than or equal to 5.A Naive approach is to run a loop from 0 to n-1 and check each number for primeness. A Better Approach is to use Simple Sieve of Eratosthenes.
+Given a number n, print all primes smaller than n.Examples:Input: n = 10Output: [2, 3, 5, 7]Explanation: The prime numbers smaller than 2, 3, 5 and 7.Input: n = 5Output: [2, 3]Explanation: The prime numbers smaller than 5 are 2 and 3.Table of ContentSimple Sieve - O(n log log n) Time and O(n) SpaceProblems with Simple SieveSegmented Sieve - O(n log log n) Time and O(√n) SpaceSimple Sieve - O(n log log n) Time and O(n) SpaceThe Sieve of Eratosthenes identifies prime numbers by marking their multiples as composite.Create a boolean array of size n and initialize all elements to true.Starting from 2, mark multiples of each prime number as false, beginning from its square.Collect all numbers from 2 to n-1 that remain marked as true.
             C++
 
     #include <iostream>
 #include <vector>
+using namespace std;
 
-void simpleSieve(int limit) {
-    // Create a boolean array "mark[0..limit-1]" and
-    // initialize all entries of it as true. A value
-    // in mark[p] will finally be false if 'p' is Not
-    // a prime, else true.
-    std::vector<bool> mark(limit, true);
+// Find all primes smaller than n using Simple Sieve
+vector<int> simpleSieve(int n)
+{
+    // Initialize all numbers as prime
+    vector<bool> isPrime(n, true);
+    vector<int> primes;
 
-    // One by one traverse all numbers so that their
-    // multiples can be marked as composite.
-    for (int p = 2; p * p < limit; p++) {
-        // If p is not changed, then it is a prime
-        if (mark[p] == true) {
-            // Update all multiples of p
-            for (int i = p * p; i < limit; i += p)
-                mark[i] = false;
+    // Mark multiples of primes as composite
+    for (int p = 2; p <= (n - 1) / p; p++)
+    {
+        if (isPrime[p])
+        {
+            for (int i = p * p; i < n; i += p)
+            {
+                isPrime[i] = false;
+            }
         }
     }
 
-    // Print all prime numbers and store them in prime
-    for (int p = 2; p < limit; p++)
-        if (mark[p] == true)
-            std::cout << p << " ";
+    // Collect all prime numbers
+    for (int p = 2; p < n; p++)
+    {
+        if (isPrime[p])
+        {
+            primes.push_back(p);
+        }
+    }
+
+    return primes;
 }
 
-int main() {
-    int limit = 100; 
-    simpleSieve(limit);
+int main()
+{
+    int n = 10;
+
+    vector<int> primes = simpleSieve(n);
+    cout << "[";
+    for (size_t i = 0; i < primes.size(); i++)
+    {
+        if (i > 0)
+        {
+            cout << ", ";
+        }
+        cout << primes[i];
+    }
+    cout << "]" << endl;
+
     return 0;
 }
 
 
             C
 
-    // This functions finds all primes smaller than 'limit'
-// using simple sieve of eratosthenes.
-void simpleSieve(int limit)
+    #include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+int *simpleSieve(int n, int *count)
 {
-    // Create a boolean array "mark[0..limit-1]" and
-    // initialize all entries of it as true. A value
-    // in mark[p] will finally be false if 'p' is Not
-    // a prime, else true.
-    bool mark[limit];
-    for(int i = 0; i<limit; i++) {
-      mark[i] = true;
-    }
- 
-    // One by one traverse all numbers so that their
-    // multiples can be marked as composite.
-    for (int p=2; p*p<limit; p++)
+    // Initialize all numbers as prime
+    bool *isPrime = malloc(n * sizeof(bool));
+    int *primes = malloc(n * sizeof(int));
+    *count = 0;
+
+    for (int i = 0; i < n; i++)
     {
-        // If p is not changed, then it is a prime
-        if (mark[p] == true)
+        isPrime[i] = true;
+    }
+
+    // Mark multiples of primes as composite
+    for (int p = 2; p <= (n - 1) / p; p++)
+    {
+        if (isPrime[p])
         {
-            // Update all multiples of p
-            for (int i=p*p; i<limit; i+=p)
-                mark[i] = false;
-        }
-    }
- 
-    // Print all prime numbers and store them in prime
-    for (int p=2; p<limit; p++)
-        if (mark[p] == true)
-            cout << p << "  ";
-}
-
-
-            Java
-
-    import java.util.Arrays;
-
-public class Main {
-    public static void main(String[] args) {
-        int limit = 100;  
-        simpleSieve(limit);
-    }
-
-    // This function finds all primes smaller than 'limit'
-    // using simple sieve of eratosthenes.
-    static void simpleSieve(int limit) {
-        // Create a boolean array "mark[0..limit-1]" and
-        // initialize all entries of it as true. A value
-        // in mark[p] will finally be false if 'p' is Not
-        // a prime, else true.
-        boolean []mark = new boolean[limit];
-        Arrays.fill(mark, true);
-
-        // One by one traverse all numbers so that their
-        // multiples can be marked as composite.
-        for (int p = 2; p * p < limit; p++) {
-            // If p is not changed, then it is a prime
-            if (mark[p] == true) {
-                // Update all multiples of p
-                for (int i = p * p; i < limit; i += p)
-                    mark[i] = false;
+            for (int i = p * p; i < n; i += p)
+            {
+                isPrime[i] = false;
             }
         }
-
-        // Print all prime numbers and store them in prime
-        for (int p = 2; p < limit; p++)
-            if (mark[p] == true)
-                System.out.print(p + " ");
     }
-}
 
-
-            Python
-
-    def simple_sieve(limit):
-    # Create a boolean array "mark[0..limit-1]" and
-    # initialize all entries of it as true. A value
-    # in mark[p] will finally be false if 'p' is Not
-    # a prime, else true.
-    mark = [True for _ in range(limit)]
-
-    # One by one traverse all numbers so that their
-    # multiples can be marked as composite.
-    for p in range(2, int(limit**0.5) + 1):
-        # If p is not changed, then it is a prime
-        if mark[p] == True:
-            # Update all multiples of p
-            for i in range(p * p, limit, p):
-                mark[i] = False
-
-    # Print all prime numbers and store them in prime
-    for p in range(2, limit):
-        if mark[p] == True:
-            print(p, end=" ")
-
-limit = 100 
-simple_sieve(limit)
-
-
-            C#
-
-    // This functions finds all primes smaller than 'limit'
-// using simple sieve of eratosthenes.
-static void simpleSieve(int limit)
-{
-  
-    // Create a boolean array "mark[0..limit-1]" and
-    // initialize all entries of it as true. A value
-    // in mark[p] will finally be false if 'p' is Not
-    // a prime, else true.
-    bool []mark = new bool[limit];
-    Array.Fill(mark, true);
- 
-    // One by one traverse all numbers so that their
-    // multiples can be marked as composite.
-    for (int p = 2; p * p < limit; p++)
+    // Collect all prime numbers
+    for (int p = 2; p < n; p++)
     {
-      
-        // If p is not changed, then it is a prime
-        if (mark[p] == true)
+        if (isPrime[p])
         {
-          
-            // Update all multiples of p
-            for (int i = p * p; i < limit; i += p)
-                mark[i] = false;
+            primes[(*count)++] = p;
         }
     }
- 
-    // Print all prime numbers and store them in prime
-    for (int p = 2; p < limit; p++)
-        if (mark[p] == true)
-            Console.Write(p + " "); 
+
+    free(isPrime);
+    return primes;
 }
 
-// This code is contributed by pratham76.
-
-
-            JavaScript
-
-    function simpleSieve(limit) {
-    // Create a boolean array "mark[0..limit-1]" and
-    // initialize all entries of it as true. A value
-    // in mark[p] will finally be false if 'p' is Not
-    // a prime, else true.
-    let mark = new Array(limit).fill(true);
-
-    // One by one traverse all numbers so that their
-    // multiples can be marked as composite.
-    for (let p = 2; p * p < limit; p++) {
-        // If p is not changed, then it is a prime
-        if (mark[p] === true) {
-            // Update all multiples of p
-            for (let i = p * p; i < limit; i += p)
-                mark[i] = false;
-        }
-    }
-
-    // Print all prime numbers and store them in prime
-    for (let p = 2; p < limit; p++)
-        if (mark[p] === true)
-            console.log(p + " ");
-}
-
-let limit = 100;  
-simpleSieve(limit);
-
-Problems with Simple Sieve:The Sieve of Eratosthenes looks good, but consider the situation when n is large, the Simple Sieve faces the following issues.An array of size ?(n) may not fit in memoryThe simple Sieve is not cached friendly even for slightly bigger n. The algorithm traverses the array without locality of referenceSegmented SieveThe idea of a segmented sieve is to divide the range [0..n-1] in different segments and compute primes in all segments one by one. This algorithm first uses Simple Sieve to find primes smaller than or equal to square root of n. Below are steps used in Segmented Sieve.Step 1: Use Simple Sieve to find all primes up to the square root of ‘n’ and store these primes in an array “prime[]”. Store the found primes in an array ‘prime[]’.Step 2: We need all primes in the range [0..n-1]. We divide this range into different segments such that the size of every segment is at-most ?nStep 3: Do following for every segment [low..high] Create an array mark[high-low+1]. Here we need only O(x) space where x is a number of elements in a given range.Iterate through all primes found in step 1. For every prime, mark its multiples in the given range [low..high].In Simple Sieve, we needed O(n) space which may not be feasible for large n. Here we need O(sqrt(n)) space and we process smaller ranges at a time (locality of reference)
-            C++
-
-    // C++ program to print  all primes smaller than
-// n using segmented sieve
-#include <bits/stdc++.h>
-using namespace std;
-
-// This functions finds all primes smaller than 'limit'
-// using simple sieve of eratosthenes. It also stores
-// found primes in vector prime[]
-void simpleSieve(int limit, vector<int> &prime)
-{
-    // Create a boolean array "mark[0..n-1]" and initialize
-    // all entries of it as true. A value in mark[p] will
-    // finally be false if 'p' is Not a prime, else true.
-    vector<bool> mark(limit + 1, true);
-
-    for (int p=2; p*p<limit; p++)
-    {
-        // If p is not changed, then it is a prime
-        if (mark[p] == true)
-        {
-            // Update all multiples of p
-            for (int i=p*p; i<limit; i+=p)
-                mark[i] = false;
-        }
-    }
-
-    // Print all prime numbers and store them in prime
-    for (int p=2; p<limit; p++)
-    {
-        if (mark[p] == true)
-        {
-            prime.push_back(p);
-            cout << p << " ";
-        }
-    }
-}
-
-// Prints all prime numbers smaller than 'n'
-void segmentedSieve(int n)
-{
-    // Compute all primes smaller than or equal
-    // to square root of n using simple sieve
-    int limit = floor(sqrt(n))+1;
-    vector<int> prime; 
-    prime.reserve(limit);
-    simpleSieve(limit, prime); 
-
-    // Divide the range [0..n-1] in different segments
-    // We have chosen segment size as sqrt(n).
-    int low = limit;
-    int high = 2*limit;
-
-    // While all segments of range [0..n-1] are not processed,
-    // process one segment at a time
-    while (low < n)
-    {
-        if (high >= n) 
-           high = n;
-        
-        // To mark primes in current range. A value in mark[i]
-        // will finally be false if 'i-low' is Not a prime,
-        // else true.
-        bool mark[limit+1];
-        memset(mark, true, sizeof(mark));
-
-        // Use the found primes by simpleSieve() to find
-        // primes in current range
-        for (int i = 0; i < prime.size(); i++)
-        {
-            // Find the minimum number in [low..high] that is
-            // a multiple of prime[i] (divisible by prime[i])
-            // For example, if low is 31 and prime[i] is 3,
-            // we start with 33.
-            int loLim = floor(low/prime[i]) * prime[i];
-            if (loLim < low)
-                loLim += prime[i];
-
-            /* Mark multiples of prime[i] in [low..high]:
-                We are marking j - low for j, i.e. each number
-                in range [low, high] is mapped to [0, high-low]
-                so if range is [50, 100] marking 50 corresponds
-                to marking 0, marking 51 corresponds to 1 and
-                so on. In this way we need to allocate space only
-                for range */
-            for (int j=loLim; j<high; j+=prime[i])
-                mark[j-low] = false;
-        }
-
-        // Numbers which are not marked as false are prime
-        for (int i = low; i<high; i++)
-            if (mark[i - low] == true)
-                cout << i << " ";
-
-        // Update low and high for next segment
-        low = low + limit;
-        high = high + limit;
-    }
-}
-
-// Driver program to test above function
 int main()
 {
-    int n = 100;
-    cout << "Primes smaller than " << n << ":\n";
-    segmentedSieve(n);
+    int n = 10;
+    int count = 0;
+
+    int *primes = simpleSieve(n, &count);
+    printf("[");
+    for (int i = 0; i < count; i++)
+    {
+        if (i > 0)
+        {
+            printf(", ");
+        }
+        printf("%d", primes[i]);
+    }
+    printf("]\n");
+
+    free(primes);
     return 0;
 }
 
 
             Java
 
-    // Java program to print all primes smaller than
-// n using segmented sieve
+    import java.util.*;
 
+class GFG {
 
-import java.util.Vector;
-import static java.lang.Math.sqrt;
-import static java.lang.Math.floor;
-
-class Test
-{
-    // This method finds all primes smaller than 'limit'
-    // using simple sieve of eratosthenes. It also stores
-    // found primes in vector prime[]
-    static void simpleSieve(int limit, Vector<Integer> prime)
+    static List<Integer> simpleSieve(int n)
     {
-        // Create a boolean array "mark[0..n-1]" and initialize
-        // all entries of it as true. A value in mark[p] will
-        // finally be false if 'p' is Not a prime, else true.
-        boolean mark[] = new boolean[limit+1];
-        
-        for (int i = 0; i < mark.length; i++)
-            mark[i] = true;
-     
-        for (int p=2; p*p<limit; p++)
-        {
-            // If p is not changed, then it is a prime
-            if (mark[p] == true)
-            {
-                // Update all multiples of p
-                for (int i=p*p; i<limit; i+=p)
-                    mark[i] = false;
+        boolean[] isPrime = new boolean[n];
+        Arrays.fill(isPrime, true);
+
+        List<Integer> primes = new ArrayList<>();
+
+        // Mark multiples of primes as composite
+        for (int p = 2; p <= (n - 1) / p; p++) {
+            if (isPrime[p]) {
+                for (int i = p * p; i < n; i += p) {
+                    isPrime[i] = false;
+                }
             }
         }
-     
-        // Print all prime numbers and store them in prime
-        for (int p=2; p<limit; p++)
-        {
-            if (mark[p] == true)
-            {
-                prime.add(p);
-                System.out.print(p + "  ");
+
+        // Collect all prime numbers
+        for (int p = 2; p < n; p++) {
+            if (isPrime[p]) {
+                primes.add(p);
             }
         }
+
+        return primes;
     }
-     
-    // Prints all prime numbers smaller than 'n'
-    static void segmentedSieve(int n)
-    {
-        // Compute all primes smaller than or equal
-        // to square root of n using simple sieve
-        int limit = (int) (floor(sqrt(n))+1);
-        Vector<Integer> prime = new Vector<>();  
-        simpleSieve(limit, prime); 
-     
-        // Divide the range [0..n-1] in different segments
-        // We have chosen segment size as sqrt(n).
-        int low  = limit;
-        int high = 2*limit;
-     
-        // While all segments of range [0..n-1] are not processed,
-        // process one segment at a time
-        while (low < n)
-        {
-            if (high >= n) 
-                high = n;
 
-            // To mark primes in current range. A value in mark[i]
-            // will finally be false if 'i-low' is Not a prime,
-            // else true.
-            boolean mark[] = new boolean[limit+1];
-            
-            for (int i = 0; i < mark.length; i++)
-                mark[i] = true;
-     
-            // Use the found primes by simpleSieve() to find
-            // primes in current range
-            for (int i = 0; i < prime.size(); i++)
-            {
-                // Find the minimum number in [low..high] that is
-                // a multiple of prime.get(i) (divisible by prime.get(i))
-                // For example, if low is 31 and prime.get(i) is 3,
-                // we start with 33.
-                int loLim = (int) (floor(low/prime.get(i)) * prime.get(i));
-                if (loLim < low)
-                    loLim += prime.get(i);
-     
-                /*  Mark multiples of prime.get(i) in [low..high]:
-                    We are marking j - low for j, i.e. each number
-                    in range [low, high] is mapped to [0, high-low]
-                    so if range is [50, 100]  marking 50 corresponds
-                    to marking 0, marking 51 corresponds to 1 and
-                    so on. In this way we need to allocate space only
-                    for range  */
-                for (int j=loLim; j<high; j+=prime.get(i))
-                    mark[j-low] = false;
-            }
-     
-            // Numbers which are not marked as false are prime
-            for (int i = low; i<high; i++)
-                if (mark[i - low] == true)
-                    System.out.print(i + "  ");
-     
-            // Update low and high for next segment
-            low  = low + limit;
-            high = high + limit;
-        }
-    }
-    
-    // Driver method
-    public static void main(String args[]) 
+    public static void main(String[] args)
     {
-        int n = 100;
-        System.out.println("Primes smaller than " + n + ":");
-        segmentedSieve(n);
+        int n = 10;
+
+        List<Integer> primes = simpleSieve(n);
+        System.out.println(primes);
     }
 }
 
 
             Python
 
-    # Python3 program to print all primes 
-# smaller than n, using segmented sieve 
-import math
-prime = []
+    def simpleSieve(n):
+    isPrime = [True] * n
+    primes = []
 
-# This method finds all primes 
-# smaller than 'limit' using 
-# simple sieve of eratosthenes. 
-# It also stores found primes in list prime
-def simpleSieve(limit):
-    
-    # Create a boolean list "mark[0..n-1]" and  
-    # initialize all entries of it as True. 
-    # A value in mark[p] will finally be False 
-    # if 'p' is Not a prime, else True. 
-    mark = [True for i in range(limit + 1)]
-    p = 2
-    while (p * p <= limit):
-        
-        # If p is not changed, then it is a prime 
-        if (mark[p] == True): 
-            
-            # Update all multiples of p 
-            for i in range(p * p, limit + 1, p): 
-                mark[i] = False  
-        p += 1
-        
-    # Print all prime numbers 
-    # and store them in prime 
-    for p in range(2, limit): 
-        if mark[p]:
-            prime.append(p)
-            print(p,end = " ")
-            
-# Prints all prime numbers smaller than 'n' 
-def segmentedSieve(n):
-    
-    # Compute all primes smaller than or equal 
-    # to square root of n using simple sieve
-    limit = int(math.floor(math.sqrt(n)) + 1)
-    simpleSieve(limit)
-    
-    # Divide the range [0..n-1] in different segments 
-    # We have chosen segment size as sqrt(n). 
-    low = limit
-    high = limit * 2
-    
-    # While all segments of range [0..n-1] are not processed, 
-    # process one segment at a time 
-    while low < n:
-        if high >= n:
-            high = n
-            
-        # To mark primes in current range. A value in mark[i] 
-        # will finally be False if 'i-low' is Not a prime, 
-        # else True. 
-        mark = [True for i in range(limit + 1)]
-        
-        # Use the found primes by simpleSieve() 
-        # to find primes in current range 
-        for i in range(len(prime)):
-            
-            # Find the minimum number in [low..high] 
-            # that is a multiple of prime[i] 
-            # (divisible by prime[i]) 
-            # For example, if low is 31 and prime[i] is 3, 
-            # we start with 33. 
-            loLim = int(math.floor(low / prime[i]) * 
-                                         prime[i])
-            if loLim < low:
-                loLim += prime[i]
-                
-            # Mark multiples of prime[i] in [low..high]: 
-            # We are marking j - low for j, i.e. each number 
-            # in range [low, high] is mapped to [0, high-low] 
-            # so if range is [50, 100] marking 50 corresponds 
-            # to marking 0, marking 51 corresponds to 1 and 
-            # so on. In this way we need to allocate space 
-            # only for range 
-            for j in range(loLim, high, prime[i]):
-                mark[j - low] = False
-                
-        # Numbers which are not marked as False are prime 
-        for i in range(low, high):
-            if mark[i - low]:
-                print(i, end = " ")
-                
-        # Update low and high for next segment 
-        low = low + limit
-        high = high + limit
+    # Mark multiples of primes as composite
+    for p in range(2, int(n ** 0.5) + 1):
+        if isPrime[p]:
+            for i in range(p * p, n, p):
+                isPrime[i] = False
 
-# Driver Code
-n = 100
-print("Primes smaller than", n, ":")
-segmentedSieve(100)
+    # Collect all prime numbers
+    for p in range(2, n):
+        if isPrime[p]:
+            primes.append(p)
 
-# This code is contributed by bhavyadeep
+    return primes
+
+
+if __name__ == "__main__":
+    n = 10
+    primes = simpleSieve(n)
+    print(primes)
 
 
             C#
 
-    // C# program to print 
-// all primes smaller than
-// n using segmented sieve
-using System;
-using System.Collections;
+    using System;
+using System.Collections.Generic;
 
-class GFG
-{
-    // This method finds all primes
-    // smaller than 'limit' using simple
-    // sieve of eratosthenes. It also stores
-    // found primes in vector prime[]
-    static void simpleSieve(int limit,
-                            ArrayList prime)
-    {
-        // Create a boolean array "mark[0..n-1]" 
-        // and initialize all entries of it as
-        // true. A value in mark[p] will finally be
-        // false if 'p' is Not a prime, else true.
-        bool[] mark = new bool[limit + 1];
-        
-        for (int i = 0; i < mark.Length; i++)
-            mark[i] = true;
-    
-        for (int p = 2; p * p < limit; p++)
-        {
-            // If p is not changed, then it is a prime
-            if (mark[p] == true)
-            {
-                // Update all multiples of p
-                for (int i = p * p; i < limit; i += p)
-                    mark[i] = false;
-            }
-        }
-    
-        // Print all prime numbers and store them in prime
-        for (int p = 2; p < limit; p++)
-        {
-            if (mark[p] == true)
-            {
-                prime.Add(p);
-                Console.Write(p + " ");
-            }
-        }
-    }
-    
-    // Prints all prime numbers smaller than 'n'
-    static void segmentedSieve(int n)
-    {
-        // Compute all primes smaller than or equal
-        // to square root of n using simple sieve
-        int limit = (int) (Math.Floor(Math.Sqrt(n)) + 1);
-        ArrayList prime = new ArrayList(); 
-        simpleSieve(limit, prime); 
-    
-        // Divide the range [0..n-1] in 
-        // different segments We have chosen
-        // segment size as sqrt(n).
-        int low = limit;
-        int high = 2*limit;
-    
-        // While all segments of range 
-        // [0..n-1] are not processed,
-        // process one segment at a time
-        while (low < n)
-        {
-            if (high >= n) 
-                high = n;
+class GFG {
 
-            // To mark primes in current range.
-            // A value in mark[i] will finally
-            // be false if 'i-low' is Not a prime,
-            // else true.
-            bool[] mark = new bool[limit + 1];
-            
-            for (int i = 0; i < mark.Length; i++)
-                mark[i] = true;
-    
-            // Use the found primes by 
-            // simpleSieve() to find
-            // primes in current range
-            for (int i = 0; i < prime.Count; i++)
-            {
-                // Find the minimum number in 
-                // [low..high] that is a multiple
-                // of prime.get(i) (divisible by 
-                // prime.get(i)) For example,
-                // if low is 31 and prime.get(i)
-                //  is 3, we start with 33.
-                int loLim = ((int)Math.Floor((double)(low / 
-                            (int)prime[i])) * (int)prime[i]);
-                if (loLim < low)
-                    loLim += (int)prime[i];
-    
-                /* Mark multiples of prime.get(i) in [low..high]:
-                    We are marking j - low for j, i.e. each number
-                    in range [low, high] is mapped to [0, high-low]
-                    so if range is [50, 100] marking 50 corresponds
-                    to marking 0, marking 51 corresponds to 1 and
-                    so on. In this way we need to allocate space only
-                    for range */
-                for (int j = loLim; j < high; j += (int)prime[i])
-                    mark[j-low] = false;
-            }
-    
-            // Numbers which are not marked as false are prime
-            for (int i = low; i < high; i++)
-                if (mark[i - low] == true)
-                    Console.Write(i + " ");
-    
-            // Update low and high for next segment
-            low = low + limit;
-            high = high + limit;
-        }
-    }
-    
-    // Driver code
-    static void Main() 
+    static List<int> SimpleSieve(int n)
     {
-        int n = 100;
-        Console.WriteLine("Primes smaller than " + n + ":");
-        segmentedSieve(n);
+        bool[] isPrime = new bool[n];
+        Array.Fill(isPrime, true);
+
+        List<int> primes = new List<int>();
+
+        // Mark multiples of primes as composite
+        for (int p = 2; p <= (n - 1) / p; p++) {
+            if (isPrime[p]) {
+                for (int i = p * p; i < n; i += p) {
+                    isPrime[i] = false;
+                }
+            }
+        }
+
+        // Collect all prime numbers
+        for (int p = 2; p < n; p++) {
+            if (isPrime[p]) {
+                primes.Add(p);
+            }
+        }
+
+        return primes;
+    }
+
+    static void Main()
+    {
+        int n = 10;
+
+        List<int> primes = SimpleSieve(n);
+        Console.WriteLine("[" + string.Join(", ", primes)
+                          + "]");
     }
 }
-
-// This code is contributed by mits
 
 
             JavaScript
 
-    // JavaSCript program to print all primes smaller than
-// n using segmented sieve
-
-// This functions finds all primes smaller than 'limit'
-// using simple sieve of eratosthenes. It also stores
-// found primes in vector prime[]
-
-let res = "";
-
-function simpleSieve(limit, prime)
+    function simpleSieve(n)
 {
-    // Create a boolean array "mark[0..n-1]" and initialize
-    // all entries of it as true. A value in mark[p] will
-    // finally be false if 'p' is Not a prime, else true.
-    let mark = new Array(limit+1).fill(true);
-    
-    for (let p=2; p*p<limit; p++)
-    {
-        // If p is not changed, then it is a prime
-        if (mark[p] === true)
-        {
-            // Update all multiples of p
-            for (let i=p*p; i<limit; i+=p){
-                mark[i] = false;
+    let isPrime = new Array(n).fill(true);
+    let primes = [];
+
+    // Mark multiples of primes as composite
+    for (let p = 2; p <= (n - 1) / p; p++) {
+        if (isPrime[p]) {
+            for (let i = p * p; i < n; i += p) {
+                isPrime[i] = false;
             }
         }
     }
 
-    // Print all prime numbers and store them in prime
-    for (let p=2; p<limit; p++)
-    {
-        if (mark[p] === true)
-        {
-            prime.push(p);
-            res = res + p + " ";
+    // Collect all prime numbers
+    for (let p = 2; p < n; p++) {
+        if (isPrime[p]) {
+            primes.push(p);
         }
+    }
+
+    return primes;
+}
+
+let n = 10;
+let primes = simpleSieve(n);
+console.log("[" + primes.join(", ") + "]");
+
+Output[2, 3, 5, 7]
+Problems with Simple SieveThe Simple Sieve works efficiently for smaller values of n but faces the following limitations when n becomes large.An array of size Θ(n) may not fit into memory for large values of n.The Simple Sieve becomes less cache-friendly for large arrays because marking multiples can access widely separated memory locations.Segmented Sieve - O(n log log n) Time and O(√n) SpaceThe Segmented Sieve divides the range [2, n-1] into smaller segments and finds prime numbers in each segment separately. It first uses the Simple Sieve to find all primes up to √n.Step 1: Use the Simple Sieve to find all prime numbers up to √n and store them in an array primes[].Step 2: Divide the range [2, n-1] into smaller segments of size approximately √n. In the implementation, the segment size is ⌊√n⌋ + 1.Step 3: Perform the following operations for each segment [low, high).Create a boolean array isPrime[high - low] to track prime numbers in the current segment.Iterate through the primes found in Step 1 and mark their multiples as composite.Collect the remaining unmarked prime numbers from the segment.
+            C++
+
+    #include <algorithm>
+#include <cmath>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+// Find all primes smaller than n using Simple Sieve
+vector<int> simpleSieve(int n)
+{
+    // Initialize all numbers as prime
+    vector<bool> isPrime(n, true);
+    vector<int> primes;
+
+    // Mark multiples of primes as composite
+    for (int p = 2; p <= (n - 1) / p; p++)
+    {
+        if (isPrime[p])
+        {
+            for (int i = p * p; i < n; i += p)
+            {
+                isPrime[i] = false;
+            }
+        }
+    }
+
+    // Collect all prime numbers
+    for (int p = 2; p < n; p++)
+    {
+        if (isPrime[p])
+        {
+            primes.push_back(p);
+        }
+    }
+
+    return primes;
+}
+
+// Find all primes smaller than n using Segmented Sieve
+vector<int> segmentedSieve(int n)
+{
+    if (n <= 2)
+        return {};
+
+    // segSize = floor(sqrt(n)) + 1, so simpleSieve(segSize)
+    // gives exactly the primes up to sqrt(n)
+    int segSize = (int)sqrt(n) + 1;
+    vector<int> primes = simpleSieve(segSize);
+    vector<int> result;
+
+    // Process each segment [low, high - 1] separately
+    for (int low = 2; low < n; low += segSize)
+    {
+        int high = min(low + segSize, n);
+        vector<bool> isPrime(high - low, true);
+
+        // Mark multiples of known primes
+        for (int p : primes)
+        {
+            // Start from p * p or from the first multiple
+            // of p that is >= low, whichever is larger
+            long long start = max(1LL * p * p, ((1LL * low + p - 1) / p) * p);
+
+            for (long long j = start; j < high; j += p)
+            {
+                isPrime[j - low] = false;
+            }
+        }
+
+        // Collect primes from current segment
+        for (int i = low; i < high; i++)
+        {
+            if (isPrime[i - low])
+            {
+                result.push_back(i);
+            }
+        }
+    }
+
+    return result;
+}
+
+int main()
+{
+    int n = 10;
+
+    vector<int> primes = segmentedSieve(n);
+    cout << "[";
+    for (size_t i = 0; i < primes.size(); i++)
+    {
+        if (i > 0)
+        {
+            cout << ", ";
+        }
+        cout << primes[i];
+    }
+    cout << "]" << endl;
+
+    return 0;
+}
+
+
+            C
+
+    #include <math.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+// Find prime numbers using Simple Sieve
+int *simpleSieve(int limit, int *count)
+{
+    bool *isPrime = malloc((limit + 1) * sizeof(bool));
+    int *primes = malloc((limit + 1) * sizeof(int));
+    *count = 0;
+
+    for (int i = 0; i <= limit; i++)
+    {
+        isPrime[i] = true;
+    }
+
+    isPrime[0] = isPrime[1] = false;
+
+    // Mark multiples as composite
+    for (int p = 2; p <= limit / p; p++)
+    {
+        if (isPrime[p])
+        {
+            for (int i = p * p; i <= limit; i += p)
+            {
+                isPrime[i] = false;
+            }
+        }
+    }
+
+    // Collect prime numbers
+    for (int i = 2; i <= limit; i++)
+    {
+        if (isPrime[i])
+        {
+            primes[(*count)++] = i;
+        }
+    }
+
+    free(isPrime);
+    return primes;
+}
+
+// Find all primes smaller than n
+int *segmentedSieve(int n, int *resultCount)
+{
+    *resultCount = 0;
+    if (n <= 2)
+        return NULL;
+
+    int segSize = (int)sqrt(n) + 1;
+    int primeCount = 0;
+    int *primes = simpleSieve(segSize, &primeCount);
+    int *result = malloc(n * sizeof(int));
+
+    // Process each segment separately
+    for (int low = 2; low < n; low += segSize)
+    {
+        int high = low + segSize;
+        if (high > n)
+            high = n;
+
+        bool *isPrime = malloc((high - low) * sizeof(bool));
+
+        for (int i = 0; i < high - low; i++)
+        {
+            isPrime[i] = true;
+        }
+
+        // Mark multiples of known primes
+        for (int i = 0; i < primeCount; i++)
+        {
+            int p = primes[i];
+
+            long long start = (long long)p * p;
+            long long first = ((long long)low + p - 1) / p * p;
+
+            if (first > start)
+                start = first;
+
+            for (long long j = start; j < high; j += p)
+            {
+                isPrime[j - low] = false;
+            }
+        }
+
+        // Collect primes from current segment
+        for (int i = low; i < high; i++)
+        {
+            if (isPrime[i - low])
+            {
+                result[(*resultCount)++] = i;
+            }
+        }
+
+        free(isPrime);
+    }
+
+    free(primes);
+    return result;
+}
+
+int main()
+{
+    int n = 10;
+    int count = 0;
+
+    int *primes = segmentedSieve(n, &count);
+    printf("[");
+    for (int i = 0; i < count; i++)
+    {
+        if (i > 0)
+        {
+            printf(", ");
+        }
+        printf("%d", primes[i]);
+    }
+    printf("]\n");
+
+    free(primes);
+    return 0;
+}
+
+
+            Java
+
+    import java.util.*;
+
+class GFG {
+
+    // Find prime numbers using Simple Sieve
+    static List<Integer> simpleSieve(int limit)
+    {
+        boolean[] isPrime = new boolean[limit + 1];
+        Arrays.fill(isPrime, true);
+
+        isPrime[0] = isPrime[1] = false;
+        List<Integer> primes = new ArrayList<>();
+
+        // Mark multiples as composite
+        for (int p = 2; p <= limit / p; p++) {
+            if (isPrime[p]) {
+                for (int i = p * p; i <= limit; i += p) {
+                    isPrime[i] = false;
+                }
+            }
+        }
+
+        // Collect prime numbers
+        for (int i = 2; i <= limit; i++) {
+            if (isPrime[i]) {
+                primes.add(i);
+            }
+        }
+
+        return primes;
+    }
+
+    // Find all primes smaller than n
+    static List<Integer> segmentedSieve(int n)
+    {
+        List<Integer> result = new ArrayList<>();
+        if (n <= 2)
+            return result;
+
+        int segSize = (int)Math.sqrt(n) + 1;
+        List<Integer> primes = simpleSieve(segSize);
+
+        // Process each segment separately
+        for (int low = 2; low < n; low += segSize) {
+            int high = Math.min(low + segSize, n);
+            boolean[] isPrime = new boolean[high - low];
+            Arrays.fill(isPrime, true);
+
+            // Mark multiples of known primes
+            for (int p : primes) {
+                long start
+                    = Math.max((long)p * p,
+                               ((long)low + p - 1) / p * p);
+
+                for (long j = start; j < high; j += p) {
+                    isPrime[(int)(j - low)] = false;
+                }
+            }
+
+            // Collect primes from current segment
+            for (int i = low; i < high; i++) {
+                if (isPrime[i - low]) {
+                    result.add(i);
+                }
+            }
+        }
+
+        return result;
+    }
+
+    public static void main(String[] args)
+    {
+        int n = 10;
+        List<Integer> primes = segmentedSieve(n);
+        System.out.println(primes);
     }
 }
 
-// Prints all prime numbers smaller than 'n'
+
+            Python
+
+    from math import isqrt
+
+# Find prime numbers using Simple Sieve
+def simpleSieve(limit):
+    isPrime = [True] * (limit + 1)
+    primes = []
+
+    isPrime[0] = isPrime[1] = False
+
+    # Mark multiples as composite
+    for p in range(2, isqrt(limit) + 1):
+        if isPrime[p]:
+            for i in range(p * p, limit + 1, p):
+                isPrime[i] = False
+
+    # Collect prime numbers
+    for i in range(2, limit + 1):
+        if isPrime[i]:
+            primes.append(i)
+
+    return primes
+
+
+# Find all primes smaller than n
+def segmentedSieve(n):
+    if n <= 2:
+        return []
+
+    segSize = isqrt(n) + 1
+    primes = simpleSieve(segSize)
+    result = []
+
+    # Process each segment separately
+    for low in range(2, n, segSize):
+        high = min(low + segSize, n)
+        isPrime = [True] * (high - low)
+
+        # Mark multiples of known primes
+        for p in primes:
+            start = max(p * p, ((low + p - 1) // p) * p)
+
+            for j in range(start, high, p):
+                isPrime[j - low] = False
+
+        # Collect primes from current segment
+        for i in range(low, high):
+            if isPrime[i - low]:
+                result.append(i)
+
+    return result
+
+
+if __name__ == "__main__":
+    n = 10
+    primes = segmentedSieve(n)
+    print(primes)
+
+
+            C#
+
+    using System;
+using System.Collections.Generic;
+
+class GFG {
+
+    // Find prime numbers using Simple Sieve
+    static List<int> SimpleSieve(int limit)
+    {
+        bool[] isPrime = new bool[limit + 1];
+        Array.Fill(isPrime, true);
+
+        isPrime[0] = isPrime[1] = false;
+        List<int> primes = new List<int>();
+
+        // Mark multiples as composite
+        for (int p = 2; p <= limit / p; p++) {
+            if (isPrime[p]) {
+                for (int i = p * p; i <= limit; i += p) {
+                    isPrime[i] = false;
+                }
+            }
+        }
+
+        // Collect prime numbers
+        for (int i = 2; i <= limit; i++) {
+            if (isPrime[i]) {
+                primes.Add(i);
+            }
+        }
+
+        return primes;
+    }
+
+    // Find all primes smaller than n
+    static List<int> SegmentedSieve(int n)
+    {
+        List<int> result = new List<int>();
+        if (n <= 2)
+            return result;
+
+        int segSize = (int)Math.Sqrt(n) + 1;
+        List<int> primes = SimpleSieve(segSize);
+
+        // Process each segment separately
+        for (int low = 2; low < n; low += segSize) {
+            int high = Math.Min(low + segSize, n);
+            bool[] isPrime = new bool[high - low];
+            Array.Fill(isPrime, true);
+
+            // Mark multiples of known primes
+            foreach(int p in primes)
+            {
+                long start
+                    = Math.Max((long)p * p,
+                               ((long)low + p - 1) / p * p);
+
+                for (long j = start; j < high; j += p) {
+                    isPrime[(int)(j - low)] = false;
+                }
+            }
+
+            // Collect primes from current segment
+            for (int i = low; i < high; i++) {
+                if (isPrime[i - low]) {
+                    result.Add(i);
+                }
+            }
+        }
+
+        return result;
+    }
+
+    static void Main()
+    {
+        int n = 10;
+        List<int> primes = SegmentedSieve(n);
+        Console.WriteLine("[" + string.Join(", ", primes)
+                          + "]");
+    }
+}
+
+
+            JavaScript
+
+    // Find prime numbers using Simple Sieve
+function simpleSieve(limit)
+{
+    let isPrime = new Array(limit + 1).fill(true);
+    let primes = [];
+
+    isPrime[0] = isPrime[1] = false;
+
+    // Mark multiples as composite
+    for (let p = 2; p <= Math.floor(limit / p); p++) {
+        if (isPrime[p]) {
+            for (let i = p * p; i <= limit; i += p) {
+                isPrime[i] = false;
+            }
+        }
+    }
+
+    // Collect prime numbers
+    for (let i = 2; i <= limit; i++) {
+        if (isPrime[i]) {
+            primes.push(i);
+        }
+    }
+
+    return primes;
+}
+
+// Find all primes smaller than n
 function segmentedSieve(n)
 {
-    // Compute all primes smaller than or equal
-    // to square root of n using simple sieve
-    let limit = Math.floor(Math.sqrt(n))+1;
-    let prime = new Array(limit);
-    
-    simpleSieve(limit, prime);
+    if (n <= 2)
+        return [];
 
-    // Divide the range [0..n-1] in different segments
-    // We have chosen segment size as sqrt(n).
-    let low = limit;
-    let high = 2*limit;
+    let segSize = Math.floor(Math.sqrt(n)) + 1;
+    let primes = simpleSieve(segSize);
+    let result = [];
 
-    // While all segments of range [0..n-1] are not processed,
-    // process one segment at a time
-    while (low < n)
-    {
-        if (high >= n){
-            high = n;
-        }
-            
-        // To mark primes in current range. A value in mark[i]
-        // will finally be false if 'i-low' is Not a prime,
-        // else true.
-        let mark = new Array(limit+1).fill(true);
+    // Process each segment separately
+    for (let low = 2; low < n; low += segSize) {
+        let high = Math.min(low + segSize, n);
+        let isPrime = new Array(high - low).fill(true);
 
-        // Use the found primes by simpleSieve() to find
-        // primes in current range
-        for (let i = 0; i < prime.length; i++)
-        {
-            // Find the minimum number in [low..high] that is
-            // a multiple of prime[i] (divisible by prime[i])
-            // For example, if low is 31 and prime[i] is 3,
-            // we start with 33.
-            let loLim = Math.floor(low/prime[i]) * prime[i];
-            if (loLim < low){
-                loLim += prime[i];
+        // Mark multiples of known primes
+        for (let p of primes) {
+            let start
+                = Math.max(p * p, Math.ceil(low / p) * p);
+
+            for (let j = start; j < high; j += p) {
+                isPrime[j - low] = false;
             }
-                
-            /* Mark multiples of prime[i] in [low..high]:
-                We are marking j - low for j, i.e. each number
-                in range [low, high] is mapped to [0, high-low]
-                so if range is [50, 100] marking 50 corresponds
-                to marking 0, marking 51 corresponds to 1 and
-                so on. In this way we need to allocate space only
-                for range */
-            for (let j=loLim; j<high; j+=prime[i]){
-                mark[j-low] = false;
-            }            
         }
 
-        // Numbers which are not marked as false are prime
-        for (let i = low; i<high; i++){
-              if (mark[i - low] == true){
-                res = res + i + " ";
-            }  
+        // Collect primes from current segment
+        for (let i = low; i < high; i++) {
+            if (isPrime[i - low]) {
+                result.push(i);
+            }
         }
-        // Update low and high for next segment
-        low = low + limit;
-        high = high + limit;
     }
-    console.log(res);
+
+    return result;
 }
 
-// Driver program to test above function
-let n = 100;
-console.log("Primes smaller than", n);
-segmentedSieve(n);
+let n = 10;
+let primes = segmentedSieve(n);
+console.log("[" + primes.join(", ") + "]");
 
-// The code is contributed by Gautam goel (gautamgoel962)
-
-OutputPrimes smaller than 100:
-2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97 
-Time Complexity : O(n * ln(sqrt(n)))Auxiliary Space: O(sqrt(n))Note that time complexity (or a number of operations) by Segmented Sieve is the same as Simple Sieve. It has advantages for large 'n' as it has better locality of reference thus allowing better caching by the CPU and also requires less memory space.
+Output[2, 3, 5, 7]
+Time Complexity: O(n log log n)Auxiliary Space: O(√n) for sieve working space, excluding the O(π(n)) space used to store the output primes.Note: The Segmented Sieve has the same asymptotic time complexity as the Simple Sieve, O(n log log n). However, it improves cache locality and reduces sieve working space from O(n) to O(√n), making it more suitable for large values of n.

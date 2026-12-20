@@ -1,0 +1,171 @@
+# Type Conversion in Java with Examples - GeeksforGeeks
+
+Java provides primitive data types with fixed memory sizes, and when assigning values between them, compatible types are converted automatically, while incompatible types require explicit casting.Java has 8 primitive data types, each with a fixed memory size.Automatic type conversion happens when assigning a smaller type to a larger type (e.g., int -> long).Explicit type casting is required when converting a larger type to a smaller type (e.g., double -> int).Automatic conversion is safe, while explicit casting may cause data loss.Types of Type ConversionType conversion in Java is done in two ways:1. Widening or Automatic Type ConversionWidening conversion takes place when two data types are automatically converted. This happens when:  The two data types are compatible.When we assign a value of a smaller data type to a bigger data type.For Example, in java, the numeric data types are compatible with each other but no automatic conversion is supported from numeric type to char or boolean. Also, char and boolean are not compatible with each other. widening
+            Java
+
+     class GFG {
+
+    // Main driver method
+    public static void main(String[] args)
+    {
+        int i = 100;
+
+        // Automatic type conversion
+        // Integer to long type
+        long l = i;
+
+        // Automatic type conversion
+        // long to float type
+        float f = l;
+
+        // Print and display commands
+        System.out.println("Int value " + i);
+        System.out.println("Long value " + l);
+        System.out.println("Float value " + f);
+    }
+}
+
+OutputInt value 100
+Long value 100
+Float value 100.02. Narrowing or Explicit ConversionIf we want to assign a value of a larger data type to a smaller data type we perform explicit type casting or narrowing.  This is useful for incompatible data types where automatic conversion cannot be done.Here, the target type specifies the desired type to convert the specified value to.Explicit Conversionchar and number are not compatible with each other. Let's see when we try to convert one into another. 
+            Java
+
+    public class GFG {
+
+    // Main driver method
+    public static void main(String[] argv)
+    {
+
+        // Declaring character variable
+        char ch = 'c';
+        // Declaringinteger variable
+        int num = 88;
+        // Trying to insert integer to character
+        ch = num;
+    }
+}
+
+Output: An error will be generatedHow To Solve The Error:This error occurs because Java does not allow implicit narrowing conversion from int to char, even if the value can fit. To assign an int to a char, explicit casting is required:
+            Java
+
+    char ch = (char) num; // Now valid
+
+How to do Explicit Conversion? 
+            Java
+
+    public class GFG {
+
+    // Main driver method
+    public static void main(String[] args)
+    {
+
+        // Double datatype
+        double d = 100.04;
+
+        // Explicit type casting by forcefully getting
+        // data from long datatype to integer type
+        long l = (long)d;
+
+        // Explicit type casting
+        int i = (int)l;
+
+        // Print statements
+        System.out.println("Double value " + d);
+
+        // While printing we will see that
+        // fractional part lost
+        System.out.println("Long value " + l);
+
+        // While printing we will see that
+        // fractional part lost
+        System.out.println("Int value " + i);
+    }
+}
+
+OutputDouble value 100.04
+Long value 100
+Int value 100Note: While assigning value to byte type the fractional part is lost and is reduced to modulo 256(range of byte). 
+            Java
+
+    class GFG {
+
+    // Main driver method
+    public static void main(String args[])
+    {
+        // Declaring byte variable
+        byte b;
+
+        // Declaring and initializing integer and double
+        int i = 257;
+        double d = 323.142;
+
+        // Display message
+        System.out.println("Conversion of int to byte.");
+
+        // i % 256
+        b = (byte)i;
+
+        // Print commands
+        System.out.println("i = " + i + " b = " + b);
+        System.out.println(
+            "\nConversion of double to byte.");
+
+        // d % 256
+        b = (byte)d;
+
+        // Print commands
+        System.out.println("d = " + d + " b= " + b);
+    }
+}
+
+OutputConversion of int to byte.
+i = 257 b = 1
+
+Conversion of double to byte.
+d = 323.142 b= 67Type Promotion in ExpressionsWhile evaluating expressions, the intermediate value may exceed the range of operands and hence the expression value will be promoted. Some conditions for type promotion are:  Java automatically promotes each byte, short, or char operand to int when evaluating an expression.If one operand is long, float or double the whole expression is promoted to long, float, or double respectively.
+            Java
+
+    class GFG {
+
+    // Main driver method
+    public static void main(String args[])
+    {
+
+        // Declaring and initializing primitive types
+        byte b = 42;
+        char c = 'a';
+        short s = 1024;
+        int i = 50000;
+        float f = 5.67f;
+        double d = .1234;
+
+        // The Expression
+        double result = (f * b) + (i / c) - (d * s);
+
+        // Printing the result obtained after
+        // all the promotions are done
+        System.out.println("result = " + result);
+    }
+}
+
+Outputresult = 626.7784146484375Explicit Type Casting in ExpressionsWhile evaluating expressions, the result is automatically updated to a larger data type of the operand. But if we store that result in any smaller data type it generates a compile-time error, due to which we need to typecast the result. 
+            Java
+
+    class GFG {
+
+    // Main driver method
+    public static void main(String args[])
+    {
+
+        // Declaring byte array
+        byte b = 50;
+
+        // Type casting int to byte
+        b = (byte)(b * 2);
+
+        // Display value in byte
+        System.out.println(b);
+    }
+}
+
+Output100Note: In case of single operands the result gets converted to int and then it is typecast accordingly, as in the above example.Data Types and Their Memory AllocationDatatypeBits Acquired In Memory booleansize  - JVM Dependentbyte8 (1 byte)char16 (2 bytes)short16(2 bytes)int32 (4 bytes)long64 (8 bytes)float32 (4 bytes)double64 (8 bytes)Difference Between Explicit and Implicit ConversionThe below table demonstrates the key difference between Explicit and Implicit Conversion AspectImplicit Conversion Explicit ConversionSyntaxNo additional syntax required.Requires explicit type casting (e.g., (int)).Data CompatibilityOnly works with compatible types (e.g., numeric).Works with both compatible and incompatible types.Risk of Data LossNo risk of data loss.May result in data loss (e.g., truncation).DirectionSmaller type to larger type.Larger type to smaller type.Note:Use implicit conversion when assigning a smaller data type to a larger one (e.g., int → long). Use explicit conversion when assigning a larger data type to a smaller one (e.g., double → int) or for incompatible types.

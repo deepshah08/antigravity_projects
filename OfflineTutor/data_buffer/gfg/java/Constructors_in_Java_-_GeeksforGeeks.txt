@@ -1,0 +1,106 @@
+# Constructors in Java - GeeksforGeeks
+
+A constructor is a special class member used to initialize an object when it is created. It has the same name as the class in which it is declared.Constructors do not have a return type, not even void.Constructors are invoked automatically during object creation using the new keyword.A class can have multiple constructors with different parameter lists.
+            Java
+
+    class Student{
+    String name;
+
+    // Constructor
+    Student(String name){
+        this.name = name;
+    }
+    public static void main(String[] args){
+
+        // Create an object
+        Student s1 = new Student("Vishnu");
+        System.out.println("Name: " + s1.name);
+    }
+}
+
+OutputName: Vishnu
+Explanation: The constructor initializes the instance variable name with the value passed during object creation. The this keyword refers to the current object.Syntax:accessModifier ClassName(parameters) {    // Constructor body}The access modifier and parameters are optional.Types of ConstructorsConstructors can be categorized based on their parameters, initialization behavior and access modifiers. These categories are not mutually exclusive.Classification of Constructors in Java1. Default ConstructorA default constructor is a no-argument constructor automatically provided by the compiler when a class does not explicitly declare any constructor.
+            Java
+
+    class Student{
+    String name;
+    int age;
+}
+public class Geeks{
+    public static void main(String[] args){
+
+        // Invoke the default constructor
+        Student s = new Student();
+        System.out.println(s.name);
+        System.out.println(s.age);
+    }
+}
+
+Outputnull
+0
+Explanation: The compiler provides a default constructor for the Student class. Its instance variables receive their default values.Note: A default constructor is compiler-generated, whereas a no-argument constructor can also be explicitly defined by a programmer. 2. Parameterized ConstructorA parameterized constructor accepts one or more parameters to initialize an object with specific values.
+            Java
+
+    class Geeks{
+    String name;
+    int id;
+
+    // Parameterized constructor
+    Geeks(String name, int id){
+        this.name = name;
+        this.id = id;
+    }
+    public static void main(String[] args){
+        Geeks obj = new Geeks("Sweta", 68);
+        System.out.println("Name: " + obj.name);
+        System.out.println("ID: " + obj.id);
+    }
+}
+
+OutputName: Sweta
+ID: 68
+Explanation: The constructor receives two arguments and initializes the corresponding instance variables.3. Copy ConstructorA copy constructor creates a new object by copying data from an existing object of the same class. Java does not automatically provide a copy constructor.
+            Java
+
+    class Geeks{
+    String name;
+    Geeks(String name){
+        this.name = name;
+    }
+
+    // Copy constructor
+    Geeks(Geeks obj){
+        this.name = obj.name;
+    }
+    public static void main(String[] args){
+        Geeks obj1 = new Geeks("Sweta");
+        Geeks obj2 = new Geeks(obj1);
+        System.out.println(obj1.name);
+        System.out.println(obj2.name);
+    }
+}
+
+OutputSweta
+Sweta
+Explanation: The copy constructor initializes obj2 using the data from obj1. Both references point to separate objects.4. Private ConstructorA private constructor restricts access to object creation outside the declaring class. It is commonly used in utility classes and the Singleton design pattern.
+            Java
+
+    class Geeks{
+
+    // Private constructor
+    private Geeks(){
+    }
+    static void display(){
+        System.out.println("Hello, Geeks!");
+    }
+}
+class Main{
+    public static void main(String[] args){
+
+        // Access static method without creating an object
+        Geeks.display();
+    }
+}
+
+OutputHello, Geeks!
+Explanation: The Main class cannot directly invoke the private constructor of the Geeks class. However, it can access the static display() method.Note: A private constructor alone does not guarantee a single instance. Additional instance management is required to implement the Singleton Design Pattern.Related Articles:Constructors vs MethodsConstructor Chaining in JavaConstructor Overloading in Java.
