@@ -1,78 +1,137 @@
 # How to Create a Thread in C++? - GeeksforGeeks
 
-A thread is a basic element of multithreading which represents the smallest sequence of instructions that can be executed independently by the CPU. In this article, we will discuss how to create a thread in C++.
-
-How to Create a Thread in C++?In C++, the std::thread is a class template that is used to create and manage threads. Also, while creating a thread, we need to pass the instructions that the thread should execute. These instructions can be passed in three forms:
-
-Function PointersFunctorsLambda ExpressionsC++ Program to Create a New Thread Using Function Pointer
-
+A thread is an independent path of execution within a process. C++ 11 introduced the std::thread class, which allows programs to create and manage threads that execute tasks concurrently.Supports functions, lambda expressions and function objects as callable tasks.Provides methods such as join() and detach() to manage thread execution.Example: Creating a thread and executing a function concurrently with the main thread.
             C++
 
-    // C++ Program to Create a new thread using function pointer
-// Function
-
-#include <iostream>
+    #include <iostream>
 #include <thread>
-
 using namespace std;
 
-// Function to be executed by the new thread
-void myFunction()
-{
+// Function executed by the new thread
+void task(){
     cout << "Hello from the new thread!" << endl;
 }
 
-int main()
-{
-    // Create a new thread that calls myFunction
-    thread newThread(myFunction);
+int main(){
+    
+    // Create a new thread
+    thread t1(task);
 
-    // Wait for the new thread to finish execution
-    newThread.join();
+    // Wait for thread completion
+    t1.join();
 
     cout << "Hello from the main thread!" << endl;
 
     return 0;
 }
 
-
-Output
-
-Hello from the new thread!
-Hello from the main thread!In this program, we first define a function myFunction that will be executed by the new thread. We then create a new thread newThread and pass the function pointer to its constructor. The join method is called on newThread to wait for the new thread to finish execution before the main thread continues.
-
-C++ Program to Create a New Thread Using Lambda ExpressionWe can also create this thread using lambda expression.
-
-
-
+OutputHello from the new thread!
+Hello from the main thread!
+Explanation: The thread t1(task) statement creates a new thread that executes the task() function. The join() method blocks the main thread until t1 completes its execution.Syntax of Threadstd::thread threadName(callable, args...);threadName: Name of the thread object.callable: Function, lambda expression or function object executed by the thread.args...: Optional arguments passed to the callable.Ways to Create a ThreadIt supports several types of callables for creating threads.1. Using a Function PointerA regular function can be passed to the std::thread constructor. The new thread executes that function independently of the calling thread.
             C++
 
-    // C++ Program to Create a Thread with a Lambda Expression
-
-#include <iostream>
+    #include <iostream>
 #include <thread>
-
 using namespace std;
 
-int main()
-{
-    // Create a new thread that calls a lambda expression
-    thread newThread([] {
-        cout << "Hello from the new thread!" << endl;
-    });
+// Function executed by the thread
+void task() {
+    cout << "Function thread" << endl;
+}
 
-    // Wait for the new thread to finish execution
-    newThread.join();
+int main() {
+    // Create thread using a function
+    thread t1(task);
 
-    cout << "Hello from the main thread!" << endl;
+    // Wait for thread completion
+    t1.join();
 
     return 0;
 }
 
+OutputFunction thread
+Explanation:task() defines the function executed by the new thread.thread t1(task) creates a thread using the function as its callable.t1.join() waits for the thread to finish before the program continues.2. Using a Lambda ExpressionA lambda expression allows a task to be defined directly inside the thread constructor without creating a separate named function.
+            C++
 
-Output
+    #include <iostream>
+#include <thread>
+using namespace std;
 
-Hello from the new thread!
-Hello from the main thread!In this program, we create a new thread newThread and pass a lambda expression to its constructor. The lambda expression outputs a message to the console. The join method is called on newThread to wait for the new thread to finish execution before the main thread continues.
+int main() {
+    // Create thread using a lambda
+    thread t1([]() {
+        cout << "Lambda thread" << endl;
+    });
 
-To know more about multithreading, refer to the article - Multithreading in C++
+    // Wait for thread completion
+    t1.join();
+
+    return 0;
+}
+
+OutputLambda thread
+Explanation:The lambda expression []() { ... } defines the task executed by the new thread.thread t1(...) creates a thread that runs the lambda expression.t1.join() waits for the thread to complete execution.3. Using a Function Object (Functor)A functor is an object of a class that overloads the operator() function. It can be passed to the thread constructor to execute its defined task.
+            C++
+
+    #include <iostream>
+#include <thread>
+using namespace std;
+
+// Function object
+class Task {
+public:
+    void operator()() const {
+        cout << "Functor thread" << endl;
+    }
+};
+
+int main() {
+    // Create thread using a functor
+    thread t1{Task{}};
+
+    // Wait for thread completion
+    t1.join();
+
+    return 0;
+}
+
+OutputFunctor thread
+Explanation:Task overloads operator() to define a callable object.thread t1{Task{}} creates a thread that executes the functor.t1.join() waits until the thread completes.Creating Multiple ThreadsA program can create multiple threads to execute independent tasks concurrently. Creating all threads before calling join() allows their execution to overlap. 
+            C++
+
+    #include <iostream>
+#include <thread>
+#include <functional>
+using namespace std;
+
+// Calculate square
+void calculateSquare(int n, int& result){
+    result = n * n;
+}
+
+// Calculate cube
+void calculateCube(int n, int& result){
+    result = n * n * n;
+}
+
+int main(){
+    int square = 0, cube = 0;
+
+    // Create two threads
+    thread t1(calculateSquare, 5, ref(square));
+    thread t2(calculateCube, 3, ref(cube));
+
+    // Wait for both threads to finish
+    t1.join();
+    t2.join();
+
+    // Display results
+    cout << "Square: " << square << endl;
+    cout << "Cube: " << cube << endl;
+
+    return 0;
+}
+
+OutputSquare: 25
+Cube: 27
+Explanation:t1 executes calculateSquare() to calculate the square of 5.t2 executes calculateCube() to calculate the cube of 3.std::ref() passes the result variables by reference so that the functions can update them.Both threads are created before either is joined, allowing concurrent execution.After both threads finish, the main thread displays their results.Note: The order in which threads execute is not guaranteed. Here, the output order is predictable because the results are printed by the main thread after both join() calls. Related Article: Multithreading in C++

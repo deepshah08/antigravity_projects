@@ -1,229 +1,535 @@
 # Introduction to Red-Black Tree - GeeksforGeeks
 
-A Red-Black Tree is a self-balancing binary search tree with a height limit of O(logN), enabling efficient search, insertion, and deletion operations in O(logN) time, unlike standard binary search trees which can take O(N) time.Each node has an additional attribute: a color, which can be either red or black. These colors are used to maintain balance during insertions and deletions, ensuring efficient data retrieval and manipulation.Properties of Red-Black TreesA Red-Black Tree has the following properties:Node Color: Each node is either red or black.Root Property: The root of the tree is always black.Red Node Property: Red nodes cannot have red children (Red nodes cannot be adjacent).Black Node Property: Every path from a node to its descendant leaves must have the same number of black nodes.Leaf Property: All leaves (NIL nodes) are black.These properties (no two consecutive reds and same black height) ensure that the longest path from the root to any leaf is no more than twice as long as the shortest path, maintaining the tree's balance and efficient performance.gfg-carousel:not(:defined){display:block;aspect-ratio:2/1;overflow:hidden}BalancingA simple example to understand balancing is that a chain of 3 nodes is not possible in a Red-Black tree. You can try any color combination to see how they violate the Red-Black tree property.Inferred propertiesThe number of black nodes from root to leaf (including NIL); blackHeight >= h/2.  Height of a red-black tree with N nodes is h <= 2log(N+1)The black depth of a node is the number of black nodes from the root to that node.Basic Operations on Red-Black Tree:1. Insertion: Inserting a new node involves a two-step process: BST insertion, followed by fixing Red-Black property violations. Consider: If the parent of the new node is black, no properties are violated. If the parent is red, the tree might violate the Red Property, requiring fixes. After inserting the new node as red, several cases may occur: Case 1 (Uncle is Red): Recolor parent and uncle to black, grandparent to red. Then, move up the tree. Case 2 (Uncle is Black): If node is a right child, perform a left rotation on the parent. If the node is a left child, perform a right rotation on the grandparent and recolor.2. Searching: Searching in Red-Black Trees mirrors BST searching. Begin traversal from the root:If the target value equals the current node's value, the node is found. If less, move left; if greater, move right. Repeat until the target is found or a NIL node is reached.3. Deletion: Deleting a node involves BST deletion, followed by fixing violations.Remove the node using standard BST rules.If a black node is deleted, a "double black" condition might arise, which requires specific fixes.When deleting a black node, resolve "double-black" based on the sibling's color: If the sibling is red, rotate the parent, and recolor. If the sibling is black:If all of the sibling's children are black, recolor the sibling and propagate the issue. If at least one of the sibling's child is red:     a.  If the far child is red, rotate the parent and sibling, and recolor.     b.  If the near child is red, rotate the sibling and its child, then handle as above.4. Rotation: Rotations are fundamental for maintaining the balanced structure of a Red-Black Tree (RBT). They preserve tree properties, ensuring the longest path from the root to any leaf is no more than twice the shortest path. These are two types:i. Left Rotation: A left rotation at node x pivots the tree to the left, promoting its right child y to x's former position. The Transformation Steps are as follows:Detach Subtree: Move y's left subtree to become x's new right subtree.Shift Parent Link: Update y’s parent to be x’s current parent.Relink Parent: Update x’s parent to point to y instead of x.Promote Child: Set y’s left child to x.Finalize Parent: Set x’s parent to y. Pseudo-Code Implementation for Left Rotation
+A Red-Black Tree is a self-balancing Binary Search Tree (BST) in which every node stores one extra piece of information: its color, which is either red or black.The colors follow a few simple rules. These rules keep the tree roughly balanced after every insertion and deletion.Because of this, the height of the tree always stays O(log n), so search, insertion and deletion take O(log n) time, even in the worst case.A normal BST can become skewed (like a linked list) when keys come in sorted order. Then the same operations take O(n) time.Properties of Red-Black TreeEvery Red-Black Tree follows these 5 properties:Node Color: Every node is either red or black.Root Property: The root is always black.Red Property: A red node cannot have a red child. In other words, two red nodes are never next to each other as parent and child.Black Property: For every node, all paths from that node down to its NIL leaves have the same number of black nodes.Leaf Property: Every leaf (NIL node) is black. NIL nodes are the empty children at the bottom of the tree. They store no value. Now let us see some trees that break these rules:Tree 1 breaks Property 2, because its root (8) is red.Tree 2 breaks Property 3, because the red node 4 has a red child (2).Tree 3 breaks Property 4. The path 8 → NIL (right side) has 2 black nodes, but the path 8 -> 4 -> NIL has 3. How These Properties Keep the Tree BalancedProperties 3 and 4 together make sure that the longest path from the root to a NIL leaf is never more than twice as long as the shortest path.The shortest possible path has only black nodes.The longest possible path has black and red nodes one after another, because two red nodes cannot be next to each other (Property 3).Both paths have the same number of black nodes (Property 4). So the longest path can have at most as many red nodes as black nodes, which makes it at most twice as long.Example: A Red-Black Tree with exactly 3 nodes can never be a chain (where each node has only one child). The root must be black, and every way of coloring the other two nodes breaks a property:gfg-carousel:not(:defined){display:block;aspect-ratio:2/1;overflow:hidden}So the only valid shape for 3 nodes is the balanced one: a black root with two children that are both black or both red. Height of a Red-Black TreeThe height of a Red-Black Tree with n nodes is at most 2 log₂(n + 1). Two terms help to see why:Black height (bh): The black height of a node is the number of black nodes on any path from that node down to a NIL leaf. The NIL leaf is counted, but the node itself is not. By Property 4, this number is the same for every such path.Black depth: The black depth of a node is the number of black nodes from the root down to that node.Now the reasoning, in three steps:1.  On any path from the root to a NIL leaf, at least half of the nodes are black, because two red nodes cannot come one after another. So, for a tree of height h, the black height of the root is at least h/2.2.  A subtree whose root has black height bh contains at least 2^bh − 1 nodes. So the whole tree has n ≥ 2 ^ (h/2) − 1 nodes.3.  Taking log₂ on both sides gives the bound below.h ≤  2 log2 (n + 1)This is why every operation that walks one path from the root takes O(log n) time.Rotations in Red-Black TreeA rotation changes the shape of a small part of the tree but keeps the BST order the same, so the inorder traversal does not change. A rotation alone does not fix the Red-Black properties. Rotations together with recoloring fix them after an insertion or a deletion. There are two types of rotation.Left RotationA left rotation at node x moves x down to the left and moves its right child y up into x’s place. Here T1, T2 and T3 are subtrees (they can also be NIL).Move the middle subtree: y’s left subtree (T2) becomes x’s right subtree. If T2 is not NIL, set its parent to x.Link y to x’s parent: y’s parent becomes x’s old parent.Update the parent’s child: If x was the root, y becomes the new root. Otherwise, y takes x’s place as the left or right child of x’s old parent.Put x under y: x becomes y’s left child.Update x’s parent: x’s parent becomes y. Code for Left Rotation:
             C++
 
-    void leftRotate(Node* x) {
-    // Identify the node to be promoted
-    Node* y = x.right;
+    void leftRotate(Node *x)
+{
+    Node *y = x->right;
 
-    // 1. HANDOVER: y's left subtree becomes x's right child
+    // Move y's left subtree to x's right
+    x->right = y->left;
+    if (y->left != NIL)
+        y->left->parent = x;
+
+    // Connect y to x's parent
+    y->parent = x->parent;
+
+    if (x->parent == nullptr)
+        root = y;
+    else if (x == x->parent->left)
+        x->parent->left = y;
+    else
+        x->parent->right = y;
+
+    // Make x the left child of y
+    y->left = x;
+    x->parent = y;
+}
+
+
+            Java
+
+    private void leftRotate(Node x)
+{
+    Node y = x.right;
+
+    // Move y's left subtree to x's right
     x.right = y.left;
-    if (y.left != NIL) {
+    if (y.left != NIL)
         y.left.parent = x;
-    }
 
-    // 2. PARENT LINK: Connect y to the rest of the tree
+    // Connect y to x's parent
     y.parent = x.parent;
 
-    if (x.parent == NIL) {
-        root = y;               // x was the root
-    } 
-    else if (x == x.parent.left) {
-        x.parent.left = y;      // x was a left child
-    } 
-    else {
-        x.parent.right = y;     // x was a right child
-    }
+    if (x.parent == null)
+        root = y;
+    else if (x == x.parent.left)
+        x.parent.left = y;
+    else
+        x.parent.right = y;
 
-    // 3. PIVOT: Finalize the new parent-child bond
+    // Make x the left child of y
     y.left = x;
     x.parent = y;
 }
 
-ii. Right Rotation: A right rotation at node x pivots the tree to the right, promoting its left child y to x’s former position.Detach Subtree: Move y’s right subtree to become x’s new left subtree.Shift Parent Link: Update y’s parent to be x’s current parent.Relink Parent: Update x’s parent to point to y instead of x.Promote Child: Set y’s right child to x.Finalize Parent: Set x’s parent to y. Pseudo-Code Implementation for Right Rotation
-            C++
 
-    void rightRotate(Node* x) {
-    // Identify the node to be promoted (the left child)
-    Node* y = x.left;
+            Python
 
-    // 1. HANDOVER: y's right subtree becomes x's left child
-    x.left = y.right;
-    if (y.right != NIL) {
-        y.right.parent = x;
-    }
+    def left_rotate(self, x):
+    y = x.right
 
-    // 2. PARENT LINK: Connect y to the rest of the tree
+    # Move y's left subtree to x's right
+    x.right = y.left
+    if y.left != self.NIL:
+        y.left.parent = x
+
+    # Connect y to x's parent
+    y.parent = x.parent
+
+    if x.parent is None:
+        self.root = y
+    elif x == x.parent.left:
+        x.parent.left = y
+    else:
+        x.parent.right = y
+
+    # Make x the left child of y
+    y.left = x
+    x.parent = y
+
+
+            C#
+
+    private void LeftRotate(Node x)
+{
+    Node y = x.right;
+
+    // Move y's left subtree to x's right
+    x.right = y.left;
+    if (y.left != NIL)
+        y.left.parent = x;
+
+    // Connect y to x's parent
     y.parent = x.parent;
 
-    if (x.parent == nullptr) {
-        root = y;                // x was the root
-    } 
-    else if (x == x.parent.right) {
-        x.parent.right = y;      // x was a right child
-    } 
-    else {
-        x.parent.left = y;       // x was a left child
-    }
+    if (x.parent == null)
+        root = y;
+    else if (x == x.parent.left)
+        x.parent.left = y;
+    else
+        x.parent.right = y;
 
-    // 3. PIVOT: Finalize the new parent-child bond
+    // Make x the left child of y
+    y.left = x;
+    x.parent = y;
+}
+
+
+            JavaScript
+
+    leftRotate(x)
+{
+    let y = x.right;
+
+    // Move y's left subtree to x's right
+    x.right = y.left;
+    if (y.left !== this.NIL)
+        y.left.parent = x;
+
+    // Connect y to x's parent
+    y.parent = x.parent;
+
+    if (x.parent === null)
+        this.root = y;
+    else if (x === x.parent.left)
+        x.parent.left = y;
+    else
+        x.parent.right = y;
+
+    // Make x the left child of y
+    y.left = x;
+    x.parent = y;
+}
+
+Right RotationA right rotation at node x moves x down to the right and moves its left child y up into x’s place. It is the mirror of the left rotation.Move the middle subtree: y’s right subtree (T2) becomes x’s left subtree. If T2 is not NIL, set its parent to x.Link y to x’s parent: y’s parent becomes x’s old parent.Update the parent’s child: If x was the root, y becomes the new root. Otherwise, y takes x’s place as the left or right child of x’s old parent.Put x under y: x becomes y’s right child.Update x’s parent: x’s parent becomes y. Code for Right Rotation:
+            C++
+
+    void rightRotate(Node *x)
+{
+    Node *y = x->left;
+
+    // Move y's right subtree to x's left
+    x->left = y->right;
+    if (y->right != NIL)
+        y->right->parent = x;
+
+    // Connect y to x's parent
+    y->parent = x->parent;
+
+    if (x->parent == nullptr)
+        root = y;
+    else if (x == x->parent->right)
+        x->parent->right = y;
+    else
+        x->parent->left = y;
+
+    // Make x the right child of y
+    y->right = x;
+    x->parent = y;
+}
+
+
+            Java
+
+    private void rightRotate(Node x)
+{
+    Node y = x.left;
+
+    // Move y's right subtree to x's left
+    x.left = y.right;
+    if (y.right != NIL)
+        y.right.parent = x;
+
+    // Connect y to x's parent
+    y.parent = x.parent;
+
+    if (x.parent == null)
+        root = y;
+    else if (x == x.parent.right)
+        x.parent.right = y;
+    else
+        x.parent.left = y;
+
+    // Make x the right child of y
     y.right = x;
     x.parent = y;
 }
 
-Here's a detailed implementation of a Red-Black Tree, including all of the operations mentioned above:
+
+            Python
+
+    def right_rotate(self, x):
+    y = x.left
+
+    # Move y's right subtree to x's left
+    x.left = y.right
+    if y.right != self.NIL:
+        y.right.parent = x
+
+    # Connect y to x's parent
+    y.parent = x.parent
+
+    if x.parent is None:
+        self.root = y
+    elif x == x.parent.right:
+        x.parent.right = y
+    else:
+        x.parent.left = y
+
+    # Make x the right child of y
+    y.right = x
+    x.parent = y
+
+
+            C#
+
+    private void RightRotate(Node x)
+{
+    Node y = x.left;
+
+    // Move y's right subtree to x's left
+    x.left = y.right;
+    if (y.right != NIL)
+        y.right.parent = x;
+
+    // Connect y to x's parent
+    y.parent = x.parent;
+
+    if (x.parent == null)
+        root = y;
+    else if (x == x.parent.right)
+        x.parent.right = y;
+    else
+        x.parent.left = y;
+
+    // Make x the right child of y
+    y.right = x;
+    x.parent = y;
+}
+
+
+            JavaScript
+
+    rightRotate(x)
+{
+    let y = x.left;
+
+    // Move y's right subtree to x's left
+    x.left = y.right;
+    if (y.right !== this.NIL)
+        y.right.parent = x;
+
+    // Connect y to x's parent
+    y.parent = x.parent;
+
+    if (x.parent === null)
+        this.root = y;
+    else if (x === x.parent.right)
+        x.parent.right = y;
+    else
+        x.parent.left = y;
+
+    // Make x the right child of y
+    y.right = x;
+    x.parent = y;
+}
+
+Note: NIL is a shared black sentinel node representing all missing children, and the root's parent is null.Insertion in Red-Black TreeInsertion is done in two steps:Insert the new node as in a normal BST and color it red.Fix any property that breaks, using recoloring and rotations.Why is the new node red? A red node does not change the number of black nodes on any path, so Property 4 stays safe. Only two problems can happen: the new node is the root (breaks Property 2), or its parent is also red (breaks Property 3).Let N be the new node, P its parent, G its grandparent and U its uncle. A NIL uncle is considered black.N is the root: Color N black.P is black: No property is violated; finish insertion.P is red: Check the color of U, assuming P is the left child of G.Case 1 (Red Uncle): Color P and U black, color G red, and repeat the check with G as N.Case 2 (Black Uncle, Triangle): If N is the right child of P, perform a left rotation at P, treat P as N, and proceed to Case 3.Case 3 (Black Uncle, Line): If N is the left child of P, color P black and G red, then perform a right rotation at G.Mirror Cases: If P is the right child of G, swap left and right in the above cases and rotations.Final Step: Always ensure the root is black.Example of InsertionLet us insert 10, 20, 30 and 15 into an empty Red-Black Tree. The code below uses the same keys.Insert 10: The tree is empty, so 10 becomes the root. Color it black.Insert 20: 20 goes to the right of 10 as a red node. Its parent (10) is black, so nothing breaks.Insert 30: 30 goes to the right of 20 as a red node. Its parent (20) is red and its uncle (left child of 10) is NIL, which is black. P is a right child and N is a right child, so this is a line (mirror of Case 3). Color 20 black and 10 red, then left rotate at 10. Now 20 is the root, with 10 and 30 as red children.Insert 15: 15 goes to the right of 10 as a red node. Its parent (10) is red and its uncle (30) is also red, so this is Case 1. Color 10 and 30 black and 20 red. 20 is the root, so color it black again.Final tree: 20 (black) is the root, with children 10 (black) and 30 (black). 15 (red) is the right child of 10.For the complete code, refer to Insertion in Red-Black Tree.Searching in Red-Black TreeSearching works the same way as in a normal BST, because colors do not change the order of keys.Start from the root.If the key is equal to the current node’s value, the node is found.If the key is smaller, move to the left child. If it is larger, move to the right child.Repeat until the key is found or a NIL node is reached. Reaching NIL means the key is not in the tree.Since the height is O(log n), searching takes O(log n) time.Deletion in Red-Black TreeDeletion is also done in two steps: delete the node as in a normal BST, then fix any property that breaks.Step 1: BST deletion. If the node has two children, copy the value of its inorder successor into it and delete the successor instead. So the node that is actually removed (call it D) has at most one child. Let X be the child that takes D’s place (X can be NIL).Step 2: Fix the colors.D is red: Removing a red node does not change any black count. Done.D is black and X is red: Color X black. This puts back the black node that was removed. Done.D is black and X is black (or NIL): One path now has one black node less. Mark X as double black, which means it counts as two black nodes. Fix it using X’s sibling S and parent P, as shown below.The cases below are for X being the left child of P. If X is the right child, swap left and right.Case 1 (S is red): Color S black and P red, then left rotate at P. X now has a new sibling that is black, so move to Case 2, 3 or 4.Case 2 (S is black and both children of S are black): Color S red. If P is red, color P black. Done. If P is black, P becomes the new double black node, so repeat the fix from P.Case 3 (S is black, S’s near child is red and its far child is black): The near child is S’s left child. Swap the colors of S and its near child, then right rotate at S. Now the new sibling has a red far child, so move to Case 4.Case 4 (S is black and S’s far child is red): The far child is S’s right child. Give S the color of P, color P black and color the far child black. Then left rotate at P. Done.If the double black node reaches the root, simply color the root black.For the complete code, refer to Deletion in Red-Black Tree.Implementation of Red-Black TreeThe following program demonstrates insertion and searching in a Red-Black Tree. It inserts 10, 20, 30 and 15, displays the inorder traversal along with node colors, and searches for 15 and 25. It uses rotations and recoloring to maintain the Red-Black Tree properties.
             C++
 
     #include <iostream>
-#include <string>
-
 using namespace std;
 
-// Node structure with explicit pointers for tree navigation
-struct Node {
-    int data;
-    string color; // "RED" or "BLACK"
-    Node *left, *right, *parent;
-
-    Node(int data) : data(data), color("RED"), 
-                     left(nullptr), right(nullptr), parent(nullptr) {}
+enum Color
+{
+    RED,
+    BLACK
 };
 
-class RedBlackTree {
-private:
-    Node* root;
-    Node* NIL; // Sentinel node used to represent leaves (always BLACK)
+class Node
+{
+  public:
+    int data;
+    Color color;
+    Node *left, *right, *parent;
 
-    // --- Rotations: Essential for maintaining tree balance ---
+    Node(int val)
+    {
+        data = val;
+        color = RED;
+        left = right = parent = nullptr;
+    }
+};
 
-    void leftRotate(Node* x) {
-        Node* y = x->right;
+class RedBlackTree
+{
+    Node *root;
+    Node *NIL;
+
+    // Perform left rotation
+    void leftRotate(Node *x)
+    {
+        Node *y = x->right;
         x->right = y->left;
 
-        if (y->left != NIL) y->left->parent = x;
+        if (y->left != NIL)
+            y->left->parent = x;
+
         y->parent = x->parent;
 
-        if (x->parent == nullptr)      root = y;
-        else if (x == x->parent->left) x->parent->left = y;
-        else                          x->parent->right = y;
+        if (x->parent == nullptr)
+            root = y;
+        else if (x == x->parent->left)
+            x->parent->left = y;
+        else
+            x->parent->right = y;
 
         y->left = x;
         x->parent = y;
     }
 
-    void rightRotate(Node* x) {
-        Node* y = x->left;
+    // Perform right rotation
+    void rightRotate(Node *x)
+    {
+        Node *y = x->left;
         x->left = y->right;
 
-        if (y->right != NIL) y->right->parent = x;
+        if (y->right != NIL)
+            y->right->parent = x;
+
         y->parent = x->parent;
 
-        if (x->parent == nullptr)       root = y;
-        else if (x == x->parent->right) x->parent->right = y;
-        else                           x->parent->left = y;
+        if (x->parent == nullptr)
+            root = y;
+        else if (x == x->parent->right)
+            x->parent->right = y;
+        else
+            x->parent->left = y;
 
         y->right = x;
         x->parent = y;
     }
 
-    // --- RB Fix-up: Resolves Double-Red violations ---
+    // Restore Red-Black Tree properties
+    void fixInsert(Node *k)
+    {
+        while (k != root && k->parent->color == RED)
+        {
+            Node *g = k->parent->parent;
 
-    void fixInsert(Node* k) {
-        // Continue while the parent is Red (violates RB property)
-        while (k != root && k->parent->color == "RED") {
-            if (k->parent == k->parent->parent->left) {
-                Node* uncle = k->parent->parent->right;
+            // Parent is the left child
+            if (k->parent == g->left)
+            {
+                Node *uncle = g->right;
 
-                if (uncle->color == "RED") {            
-                    // Case 1: Uncle is Red -> Recolor parent, uncle, and grandparent
-                    k->parent->color = "BLACK";
-                    uncle->color = "BLACK";
-                    k->parent->parent->color = "RED";
-                    k = k->parent->parent;
-                } else {
-                    if (k == k->parent->right) {       
-                        // Case 2: Triangle shape -> Left rotate parent to form a line
+                // Case 1: Red uncle
+                if (uncle->color == RED)
+                {
+                    k->parent->color = BLACK;
+                    uncle->color = BLACK;
+                    g->color = RED;
+                    k = g;
+                }
+                else
+                {
+
+                    // Case 2: Triangle
+                    if (k == k->parent->right)
+                    {
                         k = k->parent;
                         leftRotate(k);
                     }
-                    // Case 3: Line shape -> Recolor and right rotate grandparent
-                    k->parent->color = "BLACK";        
-                    k->parent->parent->color = "RED";
-                    rightRotate(k->parent->parent);
-                }
-            } else {                                   
-                // Mirror Case: Parent is the right child
-                Node* uncle = k->parent->parent->left;
 
-                if (uncle->color == "RED") {
-                    k->parent->color = "BLACK";
-                    uncle->color = "BLACK";
-                    k->parent->parent->color = "RED";
-                    k = k->parent->parent;
-                } else {
-                    if (k == k->parent->left) {
+                    // Case 3: Line
+                    k->parent->color = BLACK;
+                    g->color = RED;
+                    rightRotate(g);
+                }
+            }
+
+            // Parent is the right child (mirror cases)
+            else
+            {
+                Node *uncle = g->left;
+
+                // Case 1: Red uncle
+                if (uncle->color == RED)
+                {
+                    k->parent->color = BLACK;
+                    uncle->color = BLACK;
+                    g->color = RED;
+                    k = g;
+                }
+                else
+                {
+
+                    // Case 2: Triangle
+                    if (k == k->parent->left)
+                    {
                         k = k->parent;
                         rightRotate(k);
                     }
-                    k->parent->color = "BLACK";
-                    k->parent->parent->color = "RED";
-                    leftRotate(k->parent->parent);
+
+                    // Case 3: Line
+                    k->parent->color = BLACK;
+                    g->color = RED;
+                    leftRotate(g);
                 }
             }
         }
-        root->color = "BLACK"; // Root must always be Black
+
+        // Ensure the root is black
+        root->color = BLACK;
     }
 
-public:
-    RedBlackTree() {
+    // Perform inorder traversal
+    void inorder(Node *node)
+    {
+        if (node == NIL)
+            return;
+
+        inorder(node->left);
+
+        cout << node->data << "(" << (node->color == RED ? "RED" : "BLACK") << ") ";
+
+        inorder(node->right);
+    }
+
+    // Release allocated memory
+    void freeTree(Node *node)
+    {
+        if (node == NIL)
+            return;
+
+        freeTree(node->left);
+        freeTree(node->right);
+        delete node;
+    }
+
+  public:
+    RedBlackTree()
+    {
+
+        // Initialize black sentinel node
         NIL = new Node(0);
-        NIL->color = "BLACK";
+        NIL->color = BLACK;
         NIL->left = NIL->right = NIL;
         root = NIL;
     }
 
-    void insert(int data) {
-        Node* node = new Node(data);
+    ~RedBlackTree()
+    {
+        freeTree(root);
+        delete NIL;
+    }
+
+    // Insert a node into the tree
+    void insert(int key)
+    {
+        Node *node = new Node(key);
         node->left = node->right = NIL;
 
-        Node* parent = nullptr;
-        Node* current = root;
+        Node *parent = nullptr;
+        Node *curr = root;
 
-        // Step 1: Standard Binary Search Tree insertion
-        while (current != NIL) {
-            parent = current;
-            if (node->data < current->data) current = current->left;
-            else current = current->right;
+        // Standard BST insertion
+        while (curr != NIL)
+        {
+            parent = curr;
+
+            if (key < curr->data)
+                curr = curr->left;
+            else
+                curr = curr->right;
         }
 
         node->parent = parent;
 
-        if (parent == nullptr)      root = node;
-        else if (node->data < parent->data) parent->left = node;
-        else                               parent->right = node;
+        if (parent == nullptr)
+            root = node;
+        else if (key < parent->data)
+            parent->left = node;
+        else
+            parent->right = node;
 
-        // Step 2: Handle edge cases and fix RB properties
-        if (node->parent == nullptr) {
-            node->color = "BLACK";
-            return;
-        }
-        if (node->parent->parent == nullptr) return;
-
+        // Restore Red-Black Tree properties
         fixInsert(node);
     }
 
-    void inorder(Node* node) {
-        if (node != NIL) {
-            inorder(node->left);
-            cout << node->data << "(" << node->color << ") ";
-            inorder(node->right);
+    // Search for a key
+    bool search(int key)
+    {
+        Node *curr = root;
+
+        while (curr != NIL)
+        {
+            if (key == curr->data)
+                return true;
+
+            if (key < curr->data)
+                curr = curr->left;
+            else
+                curr = curr->right;
         }
+
+        return false;
     }
 
-    Node* getRoot() { return root; }
+    // Print inorder traversal
+    void printInorder()
+    {
+        inorder(root);
+        cout << endl;
+    }
 };
 
-int main() {
-    RedBlackTree rbt;
-    rbt.insert(10);
-    rbt.insert(20);
-    rbt.insert(30);
-    rbt.insert(15);
+int main()
+{
+    RedBlackTree tree;
 
-    cout << "Inorder Traversal -> ";
-    rbt.inorder(rbt.getRoot());
-    cout << endl;
+    int keys[] = {10, 20, 30, 15};
+
+    for (int key : keys)
+        tree.insert(key);
+
+    cout << "Inorder Traversal: ";
+    tree.printInorder();
+
+    cout << "Search 15: " << (tree.search(15) ? "Found" : "Not Found") << endl;
+
+    cout << "Search 25: " << (tree.search(25) ? "Found" : "Not Found") << endl;
 
     return 0;
 }
@@ -231,178 +537,238 @@ int main() {
 
             Java
 
-    import java.util.*;
-
-class Node {
+    class Node {
     int data;
-    String color; // "RED" or "BLACK"
+    boolean color;
     Node left, right, parent;
 
-    Node(int data) {
+    Node(int data)
+    {
         this.data = data;
-        this.color = "RED";
-        this.left = null;
-        this.right = null;
-        this.parent = null;
+        color = true;
     }
 }
 
 class RedBlackTree {
+    private static final boolean RED = true;
+    private static final boolean BLACK = false;
+
     private Node root;
-    private Node NIL; // Sentinel node used to represent leaves (always BLACK)
+    private final Node NIL;
 
-    // --- Rotations: Essential for maintaining tree balance ---
+    RedBlackTree()
+    {
+        NIL = new Node(0);
+        NIL.color = BLACK;
+        NIL.left = NIL.right = NIL;
+        root = NIL;
+    }
 
-    private void leftRotate(Node x) {
+    // Perform left rotation
+    private void leftRotate(Node x)
+    {
         Node y = x.right;
         x.right = y.left;
 
-        if (y.left!= NIL) y.left.parent = x;
+        if (y.left != NIL)
+            y.left.parent = x;
+
         y.parent = x.parent;
 
-        if (x.parent == null) root = y;
-        else if (x == x.parent.left) x.parent.left = y;
-        else x.parent.right = y;
+        if (x.parent == null)
+            root = y;
+        else if (x == x.parent.left)
+            x.parent.left = y;
+        else
+            x.parent.right = y;
 
         y.left = x;
         x.parent = y;
     }
 
-    private void rightRotate(Node x) {
+    // Perform right rotation
+    private void rightRotate(Node x)
+    {
         Node y = x.left;
         x.left = y.right;
 
-        if (y.right!= NIL) y.right.parent = x;
+        if (y.right != NIL)
+            y.right.parent = x;
+
         y.parent = x.parent;
 
-        if (x.parent == null) root = y;
-        else if (x == x.parent.right) x.parent.right = y;
-        else x.parent.left = y;
+        if (x.parent == null)
+            root = y;
+        else if (x == x.parent.right)
+            x.parent.right = y;
+        else
+            x.parent.left = y;
 
         y.right = x;
         x.parent = y;
     }
 
-    // --- RB Fix-up: Resolves Double-Red violations ---
+    // Restore Red-Black Tree properties
+    private void fixInsert(Node k)
+    {
+        while (k != root && k.parent.color == RED) {
+            Node g = k.parent.parent;
 
-    private void fixInsert(Node k) {
-        // Continue while the parent is Red (violates RB property)
-        while (k!= root && k.parent.color.equals("RED")) {
-            if (k.parent == k.parent.parent.left) {
-                Node uncle = k.parent.parent.right;
+            if (k.parent == g.left) {
+                Node uncle = g.right;
 
-                if (uncle.color.equals("RED")) {
-                    // Case 1: Uncle is Red -> Recolor parent, uncle, and grandparent
-                    k.parent.color = "BLACK";
-                    uncle.color = "BLACK";
-                    k.parent.parent.color = "RED";
-                    k = k.parent.parent;
-                } else {
+                // Case 1: Red uncle
+                if (uncle.color == RED) {
+                    k.parent.color = BLACK;
+                    uncle.color = BLACK;
+                    g.color = RED;
+                    k = g;
+                }
+                else {
+
+                    // Case 2: Triangle
                     if (k == k.parent.right) {
-                        // Case 2: Triangle shape -> Left rotate parent to form a line
                         k = k.parent;
                         leftRotate(k);
                     }
-                    // Case 3: Line shape -> Recolor and right rotate grandparent
-                    k.parent.color = "BLACK";
-                    k.parent.parent.color = "RED";
-                    rightRotate(k.parent.parent);
-                }
-            } else {
-                // Mirror Case: Parent is the right child
-                Node uncle = k.parent.parent.left;
 
-                if (uncle.color.equals("RED")) {
-                    k.parent.color = "BLACK";
-                    uncle.color = "BLACK";
-                    k.parent.parent.color = "RED";
-                    k = k.parent.parent;
-                } else {
+                    // Case 3: Line
+                    k.parent.color = BLACK;
+                    g.color = RED;
+                    rightRotate(g);
+                }
+            }
+            else {
+
+                // Mirror cases
+                Node uncle = g.left;
+
+                if (uncle.color == RED) {
+                    k.parent.color = BLACK;
+                    uncle.color = BLACK;
+                    g.color = RED;
+                    k = g;
+                }
+                else {
                     if (k == k.parent.left) {
                         k = k.parent;
                         rightRotate(k);
                     }
-                    k.parent.color = "BLACK";
-                    k.parent.parent.color = "RED";
-                    leftRotate(k.parent.parent);
+
+                    k.parent.color = BLACK;
+                    g.color = RED;
+                    leftRotate(g);
                 }
             }
         }
-        root.color = "BLACK"; // Root must always be Black
+
+        root.color = BLACK;
     }
 
-    public RedBlackTree() {
-        NIL = new Node(0);
-        NIL.color = "BLACK";
-        NIL.left = NIL.right = NIL;
-        root = NIL;
-    }
-
-    public void insert(int data) {
-        Node node = new Node(data);
+    // Insert a node
+    public void insert(int key)
+    {
+        Node node = new Node(key);
         node.left = node.right = NIL;
 
         Node parent = null;
-        Node current = root;
+        Node curr = root;
 
-        // Step 1: Standard Binary Search Tree insertion
-        while (current!= NIL) {
-            parent = current;
-            if (node.data < current.data) current = current.left;
-            else current = current.right;
+        while (curr != NIL) {
+            parent = curr;
+
+            if (key < curr.data)
+                curr = curr.left;
+            else
+                curr = curr.right;
         }
 
         node.parent = parent;
 
-        if (parent == null) root = node;
-        else if (node.data < parent.data) parent.left = node;
-        else parent.right = node;
-
-        // Step 2: Handle edge cases and fix RB properties
-        if (node.parent == null) {
-            node.color = "BLACK";
-            return;
-        }
-        if (node.parent.parent == null) return;
+        if (parent == null)
+            root = node;
+        else if (key < parent.data)
+            parent.left = node;
+        else
+            parent.right = node;
 
         fixInsert(node);
     }
 
-    public void inorder(Node node) {
-        if (node!= NIL) {
-            inorder(node.left);
-            System.out.print(node.data + "(" + node.color + ") ");
-            inorder(node.right);
+    // Search for a key
+    public boolean search(int key)
+    {
+        Node curr = root;
+
+        while (curr != NIL) {
+            if (key == curr.data)
+                return true;
+
+            if (key < curr.data)
+                curr = curr.left;
+            else
+                curr = curr.right;
         }
+
+        return false;
     }
 
-    public Node getRoot() { return root; }
+    // Perform inorder traversal
+    private void inorder(Node node)
+    {
+        if (node == NIL)
+            return;
+
+        inorder(node.left);
+
+        System.out.print(
+            node.data + "("
+            + (node.color == RED ? "RED" : "BLACK") + ") ");
+
+        inorder(node.right);
+    }
+
+    public void printInorder()
+    {
+        inorder(root);
+        System.out.println();
+    }
 }
 
-public class Main {
-    public static void main(String[] args) {
-        RedBlackTree rbt = new RedBlackTree();
-        rbt.insert(10);
-        rbt.insert(20);
-        rbt.insert(30);
-        rbt.insert(15);
+class GFG {
+    public static void main(String[] args)
+    {
+        RedBlackTree tree = new RedBlackTree();
 
-        System.out.print("Inorder Traversal -> ");
-        rbt.inorder(rbt.getRoot());
-        System.out.println();
+        int[] keys = { 10, 20, 30, 15 };
+
+        for (int key : keys)
+            tree.insert(key);
+
+        System.out.print("Inorder Traversal: ");
+        tree.printInorder();
+
+        System.out.println(
+            "Search 15: "
+            + (tree.search(15) ? "Found" : "Not Found"));
+
+        System.out.println(
+            "Search 25: "
+            + (tree.search(25) ? "Found" : "Not Found"));
     }
 }
 
 
             Python
 
-    from typing import Optional
+    RED = True
+BLACK = False
 
-# Node structure with explicit pointers for tree navigation
+
 class Node:
-    def __init__(self, data: int):
+    def __init__(self, data):
         self.data = data
-        self.color = "RED"  # "RED" or "BLACK"
+        self.color = RED
         self.left = None
         self.right = None
         self.parent = None
@@ -411,17 +777,18 @@ class Node:
 class RedBlackTree:
     def __init__(self):
         self.NIL = Node(0)
-        self.NIL.color = "BLACK"
+        self.NIL.color = BLACK
+        self.NIL.left = self.NIL.right = self.NIL
         self.root = self.NIL
 
-    # --- Rotations: Essential for maintaining tree balance ---
-
-    def left_rotate(self, x: Node):
+    # Perform left rotation
+    def left_rotate(self, x):
         y = x.right
         x.right = y.left
 
-        if y.left is not self.NIL:
+        if y.left != self.NIL:
             y.left.parent = x
+
         y.parent = x.parent
 
         if x.parent is None:
@@ -434,12 +801,14 @@ class RedBlackTree:
         y.left = x
         x.parent = y
 
-    def right_rotate(self, x: Node):
+    # Perform right rotation
+    def right_rotate(self, x):
         y = x.left
         x.left = y.right
 
-        if y.right is not self.NIL:
+        if y.right != self.NIL:
             y.right.parent = x
+
         y.parent = x.parent
 
         if x.parent is None:
@@ -452,268 +821,346 @@ class RedBlackTree:
         y.right = x
         x.parent = y
 
-    # --- RB Fix-up: Resolves Double-Red violations ---
+    # Restore Red-Black Tree properties
+    def fix_insert(self, k):
+        while k != self.root and k.parent.color == RED:
+            g = k.parent.parent
 
-    def fix_insert(self, k: Node):
-        while k!= self.root and k.parent.color == "RED":
-            if k.parent == k.parent.parent.left:
-                uncle = k.parent.parent.right
+            if k.parent == g.left:
+                uncle = g.right
 
-                if uncle.color == "RED":
-                    k.parent.color = "BLACK"
-                    uncle.color = "BLACK"
-                    k.parent.parent.color = "RED"
-                    k = k.parent.parent
+                # Case 1: Red uncle
+                if uncle.color == RED:
+                    k.parent.color = BLACK
+                    uncle.color = BLACK
+                    g.color = RED
+                    k = g
                 else:
+
+                    # Case 2: Triangle
                     if k == k.parent.right:
                         k = k.parent
                         self.left_rotate(k)
-                    k.parent.color = "BLACK"
-                    k.parent.parent.color = "RED"
-                    self.right_rotate(k.parent.parent)
-            else:
-                uncle = k.parent.parent.left
 
-                if uncle.color == "RED":
-                    k.parent.color = "BLACK"
-                    uncle.color = "BLACK"
-                    k.parent.parent.color = "RED"
-                    k = k.parent.parent
+                    # Case 3: Line
+                    k.parent.color = BLACK
+                    g.color = RED
+                    self.right_rotate(g)
+            else:
+
+                # Mirror cases
+                uncle = g.left
+
+                if uncle.color == RED:
+                    k.parent.color = BLACK
+                    uncle.color = BLACK
+                    g.color = RED
+                    k = g
                 else:
                     if k == k.parent.left:
                         k = k.parent
                         self.right_rotate(k)
-                    k.parent.color = "BLACK"
-                    k.parent.parent.color = "RED"
-                    self.left_rotate(k.parent.parent)
-        self.root.color = "BLACK"  # Root must always be Black
 
-    def insert(self, data: int):
-        node = Node(data)
-        node.left = self.NIL
-        node.right = self.NIL
+                    k.parent.color = BLACK
+                    g.color = RED
+                    self.left_rotate(g)
+
+        self.root.color = BLACK
+
+    # Insert a node
+    def insert(self, key):
+        node = Node(key)
+        node.left = node.right = self.NIL
 
         parent = None
-        current = self.root
+        curr = self.root
 
-        # Step 1: Standard Binary Search Tree insertion
-        while current!= self.NIL:
-            parent = current
-            if node.data < current.data:
-                current = current.left
+        while curr != self.NIL:
+            parent = curr
+
+            if key < curr.data:
+                curr = curr.left
             else:
-                current = current.right
+                curr = curr.right
 
         node.parent = parent
 
         if parent is None:
             self.root = node
-        elif node.data < parent.data:
+        elif key < parent.data:
             parent.left = node
         else:
             parent.right = node
 
-        # Step 2: Handle edge cases and fix RB properties
-        if node.parent is None:
-            node.color = "BLACK"
-            return
-        if node.parent.parent is None:
-            return
-
         self.fix_insert(node)
 
-    def inorder(self, node: Node):
-        if node!= self.NIL:
-            self.inorder(node.left)
-            print(f"{node.data}({node.color})", end=" ")
-            self.inorder(node.right)
+    # Search for a key
+    def search(self, key):
+        curr = self.root
+
+        while curr != self.NIL:
+            if key == curr.data:
+                return True
+
+            if key < curr.data:
+                curr = curr.left
+            else:
+                curr = curr.right
+
+        return False
+
+    # Perform inorder traversal
+    def inorder(self, node):
+        if node == self.NIL:
+            return
+
+        self.inorder(node.left)
+
+        color = "RED" if node.color == RED else "BLACK"
+        print(f"{node.data}({color})", end=" ")
+
+        self.inorder(node.right)
+
+    def print_inorder(self):
+        self.inorder(self.root)
+        print()
 
 
 if __name__ == "__main__":
-    rbt = RedBlackTree()
-    rbt.insert(10)
-    rbt.insert(20)
-    rbt.insert(30)
-    rbt.insert(15)
+    tree = RedBlackTree()
 
-    print("Inorder Traversal ->", end=" ")
-    rbt.inorder(rbt.root)
-    print()
+    keys = [10, 20, 30, 15]
+
+    for key in keys:
+        tree.insert(key)
+
+    print("Inorder Traversal: ", end="")
+    tree.print_inorder()
+
+    print("Search 15:", "Found" if tree.search(15) else "Not Found")
+    print("Search 25:", "Found" if tree.search(25) else "Not Found")
 
 
             C#
 
     using System;
 
-// Node structure with explicit pointers for tree navigation
-public class Node {
-    public int Data;
-    public string Color; // "RED" or "BLACK"
-    public Node Left, Right, Parent;
+enum Color { RED, BLACK }
+
+class Node {
+    public int data;
+    public Color color;
+    public Node left, right, parent;
 
     public Node(int data) {
-        Data = data;
-        Color = "RED";
-        Left = null;
-        Right = null;
-        Parent = null;
+        this.data = data;
+        color = Color.RED;
+        left = right = parent = null;
     }
 }
 
-public class RedBlackTree {
+class RedBlackTree {
     private Node root;
-    private Node NIL; // Sentinel node used to represent leaves (always BLACK)
-
-    // --- Rotations: Essential for maintaining tree balance ---
-
-    private void LeftRotate(Node x) {
-        Node y = x.Right;
-        x.Right = y.Left;
-
-        if (y.Left!= NIL) y.Left.Parent = x;
-        y.Parent = x.Parent;
-
-        if (x.Parent == null)      root = y;
-        else if (x == x.Parent.Left) x.Parent.Left = y;
-        else                          x.Parent.Right = y;
-
-        y.Left = x;
-        x.Parent = y;
-    }
-
-    private void RightRotate(Node x) {
-        Node y = x.Left;
-        x.Left = y.Right;
-
-        if (y.Right!= NIL) y.Right.Parent = x;
-        y.Parent = x.Parent;
-
-        if (x.Parent == null)       root = y;
-        else if (x == x.Parent.Right) x.Parent.Right = y;
-        else                           x.Parent.Left = y;
-
-        y.Right = x;
-        x.Parent = y;
-    }
-
-    // --- RB Fix-up: Resolves Double-Red violations ---
-
-    private void FixInsert(Node k) {
-        // Continue while the parent is Red (violates RB property)
-        while (k!= root && k.Parent.Color == "RED") {
-            if (k.Parent == k.Parent.Parent.Left) {
-                Node uncle = k.Parent.Parent.Right;
-
-                if (uncle.Color == "RED") {            
-                    // Case 1: Uncle is Red -> Recolor parent, uncle, and grandparent
-                    k.Parent.Color = "BLACK";
-                    uncle.Color = "BLACK";
-                    k.Parent.Parent.Color = "RED";
-                    k = k.Parent.Parent;
-                } else {
-                    if (k == k.Parent.Right) {       
-                        // Case 2: Triangle shape -> Left rotate parent to form a line
-                        k = k.Parent;
-                        LeftRotate(k);
-                    }
-                    // Case 3: Line shape -> Recolor and right rotate grandparent
-                    k.Parent.Color = "BLACK";        
-                    k.Parent.Parent.Color = "RED";
-                    RightRotate(k.Parent.Parent);
-                }
-            } else {                    
-                // Mirror Case: Parent is the right child
-                Node uncle = k.Parent.Parent.Left;
-
-                if (uncle.Color == "RED") {
-                    k.Parent.Color = "BLACK";
-                    uncle.Color = "BLACK";
-                    k.Parent.Parent.Color = "RED";
-                    k = k.Parent.Parent;
-                } else {
-                    if (k == k.Parent.Left) {
-                        k = k.Parent;
-                        RightRotate(k);
-                    }
-                    k.Parent.Color = "BLACK";
-                    k.Parent.Parent.Color = "RED";
-                    LeftRotate(k.Parent.Parent);
-                }
-            }
-        }
-        root.Color = "BLACK"; // Root must always be Black
-    }
+    private readonly Node NIL;
 
     public RedBlackTree() {
         NIL = new Node(0);
-        NIL.Color = "BLACK";
-        NIL.Left = NIL.Right = NIL;
+        NIL.color = Color.BLACK;
+        NIL.left = NIL.right = NIL;
         root = NIL;
     }
 
-    public void Insert(int data) {
-        Node node = new Node(data);
-        node.Left = node.Right = NIL;
+    // Perform left rotation
+    private void LeftRotate(Node x) {
+        Node y = x.right;
+        x.right = y.left;
+
+        if (y.left != NIL)
+            y.left.parent = x;
+
+        y.parent = x.parent;
+
+        if (x.parent == null)
+            root = y;
+        else if (x == x.parent.left)
+            x.parent.left = y;
+        else
+            x.parent.right = y;
+
+        y.left = x;
+        x.parent = y;
+    }
+
+    // Perform right rotation
+    private void RightRotate(Node x) {
+        Node y = x.left;
+        x.left = y.right;
+
+        if (y.right != NIL)
+            y.right.parent = x;
+
+        y.parent = x.parent;
+
+        if (x.parent == null)
+            root = y;
+        else if (x == x.parent.right)
+            x.parent.right = y;
+        else
+            x.parent.left = y;
+
+        y.right = x;
+        x.parent = y;
+    }
+
+    // Restore Red-Black Tree properties
+    private void FixInsert(Node k) {
+        while (k != root && k.parent.color == Color.RED) {
+            Node g = k.parent.parent;
+
+            if (k.parent == g.left) {
+                Node uncle = g.right;
+
+                // Case 1: Red uncle
+                if (uncle.color == Color.RED) {
+                    k.parent.color = Color.BLACK;
+                    uncle.color = Color.BLACK;
+                    g.color = Color.RED;
+                    k = g;
+                }
+                else {
+
+                    // Case 2: Triangle
+                    if (k == k.parent.right) {
+                        k = k.parent;
+                        LeftRotate(k);
+                    }
+
+                    // Case 3: Line
+                    k.parent.color = Color.BLACK;
+                    g.color = Color.RED;
+                    RightRotate(g);
+                }
+            }
+            else {
+
+                // Mirror cases
+                Node uncle = g.left;
+
+                if (uncle.color == Color.RED) {
+                    k.parent.color = Color.BLACK;
+                    uncle.color = Color.BLACK;
+                    g.color = Color.RED;
+                    k = g;
+                }
+                else {
+                    if (k == k.parent.left) {
+                        k = k.parent;
+                        RightRotate(k);
+                    }
+
+                    k.parent.color = Color.BLACK;
+                    g.color = Color.RED;
+                    LeftRotate(g);
+                }
+            }
+        }
+
+        root.color = Color.BLACK;
+    }
+
+    // Insert a node
+    public void Insert(int key) {
+        Node node = new Node(key);
+        node.left = node.right = NIL;
 
         Node parent = null;
-        Node current = root;
+        Node curr = root;
 
-        // Step 1: Standard Binary Search Tree insertion
-        while (current!= NIL) {
-            parent = current;
-            if (node.Data < current.Data) current = current.Left;
-            else current = current.Right;
+        while (curr != NIL) {
+            parent = curr;
+
+            if (key < curr.data)
+                curr = curr.left;
+            else
+                curr = curr.right;
         }
 
-        node.Parent = parent;
+        node.parent = parent;
 
-        if (parent == null)      root = node;
-        else if (node.Data < parent.Data) parent.Left = node;
-        else                               parent.Right = node;
-
-        // Step 2: Handle edge cases and fix RB properties
-        if (node.Parent == null) {
-            node.Color = "BLACK";
-            return;
-        }
-        if (node.Parent.Parent == null) return;
+        if (parent == null)
+            root = node;
+        else if (key < parent.data)
+            parent.left = node;
+        else
+            parent.right = node;
 
         FixInsert(node);
     }
 
-    public void Inorder(Node node) {
-        if (node!= NIL) {
-            Inorder(node.Left);
-            Console.Write(node.Data + "(" + node.Color + ") ");
-            Inorder(node.Right);
+    // Search for a key
+    public bool Search(int key) {
+        Node curr = root;
+
+        while (curr != NIL) {
+            if (key == curr.data)
+                return true;
+
+            if (key < curr.data)
+                curr = curr.left;
+            else
+                curr = curr.right;
         }
+
+        return false;
     }
 
-    public Node GetRoot() { return root; }
+    // Perform inorder traversal
+    private void Inorder(Node node) {
+        if (node == NIL)
+            return;
+
+        Inorder(node.left);
+        Console.Write($"{node.data}({node.color}) ");
+        Inorder(node.right);
+    }
+
+    public void PrintInorder() {
+        Inorder(root);
+        Console.WriteLine();
+    }
 }
 
-public class GFG {
-    public static void Main() {
-        RedBlackTree rbt = new RedBlackTree();
-        rbt.Insert(10);
-        rbt.Insert(20);
-        rbt.Insert(30);
-        rbt.Insert(15);
+class GFG {
+    static void Main() {
+        RedBlackTree tree = new RedBlackTree();
 
-        Console.Write("Inorder Traversal -> ");
-        rbt.Inorder(rbt.GetRoot());
-        Console.WriteLine();
+        int[] keys = {10, 20, 30, 15};
+
+        foreach (int key in keys)
+            tree.Insert(key);
+
+        Console.Write("Inorder Traversal: ");
+        tree.PrintInorder();
+
+        Console.WriteLine("Search 15: " +
+            (tree.Search(15) ? "Found" : "Not Found"));
+
+        Console.WriteLine("Search 25: " +
+            (tree.Search(25) ? "Found" : "Not Found"));
     }
 }
 
 
             JavaScript
 
-    // Node structure with explicit pointers for tree navigation
+    const RED = "RED";
+const BLACK = "BLACK";
+
 class Node {
-    constructor(data) {
+    constructor(data)
+    {
         this.data = data;
-        this.color = "RED";  // "RED" or "BLACK"
+        this.color = RED;
         this.left = null;
         this.right = null;
         this.parent = null;
@@ -721,160 +1168,201 @@ class Node {
 }
 
 class RedBlackTree {
-    constructor() {
+    constructor()
+    {
         this.NIL = new Node(0);
-        this.NIL.color = "BLACK";
+        this.NIL.color = BLACK;
+        this.NIL.left = this.NIL.right = this.NIL;
         this.root = this.NIL;
     }
 
-    // --- Rotations: Essential for maintaining tree balance ---
-
-    leftRotate(x) {
+    // Perform left rotation
+    leftRotate(x)
+    {
         let y = x.right;
         x.right = y.left;
 
-        if (y.left !== this.NIL) {
+        if (y.left !== this.NIL)
             y.left.parent = x;
-        }
+
         y.parent = x.parent;
 
-        if (x.parent === null) {
+        if (x.parent === null)
             this.root = y;
-        } else if (x === x.parent.left) {
+        else if (x === x.parent.left)
             x.parent.left = y;
-        } else {
+        else
             x.parent.right = y;
-        }
 
         y.left = x;
         x.parent = y;
     }
 
-    rightRotate(x) {
+    // Perform right rotation
+    rightRotate(x)
+    {
         let y = x.left;
         x.left = y.right;
 
-        if (y.right !== this.NIL) {
+        if (y.right !== this.NIL)
             y.right.parent = x;
-        }
+
         y.parent = x.parent;
 
-        if (x.parent === null) {
+        if (x.parent === null)
             this.root = y;
-        } else if (x === x.parent.right) {
+        else if (x === x.parent.right)
             x.parent.right = y;
-        } else {
+        else
             x.parent.left = y;
-        }
 
         y.right = x;
         x.parent = y;
     }
 
-    // --- RB Fix-up: Resolves Double-Red violations ---
+    // Restore Red-Black Tree properties
+    fixInsert(k)
+    {
+        while (k !== this.root && k.parent.color === RED) {
+            let g = k.parent.parent;
 
-    fixInsert(k) {
-        while (k !== this.root && k.parent.color === "RED") {
-            if (k.parent === k.parent.parent.left) {
-                let uncle = k.parent.parent.right;
+            if (k.parent === g.left) {
+                let uncle = g.right;
 
-                if (uncle.color === "RED") {
-                    k.parent.color = "BLACK";
-                    uncle.color = "BLACK";
-                    k.parent.parent.color = "RED";
-                    k = k.parent.parent;
-                } else {
+                // Case 1: Red uncle
+                if (uncle.color === RED) {
+                    k.parent.color = BLACK;
+                    uncle.color = BLACK;
+                    g.color = RED;
+                    k = g;
+                }
+                else {
+
+                    // Case 2: Triangle
                     if (k === k.parent.right) {
                         k = k.parent;
                         this.leftRotate(k);
                     }
-                    k.parent.color = "BLACK";
-                    k.parent.parent.color = "RED";
-                    this.rightRotate(k.parent.parent);
-                }
-            } else {
-                let uncle = k.parent.parent.left;
 
-                if (uncle.color === "RED") {
-                    k.parent.color = "BLACK";
-                    uncle.color = "BLACK";
-                    k.parent.parent.color = "RED";
-                    k = k.parent.parent;
-                } else {
+                    // Case 3: Line
+                    k.parent.color = BLACK;
+                    g.color = RED;
+                    this.rightRotate(g);
+                }
+            }
+            else {
+
+                // Mirror cases
+                let uncle = g.left;
+
+                if (uncle.color === RED) {
+                    k.parent.color = BLACK;
+                    uncle.color = BLACK;
+                    g.color = RED;
+                    k = g;
+                }
+                else {
                     if (k === k.parent.left) {
                         k = k.parent;
                         this.rightRotate(k);
                     }
-                    k.parent.color = "BLACK";
-                    k.parent.parent.color = "RED";
-                    this.leftRotate(k.parent.parent);
+
+                    k.parent.color = BLACK;
+                    g.color = RED;
+                    this.leftRotate(g);
                 }
             }
         }
-        // Root must always be Black
-        this.root.color = "BLACK";
+
+        this.root.color = BLACK;
     }
 
-    insert(data) {
-        let node = new Node(data);
-        node.left = this.NIL;
-        node.right = this.NIL;
+    // Insert a node
+    insert(key)
+    {
+        let node = new Node(key);
+        node.left = node.right = this.NIL;
 
         let parent = null;
-        let current = this.root;
+        let curr = this.root;
 
-        // Step 1: Standard Binary Search Tree insertion
-        while (current !== this.NIL) {
-            parent = current;
-            if (node.data < current.data) {
-                current = current.left;
-            } else {
-                current = current.right;
-            }
+        while (curr !== this.NIL) {
+            parent = curr;
+
+            if (key < curr.data)
+                curr = curr.left;
+            else
+                curr = curr.right;
         }
 
         node.parent = parent;
 
-        if (parent === null) {
+        if (parent === null)
             this.root = node;
-        } else if (node.data < parent.data) {
+        else if (key < parent.data)
             parent.left = node;
-        } else {
+        else
             parent.right = node;
-        }
-
-        // Step 2: Handle edge cases and fix RB properties
-        if (node.parent === null) {
-            node.color = "BLACK";
-            return;
-        }
-        if (node.parent.parent === null) {
-            return;
-        }
 
         this.fixInsert(node);
     }
 
-    inorder(node, result = []) {
-        if (node !== this.NIL) {
-            this.inorder(node.left, result);
-            result.push(`${node.data}(${node.color})`);
-            this.inorder(node.right, result);
+    // Search for a key
+    search(key)
+    {
+        let curr = this.root;
+
+        while (curr !== this.NIL) {
+            if (key === curr.data)
+                return true;
+
+            if (key < curr.data)
+                curr = curr.left;
+            else
+                curr = curr.right;
         }
-        return result;
+
+        return false;
+    }
+
+    // Perform inorder traversal
+    inorder(node, result)
+    {
+        if (node === this.NIL)
+            return;
+
+        this.inorder(node.left, result);
+        result.push(`${node.data}(${node.color})`);
+        this.inorder(node.right, result);
+    }
+
+    // Print inorder traversal
+    printInorder()
+    {
+        let result = [];
+        this.inorder(this.root, result);
+        console.log("Inorder Traversal: "
+                    + result.join(" "));
     }
 }
 
-// ---------------- MAIN ----------------
+// Driver code
+let tree = new RedBlackTree();
 
-const rbt = new RedBlackTree();
-rbt.insert(10);
-rbt.insert(20);
-rbt.insert(30);
-rbt.insert(15);
+let keys = [ 10, 20, 30, 15 ];
 
-const traversal = rbt.inorder(rbt.root);
-console.log("Inorder Traversal ->", traversal.join(" "));
+for (let key of keys)
+    tree.insert(key);
 
-OutputInorder Traversal -> 10(BLACK) 15(RED) 20(BLACK) 30(BLACK) 
-AdvantagesBecause of their self-balancing property, they offer high efficiency in searching, insertion, and deletion, with a worst-case time complexity of O(log n). Red-Black Trees have straightforward rules for insertion, deletion, and balance, making them relatively easy to implement.Suitable for use in maps, sets, and priority queues.DisadvantagesRed-Black Trees have more intricate insertion and deletion rules compared to simpler balanced trees like AVL trees.Maintaining the Red-Black Tree properties introduces a minor overhead during insertion and deletion operations.Applications of Red-Black Trees:Powers high-performance containers such as map and set in C++ and TreeMap in Java. In operating systems, it enables efficient process scheduling (e.g., Linux CFS) and virtual memory mapping. It organizes directory structures and tracks disk blocks in file systems like XFS and Ext4. It also handles high-speed packet filtering and routing table lookups in network routing.Optimizing in-memory storage and data retrieval speed in key-value stores using database indexing.Also Check:Self-Balancing Binary Search TreesRed Black Tree Vs AVL TreeDifference between Heap and Red-Black TreeRed-Black Trees | Top-Down Insertion
+tree.printInorder();
+
+console.log("Search 15: "
+            + (tree.search(15) ? "Found" : "Not Found"));
+
+console.log("Search 25: "
+            + (tree.search(25) ? "Found" : "Not Found"));
+
+OutputInorder Traversal: 10(BLACK) 15(RED) 20(BLACK) 30(BLACK) 
+Search 15: Found
+Search 25: Not Found
+Time Complexity:Insertion: O(log n). BST insertion walks down one path. The fix-up moves up at most O(log n) levels and does at most 2 rotations.Search: O(log n). It walks down one path of height O(log n).Inorder traversal: O(n). It visits every node once.Auxiliary Space: O(1) for insertion and search, as both are iterative. The recursive inorder traversal uses O(log n) space for the call stack.Note: Deletion in Red-Black Tree is covered in a separate article.Advantages of Red-Black TreeSearch, insertion and deletion take O(log n) time, even in the worst case.A deletion needs at most 3 rotations, while a deletion in an AVL tree can need O(log n) rotations. An insertion needs at most 2 rotations in both trees. So a Red-Black Tree works well when data is inserted and deleted often.It keeps keys in sorted order, so it can find the smallest, largest, next or previous key in O(log n) time.Disadvantages of Red-Black TreeIt is less strictly balanced than an AVL tree. Its height can be up to 2 log₂(n + 1), while the height of an AVL tree is at most about 1.44 log₂ n. So searches can be a little slower when most operations are lookups.Insertion and deletion have many cases, so the code is longer and harder to get right than the code of a plain BST.Each node needs extra space for its color. Most implementations, like the code above, also store a parent pointer in each node.Applications of Red-Black TreeUsed in C++ ordered containers such as std::map and std::set, and Java's TreeMap and TreeSet.Used in Java HashMap to improve lookup performance in buckets with many collisions.Used in Linux CPU schedulers to efficiently manage runnable tasks.Used in the Linux kernel for high-resolution timers, epoll and file system caches.Related ArticlesSelf-Balancing Binary Search TreesRed Black Tree Vs AVL TreeDifference between Heap and Red-Black TreeRed-Black Trees | Top-Down Insertion

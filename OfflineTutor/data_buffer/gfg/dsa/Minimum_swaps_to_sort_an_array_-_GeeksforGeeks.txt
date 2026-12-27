@@ -1,77 +1,77 @@
 # Minimum swaps to sort an array - GeeksforGeeks
 
-Given an array arr[] of distinct elements, find the minimum number of swaps required to sort the array.Examples: Input: arr[] = [2, 8, 5, 4]Output: 1Explanation: Swap 8 with 4 to get the sorted array.Input: arr[] = [10, 19, 6, 3, 5]Output: 2Explanation: Swap 10 with 3 and 19 with 5 to get the sorted array.Input: arr[] = [1, 3, 4, 5, 6]Output: 0Explanation: Input array is already sorted.Try It YourselfTable of ContentSwapping to Correct Positions - O(n log n) Time and O(n) SpaceCycle Detection - O(n log n) Time and O(n) SpaceSwapping to Correct Positions - O(n log n) Time and O(n) SpaceThe idea is to use a hash map to store each element of the given array along with its index. We also create a temporary array that stores all the elements of the input array in sorted order. As we traverse the input array, if the current element arr[i] is not in its correct position, we swap it with the element that should be at i i.e., temp[i]. After this, we increment the swap count and update the indices in the hash map accordingly.
+Given an array arr[] of distinct elements. Find the minimum number of swaps required to sort the array in strictly increasing order.Examples: Input: arr[] = [2, 8, 5, 4]Output: 1Explanation: Swap 8 with 4 to get the sorted array.Input: arr[] = [10, 19, 6, 3, 5]Output: 2Explanation: Swap 10 with 3 and 19 with 5 to get the sorted array.Input: arr[] = [1, 3, 4, 5, 6]Output: 0Explanation: Input array is already sorted.Try It YourselfTable of ContentSwapping to Correct Positions - O(n log n) Time and O(n) SpaceCycle Detection - O(n log n) Time and O(n) SpaceSwapping to Correct Positions - O(n log n) Time and O(n) SpaceThe idea is to place each element in its correct sorted position using a hash map to track its current index.Create a sorted copy of the array and store the original indices in the hash map.Traverse the array and swap any misplaced element with the correct element using the hash map.Update the indices of the swapped elements and increment the swap count.Return the total number of swaps.
             C++
 
-    // C++ program to find the minimum no. of swaps required to  
-// sort an array by swapping elements to correct positions
-
-#include <bits/stdc++.h>
+    #include <bits/stdc++.h>
 using namespace std;
 
-int minSwaps(vector<int> &arr) {
-    
+int minSwaps(vector<int> &arr)
+{
+
     // Temporary array to store elements in sorted order
     vector<int> temp(arr.begin(), arr.end());
     sort(temp.begin(), temp.end());
-    
-  	// Hashing elements with their correct positions
-  	unordered_map<int, int> pos; 
-    for(int i = 0; i < arr.size(); i++)
+
+    // Hashing elements with their correct positions
+    unordered_map<int, int> pos;
+    for (int i = 0; i < arr.size(); i++)
         pos[arr[i]] = i;
-    
-  	int swaps = 0;
-    for(int i = 0; i < arr.size(); i++) {
-        if(temp[i] != arr[i]) {
-            
+
+    int swaps = 0;
+    for (int i = 0; i < arr.size(); i++)
+    {
+        if (temp[i] != arr[i])
+        {
+
             // Index of the element that should be at index i.
             int ind = pos[temp[i]];
             swap(arr[i], arr[ind]);
-            
+
             // Update the indices in the hashmap
-            pos[arr[i]] = i; 
+            pos[arr[i]] = i;
             pos[arr[ind]] = ind;
-            
-            swaps++; 
+
+            swaps++;
         }
     }
-    return swaps; 
+    return swaps;
 }
 
-int main() {
-    vector<int> arr = {10, 19, 6, 3, 5}; 
-    cout << minSwaps(arr); 
+int main()
+{
+    vector<int> arr = {10, 19, 6, 3, 5};
+    cout << minSwaps(arr);
     return 0;
 }
 
 
             Java
 
-    // Java program to find the minimum no. of swaps required to  
-// sort an array by swapping elements to correct positions
+    import java.util.*;
 
-import java.util.*;
+class GFG {
+    static int minSwaps(int[] arr)
+    {
 
-class GfG {
-    static int minSwaps(int[] arr) {
-  
         // Temporary array to store elements in sorted order
         int[] temp = arr.clone();
         Arrays.sort(temp);
-		
-      	// Hashing elements with their correct positions
-      	HashMap<Integer, Integer> pos = new HashMap<>();
+
+        // Hashing elements with their correct positions
+        HashMap<Integer, Integer> pos = new HashMap<>();
         for (int i = 0; i < arr.length; i++)
             pos.put(arr[i], i);
-		
-      	int swaps = 0;
+
+        int swaps = 0;
         for (int i = 0; i < arr.length; i++) {
             if (temp[i] != arr[i]) {
 
-                // Index of the element that should be at index i.
+                // Index of the element that should be at
+                // index i.
                 int ind = pos.get(temp[i]);
-              
-              	// Swapping element to its correct position
+
+                // Swapping element to its correct position
                 int tempValue = arr[i];
                 arr[i] = arr[ind];
                 arr[ind] = tempValue;
@@ -86,8 +86,9 @@ class GfG {
         return swaps;
     }
 
-    public static void main(String[] args) {
-        int[] arr = {10, 19, 6, 3, 5};
+    public static void main(String[] args)
+    {
+        int[] arr = { 10, 19, 6, 3, 5 };
         System.out.println(minSwaps(arr));
     }
 }
@@ -95,10 +96,7 @@ class GfG {
 
             Python
 
-    # Python program to find the minimum no. of swaps required to  
-# sort an array by swapping elements to correct positions
-
-def minSwaps(arr):
+    def minSwaps(arr):
     
     # Temporary array to store elements in sorted order
     temp = sorted(arr)
@@ -131,34 +129,33 @@ if __name__ == "__main__":
 
             C#
 
-    // C# program to find the minimum no. of swaps required to  
-// sort an array by swapping elements to correct positions
-
-using System;
+    using System;
 using System.Collections.Generic;
 using System.Linq;
 
-class GfG {
-    static int minSwaps(int[] arr) {
-  
+class GFG {
+    static int minSwaps(int[] arr)
+    {
+
         // Temporary array to store elements in sorted order
         int[] temp = (int[])arr.Clone();
         Array.Sort(temp);
-		
-      	// Hashing elements with their correct positions
-      	var pos = new Dictionary<int, int>();
+
+        // Hashing elements with their correct positions
+        var pos = new Dictionary<int, int>();
         for (int i = 0; i < arr.Length; i++)
             pos[arr[i]] = i;
-		
-      	int swaps = 0;
+
+        int swaps = 0;
         for (int i = 0; i < arr.Length; i++) {
             if (temp[i] != arr[i]) {
 
-                // Index of the element that should be at index i.
+                // Index of the element that should be at
+                // index i.
                 int ind = pos[temp[i]];
-              
-              	// Swapping element to its correct position 
-              	int tempValue = arr[i];
+
+                // Swapping element to its correct position
+                int tempValue = arr[i];
                 arr[i] = arr[ind];
                 arr[ind] = tempValue;
 
@@ -172,7 +169,8 @@ class GfG {
         return swaps;
     }
 
-    static void Main(string[] args) {
+    static void Main(string[] args)
+    {
         int[] arr = { 10, 19, 6, 3, 5 };
         Console.WriteLine(minSwaps(arr));
     }
@@ -181,27 +179,26 @@ class GfG {
 
             JavaScript
 
-    // JavaScript program to find the minimum no. of swaps required to  
-// sort an array by swapping elements to correct positions
-
-function minSwaps(arr) {
+    function minSwaps(arr)
+{
 
     // Temporary array to store elements in sorted order
-    let temp = [...arr].sort((a, b) => a - b);
-	
+    let temp = [...arr ].sort((a, b) => a - b);
+
     // Hashing elements with their correct positions
     let pos = new Map();
     for (let i = 0; i < arr.length; i++) {
         pos.set(arr[i], i);
     }
-	
+
     let swaps = 0;
     for (let i = 0; i < arr.length; i++) {
         if (temp[i] !== arr[i]) {
 
-            // Index of the element that should be at index i.
+            // Index of the element that should be at index
+            // i.
             let ind = pos.get(temp[i]);
-            [arr[i], arr[ind]] = [arr[ind], arr[i]];
+            [arr[i], arr[ind]] = [ arr[ind], arr[i] ];
 
             // Update the indices in the map
             pos.set(arr[i], i);
@@ -214,45 +211,45 @@ function minSwaps(arr) {
 }
 
 // Driver Code
-const arr = [10, 19, 6, 3, 5];
-console.log(minSwaps(arr)); 
+const arr = [ 10, 19, 6, 3, 5 ];
+console.log(minSwaps(arr));
 
-Output2Cycle Detection - O(n log n) Time and O(n) SpaceThis approach uses cycle detection method to find out the minimum number of swaps required to sort the array. If an element is not in its correct position, it indicates that it is a part of a cycle with one or more other elements that also need to be moved. For example, if element A is in the position of element B, and element B is in the position of element C, and so on, until it comes back to A, it forms a cycle. And to sort the elements in the cycle, we need cycleSize - 1 swaps, as each swap places one element in its correct position, and the last element will automatically be in its correct place.Cycle DetectionWe use a hash map to store the original indices of each element and a visited array to mark elements that have already been included in a cycle. Next, we sort the array. As we traverse it, if an element hasn’t been visited and isn’t in its correct position, we trace the cycle formed by the misplaced elements and find its size. The swap count is then updated by cycleSize - 1.
+Output2Cycle Detection - O(n log n) Time and O(n) SpaceIf an element is not in its correct position, it indicates that it is a part of a cycle with one or more other elements that also need to be moved. For example, if element A is in the position of element B, and element B is in the position of element C, and so on, until it comes back to A, it forms a cycle. And to sort the elements in the cycle, we need cycleSize - 1 swaps, as each swap places one element in its correct position, and the last element will automatically be in its correct place.The idea is to identify cycles of misplaced elements. A cycle of size k requires k - 1 swaps to arrange its elements correctly.Store the original indices in a hash map and sort the array.Traverse the array, skipping visited and correctly positioned elements.Trace each cycle using the original indices and mark them as visited.Add cycleSize - 1 for each cycle to obtain the minimum swap count.Cycle DetectionLet us understand with an example:Input: arr[] = [10, 19, 6, 3, 5]Store the original indices in the hash map: pos = {10: 0, 19: 1, 6: 2, 3: 3, 5: 4}.Sort the array: arr[] = [3, 5, 6, 10, 19].At index 0, trace the cycle 0 -> 3 -> 0. Cycle size = 2, so swaps = 1.At index 1, trace the cycle 1 -> 4 -> 1. Cycle size = 2, so swaps = 1.Skip index 2 as the element is already correctly positioned.Skip indices 3 and 4 as they are already visited.Total swaps = (2 - 1) + (2 - 1) = 2.
             C++
 
-    // C++ program to find no. of swaps required to 
-// sort the array using cycle detection method
-
-#include <bits/stdc++.h>
+    #include <bits/stdc++.h>
 using namespace std;
 
-int minSwaps(vector<int> &arr) {
-  	int n = arr.size();
-    
-  	// Array to Keep track of those elements 
-  	// who already been included in the cycle
-  	bool vis[n] = {0};
-  
-  	// Hashing elements with their original positions
-  	unordered_map<int, int> pos;
+int minSwaps(vector<int> &arr)
+{
+    int n = arr.size();
+
+    // Array to Keep track of those elements
+    // who already been included in the cycle
+    bool vis[n] = {0};
+
+    // Hashing elements with their original positions
+    unordered_map<int, int> pos;
     for (int i = 0; i < n; i++)
         pos[arr[i]] = i;
 
     sort(arr.begin(), arr.end());
 
     int swaps = 0;
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++)
+    {
 
         // Already a part of another cycle Or
-      	// in its correct position
+        // in its correct position
         if (vis[i] || pos[arr[i]] == i)
             continue;
 
         int j = i, cycleSize = 0;
-      
-      	// We make a cycle until it comes
-      	// back to first element again.
-        while (!vis[j]) {
+
+        // We make a cycle until it comes
+        // back to first element again.
+        while (!vis[j])
+        {
             vis[j] = true;
 
             // move to next element of the cycle
@@ -261,15 +258,17 @@ int minSwaps(vector<int> &arr) {
         }
 
         // Update answer by adding current cycle.
-        if (cycleSize > 0) {
+        if (cycleSize > 0)
+        {
             swaps += (cycleSize - 1);
         }
     }
     return swaps;
 }
 
-int main() {
-    vector<int> arr = { 10, 19, 6, 3, 5 };
+int main()
+{
+    vector<int> arr = {10, 19, 6, 3, 5};
     cout << minSwaps(arr);
     return 0;
 }
@@ -277,23 +276,21 @@ int main() {
 
             Java
 
-    // Java program to find no. of swaps required to 
-// sort the array using cycle detection method.
-
-import java.util.Arrays;
+    import java.util.Arrays;
 import java.util.HashMap;
 
-class GfG {
-    static int minSwaps(int[] arr) {
+class GFG {
+    static int minSwaps(int[] arr)
+    {
         int n = arr.length;
-        
+
         // Array to Keep track of those elements
         // who already been included in the cycle.
         boolean[] vis = new boolean[n];
-      
-      	// Hashing elements with their original positions
-      	HashMap<Integer, Integer> pos = new HashMap<>();
-        for (int i = 0; i < n; i++) 
+
+        // Hashing elements with their original positions
+        HashMap<Integer, Integer> pos = new HashMap<>();
+        for (int i = 0; i < n; i++)
             pos.put(arr[i], i);
 
         Arrays.sort(arr);
@@ -326,8 +323,9 @@ class GfG {
         return swaps;
     }
 
-    public static void main(String[] args) {
-        int[] arr = {10, 19, 6, 3, 5};
+    public static void main(String[] args)
+    {
+        int[] arr = { 10, 19, 6, 3, 5 };
         System.out.println(minSwaps(arr));
     }
 }
@@ -335,10 +333,7 @@ class GfG {
 
             Python
 
-    # Python program to find no. of swaps required to 
-# sort the array using cycle detection method.
-
-def minSwaps(arr):
+    def minSwaps(arr):
     n = len(arr)
         
     # Array to Keep track of those elements
@@ -384,23 +379,22 @@ if __name__ == "__main__":
 
             C#
 
-    // C# program to find no. of swaps required to 
-// sort the array using cycle detection method.
-
-using System;
+    using System;
 using System.Collections.Generic;
 
-class GfG {
-    static int minSwaps(int[] arr) {
+class GFG {
+    static int minSwaps(int[] arr)
+    {
         int n = arr.Length;
 
         // Array to Keep track of those elements
         // who already been included in the cycle.
         bool[] vis = new bool[n];
-      
-      	// Hashing elements with their original positions
-      	Dictionary<int, int> pos = new Dictionary<int, int>();
-        for (int i = 0; i < n; i++) 
+
+        // Hashing elements with their original positions
+        Dictionary<int, int> pos
+            = new Dictionary<int, int>();
+        for (int i = 0; i < n; i++)
             pos[arr[i]] = i;
 
         Array.Sort(arr);
@@ -433,8 +427,9 @@ class GfG {
         return swaps;
     }
 
-    static void Main(string[] args) {
-        int[] arr = {10, 19, 6, 3, 5};
+    static void Main(string[] args)
+    {
+        int[] arr = { 10, 19, 6, 3, 5 };
         Console.WriteLine(minSwaps(arr));
     }
 }
@@ -442,16 +437,14 @@ class GfG {
 
             JavaScript
 
-    // JavaScript program to find no. of swaps required to 
-// sort the array using cycle detection method.
-
-function minSwaps(arr) {
+    function minSwaps(arr)
+{
     let n = arr.length;
 
     // Array to Keep track of those elements
     // who already been included in the cycle.
     let vis = new Array(n).fill(false);
-    
+
     // Hashing elements with their original positions
     let pos = new Map();
     arr.forEach((value, index) => pos.set(value, index));
@@ -487,7 +480,7 @@ function minSwaps(arr) {
 }
 
 // Driver Code
-let arr = [10, 19, 6, 3, 5];
+let arr = [ 10, 19, 6, 3, 5 ];
 console.log(minSwaps(arr));
 
 Output2

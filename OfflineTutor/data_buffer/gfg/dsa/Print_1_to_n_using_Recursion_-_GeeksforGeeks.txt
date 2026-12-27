@@ -1,6 +1,6 @@
 # Print 1 to n using Recursion - GeeksforGeeks
 
-Given an integer n. Print numbers from 1 to n using recursion.Examples:Input: n = 3Output: [1, 2, 3]Explanation: We have to print numbers from 1 to 3.Input: n = 10Output: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]Try It YourselfTo solve this problem using recursion, we define a function that takes an integer n as an argument. The function does the following First checks for a base case (n == 0) to stop the recursion. If not base case, it makes a recursive call with n - 1, ensuring smaller numbers are handled first. After the recursive call returns, the function prints the current value of n. This process continues until all numbers from 1 up to the given value are printed in order.gfg-carousel:not(:defined){display:block;aspect-ratio:2/1;overflow:hidden}
+Given a positive integer n, print numbers from 1 to n without using loops.Examples:Input: n = 5Output: 1 2 3 4 5Explanation: We have to print numbers from 1 to 5.Input: n = 10Output: 1 2 3 4 5 6 7 8 9 10Explanation: We have to print numbers from 1 to 10.Try It YourselfTable of ContentDirect Recursion - O(n) Time and O(n) SpaceTail Recursion - O(n) Time and O(n) SpaceIndirect Recursion - O(n) Time and O(n) SpaceDirect Recursion - O(n) Time and O(n) SpaceThe idea is to recursively call a function with decreasing values of n.Check the base case (n == 0) to terminate the recursion.If the base case is not reached, make a recursive call with n - 1.After the recursive call returns, print the current value of n.This ensures that all numbers from 1 to n are printed in increasing order.gfg-carousel:not(:defined){display:block;aspect-ratio:2/1;overflow:hidden}
             C++
 
     #include <iostream>
@@ -52,7 +52,7 @@ int main(){
 
             Java
 
-    class GfG {
+    class GFG {
 
     static void printTillN(int n) {
 
@@ -100,7 +100,7 @@ if __name__ == "__main__":
 
     using System;
 
-class GfG
+class GFG
 {
     static void printTillN(int n)
     {
@@ -143,4 +143,344 @@ class GfG
 let n = 3;
 printTillN(n);
 
-Output1 2 3 Time Complexity: O(n)Auxiliary Space: O(n)
+Output1 2 3 Tail Recursion - O(n) Time and O(n) SpaceThe idea is to start from 1 and print the current number before making a recursive call with the next number. The recursive call is the last operation in the function, making it tail recursion. The recursion terminates when the current number exceeds n, printing all numbers in increasing order.
+            C++
+
+    #include <iostream>
+using namespace std;
+
+void printNumbers(int i, int n)
+{
+
+    // Base case
+    if (i > n)
+        return;
+
+    // Print the current number
+    cout << i << " ";
+
+    // Recursively print the next number
+    printNumbers(i + 1, n);
+}
+
+void printTillN(int n)
+{
+    printNumbers(1, n);
+}
+
+int main()
+{
+    int n = 5;
+
+    printTillN(n);
+
+    return 0;
+}
+
+
+            Java
+
+    public class GFG {
+
+    public static void printNumbers(int i, int n)
+    {
+
+        // Base case
+        if (i > n)
+            return;
+
+        // Print the current number
+        System.out.print(i + " ");
+
+        // Recursively print the next number
+        printNumbers(i + 1, n);
+    }
+
+    public static void printTillN(int n)
+    {
+        printNumbers(1, n);
+    }
+
+    public static void main(String[] args)
+    {
+        int n = 5;
+
+        printTillN(n);
+    }
+}
+
+
+            Python
+
+    def printNumbers(i, n):
+
+    # Base case
+    if i > n:
+        return
+
+    # Print the current number
+    print(i, end=' ')
+
+    # Recursively print the next number
+    printNumbers(i + 1, n)
+
+def printTillN(n):
+    printNumbers(1, n)
+
+if __name__ == '__main__':
+    n = 5
+    printTillN(n)
+
+
+            C#
+
+    using System;
+
+public class GFG {
+    public static void printNumbers(int i, int n)
+    {
+        // Base case
+        if (i > n)
+            return;
+
+        // Print the current number
+        Console.Write(i + " ");
+
+        // Recursively print the next number
+        printNumbers(i + 1, n);
+    }
+
+    public static void printTillN(int n)
+    {
+        printNumbers(1, n);
+    }
+
+    public static void Main()
+    {
+        int n = 5;
+
+        printTillN(n);
+    }
+}
+
+
+            JavaScript
+
+    function printTillN(n)
+{
+    let result = [];
+
+    const printNumbers = (i) => {
+        // Base case
+        if (i > n)
+            return;
+
+        result.push(i);
+
+        // Recursively process the next number
+        printNumbers(i + 1);
+    };
+
+    printNumbers(1);
+
+    const output = result.join(" ");
+
+    if (typeof process !== "undefined" && process.stdout)
+        process.stdout.write(output);
+    else
+        console.log(output);
+}
+
+// Driver Code
+let n = 5;
+printTillN(n);
+
+Output1 2 3 4 5 Indirect Recursion - O(n) Time and O(n) SpaceThe idea is to use two functions that call each other recursively (indirect recursion).Starting from 1, each function prints the current number and calls the other function with the next number. The recursion terminates when the current number exceeds n, printing all numbers in increasing order.
+            C++
+
+    #include <functional>
+#include <iostream>
+using namespace std;
+
+void printTillN(int n)
+{
+    function<void(int)> fun1, fun2;
+
+    fun1 = [&](int i) {
+        if (i > n)
+            return;
+
+        cout << i << " ";
+
+        // Call the second function
+        fun2(i + 1);
+    };
+
+    fun2 = [&](int i) {
+        if (i > n)
+            return;
+
+        cout << i << " ";
+
+        // Call the first function
+        fun1(i + 1);
+    };
+
+    fun1(1);
+}
+
+int main()
+{
+    int n = 5;
+
+    printTillN(n);
+
+    return 0;
+}
+
+
+            Java
+
+    class GFG {
+
+    static void fun1(int i, int n)
+    {
+        if (i > n)
+            return;
+
+        System.out.print(i + (i < n ? " " : ""));
+
+        // Call the second function
+        fun2(i + 1, n);
+    }
+
+    static void fun2(int i, int n)
+    {
+        if (i > n)
+            return;
+
+        System.out.print(i + (i < n ? " " : ""));
+
+        // Call the first function
+        fun1(i + 1, n);
+    }
+
+    static void printTillN(int n) { fun1(1, n); }
+
+    public static void main(String[] args)
+    {
+        int n = 5;
+
+        printTillN(n);
+    }
+}
+
+
+            Python
+
+    def printTillN(n):
+    def fun1(i):
+        if i > n:
+            return
+
+        print(i, end=' ')
+
+        # Call the second function
+        fun2(i + 1)
+
+    def fun2(i):
+        if i > n:
+            return
+
+        print(i, end=' ')
+
+        # Call the first function
+        fun1(i + 1)
+
+    fun1(1)
+
+if __name__ == '__main__':
+    n = 5
+    printTillN(n)
+
+
+            C#
+
+    using System;
+
+class GFG {
+    void printTillN(int n)
+    {
+
+        Action<int> fun1 = null, fun2 = null;
+
+        fun1 = i =>
+        {
+            if (i > n)
+                return;
+
+            Console.Write(i + " ");
+
+            // Call the second function
+            fun2(i + 1);
+        };
+
+        fun2 = i =>
+        {
+            if (i > n)
+                return;
+
+            Console.Write(i + " ");
+
+            // Call the first function
+            fun1(i + 1);
+        };
+
+        fun1(1);
+    }
+
+    static void Main()
+    {
+        int n = 5;
+        new GFG().printTillN(n);
+    }
+}
+
+
+            JavaScript
+
+    function printTillN(n)
+{
+    let result = [];
+
+    const fun1 = (i) => {
+        if (i > n)
+            return;
+
+        result.push(i);
+        fun2(i + 1);
+    };
+
+    const fun2 = (i) => {
+        if (i > n)
+            return;
+
+        result.push(i);
+        fun1(i + 1);
+    };
+
+    fun1(1);
+
+    let output = result.join(" ");
+
+    // Print according to the execution environment
+    if (typeof process !== "undefined" && process.stdout)
+        process.stdout.write(output);
+    else
+        console.log(output);
+}
+
+let n = 5;
+printTillN(n);
+
+Output1 2 3 4 5

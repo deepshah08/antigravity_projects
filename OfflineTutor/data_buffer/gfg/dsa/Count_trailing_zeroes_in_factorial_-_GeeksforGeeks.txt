@@ -1,26 +1,30 @@
 # Count trailing zeroes in factorial - GeeksforGeeks
 
-Given an integer n, we have to returns count of trailing zeroes in n! . Examples : Input: n = 5Output: 1 Explanation: Factorial of 5 is 120 which has one trailing 0.Input: n = 10Output: 2Explanation: Factorial of 10  is 3628800 which have 2 trailing zeroes.Try It YourselfTable of Content[Naive Approach] Calculate Factorial - O(n) Time and O(1) Space[Expected Approach] Repeated Division by 5 - O(log n base 5) Time and O(1) Space[Naive Approach] Calculate Factorial - O(n) Time and O(1) SpaceThe idea is to calculate the factorial of the number and then count the number of trailing zeros by repeatedly dividing the factorial by 10 till the last digit is 0. The number of times the factorial is divided by 10 is the number of trailing zeros. This approach is not useful for large numbers in languages like C++, Java and C# as calculating their factorial will cause overflow. 
+Given an integer n, return the count of trailing zeroes in n!.Examples: Input: n = 5Output: 1 Explanation: Factorial of 5 is 120, which has one trailing 0.Input: n = 10Output: 2Explanation: Factorial of 10 is 3628800, which has 2 trailing zeroes.Try It YourselfTable of Content[Naive Approach] Calculate Factorial - O(n) Time and O(1) Space[Expected Approach] Repeated Division by 5 - O(log₅ n) Time and O(1) Space[Naive Approach] Calculate Factorial - O(n) Time and O(1) SpaceThe idea is to calculate the factorial and count its trailing zeros.Repeatedly divide the factorial by 10 while its last digit is 0.The number of divisions gives the count of trailing zeros.
             C++
 
     #include <iostream>
 using namespace std;
 
-int factorial(int n) {
+int factorial(int n)
+{
     int fact = 1;
-    for (int i = 1; i <= n; ++i) {
+    for (int i = 1; i <= n; ++i)
+    {
         fact *= i;
     }
     return fact;
 }
 
-int trailingZeroes(int n) {
+int trailingZeroes(int n)
+{
     int fact = factorial(n);
     int count = 0;
 
     // Count trailing zeros by
     // dividing the factorial by 10
-    while (fact % 10 == 0) {
+    while (fact % 10 == 0)
+    {
         count++;
         fact /= 10;
     }
@@ -28,18 +32,20 @@ int trailingZeroes(int n) {
     return count;
 }
 
-int main() {
+int main()
+{
     int n = 10;
-    cout << trailingZeroes(n) << endl; 
+    cout << trailingZeroes(n) << endl;
     return 0;
 }
 
 
             Java
 
-    public class Main {
+    public class GFG {
 
-    public static int factorial(int n) {
+    public static int factorial(int n)
+    {
         int fact = 1;
         for (int i = 1; i <= n; ++i) {
             fact *= i;
@@ -47,11 +53,12 @@ int main() {
         return fact;
     }
 
-    public static int trailingZeroes(int n) {
+    public static int trailingZeroes(int n)
+    {
         int fact = factorial(n);
         int count = 0;
 
-        // Count trailing zeros by 
+        // Count trailing zeros by
         // dividing the factorial by 10
         while (fact % 10 == 0) {
             count++;
@@ -61,9 +68,10 @@ int main() {
         return count;
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         int n = 10;
-        System.out.println(trailingZeroes(n));  
+        System.out.println(trailingZeroes(n));
     }
 }
 
@@ -96,9 +104,11 @@ if __name__ == "__main__":
             C#
 
     using System;
-class Program {
 
-    public static int Factorial(int n) {
+class GFG {
+
+    public static int Factorial(int n)
+    {
         int fact = 1;
         for (int i = 1; i <= n; ++i) {
             fact *= i;
@@ -106,11 +116,12 @@ class Program {
         return fact;
     }
 
-    public static int trailingZeroes(int n) {
+    public static int trailingZeroes(int n)
+    {
         int fact = Factorial(n);
         int count = 0;
 
-        // Count trailing zeros by 
+        // Count trailing zeros by
         // dividing the factorial by 10
         while (fact % 10 == 0) {
             count++;
@@ -120,16 +131,18 @@ class Program {
         return count;
     }
 
-    static void Main() {
+    static void Main()
+    {
         int n = 10;
-        Console.WriteLine(trailingZeroes(n)); 
+        Console.WriteLine(trailingZeroes(n));
     }
 }
 
 
             JavaScript
 
-    function factorial(n) {
+    function factorial(n)
+{
     let fact = 1n; // Use BigInt for large numbers
     for (let i = 1n; i <= BigInt(n); ++i) {
         fact *= i;
@@ -137,7 +150,8 @@ class Program {
     return fact;
 }
 
-function trailingZeroes(n) {
+function trailingZeroes(n)
+{
     let fact = factorial(n);
     let count = 0;
 
@@ -151,12 +165,12 @@ function trailingZeroes(n) {
     return count;
 }
 
-
-let n = 43; // Tested with 43
-console.log(trailingZeroes(n)); // Output: 9
+//Driver Code
+let n = 10; 
+console.log(trailingZeroes(n));
 
 Output2
-[Expected Approach] Repeated Division by 5 - O(log n base 5) Time and O(1) SpaceA trailing zero is always produced by prime factors 2 and 5. If we can count the number of 5s and 2s in n!, our task is done. How does this work?  A trailing 0 is formed by multiplication of 5 and 2. So if we consider all prime factors of all numbers from 1 to n, there would be more 2s than 5s. So the number of 0s is limited by number of 5s. If we count number of 5s in prime factors, we get the result. Consider the following examples:n = 5: There is one 5 and three 2s in prime factors of 5! (2 * 2 * 2 * 3 * 5). So a count of trailing 0s is min(1, 3) = 1.n = 11: There are two 5s and eight 2s in prime factors of 11! (2 8 * 34 * 52 * 7). So the count of trailing 0s is min(2, 8) = 2.We can observe that the number of 2s in prime factors is always more than or equal to the number of 5s. So, if we count 5s in prime factors, we are done. How to count the total number of 5s in prime factors of n! ? A simple way is to calculate floor(n/5). For example, 7! has one 5, 10! has two 5s. But, numbers like 25, 125, etc have more than 5 instead of floor (n / 5). For example, if we consider 28! we get one extra 5 and the number of 0s becomes 6. Handling this is simple, first, divide n by 5 and remove all single 5s, then divide by 25 to remove extra 5s, and so on. Following is the summarized formula for counting trailing 0s:Trailing 0s in n! = Count of 5s in prime factors of n! = floor(n/5) + floor(n/25) + floor(n/125) + ..
+Note: This approach is not useful for large numbers in languages like C++, Java and C#, as calculating the factorial will cause overflow. With a 32-bit int, it works only for n <= 12.[Expected Approach] Repeated Division by 5 - O(log₅ n) Time and O(1) SpaceA trailing zero is always produced by a pair of prime factors 2 and 5. So, if we count the number of 2s and 5s in the prime factors of n!, our task is done.How does this work? A trailing 0 is formed by the multiplication of 5 and 2. If we consider the prime factors of all numbers from 1 to n, there are always at least as many 2s as 5s. So, the number of trailing 0s is limited by the number of 5s. Consider the following examples:n = 5: There is one 5 and three 2s in the prime factors of 5! (2³ * 3 * 5). So, the count of trailing 0s is min(1, 3) = 1.n = 11: There are two 5s and eight 2s in the prime factors of 11! (2⁸ * 3⁴ * 5² * 7 * 11). So, the count of trailing 0s is min(2, 8) = 2.So, if we count the 5s in the prime factors of n!, we get the number of trailing 0s.How to count the total number of 5s in prime factors of n! ? Every multiple of 5 gives one 5, so we get floor(n/5) fives.Every multiple of 25 gives one extra 5, so we add floor(n/25).Every multiple of 125 gives one more extra 5, so we add floor(n/125), and so on.Trailing zeroes in n! = Count of 5s in prime factors of n! = floor(n/5) + floor(n/25) + floor(n/125) + ...Instead of calculating 25, 125 and so on, we can keep dividing n by 5 and add each result to the count. Dividing n by 5 twice is the same as dividing it by 25. This also avoids overflow, as we never calculate large powers of 5.For example, n = 28:28 / 5 = 5, count = 55 / 5 = 1, count = 5 + 1 = 6Now n = 1, which is less than 5, so we stop.So, 28! has 6 trailing zeroes.
             C++
 
     #include <iostream>
@@ -171,10 +185,13 @@ int trailingZeroes(int n)
     // Initialize result
     int count = 0;
 
-    // Keep dividing n by powers of
-    // 5 and update count
-    for (int i = 5; n / i >= 1; i *= 5)
-        count += n / i;
+    // Keep dividing n by 5
+    // and update count
+    while (n >= 5)
+    {
+        n /= 5;
+        count += n;
+    }
 
     return count;
 }
@@ -200,10 +217,12 @@ int trailingZeroes(int n)
     // Initialize result
     int count = 0;
 
-    // Keep dividing n by powers of
-    // 5 and update count
-    for (int i = 5; n / i >= 1; i *= 5)
-        count += n / i;
+    // Keep dividing n by 5
+    // and update count
+    while (n >= 5) {
+        n /= 5;
+        count += n;
+    }
 
     return count;
 }
@@ -211,16 +230,14 @@ int trailingZeroes(int n)
 int main()
 {
     int n = 10;
-    printf("%d\n", trailingZeroes(n));
+    printf("%d", trailingZeroes(n));
     return 0;
 }
 
 
             Java
 
-    import java.io.*
-
-class GFG {
+    class GFG {
     static int trailingZeroes(int n)
     {
         // Edge Case
@@ -230,15 +247,16 @@ class GFG {
         // Initialize result
         int count = 0;
 
-        // Keep dividing n by powers
-        // of 5 and update count
-        for (int i = 5; n / i >= 1; i *= 5)
-            count += n / i;
+        // Keep dividing n by 5
+        // and update count
+        while (n >= 5) {
+            n /= 5;
+            count += n;
+        }
 
         return count;
     }
 
-  
     public static void main(String[] args)
     {
         int n = 10;
@@ -275,26 +293,28 @@ if __name__ == "__main__":
             C#
 
     using System;
-class GFG {
 
+class GFG {
     static int trailingZeroes(int n)
     {
-        //Edge case
+        // Edge Case
         if (n < 0)
             return -1;
 
         // Initialize result
         int count = 0;
 
-        // Keep dividing n by powers
-        // of 5 and update count
-        for (int i = 5; n / i >= 1; i *= 5)
-            count += n / i;
+        // Keep dividing n by 5
+        // and update count
+        while (n >= 5) {
+            n /= 5;
+            count += n;
+        }
 
         return count;
     }
 
-    public static void Main()
+    static void Main()
     {
         int n = 10;
         Console.WriteLine(trailingZeroes(n));
@@ -307,7 +327,7 @@ class GFG {
     function trailingZeroes(n)
 {
     // Edge Case
-    if (n < 0) 
+    if (n < 0)
         return -1;
 
     // Initialize result

@@ -1,81 +1,79 @@
 # Event-Driven Architecture in an E-commerce System - GeeksforGeeks
 
-Event-Driven Architecture (EDA) is an architectural approach in which components communicate by producing and reacting to events, such as user actions, transactions, or changes in system state. Producers do not need to directly invoke every consumer that reacts to an event.Events can be processed asynchronously, helping reduce direct runtime dependencies between components.Producers and consumers can often evolve and scale independently when suitable interfaces and messaging infrastructure are used.Example: In an e-commerce system, placing an order may generate an OrderPlaced event. Inventory, notification, analytics, and fulfillment components can consume that event according to their responsibilities.Event-Driven Architecture in an E-commerce SystemIn an e-commerce application, event producers generate events that are delivered through messaging infrastructure to interested consumers. Event Producers: Components such as websites, mobile applications, or order services generate events such as OrderPlaced, PaymentCompleted, or OrderReturned.Event Broker or Messaging Platform: Receives events and makes them available to relevant consumers. Technologies such as Apache Kafka or RabbitMQ can be used depending on messaging requirements.Event Consumers: Components such as inventory, finance, notification, fulfillment, and analytics services process events relevant to their responsibilities.Implementation of Event-Driven ArchitectureImplementing Event-Driven Architecture involves event producers, a messaging or event-routing mechanism, and event consumers.Note: The following examples use an in-memory Event Bus to demonstrate how publishers and subscribers interact. Production systems commonly use external messaging platforms such as Kafka, RabbitMQ, or cloud messaging services for distributed and durable event delivery.
+Event-Driven Architecture (EDA) is a design approach in which services communicate through events. An event is a record of something that has already happened, such as an order being placed or a payment being completed.The service that publishes an event does not call the services that react to it, so the services stay loosely coupled.Events can be processed asynchronously, so the publisher does not have to wait for every consumer to finish.Each service can be changed, deployed and scaled separately, as long as the event format stays compatible.Example: When a customer places an order, an OrderPlaced event is published. The warehouse system reserves the stock, the finance system creates the invoice, and the customer relations system sends the confirmation.Components of EDA in an E-commerce SystemAn event-driven e-commerce system has three main parts. Producers publish events, the event broker receives them, and consumers process them. Event Producers: Create and publish events. The retail website and mobile app produce OrderPlaced events, and the point-of-sale system produces OrderReturned events. In practice, these clients usually call a backend order service, which publishes the event.Event Broker or Event Bus: Receives each event and delivers it to every consumer that has subscribed to it. Apache Kafka and RabbitMQ are common choices.Event Consumers: Subscribe to events and do their own work. The warehouse, finance and customer relations systems all receive the same event, but each one handles it differently.Implementation of Event-Driven ArchitectureThe program below builds a small in-memory event bus and works in these steps:Each consumer subscribes to the OrderPlaced event.The order service places an order and publishes an OrderPlaced event.The event bus finds all the consumers of that event type.The event bus passes the event to each consumer.
             C++
 
-    #include <iostream>
-#include <map>
-#include <vector>
+    #include <functional>
+#include <iostream>
 #include <string>
+#include <unordered_map>
+#include <vector>
+using namespace std;
 
-// Event Bus
+// Event: a record of something that has happened
+struct Event {
+    string type;
+    string orderId;
+};
+
+// Event Bus: stores subscriptions and delivers events
 class EventBus {
+    using Handler = function<void(const Event&)>;
+    unordered_map<string, vector<Handler>> subscribers;
+
 public:
-    static std::map<std::string,
-        std::vector<void (*)(const std::string&, const std::string&)>>
-        subscribers;
-
-    static void subscribe(
-        const std::string& eventType,
-        void (*subscriber)(const std::string&, const std::string&)) {
-
-        subscribers[eventType].push_back(subscriber);
+    void subscribe(const string& eventType, Handler handler) {
+        subscribers[eventType].push_back(handler);
     }
 
-    static void publish(
-        const std::string& eventType,
-        const std::string& data = "") {
+    void publish(const Event& event) {
+        auto it = subscribers.find(event.type);
+        if (it == subscribers.end())
+            return;
 
-        if (subscribers.find(eventType) != subscribers.end()) {
-            for (auto& subscriber : subscribers[eventType]) {
-                subscriber(eventType, data);
-            }
-        }
+        for (auto& handler : it->second)
+            handler(event);
     }
 };
 
-std::map<std::string,
-    std::vector<void (*)(const std::string&, const std::string&)>>
-    EventBus::subscribers;
-
-// Event Subscriber
-class OrderNotificationSubscriber {
-public:
-    static void handleEvent(
-        const std::string& eventType,
-        const std::string& data) {
-
-        if (eventType == "OrderPlaced") {
-            std::cout
-                << "Notification: Your order with ID "
-                << data
-                << " has been placed!"
-                << std::endl;
-        }
-    }
-};
-
-// Event Publisher
+// Event Producer
 class OrderService {
+    EventBus& bus;
+
 public:
-    void placeOrder(const std::string& orderId) {
+    OrderService(EventBus& bus) : bus(bus) {}
 
-        // Order placement logic
-
-        EventBus::publish("OrderPlaced", orderId);
+    void placeOrder(const string& orderId) {
+        // Save the order, then publish the event
+        cout << "Order placed: " << orderId << endl;
+        bus.publish({"OrderPlaced", orderId});
     }
 };
+
+// Event Consumers
+void warehouseHandler(const Event& event) {
+    cout << "Warehouse: stock reserved for "
+         << event.orderId << endl;
+}
+
+void financeHandler(const Event& event) {
+    cout << "Finance: invoice created for "
+         << event.orderId << endl;
+}
+
+void customerRelationsHandler(const Event& event) {
+    cout << "Customer Relations: confirmation sent for "
+         << event.orderId << endl;
+}
 
 int main() {
+    EventBus bus;
+    bus.subscribe("OrderPlaced", warehouseHandler);
+    bus.subscribe("OrderPlaced", financeHandler);
+    bus.subscribe("OrderPlaced", customerRelationsHandler);
 
-    EventBus::subscribe(
-        "OrderPlaced",
-        OrderNotificationSubscriber::handleEvent
-    );
-
-    OrderService orderService;
-
-    orderService.placeOrder("123");
+    OrderService orderService(bus);
+    orderService.placeOrder("ORD-123");
 
     return 0;
 }
@@ -87,147 +85,258 @@ int main() {
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 
-// Event Bus
+// Event: a record of something that has happened
+class Event {
+    final String type;
+    final String orderId;
+
+    Event(String type, String orderId) {
+        this.type = type;
+        this.orderId = orderId;
+    }
+}
+
+// Event Bus: stores subscriptions and delivers events
 class EventBus {
+    private final Map<String, List<Consumer<Event>>> subscribers =
+        new HashMap<>();
 
-    private static final Map<String, List<Subscriber>> subscribers =
-            new HashMap<>();
-
-    public static void subscribe(
-            String eventType,
-            Subscriber subscriber) {
-
-        subscribers
-                .computeIfAbsent(eventType, k -> new ArrayList<>())
-                .add(subscriber);
+    void subscribe(String eventType, Consumer<Event> handler) {
+        subscribers.computeIfAbsent(eventType, k -> new ArrayList<>())
+            .add(handler);
     }
 
-    public static void publish(
-            String eventType,
-            Map<String, Object> data) {
+    void publish(Event event) {
+        List<Consumer<Event>> handlers =
+            subscribers.getOrDefault(event.type, new ArrayList<>());
 
-        if (subscribers.containsKey(eventType)) {
-            for (Subscriber subscriber : subscribers.get(eventType)) {
-                subscriber.handleEvent(eventType, data);
-            }
-        }
+        for (Consumer<Event> handler : handlers)
+            handler.accept(event);
     }
 }
 
-// Event Subscriber
-interface Subscriber {
-
-    void handleEvent(
-            String eventType,
-            Map<String, Object> data);
-}
-
-class OrderNotificationSubscriber implements Subscriber {
-
-    @Override
-    public void handleEvent(
-            String eventType,
-            Map<String, Object> data) {
-
-        if ("OrderPlaced".equals(eventType)) {
-
-            System.out.println(
-                    "Notification: Your order with ID "
-                    + data.get("order_id")
-                    + " has been placed!"
-            );
-        }
-    }
-}
-
-// Event Publisher
+// Event Producer
 class OrderService {
+    private final EventBus bus;
 
-    public void placeOrder(int orderId) {
+    OrderService(EventBus bus) { this.bus = bus; }
 
-        // Order placement logic
-
-        EventBus.publish(
-                "OrderPlaced",
-                Map.of("order_id", orderId)
-        );
-    }
-}
-
-public class Main {
-
-    public static void main(String[] args) {
-
-        OrderNotificationSubscriber subscriber =
-                new OrderNotificationSubscriber();
-
-        OrderService orderService =
-                new OrderService();
-
-        EventBus.subscribe(
-                "OrderPlaced",
-                subscriber
-        );
-
-        orderService.placeOrder(123);
-    }
-}
+    void placeOrder(String orderId) {
+        // Save the order, then publish the event
+        System.out.println("Order placed: " + orderId);
 
 
             Python
 
-    # Event Bus
+    from collections import defaultdict
+from dataclasses import dataclass
+
+
+# Event: a record of something that has happened
+@dataclass(frozen=True)
+class Event:
+    type: str
+    order_id: str
+
+
+# Event Bus: stores subscriptions and delivers events
 class EventBus:
-    subscribers = {}
+    def __init__(self):
+        self.subscribers = defaultdict(list)
 
-    @classmethod
-    def subscribe(cls, event_type, subscriber):
-        if event_type not in cls.subscribers:
-            cls.subscribers[event_type] = []
+    def subscribe(self, event_type, handler):
+        self.subscribers[event_type].append(handler)
 
-        cls.subscribers[event_type].append(subscriber)
-
-    @classmethod
-    def publish(cls, event_type, data=None):
-        if event_type in cls.subscribers:
-            for subscriber in cls.subscribers[event_type]:
-                subscriber.handle_event(event_type, data)
+    def publish(self, event):
+        for handler in self.subscribers.get(event.type, []):
+            handler(event)
 
 
-# Event Subscriber
-class OrderNotificationSubscriber:
-    def handle_event(self, event_type, data=None):
-        if event_type == "OrderPlaced":
-            print(
-                "Notification: Your order with ID {} has been placed!"
-                .format(data["order_id"])
-            )
-
-
-# Event Publisher
+# Event Producer
 class OrderService:
+    def __init__(self, bus):
+        self.bus = bus
+
     def place_order(self, order_id):
+        # Save the order, then publish the event
+        print(f"Order placed: {order_id}")
+        self.bus.publish(Event("OrderPlaced", order_id))
 
-        # Order placement logic
 
-        EventBus.publish(
-            "OrderPlaced",
-            {"order_id": order_id}
-        )
+# Event Consumers
+def warehouse_handler(event):
+    print(f"Warehouse: stock reserved for {event.order_id}")
+
+
+def finance_handler(event):
+    print(f"Finance: invoice created for {event.order_id}")
+
+
+def customer_relations_handler(event):
+    print(f"Customer Relations: confirmation sent for {event.order_id}")
 
 
 if __name__ == "__main__":
+    bus = EventBus()
+    bus.subscribe("OrderPlaced", warehouse_handler)
+    bus.subscribe("OrderPlaced", finance_handler)
+    bus.subscribe("OrderPlaced", customer_relations_handler)
 
-    subscriber = OrderNotificationSubscriber()
-    order_service = OrderService()
+    order_service = OrderService(bus)
+    order_service.place_order("ORD-123")
 
-    EventBus.subscribe(
-        "OrderPlaced",
-        subscriber
-    )
 
-    order_service.place_order(123)
+            C#
 
-OutputNotification: Your order with ID 123 has been placed!
-Event Bus: Maintains event subscriptions and routes published events to registered subscribers.Event Publisher: Publishes an event after a relevant action occurs, such as placing an order.Event Subscriber: Listens for specific events and performs the required action.Flow: Subscribers register for an event type. When the publisher emits that event, the Event Bus invokes the registered subscribers.In these examples, event handling occurs within the same application process. A distributed production system would typically use an external messaging platform instead.Multiple Subscribers for a Single EventIn Event-Driven Architecture, a single event can be delivered to multiple subscribers, allowing different services to perform their own tasks.Example: When an OrderPlaced event is published:Inventory Service: Updates or reserves product stock.Notification Service: Sends an order confirmation.Analytics Service: Records order information for reporting.Each subscriber can process the event independently. Failure isolation and flow control depend on broker configuration, acknowledgments, retries, consumer design, and backpressure mechanisms.Event Payload in E-commerce SystemsAn event payload carries the information consumers need to understand and process an event. The amount of data included depends on the event design and consumer requirements.For an OrderPlaced event:{  "eventId": "evt-1001",  "eventType": "OrderPlaced",  "orderId": "ORD-123",  "userId": "USR-45",  "totalAmount": 2499.00,  "timestamp": "2026-10-15T10:30:00Z",  "schemaVersion": "1.0"}Event Payload Design ConsiderationsProper event payload design helps maintain compatibility and consistent processing between producers and consumers.Schema Versioning: Manages changes to event structures as the system evolves.Backward Compatibility: Helps existing consumers continue processing compatible event versions.Serialization Format: Uses formats such as JSON, Avro, or Protobuf based on interoperability and performance requirements.Idempotency: Helps consumers safely handle duplicate event delivery without repeating unintended business operations.Event Metadata: Includes event IDs, timestamps, correlation IDs, and schema versions for tracking and debugging.Advantages of Using EDA in E-commerceEDA can improve scalability, flexibility, and asynchronous processing when designed appropriately.Independent Processing: Inventory, notification, and analytics services can process events separately.Scalability: Consumers can often scale independently based on workload.Asynchronous Processing: Background tasks can run without delaying the main request.Extensibility: New consumers can subscribe to existing events without requiring producer changes.Improved Resilience: Durable messaging, retries, and acknowledgments can help handle temporary failures.Challenges of Event-Driven ArchitectureEDA introduces additional design and operational complexity.Event Ordering: Events may arrive or be processed out of sequence.Duplicate Events: Consumers may need idempotency to handle repeated delivery.Eventual Consistency: Services may temporarily reflect different states.Schema Evolution: Event formats must be changed carefully to avoid breaking consumers.Debugging and Monitoring: Distributed event flows can be harder to trace.Failure Handling: Retries, dead-letter queues, and recovery mechanisms require careful design.Operational Complexity: Brokers, schemas, and consumer workloads require additional management.
+    using System;
+using System.Collections.Generic;
+
+// Event: a record of something that has happened
+class Event {
+    public string Type { get; }
+    public string OrderId { get; }
+
+    public Event(string type, string orderId) {
+        Type = type;
+        OrderId = orderId;
+    }
+}
+
+// Event Bus: stores subscriptions and delivers events
+class EventBus {
+    private readonly Dictionary<string, List<Action<Event>>>
+        subscribers = new Dictionary<string, List<Action<Event>>>();
+
+    public void Subscribe(string eventType, Action<Event> handler) {
+        if (!subscribers.ContainsKey(eventType))
+            subscribers[eventType] = new List<Action<Event>>();
+
+        subscribers[eventType].Add(handler);
+    }
+
+    public void Publish(Event e) {
+        if (!subscribers.ContainsKey(e.Type))
+            return;
+
+        foreach (var handler in subscribers[e.Type])
+            handler(e);
+    }
+}
+
+// Event Producer
+class OrderService {
+    private readonly EventBus bus;
+
+    public OrderService(EventBus bus) { this.bus = bus; }
+
+    public void PlaceOrder(string orderId) {
+        // Save the order, then publish the event
+        Console.WriteLine("Order placed: " + orderId);
+        bus.Publish(new Event("OrderPlaced", orderId));
+    }
+}
+
+class Program {
+    // Event Consumers
+    static void WarehouseHandler(Event e) {
+        Console.WriteLine("Warehouse: stock reserved for "
+                          + e.OrderId);
+    }
+
+    static void FinanceHandler(Event e) {
+        Console.WriteLine("Finance: invoice created for "
+                          + e.OrderId);
+    }
+
+    static void CustomerRelationsHandler(Event e) {
+        Console.WriteLine(
+            "Customer Relations: confirmation sent for "
+            + e.OrderId);
+    }
+
+    static void Main() {
+        EventBus bus = new EventBus();
+        bus.Subscribe("OrderPlaced", WarehouseHandler);
+        bus.Subscribe("OrderPlaced", FinanceHandler);
+        bus.Subscribe("OrderPlaced", CustomerRelationsHandler);
+
+        OrderService orderService = new OrderService(bus);
+        orderService.PlaceOrder("ORD-123");
+    }
+}
+
+
+            JavaScript
+
+    // Event: a record of something that has happened
+class Event {
+    constructor(type, orderId) {
+        this.type = type;
+        this.orderId = orderId;
+    }
+}
+
+// Event Bus: stores subscriptions and delivers events
+class EventBus {
+    constructor() {
+        this.subscribers = new Map();
+    }
+
+    subscribe(eventType, handler) {
+        if (!this.subscribers.has(eventType))
+            this.subscribers.set(eventType, []);
+
+        this.subscribers.get(eventType).push(handler);
+    }
+
+    publish(event) {
+        const handlers = this.subscribers.get(event.type) || [];
+
+        for (const handler of handlers)
+            handler(event);
+    }
+}
+
+// Event Producer
+class OrderService {
+    constructor(bus) {
+        this.bus = bus;
+    }
+
+    placeOrder(orderId) {
+        // Save the order, then publish the event
+        console.log("Order placed: " + orderId);
+        this.bus.publish(new Event("OrderPlaced", orderId));
+    }
+}
+
+// Event Consumers
+function warehouseHandler(event) {
+    console.log("Warehouse: stock reserved for " + event.orderId);
+}
+
+function financeHandler(event) {
+    console.log("Finance: invoice created for " + event.orderId);
+}
+
+function customerRelationsHandler(event) {
+    console.log("Customer Relations: confirmation sent for "
+                + event.orderId);
+}
+
+// Driver code
+const bus = new EventBus();
+bus.subscribe("OrderPlaced", warehouseHandler);
+bus.subscribe("OrderPlaced", financeHandler);
+bus.subscribe("OrderPlaced", customerRelationsHandler);
+
+const orderService = new OrderService(bus);
+orderService.placeOrder("ORD-123");
+
+OutputOrder placed: ORD-123
+Warehouse: stock reserved for ORD-123
+Finance: invoice created for ORD-123
+Customer Relations: confirmation sent for ORD-123
+Explanation:Event: Holds the event type and the order ID.EventBus: Keeps a list of consumers for each event type and calls them when that event is published.OrderService: Acts as the producer. It only knows the event bus, not the consumers.Handler functions: Act as the consumers. Each one does a single task.Note: This event bus is synchronous. It runs the consumers one after another in the same process, and events are lost if the program stops. Production systems use a message broker such as Kafka or RabbitMQ, which can store events and deliver them asynchronously across services.Multiple Subscribers for a Single EventOne event can be delivered to many subscribers. This is called the publish-subscribe (pub/sub) model. The producer publishes the event once, and each subscriber gets its own copy.SubscriberOn OrderPlacedOn OrderReturnedWarehouse Management SystemReserves the stockAdds the returned item back to stockFinance SystemCreates the invoiceStarts the refundCustomer RelationsSends the order confirmationSends the return updateAdding a subscriber: A new analytics service only has to subscribe to OrderPlaced. The order service code does not change.Handling a failure: With a message broker, if the finance system is down, the other subscribers can still process the event. The finance system can process it after recovery if the broker has kept the event.Event Payload in E-commerce SystemsThe event payload is the data carried by an event. It should give consumers enough information to process the event, without adding data they do not need.Example payload of an OrderPlaced event:{  "eventId": "evt-1001",  "eventType": "OrderPlaced",  "schemaVersion": "1.0",  "timestamp": "2026-10-15T10:30:00Z",  "correlationId": "corr-789",  "orderId": "ORD-123",  "userId": "USR-45",  "totalAmount": 2499.00,  "currency": "INR"}The first five fields are metadata that describe the event. The remaining fields are the business data of the order.Event Payload Design ConsiderationsIdempotency: The same event may be delivered more than once. A consumer can store each processed eventId and skip an event it has already handled.Schema Versioning: The schemaVersion field tells consumers which event structure to expect.Backward Compatibility: Add new fields as optional fields. Do not rename or remove a field that consumers still use.Serialization Format: JSON is easy to read and debug. Avro and Protobuf are binary formats that make messages smaller and use a defined schema.Tracing: Every event created from the same order request carries the same correlationId, so the full flow can be tracked across services.Advantages of Using EDA in E-commerceLoose Coupling: The order service does not depend on the warehouse, finance or customer relations systems directly.Independent Scaling: During a sale, only the overloaded consumers need more instances.Faster Response: The customer gets a response once the order is accepted. Tasks such as sending the confirmation run in the background.Extensibility: New consumers can use existing events without changes to the producer.Fault Tolerance: A durable broker keeps events while a consumer is down, so they can be processed later.Challenges of Event-Driven ArchitectureChallengeProblemCommon SolutionEvent OrderingOrderReturned may be processed before OrderPlacedUse the order ID as the partition key, so events of one order stay in sequenceDuplicate EventsThe same order may be invoiced twiceMake consumers idempotent using eventIdEventual ConsistencyStock may show an old value for a short timeShow a pending status and check the stock again before confirmingLost EventsThe order is saved, but the service fails before publishing the eventUse the transactional outbox patternFailed EventsA consumer keeps failing on the same eventRetry a limited number of times, then move the event to a dead-letter queueSchema EvolutionA changed field breaks older consumersUse versioned, backward-compatible schemasDebuggingOne order passes through many servicesUse correlation IDs and distributed tracingOperational ComplexityThe broker also has to be managedMonitor consumer lag, or use a managed broker service

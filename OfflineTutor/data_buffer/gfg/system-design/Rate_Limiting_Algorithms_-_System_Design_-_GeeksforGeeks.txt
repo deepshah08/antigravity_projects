@@ -1,6 +1,107 @@
 # Rate Limiting Algorithms - System Design - GeeksforGeeks
 
-Rate Limiting Algorithms are mechanisms designed to control the rate at which requests are processed or served by a system. These algorithms are crucial in various domains such as web services, APIs, network traffic management, and distributed systems to ensure stability, fairness, and protection against abuse.Prevents excessive requests by limiting how frequently users can access the system, avoiding overload and performance issues. Ensures fair usage by balancing resource access among users and reducing chances of abuse.Example: An API allows only 100 requests per minute per user; if exceeded, further requests are temporarily blocked.Where Is Rate Limiting Used?Rate limiting is widely used in applications and distributed systems to control request traffic, prevent resource overuse, and maintain service availability.APIs: Restricts the number of requests a client can make within a defined time period to prevent excessive API usage.Web Servers: Controls incoming requests to reduce server overload and help mitigate certain denial-of-service (DoS) attacks.Content Delivery Networks (CDNs): Limits excessive requests at edge servers to protect backend infrastructure and reduce abusive traffic.E-commerce Platforms: Manages traffic during flash sales, limits automated bot requests, and helps ensure fair access for customers.Why Do We Need Rate Limiting?Without rate limiting, a small number of clients can generate enough traffic to consume resources that should be available to other users. Rate limiting helps:Prevent excessive requests from overwhelming application resources. Protect downstream services such as databases and third-party APIs. Enforce usage quotas for users, applications, or tenants. Improve fairness by preventing a single client from consuming a disproportionate share of resources. Reduce the impact of traffic spikes and abusive clientsTypes of Rate Limiting AlgorithmsThe commonly used rate limiting algorithms include:1. Token Bucket AlgorithmThe Token Bucket algorithm maintains a bucket that can hold a fixed number of tokens. Tokens are added to the bucket at a configured rate. Each incoming request requires one or more tokens:If enough tokens are available, the request is accepted and the required tokens are removed. If there are not enough tokens, the request is rejected or delayed. The bucket has a maximum capacity, which limits how many unused tokens can accumulate. Because tokens can accumulate when the system is idle, the algorithm can allow a controlled burst of requests while maintaining an average rate over time.Example: Suppose an API has:Token generation rate = 5 tokens/secondBucket capacity = 10 tokensEach request requires = 1 tokenIf the bucket contains 10 tokens, up to 10 requests can be processed immediately. After those tokens are consumed, new requests must wait for tokens to be generated or will be rejected, depending on the implementation. BenefitsSimple Implementation: Relatively easy to understand and implement using a token counter and refill mechanism.Burst Handling: Allows short bursts of requests when sufficient tokens have accumulated in the bucket.Flexible Rate Control: Controls the average request rate through the token refill rate and limits burst size through bucket capacity.ChallengesState Management: Requires tracking the available tokens and refill timing for each rate-limited entity.Configuration Complexity: Choosing appropriate refill rates and bucket capacities can be difficult for workloads with fluctuating traffic.Large Traffic Bursts: A large bucket capacity may allow sudden bursts that temporarily overload backend services.WorkingCreate a bucket with a maximum capacity.Add tokens at a configured rate. When a request arrives, check the number of available tokens. If sufficient tokens exist, remove the required tokens and accept the request. Otherwise, reject or delay the request. Never allow the number of tokens to exceed the bucket capacity.Implementation 
+Rate limiting is a technique used to control the number of requests a client can make to a system within a specified period. It protects backend services from excessive traffic and prevents individual clients from consuming disproportionate resources.Limits can be applied per user, IP address, API key or tenant.Requests exceeding the configured limit may be rejected or delayed.HTTP APIs commonly return 429 Too Many Requests when a client exceeds its limit.How Rate Limiting WorksA rate limiter evaluates incoming requests against predefined rules before allowing them to reach backend services. The client sends a request to the server.The rate limiter identifies the client using a configured key.It evaluates the request using a rate limiting algorithm.Allowed requests are forwarded to the backend.Excess requests are rejected or queued, depending on the implementation.The server may also include a Retry-After header to indicate when the client can send another request.Types of Rate Limiting AlgorithmsThe four commonly used rate limiting algorithms are explained below. In each code example, one object holds the limit for one client.1. Token Bucket AlgorithmThe Token Bucket algorithm uses a bucket that holds tokens. Tokens are added at a fixed rate, and each request must take a token to pass.If enough tokens are available, the request is accepted and the tokens are removed.If there are not enough tokens, the request is rejected or delayed.If the bucket is full, new tokens are thrown away.Tokens collect while the client is idle. This allows a short burst of requests, while the refill rate controls the long-term average.Example: Suppose an API has:Refill rate = 5 tokens per secondBucket capacity = 10 tokensCost of each request = 1 tokenA full bucket accepts 10 requests at once. After that, only 5 requests per second can pass. So in any period of t seconds, at most 10 + 5 × t requests are accepted. WorkingTokens are added to the bucket at a predefined refill rate.New tokens are discarded when the bucket reaches its maximum capacity.Incoming requests consume available tokens.Requests are rejected or delayed when sufficient tokens are unavailable.ImplementationThe code does not need a background timer. It calculates the new tokens from the time passed since the last request.
+            C++
+
+    #include <algorithm>
+#include <chrono>
+#include <iostream>
+using namespace std;
+
+class TokenBucket {
+    double rate;        // tokens added per second
+    double capacity;    // maximum tokens in the bucket
+    double tokens;      // tokens available now
+    chrono::steady_clock::time_point lastRefill;
+
+public:
+    TokenBucket(double rate, double capacity)
+        : rate(rate), capacity(capacity), tokens(capacity),
+          lastRefill(chrono::steady_clock::now()) {}
+
+    bool allowRequest() {
+        auto now = chrono::steady_clock::now();
+
+        // Add tokens for the time passed, but never above capacity
+        chrono::duration<double> elapsed = now - lastRefill;
+        tokens = min(capacity, tokens + elapsed.count() * rate);
+        lastRefill = now;
+
+        // Use one token if available
+        if (tokens >= 1) {
+            tokens -= 1;
+            return true;
+        }
+        return false;
+    }
+};
+
+int main() {
+    TokenBucket bucket(5, 10);
+    int accepted = 0, rejected = 0;
+
+    for (int i = 0; i < 12; i++) {
+        if (bucket.allowRequest())
+            accepted++;
+        else
+            rejected++;
+    }
+
+    cout << "Accepted: " << accepted << endl;
+    cout << "Rejected: " << rejected << endl;
+    return 0;
+}
+
+
+            Java
+
+    class TokenBucket {
+    private final double rate;        // tokens added per second
+    private final double capacity;    // maximum tokens in the bucket
+    private double tokens;            // tokens available now
+    private long lastRefill = System.nanoTime();
+
+    TokenBucket(double rate, double capacity) {
+        this.rate = rate;
+        this.capacity = capacity;
+        this.tokens = capacity;       // bucket starts full
+    }
+
+    boolean allowRequest() {
+        long now = System.nanoTime();
+
+        // Add tokens for the time passed, but never above capacity
+        double elapsed = (now - lastRefill) / 1e9;    // in seconds
+        tokens = Math.min(capacity, tokens + elapsed * rate);
+        lastRefill = now;
+
+        // Use one token if available
+        if (tokens >= 1) {
+            tokens -= 1;
+            return true;
+        }
+        return false;
+    }
+}
+
+class GFG {
+    public static void main(String[] args) {
+        TokenBucket bucket = new TokenBucket(5, 10);
+        int accepted = 0, rejected = 0;
+
+        for (int i = 0; i < 12; i++) {
+            if (bucket.allowRequest())
+                accepted++;
+            else
+                rejected++;
+        }
+
+        System.out.println("Accepted: " + accepted);
+        System.out.println("Rejected: " + rejected);
+    }
+}
+
+
             Python
 
     import time
@@ -8,31 +109,238 @@ Rate Limiting Algorithms are mechanisms designed to control the rate at which re
 
 class TokenBucket:
     def __init__(self, rate, capacity):
-        self.rate = rate
-        self.capacity = capacity
-        self.tokens = capacity
-        self.last_refill = time.time()
+        self.rate = rate            # tokens added per second
+        self.capacity = capacity    # maximum tokens in the bucket
+        self.tokens = capacity      # bucket starts full
+        self.last_refill = time.monotonic()
 
     def allow_request(self):
-        now = time.time()
+        now = time.monotonic()
 
-        # Add tokens based on elapsed time
+        # Add tokens for the time passed, but never above capacity
         elapsed = now - self.last_refill
-        self.tokens += elapsed * self.rate
-
-        # Do not exceed bucket capacity
-        self.tokens = min(self.tokens, self.capacity)
-
+        self.tokens = min(self.capacity, self.tokens + elapsed * self.rate)
         self.last_refill = now
 
-        # Allow request if a token is available
+        # Use one token if available
         if self.tokens >= 1:
             self.tokens -= 1
             return True
 
         return False
 
-2. Leaky Bucket AlgorithmThe Leaky Bucket algorithm treats incoming requests as items placed into a queue or bucket with a fixed capacity. Requests are processed at a configured rate.The key idea is to smooth the outgoing request rate:Requests may arrive at different rates. They are placed into the bucket. Requests are processed at a relatively constant rate. If the bucket becomes full, additional requests are rejected or discarded. This makes the algorithm useful when a system needs a predictable processing rate rather than allowing large instantaneous bursts.Example: Suppose a service can process 5 requests per second. If 20 requests arrive almost simultaneously, the system can place them into a queue and process them at the configured rate, provided the queue has enough capacity.Leaky Bucket AlgorithmBenefitsSmooth Traffic Flow: Processes or forwards requests at a controlled rate, reducing sudden traffic bursts.Predictable Performance: Helps maintain a consistent request processing rate and reduces the risk of server overload.Simple Implementation: Relatively easy to understand and implement using a fixed-capacity queue and a controlled processing rate.Protection Against Excessive Traffic: Helps mitigate certain Denial-of-Service (DoS) attacks by limiting the rate at which requests reach backend services.ChallengesMemory Overhead: Requires memory to maintain queued requests or track the bucket state.Request Rejection: May reject or drop incoming requests when the bucket reaches its maximum capacity.Limited Burst Handling: Unlike Token Bucket, the queue-based Leaky Bucket processes requests at a controlled rate rather than allowing accumulated bursts to pass immediately.Increased Latency: Requests waiting in the queue may experience additional delays, especially during high traffic.WorkingCreate a bucket or queue with a fixed capacity.Add incoming requests to the bucket. Process requests at a configured rate. Remove processed requests from the bucket. If the bucket is full, reject or discard additional requests.Implementation 
+
+if __name__ == "__main__":
+    bucket = TokenBucket(5, 10)
+    accepted = rejected = 0
+
+    for _ in range(12):
+        if bucket.allow_request():
+            accepted += 1
+        else:
+            rejected += 1
+
+    print("Accepted:", accepted)
+    print("Rejected:", rejected)
+
+
+            C#
+
+    using System;
+using System.Diagnostics;
+
+class TokenBucket {
+    private readonly double rate;        // tokens added per second
+    private readonly double capacity;    // maximum tokens in the bucket
+    private double tokens;               // tokens available now
+    private readonly Stopwatch clock = Stopwatch.StartNew();
+    private double lastRefill = 0;       // time of the last call, in seconds
+
+    public TokenBucket(double rate, double capacity) {
+        this.rate = rate;
+        this.capacity = capacity;
+        this.tokens = capacity;          // bucket starts full
+    }
+
+    public bool AllowRequest() {
+        double now = clock.Elapsed.TotalSeconds;
+
+        // Add tokens for the time passed, but never above capacity
+        double elapsed = now - lastRefill;
+        tokens = Math.Min(capacity, tokens + elapsed * rate);
+        lastRefill = now;
+
+        // Use one token if available
+        if (tokens >= 1) {
+            tokens -= 1;
+            return true;
+        }
+        return false;
+    }
+}
+
+class GFG {
+    static void Main() {
+        TokenBucket bucket = new TokenBucket(5, 10);
+        int accepted = 0, rejected = 0;
+
+        for (int i = 0; i < 12; i++) {
+            if (bucket.AllowRequest())
+                accepted++;
+            else
+                rejected++;
+        }
+
+        Console.WriteLine("Accepted: " + accepted);
+        Console.WriteLine("Rejected: " + rejected);
+    }
+}
+
+
+            JavaScript
+
+    class TokenBucket {
+    constructor(rate, capacity) {
+        this.rate = rate;            // tokens added per second
+        this.capacity = capacity;    // maximum tokens in the bucket
+        this.tokens = capacity;      // bucket starts full
+        this.lastRefill = performance.now();
+    }
+
+    allowRequest() {
+        const now = performance.now();
+
+        // Add tokens for the time passed, but never above capacity
+        const elapsed = (now - this.lastRefill) / 1000;    // in seconds
+        this.tokens = Math.min(this.capacity, this.tokens + elapsed * this.rate);
+        this.lastRefill = now;
+
+        // Use one token if available
+        if (this.tokens >= 1) {
+            this.tokens -= 1;
+            return true;
+        }
+        return false;
+    }
+}
+
+// Driver code
+const bucket = new TokenBucket(5, 10);
+let accepted = 0, rejected = 0;
+
+for (let i = 0; i < 12; i++) {
+    if (bucket.allowRequest())
+        accepted++;
+    else
+        rejected++;
+}
+
+console.log("Accepted: " + accepted);
+console.log("Rejected: " + rejected);
+
+OutputAccepted: 10
+Rejected: 2
+2. Leaky Bucket AlgorithmThe Leaky Bucket algorithm puts incoming requests into a queue (the bucket) of fixed capacity. Requests leave the queue at a constant rate, like water dripping from a hole in a bucket.Requests can arrive at any rate.They are processed at a constant rate.If the bucket is full, new requests are rejected.This is useful when the backend needs a steady flow of requests instead of bursts.Example: A service processes 5 requests per second and its queue can hold 20 requests. If 20 requests arrive together, all of them are accepted and the queue becomes empty in 20 / 5 = 4 seconds. If the queue could hold only 10 requests, the other 10 would be rejected. In the image, the input is 12 Mbps for 2 seconds and 2 Mbps for 3 seconds. The total is 24 + 6 = 30 Mb. The bucket sends the same 30 Mb at a steady 3 Mbps for 10 seconds.WorkingCreate a queue with a fixed capacity.When a request arrives, check if the queue has space.If there is space, add the request to the queue. If the queue is full, reject the request.Remove and process requests from the queue at a constant rate.ImplementationThe code below uses the counter form of Leaky Bucket. It tracks only how full the bucket is and decides whether to accept or reject a request. To also send requests at a steady rate, store them in a queue and let a worker process them at the leak rate.
+            C++
+
+    #include <algorithm>
+#include <chrono>
+#include <iostream>
+using namespace std;
+
+class LeakyBucket {
+    double capacity;    // maximum requests in the bucket
+    double leakRate;    // requests removed per second
+    double level;       // current fill level
+    chrono::steady_clock::time_point lastLeak;
+
+public:
+    LeakyBucket(double capacity, double leakRate)
+        : capacity(capacity), leakRate(leakRate), level(0),
+          lastLeak(chrono::steady_clock::now()) {}
+
+    bool allowRequest() {
+        auto now = chrono::steady_clock::now();
+
+        // Remove the requests that leaked out since the last call
+        chrono::duration<double> elapsed = now - lastLeak;
+        level = max(0.0, level - elapsed.count() * leakRate);
+        lastLeak = now;
+
+        // Accept the request only if it fits
+        if (level + 1 <= capacity) {
+            level += 1;
+            return true;
+        }
+        return false;
+    }
+};
+
+int main() {
+    LeakyBucket bucket(10, 5);
+    int accepted = 0, rejected = 0;
+
+    for (int i = 0; i < 20; i++) {
+        if (bucket.allowRequest())
+            accepted++;
+        else
+            rejected++;
+    }
+
+    cout << "Accepted: " << accepted << endl;
+    cout << "Rejected: " << rejected << endl;
+    return 0;
+}
+
+
+            Java
+
+    class LeakyBucket {
+    private final double capacity;    // maximum requests in the bucket
+    private final double leakRate;    // requests removed per second
+    private double level = 0;         // current fill level
+    private long lastLeak = System.nanoTime();
+
+    LeakyBucket(double capacity, double leakRate) {
+        this.capacity = capacity;
+        this.leakRate = leakRate;
+    }
+
+    boolean allowRequest() {
+        long now = System.nanoTime();
+
+        // Remove the requests that leaked out since the last call
+        double elapsed = (now - lastLeak) / 1e9;    // in seconds
+        level = Math.max(0, level - elapsed * leakRate);
+        lastLeak = now;
+
+        // Accept the request only if it fits
+        if (level + 1 <= capacity) {
+            level += 1;
+            return true;
+        }
+        return false;
+    }
+}
+
+class GFG {
+    public static void main(String[] args) {
+        LeakyBucket bucket = new LeakyBucket(10, 5);
+        int accepted = 0, rejected = 0;
+
+        for (int i = 0; i < 20; i++) {
+            if (bucket.allowRequest())
+                accepted++;
+            else
+                rejected++;
+        }
+
+        System.out.println("Accepted: " + accepted);
+        System.out.println("Rejected: " + rejected);
+    }
+}
+
+
             Python
 
     import time
@@ -40,47 +348,238 @@ class TokenBucket:
 
 class LeakyBucket:
     def __init__(self, capacity, leak_rate):
-        self.capacity = capacity
-        self.leak_rate = leak_rate
-        self.bucket_size = 0
-        self.last_updated = time.time()
+        self.capacity = capacity      # maximum requests in the bucket
+        self.leak_rate = leak_rate    # requests removed per second
+        self.level = 0                # current fill level
+        self.last_leak = time.monotonic()
 
-    def add_data(self, data_size):
-        current_time = time.time()
+    def allow_request(self):
+        now = time.monotonic()
 
-        # Calculate elapsed time
-        elapsed_time = current_time - self.last_updated
-        self.last_updated = current_time
+        # Remove the requests that leaked out since the last call
+        elapsed = now - self.last_leak
+        self.level = max(0, self.level - elapsed * self.leak_rate)
+        self.last_leak = now
 
-        # Leak data over time
-        leaked = self.leak_rate * elapsed_time
-        self.bucket_size = max(
-            0,
-            self.bucket_size - leaked
-        )
-
-        # Check if the new data fits
-        if self.bucket_size + data_size <= self.capacity:
-            self.bucket_size += data_size
+        # Accept the request only if it fits
+        if self.level + 1 <= self.capacity:
+            self.level += 1
             return True
 
         return False
 
 
-# Example usage
-bucket = LeakyBucket(capacity=10, leak_rate=1)
+if __name__ == "__main__":
+    bucket = LeakyBucket(10, 5)
+    accepted = rejected = 0
 
-data_to_send = 5
+    for _ in range(20):
+        if bucket.allow_request():
+            accepted += 1
+        else:
+            rejected += 1
 
-if bucket.add_data(data_to_send):
-    print(f"Data of size {data_to_send} accepted.")
-else:
-    print(
-        f"Bucket overflow. Unable to accept "
-        f"data of size {data_to_send}."
-    )
+    print("Accepted:", accepted)
+    print("Rejected:", rejected)
 
-3. Fixed Window AlgorithmThe Fixed Window algorithm divides time into fixed intervals and counts requests within each interval. For example, an API may allow 100 requests per minute. The system counts requests during each one-minute window and rejects requests after the configured limit is reached. Example: Suppose the limit is 5 requests per minute.During: 10:00:00 – 10:00:59 -> the user can make up to 5 requests. At: 10:01:00 -> the counter resets and another 5 requests are allowed.Fixed Window AlgorithmBenefitsSimple Implementation: Easy to understand and implement using a request counter and fixed time intervals.Low Resource Overhead: Requires minimal memory and computational resources to track request counts.Efficient Rate Limiting: Suitable for applications with straightforward rate-limiting requirements.ChallengesBoundary Bursts: May allow a large number of requests around the boundary between two consecutive windows, potentially exceeding the intended rate over a short period.Uneven Traffic Control: Does not distribute requests evenly within a window, allowing sudden traffic spikes.Request Rejection: Once the limit is reached, additional requests are rejected until the next window begins, unless an alternative handling mechanism is implemented.WorkingDefine a fixed time interval.Maintain a request counter for that interval. Increment the counter when a request arrives. Accept the request if the counter is within the limit. Reject the request if the limit has been reached. Reset the counter when the window expires.Implementation 
+
+            C#
+
+    using System;
+using System.Diagnostics;
+
+class LeakyBucket {
+    private readonly double capacity;    // maximum requests in the bucket
+    private readonly double leakRate;    // requests removed per second
+    private double level = 0;            // current fill level
+    private readonly Stopwatch clock = Stopwatch.StartNew();
+    private double lastLeak = 0;         // time of the last call, in seconds
+
+    public LeakyBucket(double capacity, double leakRate) {
+        this.capacity = capacity;
+        this.leakRate = leakRate;
+    }
+
+    public bool AllowRequest() {
+        double now = clock.Elapsed.TotalSeconds;
+
+        // Remove the requests that leaked out since the last call
+        double elapsed = now - lastLeak;
+        level = Math.Max(0, level - elapsed * leakRate);
+        lastLeak = now;
+
+        // Accept the request only if it fits
+        if (level + 1 <= capacity) {
+            level += 1;
+            return true;
+        }
+        return false;
+    }
+}
+
+class GFG {
+    static void Main() {
+        LeakyBucket bucket = new LeakyBucket(10, 5);
+        int accepted = 0, rejected = 0;
+
+        for (int i = 0; i < 20; i++) {
+            if (bucket.AllowRequest())
+                accepted++;
+            else
+                rejected++;
+        }
+
+        Console.WriteLine("Accepted: " + accepted);
+        Console.WriteLine("Rejected: " + rejected);
+    }
+}
+
+
+            JavaScript
+
+    class LeakyBucket {
+    constructor(capacity, leakRate) {
+        this.capacity = capacity;    // maximum requests in the bucket
+        this.leakRate = leakRate;    // requests removed per second
+        this.level = 0;              // current fill level
+        this.lastLeak = performance.now();
+    }
+
+    allowRequest() {
+        const now = performance.now();
+
+        // Remove the requests that leaked out since the last call
+        const elapsed = (now - this.lastLeak) / 1000;    // in seconds
+        this.level = Math.max(0, this.level - elapsed * this.leakRate);
+        this.lastLeak = now;
+
+        // Accept the request only if it fits
+        if (this.level + 1 <= this.capacity) {
+            this.level += 1;
+            return true;
+        }
+        return false;
+    }
+}
+
+// Driver code
+const bucket = new LeakyBucket(10, 5);
+let accepted = 0, rejected = 0;
+
+for (let i = 0; i < 20; i++) {
+    if (bucket.allowRequest())
+        accepted++;
+    else
+        rejected++;
+}
+
+console.log("Accepted: " + accepted);
+console.log("Rejected: " + rejected);
+
+OutputAccepted: 10
+Rejected: 10
+3. Fixed Window AlgorithmThe Fixed Window algorithm divides time into equal intervals, called windows, and counts the requests in each one. When the count reaches the limit, further requests are rejected until the next window starts.Example: Suppose the limit is 10 requests per minute.From 10:43:00 to 10:43:59, 14 requests arrive. The first 10 are accepted and the last 4 are rejected.At 10:44:00, the counter resets to 0 and another 10 requests are allowed.Fixed Window AlgorithmWorkingChoose the window size and the request limit.When a request arrives, find the window it belongs to.If a new window has started, reset the counter to 0.If the counter is below the limit, increase it by 1 and accept the request.Otherwise, reject the request.ImplementationDividing the current time by the window size gives the window number. All requests in the same minute get the same number.
+            C++
+
+    #include <ctime>
+#include <iostream>
+using namespace std;
+
+class FixedWindow {
+    int windowSize;             // window length in seconds
+    int maxRequests;
+    long long currentWindow;    // number of the current window
+    int count;                  // requests accepted in this window
+
+public:
+    FixedWindow(int windowSize, int maxRequests)
+        : windowSize(windowSize), maxRequests(maxRequests),
+          currentWindow(-1), count(0) {}
+
+    bool allowRequest() {
+        // All times in the same interval give the same window number
+        long long window = time(nullptr) / windowSize;
+
+        // A new window has started, so reset the counter
+        if (window != currentWindow) {
+            currentWindow = window;
+            count = 0;
+        }
+
+        if (count < maxRequests) {
+            count++;
+            return true;
+        }
+        return false;
+    }
+};
+
+int main() {
+    FixedWindow limiter(60, 10);
+    int accepted = 0, rejected = 0;
+
+    for (int i = 0; i < 14; i++) {
+        if (limiter.allowRequest())
+            accepted++;
+        else
+            rejected++;
+    }
+
+    cout << "Accepted: " << accepted << endl;
+    cout << "Rejected: " << rejected << endl;
+    return 0;
+}
+
+
+            Java
+
+    class FixedWindow {
+    private final int windowSize;       // window length in seconds
+    private final int maxRequests;
+    private long currentWindow = -1;    // number of the current window
+    private int count = 0;              // requests accepted in this window
+
+    FixedWindow(int windowSize, int maxRequests) {
+        this.windowSize = windowSize;
+        this.maxRequests = maxRequests;
+    }
+
+    boolean allowRequest() {
+        // All times in the same interval give the same window number
+        long window = System.currentTimeMillis() / 1000 / windowSize;
+
+        // A new window has started, so reset the counter
+        if (window != currentWindow) {
+            currentWindow = window;
+            count = 0;
+        }
+
+        if (count < maxRequests) {
+            count++;
+            return true;
+        }
+        return false;
+    }
+}
+
+class GFG {
+    public static void main(String[] args) {
+        FixedWindow limiter = new FixedWindow(60, 10);
+        int accepted = 0, rejected = 0;
+
+        for (int i = 0; i < 14; i++) {
+            if (limiter.allowRequest())
+                accepted++;
+            else
+                rejected++;
+        }
+
+        System.out.println("Accepted: " + accepted);
+        System.out.println("Rejected: " + rejected);
+    }
+}
+
+
             Python
 
     import time
@@ -88,27 +587,244 @@ else:
 
 class FixedWindow:
     def __init__(self, window_size, max_requests):
-        self.window_size = window_size
+        self.window_size = window_size    # window length in seconds
         self.max_requests = max_requests
-        self.requests = 0
-        self.window_start = time.time()
+        self.current_window = -1          # number of the current window
+        self.count = 0                    # requests accepted in this window
 
     def allow_request(self):
-        now = time.time()
+        # All times in the same interval give the same window number
+        window = int(time.time()) // self.window_size
 
-        # Start a new window
-        if now - self.window_start >= self.window_size:
-            self.requests = 0
-            self.window_start = now
+        # A new window has started, so reset the counter
+        if window != self.current_window:
+            self.current_window = window
+            self.count = 0
 
-        # Check request limit
-        if self.requests < self.max_requests:
-            self.requests += 1
+        if self.count < self.max_requests:
+            self.count += 1
             return True
 
         return False
 
-4. Sliding Window AlgorithmThe Sliding Window algorithm evaluates requests within a continuously moving time interval rather than using globally fixed boundaries. For example, suppose the limit is:20 requests in any 60-second period.When a new request arrives, the system considers the requests that occurred during the previous 60 seconds.Older requests eventually leave the window, allowing new requests to be accepted.A sliding-window log stores request timestamps and removes timestamps that fall outside the current window. This provides precise tracking but can require more memory as request volume increases.Example: Suppose an API allows 5 requests per second.At time 10:00:05, the system checks requests received since 10:00:04.If five requests already exist in that interval, another request is rejected.As older requests leave the one-second window, new requests can be accepted. BenefitsAccurate Rate Limiting: Provides more precise control over request rates than the Fixed Window algorithm.Eliminates Boundary Bursts: Avoids the sharp window-boundary problem by evaluating requests over a continuously moving time interval.Consistent Rate Enforcement: Maintains rate limits across overlapping time intervals, reducing sudden traffic spikes.ChallengesImplementation Complexity: More complex to implement than Fixed Window due to continuous window tracking.Memory Overhead: The Sliding Window Log approach requires storing request timestamps, increasing memory usage.Computational Overhead: Tracking and removing expired timestamps can increase processing costs under high request volumes.WorkingThe system maintains a log of request timestamps.When a new request arrives, timestamps outside the configured window are removed.The system counts the remaining requests.If the count is below the configured limit, the request is accepted and its timestamp is added.Otherwise, the request is rejected.Implementation
+
+if __name__ == "__main__":
+    limiter = FixedWindow(60, 10)
+    accepted = rejected = 0
+
+    for _ in range(14):
+        if limiter.allow_request():
+            accepted += 1
+        else:
+            rejected += 1
+
+    print("Accepted:", accepted)
+    print("Rejected:", rejected)
+
+
+            C#
+
+    using System;
+
+class FixedWindow {
+    private readonly int windowSize;    // window length in seconds
+    private readonly int maxRequests;
+    private long currentWindow = -1;    // number of the current window
+    private int count = 0;              // requests accepted in this window
+
+    public FixedWindow(int windowSize, int maxRequests) {
+        this.windowSize = windowSize;
+        this.maxRequests = maxRequests;
+    }
+
+    public bool AllowRequest() {
+        // All times in the same interval give the same window number
+        long window = DateTimeOffset.UtcNow.ToUnixTimeSeconds() / windowSize;
+
+        // A new window has started, so reset the counter
+        if (window != currentWindow) {
+            currentWindow = window;
+            count = 0;
+        }
+
+        if (count < maxRequests) {
+            count++;
+            return true;
+        }
+        return false;
+    }
+}
+
+class GFG {
+    static void Main() {
+        FixedWindow limiter = new FixedWindow(60, 10);
+        int accepted = 0, rejected = 0;
+
+        for (int i = 0; i < 14; i++) {
+            if (limiter.AllowRequest())
+                accepted++;
+            else
+                rejected++;
+        }
+
+        Console.WriteLine("Accepted: " + accepted);
+        Console.WriteLine("Rejected: " + rejected);
+    }
+}
+
+
+            JavaScript
+
+    class FixedWindow {
+    constructor(windowSize, maxRequests) {
+        this.windowSize = windowSize;    // window length in seconds
+        this.maxRequests = maxRequests;
+        this.currentWindow = -1;         // number of the current window
+        this.count = 0;                  // requests accepted in this window
+    }
+
+    allowRequest() {
+        // All times in the same interval give the same window number
+        const window = Math.floor(Date.now() / 1000 / this.windowSize);
+
+        // A new window has started, so reset the counter
+        if (window !== this.currentWindow) {
+            this.currentWindow = window;
+            this.count = 0;
+        }
+
+        if (this.count < this.maxRequests) {
+            this.count++;
+            return true;
+        }
+        return false;
+    }
+}
+
+// Driver code
+const limiter = new FixedWindow(60, 10);
+let accepted = 0, rejected = 0;
+
+for (let i = 0; i < 14; i++) {
+    if (limiter.allowRequest())
+        accepted++;
+    else
+        rejected++;
+}
+
+console.log("Accepted: " + accepted);
+console.log("Rejected: " + rejected);
+
+OutputAccepted: 10
+Rejected: 4
+4. Sliding Window AlgorithmThe Sliding Window algorithm counts the requests in the period just before the current moment, such as the last 60 seconds. The window moves forward with time, so there is no fixed boundary where the count suddenly resets.It has two common forms:Sliding Window Log: Stores the timestamp of every accepted request. It is exact but uses more memory.Sliding Window Counter: Stores only the counts of the current and previous fixed windows. It uses less memory but gives an estimate.Example (Log): Suppose the limit is 5 requests in any 60 seconds. Requests are accepted at 10:00:10, 10:00:20, 10:00:30, 10:00:40 and 10:00:50.At 10:01:05, all 5 requests are still within the last 60 seconds, so a new request is rejected.At 10:01:15, the request from 10:00:10 has left the window. Only 4 remain, so a new request is accepted. Example (Counter): The estimated count is:estimated count = current count + previous count × part of the previous window still coveredSuppose the limit is 10 per minute, the previous minute had 8 requests, and the current minute has 3 so far. When 25% of the current minute has passed, 75% of the previous minute is still covered. The estimate is 3 + 8 × 0.75 = 9, which is below 10, so the request is accepted.Working (Log)When a request arrives, remove all timestamps older than the window.Count the timestamps that remain.If the count is below the limit, store the new timestamp and accept the request.Otherwise, reject the request.ImplementationThe code uses a deque because the oldest timestamp is always at the front and can be removed in O(1) time.
+            C++
+
+    #include <chrono>
+#include <deque>
+#include <iostream>
+#include <thread>
+using namespace std;
+
+class SlidingWindow {
+    chrono::seconds windowSize;    // window length in seconds
+    size_t maxRequests;
+    deque<chrono::steady_clock::time_point> timestamps;    // oldest at the front
+
+public:
+    SlidingWindow(int windowSize, int maxRequests)
+        : windowSize(windowSize), maxRequests(maxRequests) {}
+
+    bool allowRequest() {
+        auto now = chrono::steady_clock::now();
+
+        // Remove timestamps that are outside the window
+        while (!timestamps.empty() && timestamps.front() <= now - windowSize)
+            timestamps.pop_front();
+
+        if (timestamps.size() < maxRequests) {
+            timestamps.push_back(now);
+            return true;
+        }
+        return false;
+    }
+};
+
+int main() {
+    SlidingWindow limiter(1, 5);
+    int accepted = 0, rejected = 0;
+
+    for (int i = 0; i < 6; i++) {
+        if (limiter.allowRequest())
+            accepted++;
+        else
+            rejected++;
+    }
+
+    cout << "Accepted: " << accepted << endl;
+    cout << "Rejected: " << rejected << endl;
+
+    // Wait until the old requests leave the window
+    this_thread::sleep_for(chrono::milliseconds(1100));
+    cout << "After 1.1 seconds: "
+         << (limiter.allowRequest() ? "Accepted" : "Rejected") << endl;
+    return 0;
+}
+
+
+            Java
+
+    import java.util.ArrayDeque;
+import java.util.Deque;
+
+class SlidingWindow {
+    private final long windowSize;    // window length in nanoseconds
+    private final int maxRequests;
+    private final Deque<Long> timestamps = new ArrayDeque<>();    // oldest at the front
+
+    SlidingWindow(int windowSize, int maxRequests) {
+        this.windowSize = windowSize * 1_000_000_000L;
+        this.maxRequests = maxRequests;
+    }
+
+    boolean allowRequest() {
+        long now = System.nanoTime();
+
+        // Remove timestamps that are outside the window
+        while (!timestamps.isEmpty() && now - timestamps.peekFirst() >= windowSize)
+            timestamps.pollFirst();
+
+        if (timestamps.size() < maxRequests) {
+            timestamps.addLast(now);
+            return true;
+        }
+        return false;
+    }
+}
+
+class GFG {
+    public static void main(String[] args) throws InterruptedException {
+        SlidingWindow limiter = new SlidingWindow(1, 5);
+        int accepted = 0, rejected = 0;
+
+        for (int i = 0; i < 6; i++) {
+            if (limiter.allowRequest())
+                accepted++;
+            else
+                rejected++;
+        }
+
+        System.out.println("Accepted: " + accepted);
+        System.out.println("Rejected: " + rejected);
+
+        // Wait until the old requests leave the window
+        Thread.sleep(1100);
+        System.out.println("After 1.1 seconds: "
+            + (limiter.allowRequest() ? "Accepted" : "Rejected"));
+    }
+}
+
+
             Python
 
     import time
@@ -117,25 +833,144 @@ from collections import deque
 
 class SlidingWindow:
     def __init__(self, window_size, max_requests):
-        self.window_size = window_size
+        self.window_size = window_size    # window length in seconds
         self.max_requests = max_requests
-        self.requests = deque()
+        self.timestamps = deque()         # oldest at the front
 
     def allow_request(self):
-        now = time.time()
+        now = time.monotonic()
 
-        # Remove requests outside the current window
-        while (
-            self.requests
-            and self.requests[0] <= now - self.window_size
-        ):
-            self.requests.popleft()
+        # Remove timestamps that are outside the window
+        while self.timestamps and now - self.timestamps[0] >= self.window_size:
+            self.timestamps.popleft()
 
-        # Allow request if limit is not reached
-        if len(self.requests) < self.max_requests:
-            self.requests.append(now)
+        if len(self.timestamps) < self.max_requests:
+            self.timestamps.append(now)
             return True
 
         return False
 
-How to Choose a Rate Limiting Algorithm?Choosing the right rate limiting algorithm depends on application traffic patterns, performance requirements, and the level of control needed over incoming requests.Traffic Patterns: Use Token Bucket for bursty traffic and Leaky Bucket when requests need to be processed at a steady rate.Accuracy Requirements: Choose Sliding Window Log for precise request tracking or Sliding Window Counter for an approximate, memory-efficient approach.Implementation Complexity: Fixed Window Counter is simple to implement and suitable for basic rate limiting requirements.Memory and Performance: Consider the storage and processing overhead, especially when handling high request volumes.Scalability: For distributed applications, choose an algorithm that supports shared state and coordinated rate limit enforcement across multiple servers.Handling Bursts and SpikesDifferent algorithms handle traffic bursts in different ways:Token Bucket: Allows controlled bursts when enough tokens have accumulated.Leaky Bucket: Smooths bursts by processing requests at a constant rate.Sliding Window: Controls bursts by considering requests within a continuously moving time interval.Hybrid Approaches: Combine multiple techniques to meet specific system requirements.
+
+if __name__ == "__main__":
+    limiter = SlidingWindow(1, 5)
+    accepted = rejected = 0
+
+    for _ in range(6):
+        if limiter.allow_request():
+            accepted += 1
+        else:
+            rejected += 1
+
+    print("Accepted:", accepted)
+    print("Rejected:", rejected)
+
+    # Wait until the old requests leave the window
+    time.sleep(1.1)
+    print("After 1.1 seconds:",
+          "Accepted" if limiter.allow_request() else "Rejected")
+
+
+            C#
+
+    using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Threading;
+
+class SlidingWindow {
+    private readonly TimeSpan windowSize;    // window length
+    private readonly int maxRequests;
+    private readonly Queue<TimeSpan> timestamps = new Queue<TimeSpan>();    // oldest at the front
+    private readonly Stopwatch clock = Stopwatch.StartNew();
+
+    public SlidingWindow(int windowSize, int maxRequests) {
+        this.windowSize = TimeSpan.FromSeconds(windowSize);
+        this.maxRequests = maxRequests;
+    }
+
+    public bool AllowRequest() {
+        TimeSpan now = clock.Elapsed;
+
+        // Remove timestamps that are outside the window
+        while (timestamps.Count > 0 && now - timestamps.Peek() >= windowSize)
+            timestamps.Dequeue();
+
+        if (timestamps.Count < maxRequests) {
+            timestamps.Enqueue(now);
+            return true;
+        }
+        return false;
+    }
+}
+
+class GFG {
+    static void Main() {
+        SlidingWindow limiter = new SlidingWindow(1, 5);
+        int accepted = 0, rejected = 0;
+
+        for (int i = 0; i < 6; i++) {
+            if (limiter.AllowRequest())
+                accepted++;
+            else
+                rejected++;
+        }
+
+        Console.WriteLine("Accepted: " + accepted);
+        Console.WriteLine("Rejected: " + rejected);
+
+        // Wait until the old requests leave the window
+        Thread.Sleep(1100);
+        Console.WriteLine("After 1.1 seconds: "
+            + (limiter.AllowRequest() ? "Accepted" : "Rejected"));
+    }
+}
+
+
+            JavaScript
+
+    class SlidingWindow {
+    constructor(windowSize, maxRequests) {
+        this.windowSize = windowSize * 1000;    // window length in milliseconds
+        this.maxRequests = maxRequests;
+        this.timestamps = [];                   // oldest at the front
+    }
+
+    allowRequest() {
+        const now = performance.now();
+
+        // Remove timestamps that are outside the window
+        while (this.timestamps.length > 0 && now - this.timestamps[0] >= this.windowSize)
+            this.timestamps.shift();
+
+        if (this.timestamps.length < this.maxRequests) {
+            this.timestamps.push(now);
+            return true;
+        }
+        return false;
+    }
+}
+
+// Driver code
+const limiter = new SlidingWindow(1, 5);
+let accepted = 0, rejected = 0;
+
+for (let i = 0; i < 6; i++) {
+    if (limiter.allowRequest())
+        accepted++;
+    else
+        rejected++;
+}
+
+console.log("Accepted: " + accepted);
+console.log("Rejected: " + rejected);
+
+// Wait until the old requests leave the window
+setTimeout(() => {
+    console.log("After 1.1 seconds: "
+        + (limiter.allowRequest() ? "Accepted" : "Rejected"));
+}, 1100);
+
+OutputAccepted: 5
+Rejected: 1
+After 1.1 seconds: Accepted
+How to Choose a Rate Limiting Algorithm?The choice depends on the traffic pattern, the accuracy needed and the memory available.AlgorithmChoose it whenAccuracy of the limitMemory per clientToken BucketShort bursts should be allowedExact average rate, plus a burst up to the capacityO(1)Leaky BucketThe backend needs a steady flowExact output rateO(capacity) with a queueFixed WindowA simple limit is enoughUp to twice the limit near a boundaryO(1)Sliding Window LogThe limit must be exactExactO(n)Sliding Window CounterGood accuracy is needed with low memoryApproximateO(1)Scalability: When an application runs on many servers, each server sees only part of a client’s traffic. The counters are therefore kept in a shared store such as Redis. Reading and updating a counter must be one atomic step. Otherwise, two servers can read the same old value and both accept a request that crosses the limit.Handling Bursts and SpikesEach algorithm treats a sudden burst of requests in a different way:Token Bucket: Accepts the burst immediately, as long as tokens are available.Leaky Bucket: Stores the burst in the queue and processes it at a constant rate.Fixed Window: Accepts the burst until the counter reaches the limit, then rejects requests until the next window.Sliding Window: Accepts the burst until the limit is reached, then accepts new requests only as old ones leave the window.Hybrid Approaches: Combine two algorithms. For example, Token Bucket can limit each user, while Leaky Bucket keeps the total flow to the database steady.

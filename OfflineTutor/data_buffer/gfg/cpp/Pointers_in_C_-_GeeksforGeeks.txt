@@ -1,0 +1,72 @@
+# Pointers in C++ - GeeksforGeeks
+
+A pointer is a variable that can store the address of an object or a function. An object pointer lets you read or modify the object it points to.The address-of operator & gives the address of a variable.The dereference operator * accesses the object at the stored address.Example: Program to read and update an integer through a pointer
+            C++
+
+    #include <iostream>
+using namespace std;
+
+int main() {
+    int x = 10;
+    int* p = &x;
+
+    cout << "Value of x: " << x << endl;
+    cout << "Address of x: " << &x << endl;
+    cout << "Value stored in p: " << p << endl;
+    cout << "Value pointed by p: " << *p << endl;
+
+    return 0;
+}
+
+OutputValue of x: 10
+Address of x: 0x7fffffffe9a4
+Value stored in p: 0x7fffffffe9a4
+Value pointed by p: 10
+Explanation: The pointer p stores the memory address of x, while *p accesses the value 10 stored at that address. Declaring a PointerA pointer is declared using an asterisk (*) with its data type.Syntaxdata_type* pointer_name;Exampleint value = 22;int* ptr = &value;Pointer OperatorsTwo operators are commonly used when working with pointers.OperatorDescriptionExample&Obtains the address of a variable.&value*Dereferences a pointer to access its value.*ptrSize of PointersThe size of a pointer is implementation-dependent. It can vary based on the platform, pointer representation, and pointer type.The sizeof operator determines the memory occupied by a pointer.
+            C++
+
+    #include <iostream>
+using namespace std;
+
+int main() {
+    // Display pointer sizes
+    cout << "Size of int*: "
+         << sizeof(int*) << " bytes\n";
+
+    cout << "Size of char*: "
+         << sizeof(char*) << " bytes";
+
+    return 0;
+}
+
+OutputSize of int*: 8 bytes
+Size of char*: 8 bytesExplanation: Both pointer types occupy 8 bytes on this implementation. Their sizes are not guaranteed to be identical on every platform.Types of PointerC++ supports different pointer types based on the objects or functions they reference and how they manage resources.1. Object PointerStores the address of an object and allows indirect access to it.int x = 10;int* ptr = &x;2. Void PointerStores the address of an object of any type. It must be converted to an appropriate pointer type before dereferencing.int x = 10;void* ptr = &x;3. Pointer to PointerStores the address of another pointer. It is declared using two asterisks (**).int x = 10;int* ptr = &x;int** pptr = &ptr;The expression **pptr accesses the value of x.4. Function PointerFunction pointer stores the address of a function and allows indirect function calls.int add(int a, int b) {    return a + b;}int (*ptr)(int, int) = add;5. Smart PointersSmart pointers are class types that manage dynamically allocated objects through ownership rules. They are available in the <memory> header.std::unique_ptr provides exclusive ownership.std::shared_ptr provides shared ownership.std::weak_ptr provides non-owning access to an object managed by shared_ptr.Pointer ArithmeticPointer arithmetic allows traversal of array elements by moving a pointer according to the size of its pointed-to type.
+            C++
+
+    #include <iostream>
+using namespace std;
+
+int main() {
+    int arr[] = {10, 20, 30};
+
+    // Point to first element
+    int* ptr = arr;
+
+    cout << "First: " << *ptr << '\n';
+
+    // Move to second element
+    ++ptr;
+    cout << "Second: " << *ptr << '\n';
+
+    // Pointer to one-past-the-end position
+    int* end = arr + 3;
+
+    // Calculate number of elements
+    cout << "Elements: " << (end - arr);
+
+    return 0;
+}
+
+Try It YourselfOutputFirst: 10
+Second: 20
+Elements: 3Explanation: Incrementing ptr moves it to the next array element. Subtracting arr from end gives the number of elements.Pointer arithmetic must remain within the same array or its one-past-the-end position. A one-past-the-end pointer can be used for comparisons and calculations but must not be dereferenced.Common Pointer StatesA pointer can have different states depending on its initialization and the lifetime of the referenced object.StateDescriptionValid PointerPoints to an object or function within its lifetime.Null PointerHolds nullptr and does not point to an object or function.Wild PointerAn uninitialized pointer with an indeterminate or erroneous value.Dangling PointerRefers to an object whose lifetime has ended.Avoid dereferencing null, uninitialized or dangling pointers.Uses of PointersAccess dynamically allocated objects.Connect nodes in linked lists, trees and graphs.Modify existing objects through function parameters.Traverse array elements.Implement callbacks using function pointers.Related Article: Pointers and References in C++

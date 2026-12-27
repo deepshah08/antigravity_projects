@@ -1,38 +1,43 @@
 # Sliding Window Maximum (Maximum of All Subarrays of Size K) - GeeksforGeeks
 
-Given an array arr[] of positive integers and an integer k. Find the maximum value for each contiguous subarray of size k.Return an array of maximum values corresponding to each contiguous subarray.Examples : Input: arr[] = [1, 2, 3, 1, 4, 5, 2, 3, 6], k = 3Output: [3, 3, 4, 5, 5, 5, 6] Explanation: 1st contiguous subarray = [1 2 3] max = 32nd contiguous subarray = [2 3 1] max = 33rd contiguous subarray = [3 1 4] max = 44th contiguous subarray = [1 4 5] max = 55th contiguous subarray = [4 5 2] max = 56th contiguous subarray = [5 2 3] max = 57th contiguous subarray = [2 3 6] max = 6Input: arr[] = [5, 1, 3, 4, 2, 6], k = 1Output: [5, 1, 3, 4, 2, 6]Explanation: When k = 1, each element in the array is its own subarray, so the output is simply the same array.Try It YourselfTable of Content[Naive Approach] - Using Nested Loops - O(n * k) Time and O(1) Space[Better Approach] - Using Max-Heap - (n * log n) Time and O(n) Space[Expected Approach] - Using Deque - O(n) Time and O(k) Space[Naive Approach] - Using Nested Loops - O(n * k) Time and O(1) SpaceThe idea is to run the nested loops, the outer loop will mark the starting point of the subarray of length k, and the inner loop will run from the starting index to index + k, and print the maximum element among these k elements. 
+Given an array arr[] of positive integers and an integer k. Find the maximum value for each contiguous subarray of size k.Return an array of maximum values corresponding to each contiguous subarray.Examples: Input: arr[] = [1, 2, 3, 1, 4, 5, 2, 3, 6], k = 3Output: [3, 3, 4, 5, 5, 5, 6]Explanation: 1st contiguous subarray [1, 2, 3], max = 32nd contiguous subarray [2, 3, 1], max = 33rd contiguous subarray [3, 1, 4], max = 44th contiguous subarray [1, 4, 5], max = 55th contiguous subarray [4, 5, 2], max = 56th contiguous subarray [5, 2, 3], max = 57th contiguous subarray [2, 3, 6], max = 6Input: arr[] = [5, 1, 3, 4, 2], k = 1Output: [5, 1, 3, 4, 2]Explanation: When k = 1, each element in the array is its own subarray, so the output is simply the same arrayTry It YourselfTable of Content[Naive Approach] Nested Loops - O(n * k) Time and O(1) Space[Better Approach] Max-Heap - O(n * log n) Time and O(n) Space[Expected Approach] Deque - O(n) Time and O(k) Space[Naive Approach] Nested Loops - O(n * k) Time and O(1) SpaceThe idea is to use nested loops where,The outer loop marks the starting index of each subarray of size k.The inner loop traverses the k elements of the subarray to find the maximum element.Store the maximum element of each subarray in the result vector.
             C++
 
     #include <iostream>
 #include <vector>
 using namespace std;
 
-vector<int> maxOfSubarrays(vector<int>& arr, int k) {
+vector<int> maxOfSubarrays(vector<int> &arr, int k)
+{
     int n = arr.size();
 
     // to store the results
     vector<int> res;
-  
-    for (int i = 0; i <= n - k; i++) {
-      
+
+    for (int i = 0; i <= n - k; i++)
+    {
+
         // Find maximum of subarray beginning
         // with arr[i]
         int max = arr[i];
-        for (int j = 1; j < k; j++) {
+        for (int j = 1; j < k; j++)
+        {
             if (arr[i + j] > max)
                 max = arr[i + j];
         }
         res.push_back(max);
     }
-  
+
     return res;
 }
 
-int main() {
-    vector<int> arr = { 1, 2, 3, 1, 4, 5, 2, 3, 6 };
+int main()
+{
+    vector<int> arr = {1, 2, 3, 1, 4, 5, 2, 3, 6};
     int k = 3;
     vector<int> res = maxOfSubarrays(arr, k);
-    for (int maxVal : res) {
+    for (int maxVal : res)
+    {
         cout << maxVal << " ";
     }
     return 0;
@@ -44,14 +49,16 @@ int main() {
     import java.util.ArrayList;
 
 class GFG {
-    static ArrayList<Integer> maxOfSubarrays(int[] arr, int k) {
+    static ArrayList<Integer> maxOfSubarrays(int[] arr,
+                                             int k)
+    {
         int n = arr.length;
 
         // to store the results
         ArrayList<Integer> res = new ArrayList<Integer>();
-      
+
         for (int i = 0; i <= n - k; i++) {
-      
+
             // Find maximum of subarray beginning
             // with arr[i]
             int max = arr[i];
@@ -61,11 +68,12 @@ class GFG {
             }
             res.add(max);
         }
-      
+
         return res;
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         int[] arr = { 1, 2, 3, 1, 4, 5, 2, 3, 6 };
         int k = 3;
         ArrayList<Integer> res = maxOfSubarrays(arr, k);
@@ -110,14 +118,15 @@ if __name__ == "__main__":
 using System.Collections.Generic;
 
 class GFG {
-    static List<int> maxOfSubarrays(int[] arr, int k) {
+    static List<int> maxOfSubarrays(int[] arr, int k)
+    {
         int n = arr.Length;
 
         // to store the results
         List<int> res = new List<int>();
-  
+
         for (int i = 0; i <= n - k; i++) {
-      
+
             // Find maximum of subarray beginning
             // with arr[i]
             int max = arr[i];
@@ -127,15 +136,17 @@ class GFG {
             }
             res.Add(max);
         }
-  
+
         return res;
     }
 
-    static void Main() {
+    static void Main()
+    {
         int[] arr = { 1, 2, 3, 1, 4, 5, 2, 3, 6 };
         int k = 3;
         List<int> res = maxOfSubarrays(arr, k);
-        foreach (int maxVal in res) {
+        foreach(int maxVal in res)
+        {
             Console.Write(maxVal + " ");
         }
     }
@@ -144,14 +155,15 @@ class GFG {
 
             Javascript
 
-    function maxOfSubarrays(arr, k) {
+    function maxOfSubarrays(arr, k)
+{
     let n = arr.length;
 
     // to store the results
     let res = [];
-  
+
     for (let i = 0; i <= n - k; i++) {
-      
+
         // Find maximum of subarray beginning
         // with arr[i]
         let max = arr[i];
@@ -161,7 +173,7 @@ class GFG {
         }
         res.push(max);
     }
-  
+
     return res;
 }
 
@@ -171,34 +183,37 @@ let k = 3;
 let res = maxOfSubarrays(arr, k);
 console.log(res.join(" "));
 
-Output3 3 4 5 5 5 6 [Better Approach] - Using Max-Heap - (n * log n) Time and O(n) SpaceThe idea is to use priority queue or heap data structure to make sure that heap has largest item of the current window. Create a max heap of the first k items. Now iterate one by one. While the next item to be added is greater than the heap top, remove the top. We mainly make sure that the greater items of the previous window are not there in a heap.
+Output3 3 4 5 5 5 6 [Better Approach] Max-Heap - O(n * log n) Time and O(n) SpaceThe idea is to use a max-heap to efficiently find the maximum element in each window of size k.Insert the first k elements along with their indices into the max-heap.Slide the window by inserting the next element into the heap.Remove elements from the top of the heap whose indices are outside the current window.Store the top element of the heap as the maximum of the current window.
             C++
 
     #include <iostream>
 #include <vector>
+#include <queue>
 using namespace std;
 
-vector<int> maxOfSubarrays(const vector<int>& arr, int k) {
+vector<int> maxOfSubarrays(const vector<int> &arr, int k)
+{
     int n = arr.size();
 
     // to store the results
     vector<int> res;
 
     // to store the max value
-    priority_queue<pair<int, int> > heap;
+    priority_queue<pair<int, int>> heap;
 
     // Initialize the heap with the first k elements
     for (int i = 0; i < k; i++)
-        heap.push({ arr[i], i });
+        heap.push({arr[i], i});
 
     // The maximum element in the first window
     res.push_back(heap.top().first);
 
     // Process the remaining elements
-    for (int i = k; i < arr.size(); i++) {
+    for (int i = k; i < arr.size(); i++)
+    {
 
         // Add the current element to the heap
-        heap.push({ arr[i], i });
+        heap.push({arr[i], i});
 
         // Remove elements that are outside the current
         // window
@@ -212,11 +227,13 @@ vector<int> maxOfSubarrays(const vector<int>& arr, int k) {
     return res;
 }
 
-int main() {
-    vector<int> arr = { 1, 2, 3, 1, 4, 5, 2, 3, 6 };
+int main()
+{
+    vector<int> arr = {1, 2, 3, 1, 4, 5, 2, 3, 6};
     int k = 3;
     vector<int> res = maxOfSubarrays(arr, k);
-    for (int maxVal : res) {
+    for (int maxVal : res)
+    {
         cout << maxVal << " ";
     }
     return 0;
@@ -231,18 +248,22 @@ import java.util.PriorityQueue;
 
 class GFG {
 
-    static ArrayList<Integer> maxOfSubarrays(int[] arr, int k) {
+    static ArrayList<Integer> maxOfSubarrays(int[] arr,
+                                             int k)
+    {
         int n = arr.length;
 
         // to store the results
         ArrayList<Integer> res = new ArrayList<Integer>();
 
         // to store the max value
-        PriorityQueue<Pair> heap = new PriorityQueue<Pair>(new Comparator<Pair>() {
-            public int compare(Pair a, Pair b) {
-                return b.first - a.first;
-            }
-        });
+        PriorityQueue<Pair> heap = new PriorityQueue<Pair>(
+            new Comparator<Pair>() {
+                public int compare(Pair a, Pair b)
+                {
+                    return b.first - a.first;
+                }
+            });
 
         // Initialize the heap with the first k elements
         for (int i = 0; i < k; i++)
@@ -272,13 +293,15 @@ class GFG {
     static class Pair {
         int first;
         int second;
-        Pair(int first, int second) {
+        Pair(int first, int second)
+        {
             this.first = first;
             this.second = second;
         }
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         int[] arr = { 1, 2, 3, 1, 4, 5, 2, 3, 6 };
         int k = 3;
         ArrayList<Integer> res = maxOfSubarrays(arr, k);
@@ -340,7 +363,8 @@ using System.Collections.Generic;
 
 class GFG {
 
-    static List<int> maxOfSubarrays(int[] arr, int k) {
+    static List<int> maxOfSubarrays(int[] arr, int k)
+    {
         int n = arr.Length;
 
         // to store the results
@@ -348,7 +372,8 @@ class GFG {
 
         // to store the max value
         // Using SortedSet to simulate a max-heap
-        SortedSet<Pair> heap = new SortedSet<Pair>(new PairComparer());
+        SortedSet<Pair> heap
+            = new SortedSet<Pair>(new PairComparer());
 
         // Initialize the heap with the first k elements
         for (int i = 0; i < k; i++)
@@ -378,25 +403,29 @@ class GFG {
     class Pair {
         public int first;
         public int second;
-        public Pair(int first, int second) {
+        public Pair(int first, int second)
+        {
             this.first = first;
             this.second = second;
         }
     }
 
     class PairComparer : IComparer<Pair> {
-        public int Compare(Pair a, Pair b) {
+        public int Compare(Pair a, Pair b)
+        {
             if (a.first != b.first)
                 return b.first.CompareTo(a.first);
             return a.second.CompareTo(b.second);
         }
     }
 
-    static void Main() {
+    static void Main()
+    {
         int[] arr = { 1, 2, 3, 1, 4, 5, 2, 3, 6 };
         int k = 3;
         List<int> res = maxOfSubarrays(arr, k);
-        foreach (int maxVal in res) {
+        foreach(int maxVal in res)
+        {
             Console.Write(maxVal + " ");
         }
     }
@@ -406,28 +435,27 @@ class GFG {
             Javascript
 
     class MaxHeap {
-    constructor() {
-        this.heap = [];
-    }
+    constructor() { this.heap = []; }
 
-    isEmpty() {
-        return this.heap.length === 0;
-    }
+    isEmpty() { return this.heap.length === 0; }
 
     // Compare two nodes (larger value first)
-    compare(a, b) {
+    compare(a, b)
+    {
         if (a.value !== b.value)
             return a.value > b.value;
 
         return a.index > b.index;
     }
 
-    push(node) {
+    push(node)
+    {
         this.heap.push(node);
         this.heapifyUp(this.heap.length - 1);
     }
 
-    pop() {
+    pop()
+    {
         if (this.heap.length === 1)
             return this.heap.pop();
 
@@ -438,25 +466,26 @@ class GFG {
         return root;
     }
 
-    top() {
-        return this.heap[0];
-    }
+    top() { return this.heap[0]; }
 
-    heapifyUp(index) {
+    heapifyUp(index)
+    {
         while (index > 0) {
             let parent = Math.floor((index - 1) / 2);
 
-            if (this.compare(this.heap[parent], this.heap[index]))
+            if (this.compare(this.heap[parent],
+                             this.heap[index]))
                 break;
 
             [this.heap[parent], this.heap[index]] =
-                [this.heap[index], this.heap[parent]];
+                [ this.heap[index], this.heap[parent] ];
 
             index = parent;
         }
     }
 
-    heapifyDown(index) {
+    heapifyDown(index)
+    {
         let size = this.heap.length;
 
         while (true) {
@@ -464,39 +493,42 @@ class GFG {
             let left = 2 * index + 1;
             let right = 2 * index + 2;
 
-            if (left < size &&
-                this.compare(this.heap[left], this.heap[largest]))
+            if (left < size
+                && this.compare(this.heap[left],
+                                this.heap[largest]))
                 largest = left;
 
-            if (right < size &&
-                this.compare(this.heap[right], this.heap[largest]))
+            if (right < size
+                && this.compare(this.heap[right],
+                                this.heap[largest]))
                 largest = right;
 
             if (largest === index)
                 break;
 
             [this.heap[index], this.heap[largest]] =
-                [this.heap[largest], this.heap[index]];
+                [ this.heap[largest], this.heap[index] ];
 
             index = largest;
         }
     }
 }
 
-function maxOfSubarrays(arr, k) {
+function maxOfSubarrays(arr, k)
+{
     let res = [];
     let heap = new MaxHeap();
 
     // Insert first k elements
     for (let i = 0; i < k; i++)
-        heap.push({ value: arr[i], index: i });
+        heap.push({value : arr[i], index : i});
 
     res.push(heap.top().value);
 
     // Process remaining elements
     for (let i = k; i < arr.length; i++) {
 
-        heap.push({ value: arr[i], index: i });
+        heap.push({value : arr[i], index : i});
 
         // Remove elements outside the current window
         while (heap.top().index <= i - k)
@@ -509,35 +541,38 @@ function maxOfSubarrays(arr, k) {
 }
 
 // Driver Code
-let arr = [1, 2, 3, 1, 4, 5, 2, 3, 6];
+let arr = [ 1, 2, 3, 1, 4, 5, 2, 3, 6 ];
 let k = 3;
 
 console.log(maxOfSubarrays(arr, k).join(" "));
 
-Output3 3 4 5 5 5 6 [Expected Approach] - Using Deque - O(n) Time and O(k) SpaceCreate a Deque, dq of capacity k, that stores only useful elements of current window of k elements. An element is useful if it is in current window and is greater than all other elements on right side of it in current window. Process all array elements one by one and maintain dq to contain useful elements of current window and these useful elements are maintained in sorted order. The element at front of the dq is the largest and element at rear/back of dq is the smallest of current window.Illustration:gfg-carousel:not(:defined){display:block;aspect-ratio:2/1;overflow:hidden}Step-by-Step Algorithm:Create a deque to store indices of useful elements for the current window.Process the first k elements of the array:Remove elements from the back of the deque while they are smaller than the current element, then insert the current element’s index at the back.Traverse the array from index k to the end:Print the element at the front of the deque as it represents the maximum of the previous window.Remove the front element of the deque if it is outside the current window.For the current element, remove all elements from the back of the deque that are smaller than it, then insert its index at the back.After the loop ends, print the element at the front of the deque as the maximum of the last window.
+Output3 3 4 5 5 5 6 [Expected Approach] Deque - O(n) Time and O(k) SpaceThe idea is to maintain a deque of indices in decreasing order of their corresponding values.Remove indices from the front that are outside the current window.Remove indices from the back whose values are smaller than or equal to the current element.Insert the current index at the back.Use the front index to obtain the maximum of each complete window.gfg-carousel:not(:defined){display:block;aspect-ratio:2/1;overflow:hidden}
             C++
 
-    #include <iostream>
+    #include <deque>
+#include <iostream>
 #include <vector>
-#include <deque>
 
 using namespace std;
 
-vector<int> maxOfSubarrays(vector<int>& arr, int k) {
+vector<int> maxOfSubarrays(vector<int> &arr, int k)
+{
 
     // to store the results
     vector<int> res;
-  
+
     // create deque to store max values
     deque<int> dq(k);
 
     // Process first k (or first window) elements of array
-    for (int i = 0; i < k; ++i) {
-      
-        // For every element, the previous smaller elements 
+    for (int i = 0; i < k; ++i)
+    {
+
+        // For every element, the previous smaller elements
         // are useless so remove them from dq
-        while (!dq.empty() && arr[i] >= arr[dq.back()]) {
-          
+        while (!dq.empty() && arr[i] >= arr[dq.back()])
+        {
+
             // Remove from rear
             dq.pop_back();
         }
@@ -547,22 +582,25 @@ vector<int> maxOfSubarrays(vector<int>& arr, int k) {
     }
 
     // Process rest of the elements, i.e., from arr[k] to arr[n-1]
-    for (int i = k; i < arr.size(); ++i) {
-      
-        // The element at the front of the queue is the largest 
+    for (int i = k; i < arr.size(); ++i)
+    {
+
+        // The element at the front of the queue is the largest
         // element of previous window, so store it
         res.push_back(arr[dq.front()]);
 
         // Remove the elements which are out of this window
-        while (!dq.empty() && dq.front() <= i - k) {
-          
+        while (!dq.empty() && dq.front() <= i - k)
+        {
+
             // Remove from front of queue
             dq.pop_front();
         }
 
-        // Remove all elements smaller than the currently being 
+        // Remove all elements smaller than the currently being
         // added element (remove useless elements)
-        while (!dq.empty() && arr[i] >= arr[dq.back()]) {
+        while (!dq.empty() && arr[i] >= arr[dq.back()])
+        {
             dq.pop_back();
         }
 
@@ -576,11 +614,13 @@ vector<int> maxOfSubarrays(vector<int>& arr, int k) {
     return res;
 }
 
-int main() {
+int main()
+{
     vector<int> arr = {1, 2, 3, 1, 4, 5, 2, 3, 6};
     int k = 3;
     vector<int> res = maxOfSubarrays(arr, k);
-    for (int maxVal : res) {
+    for (int maxVal : res)
+    {
         cout << maxVal << " ";
     }
     return 0;
@@ -589,13 +629,15 @@ int main() {
 
             Java
 
-    import java.util.ArrayList;
+    import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Deque;
-import java.util.ArrayDeque;
 
 class GFG {
 
-    static ArrayList<Integer> maxOfSubarrays(int[] arr, int k) {
+    static ArrayList<Integer> maxOfSubarrays(int[] arr,
+                                             int k)
+    {
         int n = arr.length;
 
         // to store the results
@@ -604,13 +646,15 @@ class GFG {
         // create deque to store max values
         Deque<Integer> dq = new ArrayDeque<Integer>();
 
-        // Process first k (or first window) elements of array
+        // Process first k (or first window) elements of
+        // array
         for (int i = 0; i < k; ++i) {
-          
-            // For every element, the previous smaller elements 
-            // are useless so remove them from dq
-            while (!dq.isEmpty() && arr[i] >= arr[dq.peekLast()]) {
-              
+
+            // For every element, the previous smaller
+            // elements are useless so remove them from dq
+            while (!dq.isEmpty()
+                   && arr[i] >= arr[dq.peekLast()]) {
+
                 // Remove from rear
                 dq.pollLast();
             }
@@ -619,23 +663,29 @@ class GFG {
             dq.addLast(i);
         }
 
-        // Process rest of the elements, i.e., from arr[k] to arr[n-1]
+        // Process rest of the elements, i.e., from arr[k]
+        // to arr[n-1]
         for (int i = k; i < arr.length; ++i) {
-          
-            // The element at the front of the queue is the largest 
-            // element of previous window, so store it
+
+            // The element at the front of the queue is the
+            // largest element of previous window, so store
+            // it
             res.add(arr[dq.peekFirst()]);
 
-            // Remove the elements which are out of this window
-            while (!dq.isEmpty() && dq.peekFirst() <= i - k) {
-              
+            // Remove the elements which are out of this
+            // window
+            while (!dq.isEmpty()
+                   && dq.peekFirst() <= i - k) {
+
                 // Remove from front of queue
                 dq.pollFirst();
             }
 
-            // Remove all elements smaller than the currently being 
-            // added element (remove useless elements)
-            while (!dq.isEmpty() && arr[i] >= arr[dq.peekLast()]) {
+            // Remove all elements smaller than the
+            // currently being added element (remove useless
+            // elements)
+            while (!dq.isEmpty()
+                   && arr[i] >= arr[dq.peekLast()]) {
                 dq.pollLast();
             }
 
@@ -649,8 +699,9 @@ class GFG {
         return res;
     }
 
-    public static void main(String[] args) {
-        int[] arr = {1, 2, 3, 1, 4, 5, 2, 3, 6};
+    public static void main(String[] args)
+    {
+        int[] arr = { 1, 2, 3, 1, 4, 5, 2, 3, 6 };
         int k = 3;
         ArrayList<Integer> res = maxOfSubarrays(arr, k);
         for (int maxVal : res) {
@@ -727,7 +778,8 @@ using System.Collections.Generic;
 
 class GFG {
 
-    static List<int> maxOfSubarrays(int[] arr, int k) {
+    static List<int> maxOfSubarrays(int[] arr, int k)
+    {
         int n = arr.Length;
 
         // to store the results
@@ -736,13 +788,15 @@ class GFG {
         // create deque to store max values
         LinkedList<int> dq = new LinkedList<int>();
 
-        // Process first k (or first window) elements of array
+        // Process first k (or first window) elements of
+        // array
         for (int i = 0; i < k; ++i) {
-          
-            // For every element, the previous smaller elements 
-            // are useless so remove them from dq
-            while (dq.Count > 0 && arr[i] >= arr[dq.Last.Value]) {
-              
+
+            // For every element, the previous smaller
+            // elements are useless so remove them from dq
+            while (dq.Count > 0
+                   && arr[i] >= arr[dq.Last.Value]) {
+
                 // Remove from rear
                 dq.RemoveLast();
             }
@@ -751,23 +805,29 @@ class GFG {
             dq.AddLast(i);
         }
 
-        // Process rest of the elements, i.e., from arr[k] to arr[n-1]
+        // Process rest of the elements, i.e., from arr[k]
+        // to arr[n-1]
         for (int i = k; i < arr.Length; ++i) {
-          
-            // The element at the front of the queue is the largest 
-            // element of previous window, so store it
+
+            // The element at the front of the queue is the
+            // largest element of previous window, so store
+            // it
             res.Add(arr[dq.First.Value]);
 
-            // Remove the elements which are out of this window
-            while (dq.Count > 0 && dq.First.Value <= i - k) {
-              
+            // Remove the elements which are out of this
+            // window
+            while (dq.Count > 0
+                   && dq.First.Value <= i - k) {
+
                 // Remove from front of queue
                 dq.RemoveFirst();
             }
 
-            // Remove all elements smaller than the currently being 
-            // added element (remove useless elements)
-            while (dq.Count > 0 && arr[i] >= arr[dq.Last.Value]) {
+            // Remove all elements smaller than the
+            // currently being added element (remove useless
+            // elements)
+            while (dq.Count > 0
+                   && arr[i] >= arr[dq.Last.Value]) {
                 dq.RemoveLast();
             }
 
@@ -781,11 +841,13 @@ class GFG {
         return res;
     }
 
-    static void Main() {
-        int[] arr = {1, 2, 3, 1, 4, 5, 2, 3, 6};
+    static void Main()
+    {
+        int[] arr = { 1, 2, 3, 1, 4, 5, 2, 3, 6 };
         int k = 3;
         List<int> res = maxOfSubarrays(arr, k);
-        foreach (int maxVal in res) {
+        foreach(int maxVal in res)
+        {
             Console.Write(maxVal + " ");
         }
     }
@@ -794,7 +856,8 @@ class GFG {
 
             Javascript
 
-    function maxOfSubarrays(arr, k) {
+    function maxOfSubarrays(arr, k)
+{
     let n = arr.length;
 
     // to store the results
@@ -805,11 +868,12 @@ class GFG {
 
     // Process first k (or first window) elements of array
     for (let i = 0; i < k; ++i) {
-      
-        // For every element, the previous smaller elements 
+
+        // For every element, the previous smaller elements
         // are useless so remove them from dq
-        while (dq.length > 0 && arr[i] >= arr[dq[dq.length - 1]]) {
-              
+        while (dq.length > 0
+               && arr[i] >= arr[dq[dq.length - 1]]) {
+
             // Remove from rear
             dq.pop();
         }
@@ -818,23 +882,25 @@ class GFG {
         dq.push(i);
     }
 
-    // Process rest of the elements, i.e., from arr[k] to arr[n-1]
+    // Process rest of the elements, i.e., from arr[k] to
+    // arr[n-1]
     for (let i = k; i < arr.length; ++i) {
-      
-        // The element at the front of the queue is the largest 
-        // element of previous window, so store it
+
+        // The element at the front of the queue is the
+        // largest element of previous window, so store it
         res.push(arr[dq[0]]);
 
         // Remove the elements which are out of this window
         while (dq.length > 0 && dq[0] <= i - k) {
-              
+
             // Remove from front of queue
             dq.shift();
         }
 
-        // Remove all elements smaller than the currently being 
-        // added element (remove useless elements)
-        while (dq.length > 0 && arr[i] >= arr[dq[dq.length - 1]]) {
+        // Remove all elements smaller than the currently
+        // being added element (remove useless elements)
+        while (dq.length > 0
+               && arr[i] >= arr[dq[dq.length - 1]]) {
             dq.pop();
         }
 
@@ -849,9 +915,9 @@ class GFG {
 }
 
 // Driver Code
-let arr = [1, 2, 3, 1, 4, 5, 2, 3, 6];
+let arr = [ 1, 2, 3, 1, 4, 5, 2, 3, 6 ];
 let k = 3;
 let res = maxOfSubarrays(arr, k);
 console.log(res.join(" "));
 
-Output3 3 4 5 5 5 6 Below is an extension of this problem: Sum of minimum and maximum elements of all subarrays of size k.
+Output3 3 4 5 5 5 6 Sum of minimum and maximum elements of all subarrays of size k is an extension of this problem.

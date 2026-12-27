@@ -1,6 +1,6 @@
 # Namespace in C++ - GeeksforGeeks
 
-A namespace defines a scope for organizing related identifiers, such as variables, functions and classes. It helps prevent naming conflicts between different parts of a program.Allows identifiers with the same name to exist in separate namespace scopes.Can be reopened to add new declarations without modifying the original namespace definition.Example: Defining two namespaces containing functions with the same name.
+A namespace defines a scope for organizing related identifiers, such as variables, functions and classes. It helps prevent naming conflicts between different parts of a program.Allows identifiers with the same name to exist in separate namespace scopes.Can be reopened to add new declarations without modifying the original namespace definition.Example: The following example defines two namespaces containing functions with the same name.
             C++
 
     #include <iostream>
@@ -18,7 +18,6 @@ namespace Room2 {
 }
 
 int main() {
-    // Access functions from different namespaces
     Room1::greet();
     Room2::greet();
 
@@ -27,24 +26,11 @@ int main() {
 
 OutputHello from Room 1!
 Hello from Room 2!
-Explanation:Room1 and Room2 are two separate namespaces containing functions named greet().The scope resolution operator (::) specifies the namespace from which the function is accessed.Both functions can have the same name without causing naming conflicts.SyntaxA namespace is defined using the namespace keyword followed by its name and a block containing member declarations.namespace namespace_name {    // Member declarations}Here,namespace: Keyword used to define a namespace.namespace_name: Represents the name of the namespace.The block contains declarations of variables, functions, classes, or other namespaces.Accessing Namespace MembersNamespace members can commonly be accessed using the scope resolution operator, using directive, and using declaration. 1. Scope Resolution OperatorThe scope resolution operator (::) accesses a member by specifying its namespace.Syntax:namespace_name::member_name;
-            C++
-
-    #include <iostream>
-
-namespace Demo {
-    int value = 10;
-}
-
-int main() {
-
-    // Access namespace variable
-    std::cout << Demo::value;
-
-    return 0;
-}
-
-Output10Explanation: Demo::value accesses the variable declared inside the Demo namespace.2. Using DirectiveA using directive makes the names of a namespace available for unqualified name lookup. It does not move their declarations into the current scope.Syntax:using namespace namespace_name;
+Room1 and Room2 are separate namespaces containing functions named greet().The scope resolution operator (::) specifies the namespace from which a function is accessed.Namespace SyntaxA namespace is defined using the namespace keyword, followed by its name and a block containing declarations.namespace namespace_name {
+    // Member declarations
+}namespace is the keyword used to define a namespace.namespace_name identifies the namespace.The block can contain variables, functions, classes, and other namespaces.Accessing Namespace MembersNamespace members can be accessed using the scope resolution operator, a using directive, or a using declaration. Syntaxnamespace_name::member_name;        // Scope resolution
+using namespace namespace_name;     // Using directive
+using namespace_name::member_name;  // Using declarationThe following example demonstrates all three methods.
             C++
 
     #include <iostream>
@@ -55,89 +41,52 @@ namespace Demo {
 }
 
 int main() {
+    std::cout << Demo::x << "\n";
 
-    // Make namespace members available
     using namespace Demo;
-
-    std::cout << x << " " << y;
-
-    return 0;
-}
-
-Output10 20Explanation: using namespace Demo allows x and y to be accessed without the Demo:: prefix.Note: A using directive may introduce ambiguity when multiple namespaces contain identifiers with the same name.3. Using DeclarationA using declaration introduces a specific name from a namespace into the current scope.Syntax:using namespace_name::member_name;
-            C++
-
-    #include <iostream>
-
-namespace Demo {
-    int x = 10;
-    int y = 20;
-}
-
-int main() {
-
-    // Introduce a specific namespace member
-    using Demo::x;
-
     std::cout << x << "\n";
-    std::cout << Demo::y;
+
+    using Demo::y;
+    std::cout << y;
 
     return 0;
 }
 
 Output10
-20Explanation: using Demo::x allows direct access to x, while y still requires the namespace prefix.Types of NamespacesNamespaces support different forms of declaration depending on how their members need to be organized and accessed. 1. Named NamespaceA named namespace is defined using a user-defined identifier. Its members can be accessed using the namespace name and the scope resolution operator.
+10
+20Demo::x accesses a member using its namespace name.using namespace Demo allows members to be accessed without the namespace prefix.using Demo::y introduces only the specified member into the current scope.Note: A using directive can cause ambiguity when multiple namespaces contain identifiers with the same name.Types of NamespacesNamespaces support different forms of declaration depending on how their members need to be organized and accessed. Named Namespace: A named namespace uses a user-defined identifier to organize related declarations. Its members can be accessed using the namespace name and scope resolution operator.Nested Namespace: A nested namespaces can contain another namespace to organize related components into multiple levels.Anonymous Namespace: An anonymous namespace has no name. Its namespace-scope names have internal linkage and are limited to the current translation unit.Inline Namespace: An inline namespace allows its members to be accessed through the enclosing namespace. It is commonly used for library versioning.Example: Nested and Inline Namespaces
             C++
 
     #include <iostream>
 
-namespace Mathematics {
-    int add(int a, int b) {
-        return a + b;
+namespace Library {
+    namespace Utilities {
+        void display() {
+            std::cout << "Nested namespace\n";
+        }
     }
-}
 
-int main() {
-
-    std::cout << Mathematics::add(10, 20);
-
-    return 0;
-}
-
-Output30Explanation: Mathematics::add() accesses the function defined inside the Mathematics namespace.2. Nested NamespaceA namespace can contain another namespace. Such namespaces are called nested namespaces and help organize related components into multiple levels.
-            C++
-
-    #include <iostream>
-using namespace std;
-
-// Outer namespace
-namespace outer {
-    void fun(){
-        cout << "Inside outer namespace" << endl;
-    }
-    
-    // Inner namespace
-    namespace inner {
-        void func() {
-            cout << "Inside inner namespace";
+    inline namespace Version1 {
+        void show() {
+            std::cout << "Inline namespace\n";
         }
     }
 }
 
 int main() {
-    
-    // Accessing member of inner 
-    // namespace
-    outer::inner::func();  
+    Library::Utilities::display();
+    Library::show();
+
     return 0;
 }
 
-OutputInside inner namespaceExplanation: outer::inner::func() accesses the function defined inside the inner namespace, which is nested within the outer namespace. The scope resolution operator (::) specifies the namespace hierarchy.3. Anonymous NamespaceAn anonymous namespace is a namespace without a name. Its members are accessible only within the current source file, making it useful for internal linkage.
+OutputNested namespace
+Inline namespace
+Utilities is nested inside Library.Version1 is an inline namespace, so show() can be accessed through Library::show().Example: Anonymous Namespace
             C++
 
     #include <iostream>
 
-// Anonymous namespace
 namespace {
     int value = 10;
 
@@ -147,88 +96,28 @@ namespace {
 }
 
 int main() {
-
     display();
-
     return 0;
 }
 
-Output10Explanation: The variable value and function display() have internal linkage and can be accessed within the same translation unit.4. Inline NamespaceAn inline namespace allows the members of a nested namespace to be accessed as if they were declared in the enclosing namespace. It is commonly used for library versioning.
+Output10The variable value and function display() have internal linkage and are accessible within the same translation unit.Standard and Global Namespaces1. std NamespaceThe std namespace contains names provided by the C++ Standard Library, such as cout, cin, vector, and string.2. Global NamespaceThe global namespace contains declarations made outside explicitly defined namespaces. Its members can be accessed using the scope resolution operator (::).The following example demonstrates both.
             C++
 
     #include <iostream>
 
-namespace Library{
-
-    inline namespace Version1{
-        void display(){
-            std::cout << "Inside inline namespace";
-        }
-    }
-}
-
-int main(){
-    Library::display();
-
-    return 0;
-}
-
-OutputInside inline namespaceExplanation: Since Version1 is an inline namespace, its function can be accessed using either Library::display() or Library::Version1::display().Standard and Global NamespacesApart from user-defined namespaces, C++ provides a global namespace, while the C++ Standard Library defines the std namespace1. std Namespacestd namespace is the part of standard library, which contains most of the standard functions, objects, and classes like cin, cout, vector, etc. It also avoids conflicts between user-defined and library-defined functions or variables.
-            C++
-
-    #include <iostream>
-using namespace std;
-
-int main() {
-    int a = 3, b = 7;
-    
-    // Display the sum using cout
-    cout << "Sum: " << a + b ;  
-    return 0;
-}
-
-OutputSum: 10Explanation: The using namespace std directive allows cout to be accessed without explicitly using the std:: prefix. The cout object displays the sum of a and b.2. Global NamespaceThe global namespace contains declarations made at namespace scope outside explicitly defined namespaces. Its members can be accessed using the scope resolution operator (::) without a namespace name.
-            C++
-
-    #include <iostream>
-
-// Global variable
 int n = 3;
 
 int main() {
-
-    // Local variable
     int n = 7;
 
     std::cout << "Global: " << ::n << "\n";
-    std::cout << "Local: " << n << "\n";
+    std::cout << "Local: " << n;
 
     return 0;
 }
 
 OutputGlobal: 3
-Local: 7
-Explanation: ::n accesses the variable declared in the global namespace, while n accesses the local variable declared inside main().Namespace AliasA namespace alias provides an alternative name for an existing namespace. It simplifies access to namespaces with long or nested names.Syntax:namespace alias_name = namespace_name;
-            C++
-
-    #include <iostream>
-
-namespace Mathematics{
-    int square(int x){
-        return x * x;
-    }
-}
-
-// Creating a namespace alias
-namespace Math = Mathematics;
-
-int main() {
-    std::cout << Math::square(5);
-
-    return 0;
-}
-
-Output25Explanation: Math acts as an alternative name for the Mathematics namespace. It does not create a new namespace.Extending a NamespaceA namespace can be defined in multiple places within the same program. Adding new declarations to an existing namespace is known as extending a namespace.
+Local: 7std::cout accesses the output object from the standard namespace.::n accesses the global variable.n accesses the local variable inside main().Namespace Alias and ExtensionA namespace alias provides an alternative name for an existing namespace. A namespace can also be reopened to add new declarations.Syntax:namespace alias_name = existing_namespace;The following example demonstrates namespace aliasing and extension.
             C++
 
     #include <iostream>
@@ -246,14 +135,16 @@ namespace Demo {
     }
 }
 
-int main() {
+// Create a namespace alias
+namespace D = Demo;
 
-    Demo::func1();
-    Demo::func2();
+int main() {
+    D::func1();
+    D::func2();
 
     return 0;
 }
 
 OutputFunction 1
 Function 2
-Explanation: Both namespace definitions refer to the same Demo namespace. The second definition extends it by adding func2().AdvantagesPrevent naming conflicts between identifiers with the same name. Organize related classes, functions, and variables. Allow large projects and libraries to be divided into logical modules. Support library development by keeping identifiers separate. Related article: Differences between namespaces and classes
+The second Demo definition adds func2() to the existing namespace.D is an alternative name for Demo; it does not create a new namespace.AdvantagesPrevent naming conflicts between identifiers.Organize related classes, functions, and variables.Improve code organization in large projects.Keep library identifiers separate from other program components.Also Read: Differences between namespaces and classes

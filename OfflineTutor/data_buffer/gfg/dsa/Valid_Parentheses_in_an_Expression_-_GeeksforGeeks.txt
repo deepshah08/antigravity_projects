@@ -1,6 +1,6 @@
 # Valid Parentheses in an Expression - GeeksforGeeks
 
-Given a string s containing three types of brackets {}, () and []. Determine whether the Expression are balanced or not. An expression is balanced if each opening bracket has a corresponding closing bracket of the same type, the pairs are properly ordered and no bracket closes before its matching opening bracket.Balanced: "[()()]{}" → every opening bracket is closed in the correct order.Not balanced: "([{]})" → the ']' closes before the matching '{' is closed, breaking the nesting rule.Example: Input: s = "[{()}]"Output: trueExplanation:  All the brackets are well-formed.Input:  s = "([{]})"Output: falseExplanation: The expression is not balanced because there is a closing ']' before the closing '}'.Try It YourselfTable of ContentUsing Stack - O(n) Time and O(n) SpaceWithout using Stack for Mutable Strings - O(n) Time and O(1) SpaceUsing Stack - O(n) Time and O(n) SpaceWe use a stack to ensure that every opening has a matching closing. Each opening is pushed onto the stack. When a closing appears, we check if the stack has a corresponding opening to pop; if not, the string is unbalanced. After processing the entire string, the stack must be empty for it to be considered balanced.Illustration: gfg-carousel:not(:defined){display:block;aspect-ratio:2/1;overflow:hidden}
+Given a string s containing three types of brackets {}, () and []. Determine whether the Expression are balanced or not. An expression is balanced if each opening bracket has a corresponding closing bracket of the same type, the pairs are properly ordered and no bracket closes before its matching opening bracket.Balanced: "[()()]{}" → every opening bracket is closed in the correct order.Not balanced: "([{]})" → the ']' closes before the matching '{' is closed, breaking the nesting rule.Example: Input: s = "[{()}]"Output: trueExplanation:  All the brackets are well-formed.Input:  s = "([{]})"Output: falseExplanation: The expression is not balanced because there is a closing ']' before the closing '}'.Try It YourselfTable of ContentUsing Stack - O(n) Time and O(n) SpaceWithout Stack for Mutable String - O(n) Time and O(1) SpaceUsing Stack - O(n) Time and O(n) SpaceWe use a stack to ensure that every opening has a matching closing. Each opening is pushed onto the stack. When a closing appears, we check if the stack has a corresponding opening to pop; if not, the string is unbalanced. After processing the entire string, the stack must be empty for it to be considered balanced.Illustration: gfg-carousel:not(:defined){display:block;aspect-ratio:2/1;overflow:hidden}
             C++
 
     #include <iostream>
@@ -40,6 +40,71 @@ bool isBalanced(string& s) {
 int main() {
     string s="[()()]{}";
     cout<<(isBalanced(s)?"true":"false");
+    return 0;
+}
+
+
+            C
+
+    #include <stdio.h>
+#include <stdbool.h>
+#include <string.h>
+#include <stdlib.h>
+
+bool isBalanced(char* s) {
+    int n = strlen(s);
+    
+    // Allocate stack array of size n (or use a VLA/fixed buffer if small)
+    char* stack = (char*)malloc(n * sizeof(char));
+    if (stack == NULL) return false;
+    
+    // Initially stack is empty
+    int top = -1; 
+
+    for (int i = 0; s[i] != '\0'; i++) {
+        char c = s[i];
+
+        // Push opening brackets onto stack
+        if (c == '(' || c == '{' || c == '[') {
+            stack[++top] = c;
+        } 
+        // Process closing brackets
+        else if (c == ')' || c == '}' || c == ']') {
+            
+            // No matching opening bracket
+            if (top == -1) {
+                free(stack);
+                return false;
+            }
+
+            char open = stack[top];
+
+            // Check matching pair
+            if ((c == ')' && open != '(') ||
+                (c == '}' && open != '{') ||
+                (c == ']' && open != '[')) {
+                free(stack);
+                return false;
+            }
+
+            // Pop matching opening bracket
+            top--;
+        }
+    }
+
+    // Stack must be empty for string to be balanced
+    bool result = (top == -1);
+
+    // Free allocated memory
+    free(stack);
+    return result;
+}
+
+int main() {
+    char s[] = "[()()]{}";
+
+    printf("%s\n", isBalanced(s) ? "true" : "false");
+
     return 0;
 }
 
@@ -194,7 +259,7 @@ class GFG {
 let s = "[()()]{}";
 console.log(isBalanced(s)?"true":"false");
 
-OutputtrueWithout using Stack for Mutable Strings - O(n) Time and O(1) SpaceInstead of using an external stack, we can simulate stack operations directly on the input string by modifying it in place. A variable top is used to track the index of the last unmatched opening bracket. Whenever an opening bracket is found, it is placed at the next top position. For a closing bracket, we check if it matches the character at top. If it does, we simply decrement top; otherwise, the string is unbalanced. In the end, if top is -1, all brackets are matched and the string is balanced.Note: Strings are immutable in Java, Python, C#, and JavaScript. Therefore, we cannot modify them in place, making this approach unsuitable for these languages.
+OutputtrueWithout Stack for Mutable String - O(n) Time and O(1) SpaceInstead of using an external stack, we can simulate stack operations directly on the input string by modifying it in place. A variable top is used to track the index of the last unmatched opening bracket. Whenever an opening bracket is found, it is placed at the next top position. For a closing bracket, we check if it matches the character at top. If it does, we simply decrement top; otherwise, the string is unbalanced. In the end, if top is -1, all brackets are matched and the string is balanced.Note: Strings are immutable in Java, Python, C#, and JavaScript. Therefore, we cannot modify them in place, making this approach unsuitable for these languages.
             C++
 
     #include <iostream>

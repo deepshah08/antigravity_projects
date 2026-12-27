@@ -1,6 +1,6 @@
 # Check if Two Trees are Identical - GeeksforGeeks
 
-Given two binary trees with their root nodes r1 and r2, return true if both of them are identical, otherwise return false.Note: Two trees are identical when they have the same data and the arrangement of the data is also same.Examples:Input: Output: trueExplanation: Trees are identical, having same node structure and node values.Input:        Output: falseExplanation: Trees are not identical, both have different node structure.Try It YourselfTable of ContentRecursion (DFS) - O(n) Time and O(h) SpaceLevel Order Traversal (BFS) - O(n) Time and O(w) SpaceMorris Traversal - O(n) Time and O(1) SpaceRecursion (DFS) - O(n) Time and O(h) SpaceThe idea is to compare both trees simultaneously using DFS. At every corresponding node, check its value and recursively compare its left and right subtrees.Working of Approach:If both nodes are NULL, the corresponding parts are identical.If only one node is NULL, the tree structures are different.If the data of both nodes is different, return false.Recursively compare the left and right subtrees.Return true only if both subtrees are identical.
+Given two binary trees with their root nodes r1 and r2, return true if both of them are identical, otherwise return false.Note: Two trees are identical when they have the same data and the arrangement of the data is also same.Examples:Input: Output: trueExplanation: Trees are identical, having same node structure and node values.Input:        Output: falseExplanation: Trees are not identical, both have different node structure.Try It YourselfTable of ContentRecursion DFS - O(n) Time and O(h) SpaceLevel Order Traversal - O(n) Time and O(w) SpaceMorris Traversal - O(n) Time and O(1) SpaceRecursion DFS - O(n) Time and O(h) SpaceThe idea is to compare both trees simultaneously using DFS. At every corresponding node, check its value and recursively compare its left and right subtrees.Detailed Steps::If both nodes are NULL, return true.If only one node is NULL or their values differ, return false.Recursively compare the corresponding left and right subtrees.Return true only when both subtrees are identical.
             C++
 
     #include <iostream>
@@ -107,29 +107,32 @@ int main()
 
             Java
 
-    class Node {
-    int data;
-    Node left, right;
+    import java.util.Scanner;
 
-    public Node(int item)
+class Node {
+    public int data;
+    public Node left;
+    public Node right;
+
+    public Node(int x)
     {
-        data = item;
+        data = x;
         left = right = null;
     }
 }
 
 public class GFG {
-    Node root;
-
     // Function to check if two trees are identical
-    boolean isIdentical(Node r1, Node r2)
+    public static boolean isIdentical(Node r1, Node r2)
     {
-        // If both trees are empty, they are identical
+        // If both nodes are NULL, they are identical
         if (r1 == null && r2 == null)
             return true;
-        // If only one tree is empty, they are not identical
+
+        // If only one node is NULL, they are not identical
         if (r1 == null || r2 == null)
             return false;
+
         // Check data and compare left and right subtrees
         return (r1.data == r2.data)
             && isIdentical(r1.left, r2.left)
@@ -138,22 +141,19 @@ public class GFG {
 
     public static void main(String[] args)
     {
-        GFG tree1 = new GFG();
-        tree1.root = new Node(1);
-        tree1.root.left = new Node(2);
-        tree1.root.right = new Node(3);
-        tree1.root.left.left = new Node(4);
+        // Create first tree
+        Node r1 = new Node(1);
+        r1.left = new Node(2);
+        r1.right = new Node(3);
+        r1.left.left = new Node(4);
 
-        GFG tree2 = new GFG();
-        tree2.root = new Node(1);
-        tree2.root.left = new Node(2);
-        tree2.root.right = new Node(3);
-        tree2.root.left.left = new Node(4);
+        // Create second tree
+        Node r2 = new Node(1);
+        r2.left = new Node(2);
+        r2.right = new Node(3);
+        r2.left.left = new Node(4);
 
-        if (tree1.isIdentical(tree1.root, tree2.root))
-            System.out.println("Both trees are identical");
-        else
-            System.out.println("Trees are not identical");
+        System.out.println(isIdentical(r1, r2));
     }
 }
 
@@ -166,6 +166,7 @@ public class GFG {
         self.left = None
         self.right = None
 
+
 def isIdentical(r1, r2):
     # If both nodes are None, they are identical
     if r1 is None and r2 is None:
@@ -175,6 +176,7 @@ def isIdentical(r1, r2):
         return False
     # Check data and compare left and right subtrees
     return (r1.data == r2.data) and isIdentical(r1.left, r2.left) and isIdentical(r1.right, r2.right)
+
 
 if __name__ == '__main__':
     # Create first tree
@@ -187,7 +189,7 @@ if __name__ == '__main__':
     r2.left = Node(2)
     r2.right = Node(3)
     r2.left.left = Node(4)
-    print(isIdentical(r1, r2))
+    print(str(isIdentical(r1, r2)).lower())
 
 
             C#
@@ -237,7 +239,9 @@ public class GFG {
         r2.right = new Node(3);
         r2.left.left = new Node(4);
 
-        Console.WriteLine(isIdentical(r1, r2));
+        Console.WriteLine(isIdentical(r1, r2)
+                              .ToString()
+                              .ToLowerInvariant());
     }
 }
 
@@ -282,7 +286,7 @@ r2.left.left = new Node(4);
 console.log(isIdentical(r1, r2));
 
 Outputtrue
-Level Order Traversal (BFS) - O(n) Time and O(w) SpaceThe idea is to traverse both trees level by level using two queues. At every step, compare the corresponding nodes, including their NULL structure.Working of Approach:Push the roots of both trees into separate queues.Remove corresponding nodes from both queues and compare them.If one node is NULL or their data differs, return false.Push their left and right children into the queues.If all corresponding nodes match, the trees are identical.
+Level Order Traversal - O(n) Time and O(w) SpaceThe idea is to traverse both trees level by level using two queues. At every step, compare the corresponding nodes, including their NULL structure.Detailed Steps:Insert the roots of both trees into separate queues.Remove the corresponding nodes from each queue.If both nodes are NULL, continue to the next pair.If only one node is NULL or their values differ, return false.Insert their corresponding left and right children into the queues.Return true if all corresponding nodes match.
             C++
 
     #include <iostream>
@@ -370,6 +374,7 @@ int main()
 #include <stdio.h>
 #include <stdlib.h>
 
+// Binary tree node
 typedef struct Node
 {
     int data;
@@ -377,90 +382,129 @@ typedef struct Node
     struct Node *right;
 } Node;
 
-Node *newNode(int data)
+// Create a new tree node
+Node *newNode(int x)
 {
-    Node *node = (Node *)malloc(sizeof(Node));
-    node->data = data;
-    node->left = NULL;
-    node->right = NULL;
+    Node *node = malloc(sizeof(Node));
+
+    if (node == NULL)
+        exit(EXIT_FAILURE);
+
+    node->data = x;
+    node->left = node->right = NULL;
+
     return node;
 }
 
+// Queue node
+typedef struct QueueNode
+{
+    Node *data;
+    struct QueueNode *next;
+} QueueNode;
+
+// Queue structure
 typedef struct Queue
 {
-    Node **array;
-    int front, rear, capacity;
+    QueueNode *front;
+    QueueNode *rear;
 } Queue;
 
-Queue *createQueue(int capacity)
+// Check if the queue is empty
+bool isEmpty(Queue *q)
 {
-    Queue *queue = (Queue *)malloc(sizeof(Queue));
-    queue->array = (Node **)malloc(sizeof(Node *) * capacity);
-    queue->capacity = capacity;
-    queue->front = queue->rear = 0;
-    return queue;
+    return q->front == NULL;
 }
 
-bool isQueueEmpty(Queue *queue)
+// Insert a node into the queue
+void enqueue(Queue *q, Node *data)
 {
-    return queue->rear == queue->front;
+    QueueNode *temp = malloc(sizeof(QueueNode));
+
+    if (temp == NULL)
+        exit(EXIT_FAILURE);
+
+    temp->data = data;
+    temp->next = NULL;
+
+    if (q->rear == NULL)
+        q->front = q->rear = temp;
+    else
+    {
+        q->rear->next = temp;
+        q->rear = temp;
+    }
 }
 
-void enqueue(Queue *queue, Node *node)
+// Remove a node from the queue
+Node *dequeue(Queue *q)
 {
-    if (queue->rear == queue->capacity)
-        return;
-    queue->array[queue->rear++] = node;
+    QueueNode *temp = q->front;
+    Node *data = temp->data;
+
+    q->front = q->front->next;
+
+    if (q->front == NULL)
+        q->rear = NULL;
+
+    free(temp);
+
+    return data;
 }
 
-Node *dequeue(Queue *queue)
+// Release remaining queue elements
+void clearQueue(Queue *q)
 {
-    if (isQueueEmpty(queue))
-        return NULL;
-    Node *node = queue->array[queue->front++];
-    return node;
+    while (!isEmpty(q))
+        dequeue(q);
 }
 
 bool isIdentical(Node *r1, Node *r2)
 {
-    Queue *q1 = createQueue(100);
-    Queue *q2 = createQueue(100);
+    Queue q1 = {NULL, NULL};
+    Queue q2 = {NULL, NULL};
 
     // Add the roots of both trees
-    enqueue(q1, r1);
-    enqueue(q2, r2);
+    enqueue(&q1, r1);
+    enqueue(&q2, r2);
 
-    while (!isQueueEmpty(q1) && !isQueueEmpty(q2))
+    while (!isEmpty(&q1) && !isEmpty(&q2))
     {
-        Node *a = dequeue(q1);
-        Node *b = dequeue(q2);
+        Node *a = dequeue(&q1);
+        Node *b = dequeue(&q2);
 
         // If both nodes are NULL, continue
         if (a == NULL && b == NULL)
             continue;
 
-        // If only one node is NULL, they are not identical
-        if (a == NULL || b == NULL)
+        // If structure or data differs
+        if (a == NULL || b == NULL || a->data != b->data)
+        {
+            clearQueue(&q1);
+            clearQueue(&q2);
             return false;
+        }
 
-        // If data is different, trees are not identical
-        if (a->data != b->data)
-            return false;
+        // Insert corresponding children
+        enqueue(&q1, a->left);
+        enqueue(&q1, a->right);
 
-        // Compare corresponding children
-        enqueue(q1, a->left);
-        enqueue(q1, a->right);
-
-        enqueue(q2, b->left);
-        enqueue(q2, b->right);
+        enqueue(&q2, b->left);
+        enqueue(&q2, b->right);
     }
 
     // Both queues should be empty together
-    return isQueueEmpty(q1) && isQueueEmpty(q2);
+    bool same = isEmpty(&q1) && isEmpty(&q2);
+
+    clearQueue(&q1);
+    clearQueue(&q2);
+
+    return same;
 }
 
 int main()
 {
+
     // Create first tree
     Node *r1 = newNode(1);
     r1->left = newNode(2);
@@ -563,11 +607,13 @@ public class GFG {
 
     from collections import deque
 
+
 class Node:
     def __init__(self, data):
         self.data = data
         self.left = None
         self.right = None
+
 
 def isIdentical(r1, r2):
     q1 = deque([r1])
@@ -586,7 +632,7 @@ def isIdentical(r1, r2):
             return False
 
         # If data is different, trees are not identical
-        if a.data!= b.data:
+        if a.data != b.data:
             return False
 
         # Compare corresponding children
@@ -598,6 +644,7 @@ def isIdentical(r1, r2):
 
     # Both queues should be empty together
     return not q1 and not q2
+
 
 if __name__ == '__main__':
     # Create first tree
@@ -612,7 +659,7 @@ if __name__ == '__main__':
     r2.right = Node(3)
     r2.left.left = Node(4)
 
-    print(isIdentical(r1, r2))
+    print(str(isIdentical(r1, r2)).lower())
 
 
             C#
@@ -685,7 +732,9 @@ public class GFG {
         r2.right = new Node(3);
         r2.left.left = new Node(4);
 
-        Console.WriteLine(isIdentical(r1, r2));
+        Console.WriteLine(isIdentical(r1, r2)
+                              .ToString()
+                              .ToLowerInvariant());
     }
 }
 
@@ -703,40 +752,52 @@ public class GFG {
 
 function isIdentical(r1, r2)
 {
+
+    // Add the roots of both trees
     let q1 = [ r1 ];
     let q2 = [ r2 ];
 
-    // Add the roots of both trees
     while (q1.length > 0 && q2.length > 0) {
-        let a = q1.shift();
-        let b = q2.shift();
 
-        // If both nodes are NULL, continue
-        if (a === null && b === null)
-            continue;
+        let next1 = [];
+        let next2 = [];
 
-        // If only one node is NULL, they are not identical
-        if (a === null || b === null)
-            return false;
+        // Compare corresponding nodes at the current level
+        for (let i = 0; i < q1.length; i++) {
+            let a = q1[i];
+            let b = q2[i];
 
-        // If data is different, trees are not identical
-        if (a.data !== b.data)
-            return false;
+            // If both nodes are NULL, continue
+            if (a === null && b === null)
+                continue;
 
-        // Compare corresponding children
-        q1.push(a.left);
-        q1.push(a.right);
+            // If only one node is NULL, return false
+            if (a === null || b === null)
+                return false;
 
-        q2.push(b.left);
-        q2.push(b.right);
+            // If data is different, return false
+            if (a.data !== b.data)
+                return false;
+
+            // Insert corresponding children
+            next1.push(a.left);
+            next1.push(a.right);
+
+            next2.push(b.left);
+            next2.push(b.right);
+        }
+
+        // Move to the next level
+        q1 = next1;
+        q2 = next2;
     }
 
-    // Both queues should be empty together
+    // Both traversals should finish together
     return q1.length === 0 && q2.length === 0;
 }
 
-// Driver Code
-//  Create first tree
+// Driver code
+// Create first tree
 let r1 = new Node(1);
 r1.left = new Node(2);
 r1.right = new Node(3);
@@ -751,7 +812,7 @@ r2.left.left = new Node(4);
 console.log(isIdentical(r1, r2));
 
 Outputtrue
-Morris Traversal - O(n) Time and O(1) SpaceThe idea is to use Morris traversal to visit both trees in preorder without recursion or an auxiliary stack. Along with each node's value, we compare whether its left and right children exist, which preserves the complete tree structure.Working of Approach:Traverse both trees using Morris preorder traversal.For every visited node, compare its data and the existence of its left and right children.Morris traversal temporarily creates a thread from the inorder predecessor to the current node.Remove every temporary thread after the left subtree is processed, restoring the original tree.If all corresponding nodes match and both traversals finish together, the trees are identical.
+Morris Traversal - O(n) Time and O(1) SpaceThe idea is to traverse both trees using Morris preorder traversal and compare their node values and structural events. Temporary threads eliminate the need for recursion or an auxiliary stack. Both traversals must finish before returning the result to ensure that the original tree structures are restored.Detailed Steps:Traverse both trees simultaneously using Morris traversal.Identify whether a node is visited with or without a left subtree.Record a structural event whenever a left subtree has been completely processed.Compare the corresponding events and node values.Continue both traversals even if a mismatch is detected to remove all temporary threads.Return true only if both traversal sequences match.
             C++
 
     #include <iostream>
@@ -771,85 +832,94 @@ class Node
     }
 };
 
-// Returns the next node in Morris preorder traversal.
-// Also stores the node's data and child structure.
-bool getNext(Node *&curr, int &data, bool &hasLeft, bool &hasRight)
+// Types of Morris traversal events
+enum Event
+{
+    END,
+    WITHOUT_LEFT,
+    WITH_LEFT,
+    LEFT_DONE
+};
+
+// Return the next structural traversal event
+Event getNext(Node *&curr, int &data)
 {
 
-    while (curr != nullptr)
+    if (curr == nullptr)
+        return END;
+
+    // Visit a node without a left subtree
+    if (curr->left == nullptr)
     {
-
-        // If there is no left subtree
-        if (curr->left == nullptr)
-        {
-            data = curr->data;
-            hasLeft = false;
-            hasRight = (curr->right != nullptr);
-
-            curr = curr->right;
-            return true;
-        }
-
-        // Find the inorder predecessor
-        Node *pred = curr->left;
-
-        while (pred->right != nullptr && pred->right != curr)
-            pred = pred->right;
-
-        // Create a temporary thread
-        if (pred->right == nullptr)
-        {
-            data = curr->data;
-            hasLeft = true;
-            hasRight = (curr->right != nullptr);
-
-            pred->right = curr;
-            curr = curr->left;
-
-            return true;
-        }
-
-        // Remove the temporary thread
-        pred->right = nullptr;
+        data = curr->data;
         curr = curr->right;
+        return WITHOUT_LEFT;
     }
 
-    return false;
+    // Find the inorder predecessor
+    Node *pred = curr->left;
+
+    while (pred->right != nullptr && pred->right != curr)
+        pred = pred->right;
+
+    // Visit a node and create a temporary thread
+    if (pred->right == nullptr)
+    {
+        data = curr->data;
+        pred->right = curr;
+        curr = curr->left;
+
+        return WITH_LEFT;
+    }
+
+    // Remove the temporary thread
+    pred->right = nullptr;
+    curr = curr->right;
+
+    return LEFT_DONE;
 }
 
 bool isIdentical(Node *r1, Node *r2)
 {
 
+    // Avoid simultaneous traversal of the same tree
+    if (r1 == r2)
+        return true;
+
     Node *curr1 = r1;
     Node *curr2 = r2;
 
+    bool same = true;
+
     while (true)
     {
+        int data1 = 0, data2 = 0;
 
-        int data1, data2;
-        bool left1, right1;
-        bool left2, right2;
+        Event event1 = getNext(curr1, data1);
+        Event event2 = getNext(curr2, data2);
 
-        bool found1 = getNext(curr1, data1, left1, right1);
-        bool found2 = getNext(curr2, data2, left2, right2);
+        // Both traversals are complete
+        if (event1 == END && event2 == END)
+            break;
 
-        // If both traversals are complete
-        if (!found1 && !found2)
-            return true;
+        // Compare structural events
+        if (event1 != event2)
+            same = false;
 
-        // If only one traversal is complete
-        if (found1 != found2)
-            return false;
+        // Compare data for node visitation events
+        else if (event1 == WITH_LEFT || event1 == WITHOUT_LEFT)
+        {
 
-        // Compare node data and tree structure
-        if (data1 != data2 || left1 != left2 || right1 != right2)
-            return false;
+            if (data1 != data2)
+                same = false;
+        }
     }
+
+    return same;
 }
 
 int main()
 {
-
     // Create first tree
     Node *r1 = new Node(1);
     r1->left = new Node(2);
@@ -862,7 +932,6 @@ int main()
     r2->right = new Node(3);
     r2->left->left = new Node(4);
 
-    // Check whether both trees are identical
     cout << boolalpha << isIdentical(r1, r2) << endl;
 
     return 0;
@@ -871,9 +940,11 @@ int main()
 
             C
 
-    #include <stdio.h>
+    #include <stdbool.h>
+#include <stdio.h>
 #include <stdlib.h>
 
+// Binary tree node
 typedef struct Node
 {
     int data;
@@ -881,88 +952,110 @@ typedef struct Node
     struct Node *right;
 } Node;
 
+// Create a new tree node
 Node *newNode(int x)
 {
-    Node *node = (Node *)malloc(sizeof(Node));
+    Node *node = malloc(sizeof(Node));
+
+    if (node == NULL)
+        exit(EXIT_FAILURE);
+
     node->data = x;
     node->left = node->right = NULL;
+
     return node;
 }
 
-// Returns the next node in Morris preorder traversal.
-// Also stores the node's data and child structure.
-int getNext(Node **curr, int *data, int *hasLeft, int *hasRight)
+// Types of Morris traversal events
+typedef enum
 {
-    while (*curr != NULL)
+    END,
+    WITHOUT_LEFT,
+    WITH_LEFT,
+    LEFT_DONE
+} Event;
+
+// Return the next structural traversal event
+Event getNext(Node **curr, int *data)
+{
+
+    if (*curr == NULL)
+        return END;
+
+    // Visit a node without a left subtree
+    if ((*curr)->left == NULL)
     {
-        // If there is no left subtree
-        if ((*curr)->left == NULL)
-        {
-            *data = (*curr)->data;
-            *hasLeft = 0;
-            *hasRight = ((*curr)->right != NULL);
-
-            *curr = (*curr)->right;
-            return 1;
-        }
-
-        // Find the inorder predecessor
-        Node *pred = (*curr)->left;
-
-        while (pred->right != NULL && pred->right != *curr)
-            pred = pred->right;
-
-        // Create a temporary thread
-        if (pred->right == NULL)
-        {
-            *data = (*curr)->data;
-            *hasLeft = 1;
-            *hasRight = ((*curr)->right != NULL);
-
-            pred->right = *curr;
-            *curr = (*curr)->left;
-
-            return 1;
-        }
-
-        // Remove the temporary thread
-        pred->right = NULL;
+        *data = (*curr)->data;
         *curr = (*curr)->right;
+
+        return WITHOUT_LEFT;
     }
 
-    return 0;
+    // Find the inorder predecessor
+    Node *pred = (*curr)->left;
+
+    while (pred->right != NULL && pred->right != *curr)
+        pred = pred->right;
+
+    // Visit a node and create a temporary thread
+    if (pred->right == NULL)
+    {
+        *data = (*curr)->data;
+        pred->right = *curr;
+        *curr = (*curr)->left;
+
+        return WITH_LEFT;
+    }
+
+    // Remove the temporary thread
+    pred->right = NULL;
+    *curr = (*curr)->right;
+
+    return LEFT_DONE;
 }
 
-int isIdentical(Node *r1, Node *r2)
+bool isIdentical(Node *r1, Node *r2)
 {
+
+    // Avoid simultaneous traversal of the same tree
+    if (r1 == r2)
+        return true;
+
     Node *curr1 = r1;
     Node *curr2 = r2;
 
-    while (1)
+    bool same = true;
+
+    while (true)
     {
-        int data1, data2;
-        int left1, right1;
-        int left2, right2;
+        int data1 = 0, data2 = 0;
 
-        int found1 = getNext(&curr1, &data1, &left1, &right1);
-        int found2 = getNext(&curr2, &data2, &left2, &right2);
+        Event event1 = getNext(&curr1, &data1);
+        Event event2 = getNext(&curr2, &data2);
 
-        // If both traversals are complete
-        if (!found1 && !found2)
-            return 1;
+        // Both traversals are complete
+        if (event1 == END && event2 == END)
+            break;
 
-        // If only one traversal is complete
-        if (found1 != found2)
-            return 0;
+        // Compare structural events
+        if (event1 != event2)
+            same = false;
 
-        // Compare node data and tree structure
-        if (data1 != data2 || left1 != left2 || right1 != right2)
-            return 0;
+        // Compare data for node visitation events
+        else if (event1 == WITH_LEFT || event1 == WITHOUT_LEFT)
+        {
+
+            if (data1 != data2)
+                same = false;
+        }
     }
+
+    return same;
 }
 
 int main()
 {
+
     // Create first tree
     Node *r1 = newNode(1);
     r1->left = newNode(2);
@@ -975,8 +1068,7 @@ int main()
     r2->right = newNode(3);
     r2->left->left = newNode(4);
 
-    // Check whether both trees are identical
-    printf("%d\n", isIdentical(r1, r2));
+    printf("%s\n", isIdentical(r1, r2) ? "true" : "false");
 
     return 0;
 }
@@ -986,8 +1078,7 @@ int main()
 
     class Node {
     int data;
-    Node left;
-    Node right;
+    Node left, right;
 
     Node(int x)
     {
@@ -998,101 +1089,90 @@ int main()
 
 class GFG {
 
-    // Stores the information of the next node in Morris
-    // preorder traversal
-    static class Result {
-        boolean found;
+    // Types of Morris traversal events
+    enum Event { END, WITHOUT_LEFT, WITH_LEFT, LEFT_DONE }
+
+    // Maintain the current traversal state
+    static class Traversal {
+        Node curr;
         int data;
-        boolean hasLeft;
-        boolean hasRight;
 
-        Result(boolean found, int data, boolean hasLeft,
-               boolean hasRight)
+        Traversal(Node root) { curr = root; }
+
+        // Return the next structural traversal event
+        Event getNext()
         {
-            this.found = found;
-            this.data = data;
-            this.hasLeft = hasLeft;
-            this.hasRight = hasRight;
-        }
-    }
+            if (curr == null)
+                return Event.END;
 
-    // Returns the next node in Morris preorder traversal
-    // and stores its data and child structure
-    static Result getNext(Node[] curr)
-    {
-
-        while (curr[0] != null) {
-
-            // If there is no left subtree
-            if (curr[0].left == null) {
-                int data = curr[0].data;
-                boolean hasLeft = false;
-                boolean hasRight = curr[0].right != null;
-
-                curr[0] = curr[0].right;
-
-                return new Result(true, data, hasLeft,
-                                  hasRight);
+            // Visit a node without a left subtree
+            if (curr.left == null) {
+                data = curr.data;
+                curr = curr.right;
+                return Event.WITHOUT_LEFT;
             }
 
             // Find the inorder predecessor
-            Node pred = curr[0].left;
+            Node pred = curr.left;
 
-            while (pred.right != null
-                   && pred.right != curr[0])
+            while (pred.right != null && pred.right != curr)
                 pred = pred.right;
 
-            // Create a temporary thread
+            // Visit a node and create a temporary thread
             if (pred.right == null) {
-                int data = curr[0].data;
-                boolean hasLeft = true;
-                boolean hasRight = curr[0].right != null;
+                data = curr.data;
+                pred.right = curr;
+                curr = curr.left;
 
-                pred.right = curr[0];
-                curr[0] = curr[0].left;
-
-                return new Result(true, data, hasLeft,
-                                  hasRight);
+                return Event.WITH_LEFT;
             }
 
             // Remove the temporary thread
             pred.right = null;
-            curr[0] = curr[0].right;
-        }
+            curr = curr.right;
 
-        return new Result(false, 0, false, false);
+            return Event.LEFT_DONE;
+        }
     }
 
     static boolean isIdentical(Node r1, Node r2)
     {
 
-        Node[] curr1 = { r1 };
-        Node[] curr2 = { r2 };
+        // Avoid simultaneous traversal of the same tree
+        if (r1 == r2)
+            return true;
+
+        Traversal t1 = new Traversal(r1);
+        Traversal t2 = new Traversal(r2);
+
+        boolean same = true;
 
         while (true) {
+            Event event1 = t1.getNext();
+            Event event2 = t2.getNext();
 
-            Result res1 = getNext(curr1);
-            Result res2 = getNext(curr2);
+            // Both traversals are complete
+            if (event1 == Event.END && event2 == Event.END)
+                break;
 
-            // If both traversals are complete
-            if (!res1.found && !res2.found)
-                return true;
+            // Compare structural events
+            if (event1 != event2)
+                same = false;
 
-            // If only one traversal is complete
-            if (res1.found != res2.found)
-                return false;
+            // Compare data for node visitation events
+            else if (event1 == Event.WITH_LEFT
+                     || event1 == Event.WITHOUT_LEFT) {
 
-            // Compare node data and tree structure
-            if (res1.data != res2.data
-                || res1.hasLeft != res2.hasLeft
-                || res1.hasRight != res2.hasRight)
-                return false;
+                if (t1.data != t2.data)
+                    same = false;
+            }
         }
+
+        return same;
     }
 
     public static void main(String[] args)
     {
-
         // Create first tree
         Node r1 = new Node(1);
         r1.left = new Node(2);
@@ -1105,7 +1185,6 @@ class GFG {
         r2.right = new Node(3);
         r2.left.left = new Node(4);
 
-        // Check whether both trees are identical
         System.out.println(isIdentical(r1, r2));
     }
 }
@@ -1113,53 +1192,48 @@ class GFG {
 
             Python
 
-    class Node:
-    def __init__(self, x):
-        self.data = x
-        self.left = None
-        self.right = None
+    from types import SimpleNamespace
+
+# Create a new tree node
+def newNode(x):
+    return SimpleNamespace(data=x, left=None, right=None)
 
 
-# Returns the next node in Morris preorder traversal.
-# Also returns the updated current node, data and child structure.
-def getNext(curr):
+def isIdentical(r1, r2):
 
-    while curr is not None:
+    # Types of Morris traversal events
+    END, WITHOUT_LEFT, WITH_LEFT, LEFT_DONE = range(4)
 
-        # If there is no left subtree
+    # Return the next structural traversal event
+    def getNext(curr):
+
+        if curr is None:
+            return END, curr, 0
+
+        # Visit a node without a left subtree
         if curr.left is None:
-            data = curr.data
-            hasLeft = False
-            hasRight = curr.right is not None
-
-            curr = curr.right
-            return curr, True, data, hasLeft, hasRight
+            return WITHOUT_LEFT, curr.right, curr.data
 
         # Find the inorder predecessor
         pred = curr.left
 
-        while pred.right is not None and pred.right != curr:
+        while pred.right is not None and pred.right is not curr:
             pred = pred.right
 
-        # Create a temporary thread
+        # Visit a node and create a temporary thread
         if pred.right is None:
-            data = curr.data
-            hasLeft = True
-            hasRight = curr.right is not None
-
             pred.right = curr
-            curr = curr.left
 
-            return curr, True, data, hasLeft, hasRight
+            return WITH_LEFT, curr.left, curr.data
 
         # Remove the temporary thread
         pred.right = None
-        curr = curr.right
 
-    return curr, False, None, False, False
+        return LEFT_DONE, curr.right, 0
 
-
-def isIdentical(r1, r2):
+    # Avoid simultaneous traversal of the same tree
+    if r1 is r2:
+        return True
 
     curr1 = r1
     curr2 = r2
@@ -1167,24 +1241,21 @@ def isIdentical(r1, r2):
     same = True
 
     while True:
+        event1, curr1, data1 = getNext(curr1)
+        event2, curr2, data2 = getNext(curr2)
 
-        curr1, found1, data1, left1, right1 = getNext(curr1)
-        curr2, found2, data2, left2, right2 = getNext(curr2)
-
-        # If both traversals are complete
-        if not found1 and not found2:
+        # Both traversals are complete
+        if event1 == END and event2 == END:
             break
 
-        # If only one traversal is complete
-        if found1 != found2:
+        # Compare structural events
+        if event1 != event2:
             same = False
-            continue
 
-        # Compare node data and tree structure
-        if (data1 != data2 or
-            left1 != left2 or
-                right1 != right2):
-            same = False
+        # Compare data for node visitation events
+        elif event1 == WITH_LEFT or event1 == WITHOUT_LEFT:
+            if data1 != data2:
+                same = False
 
     return same
 
@@ -1192,19 +1263,18 @@ def isIdentical(r1, r2):
 if __name__ == "__main__":
 
     # Create first tree
-    r1 = Node(1)
-    r1.left = Node(2)
-    r1.right = Node(3)
-    r1.left.left = Node(4)
+    r1 = newNode(1)
+    r1.left = newNode(2)
+    r1.right = newNode(3)
+    r1.left.left = newNode(4)
 
     # Create second tree
-    r2 = Node(1)
-    r2.left = Node(2)
-    r2.right = Node(3)
-    r2.left.left = Node(4)
+    r2 = newNode(1)
+    r2.left = newNode(2)
+    r2.right = newNode(3)
+    r2.left.left = newNode(4)
 
-    # Check whether both trees are identical
-    print(isIdentical(r1, r2))
+    print(str(isIdentical(r1, r2)).lower())
 
 
             C#
@@ -1213,8 +1283,7 @@ if __name__ == "__main__":
 
 class Node {
     public int data;
-    public Node left;
-    public Node right;
+    public Node left, right;
 
     public Node(int x)
     {
@@ -1225,85 +1294,87 @@ class Node {
 
 class GFG {
 
-    // Returns the next node in Morris preorder traversal
-    // and stores its data and child structure
-    static bool GetNext(ref Node curr, out int data,
-                        out bool hasLeft, out bool hasRight)
+    // Types of Morris traversal events
+    public enum Event {
+        END,
+        WITHOUT_LEFT,
+        WITH_LEFT,
+        LEFT_DONE
+    }
+
+    // Return the next structural traversal event
+    public static Event getNext(ref Node curr, out int data)
     {
+        data = 0;
 
-        while (curr != null) {
+        if (curr == null)
+            return Event.END;
 
-            // If there is no left subtree
-            if (curr.left == null) {
-                data = curr.data;
-                hasLeft = false;
-                hasRight = curr.right != null;
-
-                curr = curr.right;
-                return true;
-            }
-
-            // Find the inorder predecessor
-            Node pred = curr.left;
-
-            while (pred.right != null && pred.right != curr)
-                pred = pred.right;
-
-            // Create a temporary thread
-            if (pred.right == null) {
-                data = curr.data;
-                hasLeft = true;
-                hasRight = curr.right != null;
-
-                pred.right = curr;
-                curr = curr.left;
-
-                return true;
-            }
-
-            // Remove the temporary thread
-            pred.right = null;
+        // Visit a node without a left subtree
+        if (curr.left == null) {
+            data = curr.data;
             curr = curr.right;
+            return Event.WITHOUT_LEFT;
         }
 
-        data = 0;
-        hasLeft = false;
-        hasRight = false;
+        // Find the inorder predecessor
+        Node pred = curr.left;
 
-        return false;
+        while (pred.right != null && pred.right != curr)
+            pred = pred.right;
+
+        // Visit a node and create a temporary thread
+        if (pred.right == null) {
+            data = curr.data;
+            pred.right = curr;
+            curr = curr.left;
+
+            return Event.WITH_LEFT;
+        }
+
+        // Remove the temporary thread
+        pred.right = null;
+        curr = curr.right;
+
+        return Event.LEFT_DONE;
     }
 
     static bool isIdentical(Node r1, Node r2)
     {
 
+        // Avoid simultaneous traversal of the same tree
+        if (r1 == r2)
+            return true;
+
         Node curr1 = r1;
         Node curr2 = r2;
 
+        bool same = true;
+
         while (true) {
-
             int data1, data2;
-            bool left1, right1;
-            bool left2, right2;
 
-            bool found1 = GetNext(ref curr1, out data1,
-                                  out left1, out right1);
+            Event event1 = getNext(ref curr1, out data1);
+            Event event2 = getNext(ref curr2, out data2);
 
-            bool found2 = GetNext(ref curr2, out data2,
-                                  out left2, out right2);
+            // Both traversals are complete
+            if (event1 == Event.END && event2 == Event.END)
+                break;
 
-            // If both traversals are complete
-            if (!found1 && !found2)
-                return true;
+            // Compare structural events
+            if (event1 != event2)
+                same = false;
 
-            // If only one traversal is complete
-            if (found1 != found2)
-                return false;
+            // Compare data for node visitation events
+            else if (event1 == Event.WITH_LEFT
+                     || event1 == Event.WITHOUT_LEFT) {
 
-            // Compare node data and tree structure
-            if (data1 != data2 || left1 != left2
-                || right1 != right2)
-                return false;
+                if (data1 != data2)
+                    same = false;
+            }
         }
+
+        return same;
     }
 
     static void Main()
@@ -1321,70 +1392,61 @@ class GFG {
         r2.right = new Node(3);
         r2.left.left = new Node(4);
 
-        // Check whether both trees are identical
-        Console.WriteLine(isIdentical(r1, r2));
+        Console.WriteLine(isIdentical(r1, r2)
+                              .ToString()
+                              .ToLowerInvariant());
     }
 }
 
 
             JavaScript
 
-    class Node {
-    constructor(x)
-    {
-        this.data = x;
-        this.left = null;
-        this.right = null;
-    }
-}
-
-// Returns the next node in Morris preorder traversal.
-// Also returns the updated current node, data and child
-// structure.
-function getNext(curr)
+    // Create a new tree node
+function newNode(x)
 {
-
-    while (curr != null) {
-
-        // If there is no left subtree
-        if (curr.left == null) {
-            let data = curr.data;
-            let hasLeft = false;
-            let hasRight = curr.right != null;
-
-            curr = curr.right;
-
-            return [ curr, true, data, hasLeft, hasRight ];
-        }
-
-        // Find the inorder predecessor
-        let pred = curr.left;
-
-        while (pred.right != null && pred.right != curr)
-            pred = pred.right;
-
-        // Create a temporary thread
-        if (pred.right == null) {
-            let data = curr.data;
-            let hasLeft = true;
-            let hasRight = curr.right != null;
-
-            pred.right = curr;
-            curr = curr.left;
-
-            return [ curr, true, data, hasLeft, hasRight ];
-        }
-
-        // Remove the temporary thread
-        pred.right = null;
-        curr = curr.right;
-    }
-
-    return [ curr, false, null, false, false ];
+    return {data : x, left : null, right : null};
 }
 
 function isIdentical(r1, r2)
 {
+
+    // Types of Morris traversal events
+    const END = 0;
+    const WITHOUT_LEFT = 1;
+    const WITH_LEFT = 2;
+    const LEFT_DONE = 3;
+
+    // Return the next structural traversal event
+    const getNext = (curr) => {
+        if (curr === null)
+            return [ END, curr, 0 ];
+
+        // Visit a node without a left subtree
+        if (curr.left === null)
+            return [ WITHOUT_LEFT, curr.right, curr.data ];
+
+        // Find the inorder predecessor
+        let pred = curr.left;
+
+        while (pred.right !== null && pred.right !== curr)
+            pred = pred.right;
+
+        // Visit a node and create a temporary thread
+        if (pred.right === null) {
+            pred.right = curr;
+
+            return [ WITH_LEFT, curr.left, curr.data ];
+        }
+
+        // Remove the temporary thread
+        pred.right = null;
+
+        return [ LEFT_DONE, curr.right, 0 ];
+    };
+
+    // Avoid simultaneous traversal of the same tree
+    if (r1 === r2)
+        return true;
 
     let curr1 = r1;
     let curr2 = r2;
@@ -1392,57 +1454,45 @@ function isIdentical(r1, r2)
     let same = true;
 
     while (true) {
+        let event1, event2, data1, data2;
 
-        let result1 = getNext(curr1);
-        let result2 = getNext(curr2);
+        [event1, curr1, data1] = getNext(curr1);
+        [event2, curr2, data2] = getNext(curr2);
 
-        curr1 = result1[0];
-        let found1 = result1[1];
-        let data1 = result1[2];
-        let left1 = result1[3];
-        let right1 = result1[4];
-
-        curr2 = result2[0];
-        let found2 = result2[1];
-        let data2 = result2[2];
-        let left2 = result2[3];
-        let right2 = result2[4];
-
-        // If both traversals are complete
-        if (!found1 && !found2)
+        // Both traversals are complete
+        if (event1 === END && event2 === END)
             break;
 
-        // If only one traversal is complete
-        if (found1 != found2) {
+        // Compare structural events
+        if (event1 !== event2)
             same = false;
-            continue;
-        }
 
-        // Compare node data and tree structure
-        if (data1 != data2 || left1 != left2
-            || right1 != right2) {
-            same = false;
+        // Compare data for node visitation events
+        else if (event1 === WITH_LEFT
+                 || event1 === WITHOUT_LEFT) {
+
+            if (data1 !== data2)
+                same = false;
         }
     }
 
     return same;
 }
 
-// Driver Code
+// Driver code
 
 // Create first tree
-let r1 = new Node(1);
-r1.left = new Node(2);
-r1.right = new Node(3);
-r1.left.left = new Node(4);
+let r1 = newNode(1);
+r1.left = newNode(2);
+r1.right = newNode(3);
+r1.left.left = newNode(4);
 
 // Create second tree
-let r2 = new Node(1);
-r2.left = new Node(2);
-r2.right = new Node(3);
-r2.left.left = new Node(4);
+let r2 = newNode(1);
+r2.left = newNode(2);
+r2.right = newNode(3);
+r2.left.left = newNode(4);
 
-// Check whether both trees are identical
 console.log(isIdentical(r1, r2));
 
 Outputtrue

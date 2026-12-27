@@ -1,6 +1,6 @@
 # Tywin's War Strategy - GeeksforGeeks
 
-Given an array arr[] of length n, where arr[i] is the number of soldiers in the i-th troop, and an integer k. A troop is called lucky if its soldier count is a multiple of k. Find the minimum total number of soldiers to add across all troops so that at least ⌈n / 2⌉ troops become lucky. You may add any number of soldiers to any troop.Examples:Input: arr[] = [3, 5, 6, 7, 9, 10], k = 4Output: 4Explanation: We need at least 3 lucky troops since ⌈ 6 / 2 ⌉ = 3.Currently, no troop is divisible by 4.Add 1 soldier for troop 3 → 4,Add 2 for troop 6 → 8,Add 1 for troop 7 → 8.New array: [4, 5, 8, 8, 9, 10] with 3 lucky troops (4, 8, 8).Total soldiers added = 4.Input: arr[] = [5, 6, 3, 2, 1], k = 2Output: 1Explanation: Add 1 soldier to the troop with 1 soldier → arr = [5, 6, 3, 2, 2]. Now 3 troops (6, 2, and 2) are divisible by 2. Since ⌈ 5/2 ⌉ = 3, the requirement is met.Try It YourselfTable of Content[Naive Approach] Generating All Sub Set - O(n * 2n) Time and O(1) Space[Expected Approach - 1] Using Sorting - O(n log(n)) Time and O(n) Space[Expected Approach 2] Using Min Heap[Naive Approach] Generating All Sub Set - O(n * 2n) Time and O(1) SpaceThe main idea is to try all possible subset of troops that could be made lucky and calculate the minimum total number of soldiers needed.For each selected troop, if its current count arr[i] is not divisible by k, we compute the number of soldiers to add as k - (arr[i] % k), this is the smallest amount needed to reach the next multiple of k.We sum up these additions for each valid combination and pick the one with the least total soldiers added.
+Given an array arr[] of size n, where arr[i] represents the number of soldiers in the i-th troop, and an integer k, a troop is considered lucky if its number of soldiers is divisible by k.Find the minimum total number of soldiers to add across all troops so that at least ⌈n/2⌉  troops become lucky.Examples:Input: arr[] = [3, 5, 6, 7, 9, 10], k = 4Output: 4Explanation: We need at least 3 lucky troops since ⌈ 6 / 2 ⌉ = 3.Currently, no troop is divisible by 4.Add 1 soldier for troop 3 -> 4,Add 2 for troop 6 ->  8,Add 1 for troop 7 ->  8.New array: [4, 5, 8, 8, 9, 10] with 3 lucky troops (4, 8, 8).Total soldiers added = 4.Input: arr[] = [5, 6, 3, 2, 1], k = 2Output: 1Explanation: Add 1 soldier to the troop with 1 soldier -> arr = [5, 6, 3, 2, 2]. Now 3 troops (6, 2, and 2) are divisible by 2. Since ⌈ 5/2 ⌉ = 3, the requirement is met.Try It YourselfTable of Content[Naive Approach] Generating All Subsets - O(n * 2^n) Time and O(1) Space[Expected Approach 1] Sorting - O(n log(n)) Time and O(n) Space[Expected Approach 2] Min Heap[Naive Approach] Generating All Subsets - O(n * 2^n) Time and O(1) SpaceThe idea is to try all possible subsets of troops and calculate the total additional soldiers required to make the selected troops lucky.For each selected troop, calculate the additional soldiers needed to reach the next multiple of k. If arr[i] is already divisible by k, no additional soldiers are required; otherwise, the cost is k - (arr[i] % k).Calculate the total cost for each combination containing at least ⌈n/2⌉ troops and select the minimum among them.
             C++
 
     #include <iostream>
@@ -256,7 +256,8 @@ const arr = [3, 5, 6, 7, 9, 11];
 const k = 4;
 console.log(minSoldiers(arr, k));
 
-[Expected Approach - 1] Using Sorting - O(n log(n)) Time and O(n) SpaceThe idea is to calculate how many soldiers need to be added to each troop to make it lucky, means divisible by k. If a troop is already lucky, the cost is zero. Otherwise, the cost to make it lucky is calculated as k - (arr[i] % k). We collect these costs for all troops and sort them in increasing order. Since we need at least half of the troops to be lucky, we select the smallest ceil(n / 2) costs and add them.
+Output3
+Note: This approach is suitable only for small values of n because the number of subsets grows exponentially. Also, the expression 1 << n used to generate all subsets can cause integer overflow when n is large.[Expected Approach 1] Sorting - O(n log(n)) Time and O(n) SpaceThe idea is to select the troops that require the fewest additional soldiers to become lucky.Detailed Steps:Calculate the minimum number of troops required to be lucky: need = (n + 1) / 2.Calculate the cost of making each troop lucky:If arr[i] is divisible by k, its cost is 0.Otherwise, its cost is k - (arr[i] % k).Store all calculated costs in a separate array.Sort the costs in ascending order so that the smallest costs come first.Add the first need costs to get the minimum total number of additional soldiers.
             C++
 
     #include <iostream>
@@ -308,7 +309,7 @@ public class GfG {
     public static int minSoldiers(int[] arr, int k) {
         int n = arr.length;
         int need = (n + 1) / 2;
-        List<Integer> costs = new ArrayList<>();
+        ArrayList<Integer> costs = new ArrayList<>();
 
         for (int num : arr) {
             if (num % k == 0) {
@@ -438,13 +439,13 @@ let arr = [3, 5, 6, 7, 9, 11];
 let k = 4;
 console.log(minSoldiers(arr, k));
 
-[Expected Approach 2] Using Min HeapWe can further optimize by first counting how many troops are already lucky. If that’s enough, we return zero. Otherwise, we compute costs only for the unlucky troops and pick the smallest ones needed to reach the target, avoiding full sorting.
+Output3
+[Expected Approach 2] Min HeapInstead of sorting all costs, use a min heap to efficiently select the troops requiring the fewest additional soldiers. Since already lucky troops have a cost of 0, we only need to store the costs of the remaining troops.Detailed Steps:Calculate the minimum number of lucky troops required: need = ⌈n/2⌉ Traverse the array, count the already lucky troops, and insert the costs of the remaining troops into a min heap. cost = k - (arr[i] % k)If the number of already lucky troops is at least need, return 0.Otherwise, calculate the remaining troops required:  remaining = need - luckyExtract the smallest remaining costs from the min heap and add them to get the minimum total cost.Consider:arr = [3, 5, 6, 7, 9, 11], k = 4We need at least 3 lucky troops. Initially, none of the troops is lucky.Calculate the additional soldiers required for each troop and insert the costs into the min heap: [1, 3, 2, 1, 3, 1].Since all troops are unlucky, we need to make 3 more troops lucky.Extract the three smallest costs from the min heap: 1, 1, and 1.Add these costs to get 1 + 1 + 1 = 3.Therefore, the minimum number of additional soldiers required is 3.
             C++
 
     #include <iostream>
 #include <vector>
 #include <queue>
-
 using namespace std;
 
 int minSoldiers(vector<int>& arr, int k) {
@@ -452,27 +453,30 @@ int minSoldiers(vector<int>& arr, int k) {
     int need = (n + 1) / 2;
     int lucky = 0;
 
-    // Min-heap for storing costs to make a troop lucky
-    priority_queue<int, vector<int>, greater<int>> pq;
+    priority_queue<int, vector<int>, greater<int>> minHeap;
 
+    // Count lucky troops and insert costs of remaining troops.
     for (int num : arr) {
         if (num % k == 0) {
-            ++lucky;
+            lucky++;
         } else {
-            pq.push(k - (num % k));
+            minHeap.push(k - (num % k));
         }
     }
 
-    // If already enough lucky troops, cost is 0
-    if (lucky >= need) return 0;
+    // Check if enough troops are already lucky.
+    if (lucky >= need) {
+        return 0;
+    }
 
+    // Calculate the remaining troops required.
+    int remaining = need - lucky;
     int total = 0;
-    int req = need - lucky;
 
-    // Take smallest required costs from heap
-    for (int i = 0; i < req && !pq.empty(); ++i) {
-        total += pq.top();
-        pq.pop();
+    // Add the smallest remaining costs.
+    while (remaining--) {
+        total += minHeap.top();
+        minHeap.pop();
     }
 
     return total;
@@ -481,7 +485,9 @@ int minSoldiers(vector<int>& arr, int k) {
 int main() {
     vector<int> arr = {3, 5, 6, 7, 9, 11};
     int k = 4;
+
     cout << minSoldiers(arr, k) << endl;
+
     return 0;
 }
 
@@ -490,32 +496,35 @@ int main() {
 
     import java.util.PriorityQueue;
 
-public class GfG {
+public class GFG {
     public static int minSoldiers(int[] arr, int k) {
         int n = arr.length;
         int need = (n + 1) / 2;
         int lucky = 0;
 
-        // Min-heap for storing costs to make a troop lucky
-        PriorityQueue<Integer> pq = new PriorityQueue<>();
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
 
+        // Count lucky troops and insert costs of remaining troops.
         for (int num : arr) {
             if (num % k == 0) {
-                ++lucky;
+                lucky++;
             } else {
-                pq.add(k - (num % k));
+                minHeap.add(k - (num % k));
             }
         }
 
-        // If already enough lucky troops, cost is 0
-        if (lucky >= need) return 0;
+        // Check if enough troops are already lucky.
+        if (lucky >= need) {
+            return 0;
+        }
 
+        // Calculate the remaining troops required.
+        int remaining = need - lucky;
         int total = 0;
-        int req = need - lucky;
 
-        // Take smallest `required` costs from heap
-        for (int i = 0; i < req && !pq.isEmpty(); ++i) {
-            total += pq.poll();
+        // Add the smallest remaining costs.
+        while (remaining-- > 0) {
+            total += minHeap.poll();
         }
 
         return total;
@@ -524,6 +533,7 @@ public class GfG {
     public static void main(String[] args) {
         int[] arr = {3, 5, 6, 7, 9, 11};
         int k = 4;
+
         System.out.println(minSoldiers(arr, k));
     }
 }
@@ -538,32 +548,34 @@ def minSoldiers(arr, k):
     need = (n + 1) // 2
     lucky = 0
 
-    # Min-heap for storing costs to make a troop lucky
-    pq = []
+    minHeap = []
 
+    # Count lucky troops and insert costs of remaining troops.
     for num in arr:
         if num % k == 0:
             lucky += 1
         else:
-            heapq.heappush(pq, k - (num % k))
+            heapq.heappush(minHeap, k - (num % k))
 
-    # If already enough lucky troops, cost is 0
+    # Check if enough troops are already lucky.
     if lucky >= need:
         return 0
 
+    # Calculate the remaining troops required.
+    remaining = need - lucky
     total = 0
-    required = need - lucky
 
-    # Take smallest `required` costs from heap
-    for _ in range(required):
-        if pq:
-            total += heapq.heappop(pq)
+    # Add the smallest remaining costs.
+    while remaining > 0:
+        total += heapq.heappop(minHeap)
+        remaining -= 1
 
     return total
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     arr = [3, 5, 6, 7, 9, 11]
     k = 4
+
     print(minSoldiers(arr, k))
 
 
@@ -572,33 +584,36 @@ if __name__ == "__main__":
     using System;
 using System.Collections.Generic;
 
-public class GfG {
+public class GFG {
     public static int minSoldiers(int[] arr, int k) {
         int n = arr.Length;
         int need = (n + 1) / 2;
         int lucky = 0;
 
-        // Min-heap for storing costs to make a troop lucky
-        SortedSet<int> pq = new SortedSet<int>();
+        var minHeap = new PriorityQueue<int, int>();
 
+        // Count lucky troops and insert costs of remaining troops.
         foreach (int num in arr) {
             if (num % k == 0) {
                 lucky++;
             } else {
-                pq.Add(k - (num % k));
+                int cost = k - (num % k);
+                minHeap.Enqueue(cost, cost);
             }
         }
 
-        // If already enough lucky troops, cost is 0
-        if (lucky >= need) return 0;
+        // Check if enough troops are already lucky.
+        if (lucky >= need) {
+            return 0;
+        }
 
+        // Calculate the remaining troops required.
+        int remaining = need - lucky;
         int total = 0;
-        int required = need - lucky;
 
-        // Take smallest `required` costs from heap
-        for (int i = 0; i < required && pq.Count > 0; i++) {
-            total += pq.Min;
-            pq.Remove(pq.Min);
+        // Add the smallest remaining costs.
+        while (remaining-- > 0) {
+            total += minHeap.Dequeue();
         }
 
         return total;
@@ -607,6 +622,7 @@ public class GfG {
     public static void Main() {
         int[] arr = {3, 5, 6, 7, 9, 11};
         int k = 4;
+
         Console.WriteLine(minSoldiers(arr, k));
     }
 }
@@ -614,40 +630,100 @@ public class GfG {
 
             JavaScript
 
-    function minSoldiers(arr, k) {
+    class MinHeap {
+    constructor() {
+        this.heap = [];
+    }
+
+    push(val) {
+        this.heap.push(val);
+        let i = this.heap.length - 1;
+
+        while (i > 0) {
+            let p = Math.floor((i - 1) / 2);
+
+            if (this.heap[p] <= this.heap[i])
+                break;
+
+            [this.heap[p], this.heap[i]] = [this.heap[i], this.heap[p]];
+            i = p;
+        }
+    }
+
+    pop() {
+        let min = this.heap[0];
+        let last = this.heap.pop();
+
+        if (this.heap.length > 0) {
+            this.heap[0] = last;
+            let i = 0;
+
+            while (true) {
+                let left = 2 * i + 1;
+                let right = 2 * i + 2;
+                let smallest = i;
+
+                if (left < this.heap.length &&
+                    this.heap[left] < this.heap[smallest]) {
+                    smallest = left;
+                }
+
+                if (right < this.heap.length &&
+                    this.heap[right] < this.heap[smallest]) {
+                    smallest = right;
+                }
+
+                if (smallest === i)
+                    break;
+
+                [this.heap[i], this.heap[smallest]] =
+                    [this.heap[smallest], this.heap[i]];
+
+                i = smallest;
+            }
+        }
+
+        return min;
+    }
+}
+
+function minSoldiers(arr, k) {
     let n = arr.length;
     let need = Math.floor((n + 1) / 2);
     let lucky = 0;
 
-    // Min-heap for storing costs to make a troop lucky
-    let pq = [];
+    let minHeap = new MinHeap();
 
+    // Count lucky troops and insert costs of remaining troops.
     for (let num of arr) {
         if (num % k === 0) {
             lucky++;
         } else {
-            pq.push(k - (num % k));
-            pq.sort((a, b) => a - b);
+            minHeap.push(k - (num % k));
         }
     }
 
-    // If already enough lucky troops, cost is 0
-    if (lucky >= need) return 0;
+    // Check if enough troops are already lucky.
+    if (lucky >= need)
+        return 0;
 
+    // Calculate the remaining troops required.
+    let remaining = need - lucky;
     let total = 0;
-    let required = need - lucky;
 
-    // Take smallest `required` costs from heap
-    for (let i = 0; i < required && pq.length > 0; i++) {
-        total += pq.shift();
+    // Add the smallest remaining costs.
+    while (remaining-- > 0) {
+        total += minHeap.pop();
     }
 
     return total;
 }
 
-// Driver Code
+// Driver code
 let arr = [3, 5, 6, 7, 9, 11];
 let k = 4;
+
 console.log(minSoldiers(arr, k));
 
-Time Complexity: O(n + m * log(m)), where m is the number of unlucky troops (at most n).Auxiliary Space: O(m)
+Output3
+Time Complexity: O(n + m log m), where m is the number of unlucky troops.Auxiliary Space: O(m), for storing costs in the min heap.

@@ -1,52 +1,49 @@
 # Peak in a 2D Array/Matrix - GeeksforGeeks
 
-Given a 2D matrix mat[][], identify any peak element within the matrix. An element is considered a peak if it is greater than or equal to its four immediate neighbors: top, bottom, left, and right. For corner and edge elements, any missing neighbors are treated as having a value of negative infinity.A peak element is not necessarily the global maximum, it only needs to satisfy the condition relative to its adjacent elements. Multiple peak elements may exist, and the algorithm may return any one of them.Examples: Input: mat[][] = [[10, 20, 15],                             [21, 30, 14],                             [7,  16, 32]]Output: [1, 1]Explanation:  The value at index {1, 1} is 30, which is greater than or equal to all its valid neighbors: Left = 21, Right = 14, Top = 20, Bottom = 16. So, it satisfies the peak condition. Alternatively, {2, 2} with value 32 also qualifies as a peak.Input: mat[][] = [[17, 7],                            [11, 10]]Output: [0, 0]Explanation: The value at index {0 0} is 17. Its neighbors are: Right= 7, Bottom = 11. Since 17 is greater than or equal to both (and top and left are out of bounds), it qualifies as a peak element.Try It YourselfTable of Content [Naive Approach] Using Two Loops - O(n × m) Time and O(1) Space[Expected Approach] Binary Search on Columns (2D Peak Finding) [Naive Approach] Using Two Loops - O(n × m) Time and O(1) SpaceThe idea is to iterate through each element in the matrix and check whether it is greater than or equal to all its valid neighbors (top, bottom, left, and right). The first such element found is returned as a peak.
+Given a matrix mat[][], find and return the indices of any peak element in the matrix.An element is considered a peak if it is greater than or equal to its four immediate neighbors: top, bottom, left, and right. For corner and edge elements, any missing neighbors are treated as having a value of negative infinity.Note: A peak element is not necessarily the global maximum, it only needs to satisfy the condition relative to its adjacent elements. Multiple peak elements may exist, return any one of them.Examples: Input: mat[][] = [[10, 20, 15], [21, 30, 14], [7, 16, 32]]Output: [1, 1]Explanation: One of the peak element is 30 at index (1, 1), which is greater than or equal to all its valid neighbors: Left = 21, Right = 14, Top = 20, Bottom = 16. So, it satisfies the peak condition. Alternatively, (2, 2) with value 32 also qualifies as a peak.Input: mat[][] = [[17, 7], [11, 10]]Output: [0, 0]Explanation: 17 is the only peak element at index (0, 0). Its neighbors are: Right= 7, Bottom = 11. Since 17 is greater than or equal to both (and top/left are out of bounds), it qualifies as a peak element.Try It YourselfTable of Content[Naive Approach] Matrix Traversal – O(n × m) Time and O(1) Space[Expected Approach] Binary Search – O(n × log m) Time and O(1) Space[Naive Approach] Matrix Traversal – O(n × m) Time and O(1) SpaceThe idea is to traverse the matrix and compare each element with its four immediate neighbors (top, bottom, left and right).If the current element is greater than or equal to all its valid neighbors, return its position as a peak element.For boundary elements, skip comparisons with missing neighbors, as they are treated as negative infinity.
             C++
 
     #include <iostream>
 #include <vector>
 using namespace std;
 
-vector<int> findPeakGrid(vector<vector<int>>& mat) {
+vector<int> findPeakGrid(vector<vector<int>> &mat)
+{
     int n = mat.size();
     int m = mat[0].size();
 
-    for (int i = 0; i < n; ++i) {
-        for (int j = 0; j < m; ++j) {
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < m; j++)
+        {
             int curr = mat[i][j];
-            bool isPeak = true;
 
-            // check top
+            // Check top neighbor
             if (i > 0 && mat[i - 1][j] > curr)
-                isPeak = false;
+                continue;
 
-            // check bottom
+            // Check bottom neighbor
             if (i + 1 < n && mat[i + 1][j] > curr)
-                isPeak = false;
+                continue;
 
-            // check left
+            // Check left neighbor
             if (j > 0 && mat[i][j - 1] > curr)
-                isPeak = false;
+                continue;
 
-            // check right
-            if (j + 1 < m  && mat[i][j + 1] > curr)
-                isPeak = false;
+            // Check right neighbor
+            if (j + 1 < m && mat[i][j + 1] > curr)
+                continue;
 
-            if (isPeak)
-                return {i, j};
+            return {i, j};
         }
     }
 
     return {-1, -1};
 }
 
-
-int main() {
-    vector<vector<int>> mat = {
-        {10, 20, 15},
-        {21, 30, 14},
-        {7, 16, 32}
-    };
+int main()
+{
+    vector<vector<int>> mat = {{10, 20, 15}, {21, 30, 14}, {7, 16, 32}};
 
     vector<int> peak = findPeakGrid(mat);
     cout << peak[0] << " " << peak[1] << endl;
@@ -56,57 +53,48 @@ int main() {
 
             Java
 
-    import java.util.ArrayList;
+    import java.util.*;
 
-class GfG {
-    public static ArrayList<Integer> findPeakGrid(int[][] mat){
+class GFG {
+    static List<Integer> findPeakGrid(int[][] mat)
+    {
         int n = mat.length;
         int m = mat[0].length;
 
-        for (int i = 0; i < n; ++i) {
-            for (int j = 0; j < m; ++j) {
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
                 int curr = mat[i][j];
-                boolean isPeak = true;
 
-                // check top
+                // Check top neighbor
                 if (i > 0 && mat[i - 1][j] > curr)
-                    isPeak = false;
+                    continue;
 
-                // check bottom
+                // Check bottom neighbor
                 if (i + 1 < n && mat[i + 1][j] > curr)
-                    isPeak = false;
+                    continue;
 
-                // check left
+                // Check left neighbor
                 if (j > 0 && mat[i][j - 1] > curr)
-                    isPeak = false;
+                    continue;
 
-                // check right
+                // Check right neighbor
                 if (j + 1 < m && mat[i][j + 1] > curr)
-                    isPeak = false;
+                    continue;
 
-                if (isPeak) {
-                    ArrayList<Integer> res = new ArrayList<>();
-                    res.add(i);
-                    res.add(j);
-                    return res;
-                }
+                return Arrays.asList(i, j);
             }
         }
 
-        ArrayList<Integer> res = new ArrayList<>();
-        res.add(-1);
-        res.add(-1);
-        return res;
+        return Arrays.asList(-1, -1);
     }
 
-    public static void main(String[] args) {
-        int[][] mat = {
-            {10, 20, 15},
-            {21, 30, 14},
-            {7, 16, 32}
-        };
+    public static void main(String[] args)
+    {
+        int[][] mat = { { 10, 20, 15 },
+                        { 21, 30, 14 },
+                        { 7, 16, 32 } };
 
-        ArrayList<Integer> peak = findPeakGrid(mat);
+        List<Integer> peak = findPeakGrid(mat);
         System.out.println(peak.get(0) + " " + peak.get(1));
     }
 }
@@ -121,37 +109,30 @@ class GfG {
     for i in range(n):
         for j in range(m):
             curr = mat[i][j]
-            isPeak = True
 
-            # check top
+            # Check top neighbor
             if i > 0 and mat[i - 1][j] > curr:
-                isPeak = False
+                continue
 
-            # check bottom
+            # Check bottom neighbor
             if i + 1 < n and mat[i + 1][j] > curr:
-                isPeak = False
+                continue
 
-            # check left
+            # Check left neighbor
             if j > 0 and mat[i][j - 1] > curr:
-                isPeak = False
+                continue
 
-            # check right
+            # Check right neighbor
             if j + 1 < m and mat[i][j + 1] > curr:
-                isPeak = False
+                continue
 
-            if isPeak:
-                return [i, j]
+            return [i, j]
 
     return [-1, -1]
 
 
-if __name__ == "__main__":
-    mat = [
-        [10, 20, 15],
-        [21, 30, 14],
-        [7, 16, 32]
-    ]
-
+if __name__ == '__main__':
+    mat = [[10, 20, 15], [21, 30, 14], [7, 16, 32]]
     peak = findPeakGrid(mat)
     print(peak[0], peak[1])
 
@@ -161,47 +142,44 @@ if __name__ == "__main__":
     using System;
 using System.Collections.Generic;
 
-class GfG {
-    public static List<int> findPeakGrid(int[][] mat) {
+class GFG {
+    static List<int> findPeakGrid(int[][] mat)
+    {
         int n = mat.Length;
         int m = mat[0].Length;
 
-        for (int i = 0; i < n; ++i) {
-            for (int j = 0; j < m; ++j) {
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
                 int curr = mat[i][j];
-                bool isPeak = true;
 
-                // check top
+                // Check top neighbor
                 if (i > 0 && mat[i - 1][j] > curr)
-                    isPeak = false;
+                    continue;
 
-                // check bottom
+                // Check bottom neighbor
                 if (i + 1 < n && mat[i + 1][j] > curr)
-                    isPeak = false;
+                    continue;
 
-                // check left
+                // Check left neighbor
                 if (j > 0 && mat[i][j - 1] > curr)
-                    isPeak = false;
+                    continue;
 
-                // check right
+                // Check right neighbor
                 if (j + 1 < m && mat[i][j + 1] > curr)
-                    isPeak = false;
+                    continue;
 
-                if (isPeak) {
-                    return new List<int> { i, j };
-                }
+                return new List<int>{ i, j };
             }
         }
 
-        return new List<int> { -1, -1 };
+        return new List<int>{ -1, -1 };
     }
 
-    public static void Main() {
-        int[][] mat = new int[][] {
-            new int[] {10, 20, 15},
-            new int[] {21, 30, 14},
-            new int[] {7, 16, 32}
-        };
+    static void Main()
+    {
+        int[][] mat = { new int[] { 10, 20, 15 },
+                        new int[] { 21, 30, 14 },
+                        new int[] { 7, 16, 32 } };
 
         List<int> peak = findPeakGrid(mat);
         Console.WriteLine(peak[0] + " " + peak[1]);
@@ -211,89 +189,83 @@ class GfG {
 
             JavaScript
 
-    function findPeakGrid(mat) {
+    function findPeakGrid(mat)
+{
     const n = mat.length;
     const m = mat[0].length;
 
-    for (let i = 0; i < n; ++i) {
-        for (let j = 0; j < m; ++j) {
+    for (let i = 0; i < n; i++) {
+        for (let j = 0; j < m; j++) {
             const curr = mat[i][j];
-            let isPeak = true;
 
-            // check top
+            // Check top neighbor
             if (i > 0 && mat[i - 1][j] > curr)
-                isPeak = false;
+                continue;
 
-            // check bottom
+            // Check bottom neighbor
             if (i + 1 < n && mat[i + 1][j] > curr)
-                isPeak = false;
+                continue;
 
-            // check left
+            // Check left neighbor
             if (j > 0 && mat[i][j - 1] > curr)
-                isPeak = false;
+                continue;
 
-            // check right
+            // Check right neighbor
             if (j + 1 < m && mat[i][j + 1] > curr)
-                isPeak = false;
+                continue;
 
-            if (isPeak)
-                return [i, j];
+            return [ i, j ];
         }
     }
 
-    return [-1, -1];
+    return [ -1, -1 ];
 }
 
 // Driver Code
-const mat = [
-    [10, 20, 15],
-    [21, 30, 14],
-    [7, 16, 32]
-];
-
+const mat =
+    [ [ 10, 20, 15 ], [ 21, 30, 14 ], [ 7, 16, 32 ] ];
 const peak = findPeakGrid(mat);
-console.log(peak[0] + " " + peak[1]);
+console.log(peak[0], peak[1]);
 
 Output1 1
-[Expected Approach] Binary Search on Columns (2D Peak Finding)This approach uses binary search on the columns of the matrix to efficiently find a peak element. In each iteration, it selects the middle column and identifies the row that contains the maximum element in that column. This element is then compared with its left and right neighbors.If the current element is greater than or equal to both neighbors, it qualifies as a peak and its position is returned. Otherwise, the search continues in the direction of the larger neighbor (left or right), ensuring movement toward a region that must contain a peak. This process continues until a peak is found.Step by Step Implementation:Start binary search on columns from low = 0 to high = m - 1, where m is the number of columns.In each iteration, compute the middle column index: mid = (low + high) / 2.Scan all rows in the mid column to find the row index maxRow where the maximum element exists.Retrieve the left neighbor (if exists) and right neighbor (if exists) of mat[maxRow][mid].If a neighbor is missing (edge case), treat it as negative infinity.If the current element is greater than or equal to both its left and right neighbors, return its position {maxRow, mid} as a peak.If the right neighbor is greater, shift search to the right half by setting low = mid + 1.Otherwise, shift search to the left half by setting high = mid - 1.Repeat the process until a peak is found.
+[Expected Approach] Binary Search – O(n × log m) Time and O(1) SpaceThe idea is to apply binary search on columns and find the maximum element in the middle column. Since this element is greater than or equal to its top and bottom neighbors, we only need to compare it with its left and right neighbors.If both neighbors are smaller than or equal to the current element, return its position as a peak.If the right neighbor is greater than the current element, search the right half. This idea is mainly same as Peak in 1D array.Otherwise, search the left half.Treat missing neighbors for boundary elements as negative infinity.Let us understand with an example:Input: mat[][] = [[10, 20, 15], [21, 30, 14], [7, 16, 32]]Initialize low = 0 and high = 2.Calculate mid = (0 + 2) / 2 = 1.Find the maximum element in column 1, which is 30 at row 1.Compare 30 with its left neighbor (21) and right neighbor (14).Since 30 ≥ 21 and 30 ≥ 14, it is a peak element.Therefore, return [1, 1] as the position of the peak element.
             C++
 
     #include <iostream>
 #include <vector>
 using namespace std;
 
-
-vector<int> findPeakGrid(vector<vector<int>>& mat) {
+vector<int> findPeakGrid(vector<vector<int>> &mat)
+{
     int n = mat.size();
     int m = mat[0].size();
 
     int low = 0, high = m - 1;
-    
+
     int mini = int(-1e9);
 
     // binary search on columns
-    while (low <= high) {
+    while (low <= high)
+    {
         int mid = (low + high) / 2;
 
-        // find the row with the maximum element in 
+        // find the row with the maximum element in
         // the current column
         int maxRow = 0;
-        for (int i = 1; i < n; ++i) {
+        for (int i = 1; i < n; ++i)
+        {
             if (mat[i][mid] > mat[maxRow][mid])
                 maxRow = i;
         }
 
-        // get the left and right neighbors 
+        // get the left and right neighbors
         // treat missing neighbors as -∞
-        int left = (mid > 0) ? 
-                        mat[maxRow][mid - 1] : mini;
-        int right = (mid + 1 < m) ? 
-                        mat[maxRow][mid + 1] : mini;
+        int left = (mid > 0) ? mat[maxRow][mid - 1] : mini;
+        int right = (mid + 1 < m) ? mat[maxRow][mid + 1] : mini;
 
-        // check if the current element is greater than or 
+        // check if the current element is greater than or
         // equal to its neighbors
-        if (mat[maxRow][mid] >= left && 
-                    mat[maxRow][mid] >= right)
+        if (mat[maxRow][mid] >= left && mat[maxRow][mid] >= right)
             return {maxRow, mid};
 
         // if right neighbor is greater, move to right half
@@ -308,13 +280,9 @@ vector<int> findPeakGrid(vector<vector<int>>& mat) {
     return {-1, -1};
 }
 
-
-int main() {
-    vector<vector<int>> mat = {
-        {10, 20, 15},
-        {21, 30, 14},
-        {7, 16, 32}
-    };
+int main()
+{
+    vector<vector<int>> mat = {{10, 20, 15}, {21, 30, 14}, {7, 16, 32}};
 
     vector<int> peak = findPeakGrid(mat);
     cout << peak[0] << " " << peak[1] << endl;
@@ -326,20 +294,22 @@ int main() {
 
     import java.util.ArrayList;
 
-class GfG {
-    public static ArrayList<Integer> findPeakGrid(int[][] mat) {
+class GFG {
+    public static ArrayList<Integer>
+    findPeakGrid(int[][] mat)
+    {
         int n = mat.length;
         int m = mat[0].length;
 
         int low = 0, high = m - 1;
-    
+
         int mini = -1000000000;
-    
+
         // binary search on columns
         while (low <= high) {
             int mid = (low + high) / 2;
 
-            // find the row with the maximum element in 
+            // find the row with the maximum element in
             // the current column
             int maxRow = 0;
             for (int i = 1; i < n; ++i) {
@@ -347,24 +317,25 @@ class GfG {
                     maxRow = i;
             }
 
-            // get the left and right neighbors 
+            // get the left and right neighbors
             // treat missing neighbors as -∞
-            int left = (mid > 0) ? 
-                            mat[maxRow][mid - 1] : mini;
-            int right = (mid + 1 < m) ? 
-                            mat[maxRow][mid + 1] : mini;
+            int left
+                = (mid > 0) ? mat[maxRow][mid - 1] : mini;
+            int right = (mid + 1 < m) ? mat[maxRow][mid + 1]
+                                      : mini;
 
-            // check if the current element is greater than or 
-            // equal to its neighbors
-            if (mat[maxRow][mid] >= left && 
-                        mat[maxRow][mid] >= right) {
+            // check if the current element is greater than
+            // or equal to its neighbors
+            if (mat[maxRow][mid] >= left
+                && mat[maxRow][mid] >= right) {
                 ArrayList<Integer> res = new ArrayList<>();
                 res.add(maxRow);
                 res.add(mid);
                 return res;
             }
 
-            // if right neighbor is greater, move to right half
+            // if right neighbor is greater, move to right
+            // half
             else if (right > mat[maxRow][mid]) {
                 low = mid + 1;
             }
@@ -381,12 +352,11 @@ class GfG {
         return res;
     }
 
-    public static void main(String[] args) {
-        int[][] mat = {
-            {10, 20, 15},
-            {21, 30, 14},
-            {7, 16, 32}
-        };
+    public static void main(String[] args)
+    {
+        int[][] mat = { { 10, 20, 15 },
+                        { 21, 30, 14 },
+                        { 7, 16, 32 } };
 
         ArrayList<Integer> peak = findPeakGrid(mat);
         System.out.println(peak.get(0) + " " + peak.get(1));
@@ -455,20 +425,21 @@ if __name__ == "__main__":
     using System;
 using System.Collections.Generic;
 
-class GfG {
-    public static List<int> findPeakGrid(int[][] mat) {
+class GFG {
+    public static List<int> findPeakGrid(int[][] mat)
+    {
         int n = mat.Length;
         int m = mat[0].Length;
 
         int low = 0, high = m - 1;
-        
+
         int mini = -1000000000;
 
         // binary search on columns
         while (low <= high) {
             int mid = (low + high) / 2;
 
-            // find the row with the maximum element in 
+            // find the row with the maximum element in
             // the current column
             int maxRow = 0;
             for (int i = 1; i < n; ++i) {
@@ -476,20 +447,21 @@ class GfG {
                     maxRow = i;
             }
 
-            // get the left and right neighbors 
+            // get the left and right neighbors
             // treat missing neighbors as -∞
-            int left = (mid > 0) ? 
-                        mat[maxRow][mid - 1] : mini;
-            int right = (mid + 1 < m) ? 
-                        mat[maxRow][mid + 1] : mini;
+            int left
+                = (mid > 0) ? mat[maxRow][mid - 1] : mini;
+            int right = (mid + 1 < m) ? mat[maxRow][mid + 1]
+                                      : mini;
 
-            // check if the current element is greater than or 
-            // equal to its neighbors
-            if (mat[maxRow][mid] >= left && 
-                        mat[maxRow][mid] >= right)
-                return new List<int> { maxRow, mid };
+            // check if the current element is greater than
+            // or equal to its neighbors
+            if (mat[maxRow][mid] >= left
+                && mat[maxRow][mid] >= right)
+                return new List<int>{ maxRow, mid };
 
-            // if right neighbor is greater, move to right half
+            // if right neighbor is greater, move to right
+            // half
             else if (right > mat[maxRow][mid])
                 low = mid + 1;
 
@@ -498,15 +470,15 @@ class GfG {
                 high = mid - 1;
         }
 
-        return new List<int> { -1, -1 };
+        return new List<int>{ -1, -1 };
     }
 
-    public static void Main() {
-        int[][] mat = new int[][] {
-            new int[] {10, 20, 15},
-            new int[] {21, 30, 14},
-            new int[] {7, 16, 32}
-        };
+    public static void Main()
+    {
+        int[][] mat
+            = new int[][] { new int[] { 10, 20, 15 },
+                            new int[] { 21, 30, 14 },
+                            new int[] { 7, 16, 32 } };
 
         List<int> peak = findPeakGrid(mat);
         Console.WriteLine(peak[0] + " " + peak[1]);
@@ -516,19 +488,20 @@ class GfG {
 
             JavaScript
 
-    function findPeakGrid(mat) {
+    function findPeakGrid(mat)
+{
     const n = mat.length;
     const m = mat[0].length;
 
     let low = 0, high = m - 1;
-    
+
     let mini = -1000000000;
 
     // binary search on columns
     while (low <= high) {
         const mid = Math.floor((low + high) / 2);
 
-        // find the row with the maximum element in 
+        // find the row with the maximum element in
         // the current column
         let maxRow = 0;
         for (let i = 1; i < n; ++i) {
@@ -536,18 +509,18 @@ class GfG {
                 maxRow = i;
         }
 
-        // get the left and right neighbors 
+        // get the left and right neighbors
         // treat missing neighbors as -∞
-        const left = (mid > 0) ? 
-                    mat[maxRow][mid - 1] : mini;
-        const right = (mid + 1 < m) ? 
-                    mat[maxRow][mid + 1] : mini;
+        const left
+            = (mid > 0) ? mat[maxRow][mid - 1] : mini;
+        const right
+            = (mid + 1 < m) ? mat[maxRow][mid + 1] : mini;
 
-        // check if the current element is greater than or 
+        // check if the current element is greater than or
         // equal to its neighbors
-        if (mat[maxRow][mid] >= left && 
-                    mat[maxRow][mid] >= right)
-            return [maxRow, mid];
+        if (mat[maxRow][mid] >= left
+            && mat[maxRow][mid] >= right)
+            return [ maxRow, mid ];
 
         // if right neighbor is greater, move to right half
         else if (right > mat[maxRow][mid])
@@ -558,18 +531,14 @@ class GfG {
             high = mid - 1;
     }
 
-    return [-1, -1];
+    return [ -1, -1 ];
 }
 
 // Driver Code
-const mat = [
-    [10, 20, 15],
-    [21, 30, 14],
-    [7, 16, 32]
-];
+const mat =
+    [ [ 10, 20, 15 ], [ 21, 30, 14 ], [ 7, 16, 32 ] ];
 
 const peak = findPeakGrid(mat);
 console.log(peak[0] + " " + peak[1]);
 
 Output1 1
-Time Complexity: O(n × log m), for each of the log m iterations (binary search on columns), we scan all n rows to find the maximum in the current column.Auxiliary Space: O(1), only a constant number of variables are used for tracking indices and comparisons.

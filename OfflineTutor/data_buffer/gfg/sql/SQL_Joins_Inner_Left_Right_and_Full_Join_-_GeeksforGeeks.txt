@@ -1,31 +1,81 @@
 # SQL Joins (Inner, Left, Right and Full Join) - GeeksforGeeks
 
-SQL Joins are used to combine data from two or more tables based on a related column. Matching records using common columns.Improving data analysis by combining related information.Creating meaningful result sets from separate tables.Types of SQL JoinsSQL joins are categorized into different types based on how rows from two tables are matched and combined. Consider the student and student_course tables, which share the roll_no column.student table:student_course table:1. INNER JOININNER JOIN is used to retrieve rows where matching values exist in both tables. It helps in:Combining records based on a related column.Returning only matching rows from both tables.Excluding non-matching data from the result set.Ensuring accurate data relationships between tables.Inner joinSyntax:SELECT a.column_1, a.column_2, b.column_1, ...
+SQL Joins are used to combine data from two or more tables based on a related column. Matching records using common columns.Improving data analysis by combining related information.Creating meaningful result sets from separate tables.Types of SQL JoinsSQL joins are categorized into different types based on how rows from two tables are matched and combined. Consider the student and student_course tables, which share the roll_no column.student table:student_course table:1. INNER JOININNER JOIN is used to retrieve rows where matching values exist in both tables. It helps in:Combining records based on a related column.Returning only matching rows from both tables.Excluding non-matching data from the result set.Ensuring accurate data relationships between tables.Inner joinSyntax:
+            SQL
+
+    SELECT a.column_1, a.column_2, b.column_1, ...
 FROM table_a AS a
 INNER JOIN table_b AS b
-ON a.matching_column = b.matching_column;Note: We can also write JOIN instead of INNER JOIN.  JOIN is same as INNER JOIN. Example: To find students enrolled in different courses.Query:SELECT student_course.course_id, student.name, student.age
+ON a.matching_column = b.matching_column;
+
+Note: We can also write JOIN instead of INNER JOIN.  JOIN is same as INNER JOIN. Example: To find students enrolled in different courses.Query:
+            SQL
+
+    SELECT student_course.course_id, student.name, student.age
 FROM student
 INNER JOIN student_course
-ON student.roll_no = student_course.roll_no;Output:2. LEFT JOINLEFT JOIN is used to retrieve all rows from the left table and matching rows from the right table. It helps in:Returning all records from the left table.Showing matching data from the right table.Displaying NULL values where no match exists in the right table.Left JoinSyntax:SELECT a.column_1, a.column_2, b.column_1, ...
+ON student.roll_no = student_course.roll_no;
+
+Output:2. LEFT JOINLEFT JOIN is used to retrieve all rows from the left table and matching rows from the right table. It helps in:Returning all records from the left table.Showing matching data from the right table.Displaying NULL values where no match exists in the right table.Left JoinSyntax:
+            SQL
+
+    SELECT a.column_1, a.column_2, b.column_1, ...
 FROM table_a AS a
 LEFT JOIN table_b AS b
-ON a.matching_column = b.matching_column;Note: We can also use LEFT OUTER JOIN instead of LEFT JOIN, both are the same.Example: In this example, the LEFT JOIN retrieves all rows from the student table and the matching rows from the student_course table based on the roll_no column. Query:SELECT student.name, student_course.course_id
+ON a.matching_column = b.matching_column;
+
+Note: We can also use LEFT OUTER JOIN instead of LEFT JOIN, both are the same.Example: In this example, the LEFT JOIN retrieves all rows from the student table and the matching rows from the student_course table based on the roll_no column. Query:
+            SQL
+
+    SELECT student.name, student_course.course_id
 FROM student
 LEFT JOIN student_course
-ON student_course.roll_no = student.roll_no;Output:3. RIGHT JOINRIGHT JOIN is used to retrieve all rows from the right table and the matching rows from the left table. It helps in:Returning all records from the right-side table.Showing matching data from the left-side table.Displaying NULL values where no match exists in the left table.Performing outer joins, also known as RIGHT OUTER JOIN.Right JoinSyntax:SELECT a.column_1, a.column_2, b.column_1, ...
+ON student_course.roll_no = student.roll_no;
+
+Output:3. RIGHT JOINRIGHT JOIN is used to retrieve all rows from the right table and the matching rows from the left table. It helps in:Returning all records from the right-side table.Showing matching data from the left-side table.Displaying NULL values where no match exists in the left table.Performing outer joins, also known as RIGHT OUTER JOIN.Right JoinSyntax:
+            SQL
+
+    SELECT a.column_1, a.column_2, b.column_1, ...
 FROM table_a AS a
 RIGHT JOIN table_b AS b
-ON a.matching_column = b.matching_column;Note: We can also use RIGHT OUTER JOIN instead of RIGHT JOIN, both are the sameExample: In this example, the RIGHT JOIN retrieves all rows from the student_course table and the matching rows from the student table based on the roll_no column.Query:SELECT student.name, student_course.course_id
+ON a.matching_column = b.matching_column;
+
+Note: We can also use RIGHT OUTER JOIN instead of RIGHT JOIN, both are the sameExample: In this example, the RIGHT JOIN retrieves all rows from the student_course table and the matching rows from the student table based on the roll_no column.Query:
+            SQL
+
+    SELECT student.name, student_course.course_id
 FROM student
 RIGHT JOIN student_course
-ON student_course.roll_no = student.roll_no;Output:4. FULL JOINFULL JOIN is used to combine the results of both LEFT JOIN and RIGHT JOIN. It helps in:Returning all rows from both tables.Showing matching records from each table.Displaying NULL values where no match exists in either table.Providing complete data from both sides of the joinFull JoinSyntax:SELECT a.column_1, a.column_2, b.column_1, ...
+ON student_course.roll_no = student.roll_no;
+
+Output:4. FULL JOINFULL JOIN is used to combine the results of both LEFT JOIN and RIGHT JOIN. It helps in:Returning all rows from both tables.Showing matching records from each table.Displaying NULL values where no match exists in either table.Providing complete data from both sides of the joinFull JoinSyntax:
+            SQL
+
+    SELECT a.column_1, a.column_2, b.column_1, ...
 FROM table_a AS a
 FULL JOIN table_b AS b
-ON a.matching_column = b.matching_column;Example: This example uses a FULL JOIN to return all rows from both tables. Matching records appear together, while non-matching records still show up with NULL values for the missing fields.Query:SELECT student.name, student_course.course_id
+ON a.matching_column = b.matching_column;
+
+Example: This example uses a FULL JOIN to return all rows from both tables. Matching records appear together, while non-matching records still show up with NULL values for the missing fields.Query:
+            SQL
+
+    SELECT student.name, student_course.course_id
 FROM student
 FULL JOIN student_course
-ON student_course.roll_no = student.roll_no;Output :Note: MySQL does not support FULL OUTER JOIN. You can get the same result using LEFT JOIN, RIGHT JOIN, and UNION ALL. PostgreSQL and SQL Server support FULL OUTER JOIN.5.  Natural JoinA Natural Join automatically combines two tables using columns that have the same name and compatible data types. It returns only rows with matching values in the common columns.Automatically identifies common columns without requiring an ON condition.Displays each common column only once in the resultSyntax:SELECT column_names
+ON student_course.roll_no = student.roll_no;
+
+Output :Note: MySQL does not support FULL OUTER JOIN. You can get the same result using LEFT JOIN, RIGHT JOIN, and UNION ALL. PostgreSQL and SQL Server support FULL OUTER JOIN.5.  Natural JoinA Natural Join automatically combines two tables using columns that have the same name and compatible data types. It returns only rows with matching values in the common columns.Automatically identifies common columns without requiring an ON condition.Displays each common column only once in the resultSyntax:
+            SQL
+
+    SELECT column_names
 FROM table_a
-NATURAL JOIN table_b;Example:SELECT student.name, student_course.course_id, age
+NATURAL JOIN table_b;
+
+Example:
+            SQL
+
+    SELECT student.name, student_course.course_id, age
 FROM student
-NATURAL JOIN student_course;Output:Note: For these tables, NATURAL JOIN produces the same result as INNER JOIN because both tables share the roll_no column, which is automatically used to match records.
+NATURAL JOIN student_course;
+
+Output:Note: For these tables, NATURAL JOIN produces the same result as INNER JOIN because both tables share the roll_no column, which is automatically used to match records.

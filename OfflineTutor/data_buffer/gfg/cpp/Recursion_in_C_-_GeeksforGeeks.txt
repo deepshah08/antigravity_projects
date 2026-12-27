@@ -1,0 +1,62 @@
+# Recursion in C++ - GeeksforGeeks
+
+Recursion is a programming technique in which a function calls itself to solve a problem by breaking it into smaller subproblems. Each recursive call works towards a stopping condition, and the results can be combined to obtain the final solution.Base case defines when the recursion stops.Recursive case calls the function with modified input to approach the base case.
+            C++
+
+    #include <iostream>
+using namespace std;
+
+void printHello(int n) {
+
+    // Base case
+    if (n <= 0)
+        return;
+
+    cout << "Hello" << endl;
+
+    // Recursive case
+    printHello(n - 1);
+}
+
+int main() {
+    printHello(5);
+    return 0;
+}
+
+OutputHello
+Hello
+Hello
+Hello
+Hello
+Explanation: The printHello() function calls itself with a smaller value of n until n becomes 0. Each call before the base case prints "Hello" once.Syntax void functionName(int n) {    if (n <= 0) {        return;    }    // Process the current input.    functionName(n - 1);}A function with a return value returns a result from its base case. Its recursive case can use the result of the next call in a calculation, as in n * factorial(n - 1).How Recursion Uses the Call StackEach active function call typically has a stack frame that stores information such as its parameters and where execution resumes when it returns.Example: Program to demonstrate recursive calls and stack unwinding
+            C++
+
+    #include <iostream>
+using namespace std;
+
+void f(int n) {
+
+    // Function entry
+    cout << "Entering f(" << n << ")" << endl;
+
+    // Recursive case
+    if (n > 1) {
+        f(n - 1);
+    }
+
+    // Function exit
+    cout << "Exiting f(" << n << ")" << endl;
+}
+
+int main() {
+    f(3);
+    return 0;
+}
+
+OutputEntering f(3)
+Entering f(2)
+Entering f(1)
+Exiting f(1)
+Exiting f(2)
+Exiting f(3)
+Explanation:Calls to f(3), f(2), and f(1) add frames to the call stack.At f(1), the condition n > 1 is false, so no further call is made.As each call returns, the caller resumes after f(n - 1). The frames are removed in reverse order. This is called stack unwinding. The messages in the program represent function entry and exit rather than actual stack manipulation. Stack usage depends on the compiler and its optimizations.Explore linear, tree, tail, and indirect recursion in Types of Recursion.Applications of RecursionTree traversal and depth-first search.Divide-and-conquer algorithms such as binary search, merge sort, and quicksort.Backtracking problems such as generating permutations or solving N-Queens.Limitations of RecursionFunction calls may introduce additional execution overhead.Deep recursion may consume significant stack memory.Excessive recursion depth or an incorrect base case may cause stack overflow.Complex recursive calls can be difficult to debug.

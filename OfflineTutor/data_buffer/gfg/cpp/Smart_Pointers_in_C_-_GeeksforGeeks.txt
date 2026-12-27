@@ -1,152 +1,119 @@
 # Smart Pointers in C++ - GeeksforGeeks
 
-Smart pointers are objects that manage dynamically allocated memory automatically. They are provided by the C++ Standard Library and help manage the lifetime of dynamically allocated objects.Automatically release memory when the managed object is no longer needed.Help reduce memory leaks and dangling pointer issues.The <memory> header provides smart pointers such as unique_ptr, shared_ptr, and weak_ptr.Example: Problem with Raw Pointers (Memory Leak Example)
-            C++
-
-    #include <iostream>
-using namespace std;
-
-int main() {
-    int* ptr = new int(10);
-
-    cout << *ptr;
-
-    // delete ptr; is required to release the memory
-
-    return 0;
-} 
-
-Output10Explanation:new int(10) dynamically allocates memory and stores 10 in it.The memory remains allocated until it is explicitly released using delete.Forgetting to call delete can cause a memory leak.Smart pointers automatically manage this memory.Syntax of Smart PointersSmart pointers are template classes, so the type of object they manage is specified inside angle brackets.smart_pointer_type<data_type> pointer_name;For example:unique_ptr<int> ptr;shared_ptr<int> ptr;weak_ptr<int> ptr;Types of Smart PointersC++ provides three commonly used smart pointers:1. auto_ptr (Deprecated)auto_ptr was an early smart pointer that automatically deleted the managed object when it went out of scope.Ownership is transferred, leaving the original pointer null (empty).Copy semantics are unsafe and error-prone.Auto Pointers in C++
+Smart pointers are class templates that manage object ownership and lifetime using Resource Acquisition Is Initialization (RAII). They help reduce memory management errors.Owning smart pointers automatically release managed resources when ownership ends.The <memory> header provides unique_ptr for exclusive ownership, shared_ptr for shared ownership and weak_ptr for non-owning observation.Example: Automatic Memory Management Using Smart Pointers
             C++
 
     #include <iostream>
 #include <memory>
-using namespace std;
 
 int main() {
-    auto_ptr<int> ptr1(new int(10));
-    cout << *ptr1 << endl;
+    // Create a smart pointer
+    auto ptr = std::make_unique<int>(10);
 
-    auto_ptr<int> ptr2 = ptr1;  // ownership transfer
-    cout << *ptr2;
+    std::cout << *ptr;
+
+    return 0;
+}
+
+Output10Explanation:make_unique() creates a dynamically allocated integer. The managed integer is automatically deleted when ptr goes out of scope.Syntax:Smart pointers are template classes, so the type of object they manage is specified inside angle brackets.smart_pointer_type<data_type> pointer_name;For example:std::unique_ptr<int> p1 = std::make_unique<int>(10);std::shared_ptr<int> p2 = std::make_shared<int>(20);std::weak_ptr<int> p3 = p2;Note: unique_ptr and shared_ptr manage object ownership, while weak_ptr observes an object managed by shared_ptr without extending its lifetime.Types of Smart Pointers 1. unique_ptrThe unique_ptr provides exclusive ownership of a managed object. It cannot be copied, but ownership can be transferred using std::move().Deletes the managed object when ownership ends.make_unique(), introduced in C++14, is the recommended way to create it.
+            C++
+
+    #include <iostream>
+#include <memory>
+#include <utility>
+
+int main() {
+    auto p1 = std::make_unique<int>(10);
+
+    // Transfer ownership
+    auto p2 = std::move(p1);
+
+    std::cout << *p2 << '\n';
+
+    // Check whether p1 is empty
+    std::cout << std::boolalpha << (p1 == nullptr);
+
     return 0;
 }
 
 Output10
-10Note: auto_ptr was deprecated in C++11 and removed in C++17.2. unique_ptrunique_ptr stores one pointer only at a time. We cannot copy unique_ptr, only transfer ownership of the object to another unique_ptr using the move() method.Only one unique_ptr can own an object at a time.Lightweight and efficient.Ideal for single ownership scenarios.make_unique() is the recommended and safer way to create a unique_ptr.unique_ptr
+trueExplanation: Ownership is transferred from p1 to p2, leaving p1 empty. The managed object is deleted when p2 goes out of scope. 2. shared_ptrThe shared_ptr allows multiple smart pointers to share ownership of the same managed object. It maintains a reference count to manage the object's lifetime.Destroys the managed object when the last shared owner releases ownership.make_shared() is the recommended way to create it.
             C++
 
     #include <iostream>
 #include <memory>
-using namespace std;
-
-class Rectangle {
-    int length, breadth;
-
-public:
-    Rectangle(int l, int b) : length(l), breadth(b) {}
-
-    int area() {
-        return length * breadth;
-    }
-};
 
 int main() {
-    unique_ptr<Rectangle> ptr1 = make_unique<Rectangle>(10, 5);
+    auto p1 = std::make_shared<int>(20);
 
-    cout << ptr1->area() << endl;
+    // Share ownership
+    auto p2 = p1;
 
-    unique_ptr<Rectangle> ptr2 = move(ptr1);
+    std::cout << p1.use_count() << '\n';
 
-    cout << ptr2->area();
+    // Release ownership of p2
+    p2.reset();
 
-    return 0;
-} 
+    std::cout << p1.use_count();
 
-Output50
-50Explanation: make_unique() creates a unique_ptr that exclusively owns the Rectangle object, while move() transfers ownership from ptr1 to ptr2. The object is automatically deleted when the owning unique_ptr goes out of scope.3. shared_ptrshared_ptr allows multiple pointers to share ownership of the same object. It uses reference counting to manage memory.Supports shared ownership.Uses reference counting to manage the object's lifetime.Multiple shared_ptr objects can own the same object.make_shared() is the recommended way to create a shared_ptr.shared_ptr
-            C++
-
-    #include <iostream>
-#include <memory>
-using namespace std;
-
-class Rectangle {
-    int length, breadth;
-
-public:
-    Rectangle(int l, int b) : length(l), breadth(b) {}
-
-    int area() {
-        return length * breadth;
-    }
-};
-
-int main() {
-    shared_ptr<Rectangle> ptr1 = make_shared<Rectangle>(10, 5);
-    shared_ptr<Rectangle> ptr2 = ptr1;
-
-    cout << ptr1->area() << endl;
-    cout << ptr2->area() << endl;
-    cout << ptr1.use_count();
-
-    return 0;
-} 
-
-Output50
-50
-2Explanation: make_shared() creates a shared_ptr, and copying ptr1 to ptr2 makes them share ownership. use_count() shows the number of owners, and the object is destroyed when the last shared_ptr is gone.4. weak_ptrweak_ptr is a non-owning smart pointer used with shared_ptr. It provides access to an object without increasing its reference count. It is mainly used to prevent circular ownership between shared_ptr objects.Does not own the managed object.Does not increase the shared_ptr reference count.Helps prevent circular ownership.Uses lock() to obtain a temporary shared_ptr when the object is still alive.weak_ptr
-            C++
-
-    #include <iostream>
-#include <memory>
-using namespace std;
-
-class Rectangle {
-    int length, breadth;
-
-public:
-    Rectangle(int l, int b) : length(l), breadth(b) {}
-
-    int area() {
-        return length * breadth;
-    }
-};
-
-int main() {
-    shared_ptr<Rectangle> ptr1 = make_shared<Rectangle>(10, 5);
-    weak_ptr<Rectangle> ptr2 = ptr1;
-
-    cout << ptr1->area() << endl;
-    cout << ptr2.use_count();
-
-    return 0;
-} 
-
-Output50
-1Explanation: ptr1 owns the Rectangle object, while ptr2 observes it without increasing the reference count. lock() can be used to obtain a shared_ptr if the object is still alive.Problem: Circular Dependency with shared_ptrIf two objects hold shared_ptr to each other:Reference count never reaches zeroMemory leak occurs This is the reason we use weak pointers(weak_ptr)  is a non-owning reference to an object managed by shared_ptr.  So, in the case of shared_ptr because of cyclic dependency use_count never reaches zero which is prevented by using weak_ptr, which removes this problem by declaring A_ptr as weak_ptr, thus class A does not own it, only has access to it and we also need to check the validity of object as it may go out of scope. In general, it is a design issue.
-            C++
-
-    #include <iostream>
-#include <memory>
-using namespace std;
-
-class Rectangle {
-    int length, breadth;
-
-public:
-    Rectangle(int l, int b) : length(l), breadth(b) {}
-    int area() { return length * breadth; }
-};
-
-int main() {
-    shared_ptr<Rectangle> P1(new Rectangle(10, 5));
-    weak_ptr<Rectangle> P2(P1);
-
-    cout << P1->area() << endl;
-    cout << P2.use_count();
     return 0;
 }
 
-Output50
-1Problems with Raw PointersRaw pointers provide direct control over memory but require careful manual management.Memory Leak: Occurs when dynamically allocated memory is not released after use.Dangling Pointer: Occurs when a pointer refers to memory that has already been deallocated.Wild Pointer: A pointer that has not been properly initialized and does not point to a valid memory location.Manual Memory Management: The programmer must explicitly manage allocation and deallocation using new and delete.Pointers Vs Smart PointersPointerSmart PointerA pointer is a variable that stores the memory address of another variable.A smart pointer is a class that manages a pointer automatically.Memory must be manually managed (using new/delete).Memory is automatically managed and released when no longer needed.Does not automatically free memory when it goes out of scope.Automatically frees memory when it goes out of scope.Requires careful handling, increasing chances of errors (e.g., memory leaks).Safer to use, as it reduces risks like memory leaks and dangling pointers.
+Output2
+1Explanation:Initially, both pointers share ownership, so use_count() returns 2. After p2.reset(), only p1 retains ownership, reducing the count to 1.shared_ptr3. weak_ptrThe weak_ptr holds a non-owning reference to an object managed by shared_ptr. It does not increase the strong reference count or extend the object's lifetime by itself.Uses lock() to obtain a temporary shared_ptr if the object is still alive.Uses expired() to check whether shared ownership has ended.
+            C++
+
+    #include <iostream>
+#include <memory>
+
+int main() {
+    auto p1 = std::make_shared<int>(30);
+
+    // Create a non-owning reference
+    std::weak_ptr<int> p2 = p1;
+
+    std::cout << p2.use_count() << '\n';
+
+    // Safely access the managed object
+    if (auto ptr = p2.lock()) {
+        std::cout << *ptr << '\n';
+    }
+
+    // Release the remaining shared owner
+    p1.reset();
+
+    if (p2.expired()) {
+        std::cout << "Object expired";
+    }
+
+    return 0;
+}
+
+Output1
+30
+Object expiredExplanation: The weak_ptr observes the object without increasing its strong reference count. After the temporary shared pointer and p1 release ownership, the object is destroyed and p2.expired() returns true.Note: auto_ptr was deprecated in C++11 and removed in C++17 because of its problematic ownership transfer during copying. Use unique_ptr instead.Preventing Circular Ownership Using weak_ptrCircular ownership occurs when two objects hold shared_ptr references to each other. Even after external pointers are destroyed, both objects retain a positive reference count, preventing their destruction and causing a memory leak.Using weak_ptr for one of these references breaks the ownership cycle because it does not increase the strong reference count.
+            C++
+
+    #include <iostream>
+#include <memory>
+using namespace std;
+
+struct Node {
+    shared_ptr<Node> next;
+    weak_ptr<Node> previous;
+};
+
+int main() {
+    auto a = make_shared<Node>();
+    auto b = make_shared<Node>();
+
+    a->next = b;
+    b->previous = a;
+
+    cout << a.use_count() << " "
+         << b.use_count();
+
+    return 0;
+}
+
+Output1 2Explanation:a->next shares ownership of b.b->previous refers to a without increasing its strong reference count.When main() ends, the local shared owners are destroyed. Since b->previous is a weak_ptr, it does not keep a alive. Both objects are destroyed without creating an ownership cycle. Difference Between Raw Pointers and Smart PointersRaw PointerSmart PointerStores an address without automatically managing ownership.Provides ownership or non-owning observation semantics.Owning raw pointers require explicit resource management.Owning smart pointers automatically manage resources.Can lead to memory leaks and dangling pointers if misused.Reduces memory management errors when used correctly.Does not provide built-in reference counting.shared_ptr supports reference counting.Uses pointer types such as int*.Uses class templates provided by <memory>.

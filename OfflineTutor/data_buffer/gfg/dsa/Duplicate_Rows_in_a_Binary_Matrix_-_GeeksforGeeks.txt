@@ -1,39 +1,45 @@
 # Duplicate Rows in a Binary Matrix - GeeksforGeeks
 
-Given a binary matrix mat[][], print the rows which are duplicates of rows that are already present in the matrix.Examples: Input: mat[][] = [[1, 1, 0, 1, 0, 1],                             [0, 0, 1, 0, 0, 1],                             [1, 0, 1, 1, 0, 0],                             [1, 1, 0, 1, 0, 1],                             [0, 0, 1, 0, 0, 1],                             [0, 0, 1, 0, 0, 1]]Output: [4, 5, 6]Explanation: Row at index 4 is same as 0. Rows at indexes 5 and 6 are same as index 1 Try It YourselfTable of Content[Naive Approach] Traverse All Rows - O((m^2)*n) Time and O(1) Space[Expected Approach-1] Trie - O(m*n) Time and O(m*n) Space[Expected Approach-2] Hash Set of Rows as Strings - O(m*n) Time and O(m*n) Space[Naive Approach] Traverse All Rows - O((m^2)*n) Time and O(1) SpaceFor each row, check if it already exists by scanning all previous rows.
+Given a boolean matrix mat[][], where each element is either 0 or 1, identify all rows that are duplicates of a previously occurring row. Return the 0-based indices of such rows in the order they occur.Examples: Input: mat[][] = [[1, 1, 0, 1, 0, 1], [0, 0, 1, 0, 0, 1], [1, 0, 1, 1, 0, 0], [1, 1, 0, 1, 0, 1], [0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 0, 1]]Output: [3, 4, 5]Explanation: Row 3 is a duplicate of row 0, and rows 4 and 5 are duplicates of row 1.Input: mat[][] = [[1, 0, 0], [1, 0, 0], [0, 0, 0], [0, 0, 0]]Output: [1, 3]Explanation: Row 1 and Row 3 are duplicates of Row 0 and 2 respectively.Input: mat[][] = [[1, 1], [0, 0], [0, 0], [1, 1], [1, 1]]Output: [2, 3, 4]Explanation: Row 2 is a duplicate of row 1, and rows 3 and 4 are duplicates of row 0.Try It YourselfTable of Content[Naive Approach] Traverse All Rows - O((m ^ 2) * n) Time and O(1) Space[Expected Approach - 1] Trie - O(m * n) Time and O(m * n) Space[Expected Approach - 2] Hash Set - O(m * n) Time and O(m * n) Space[Naive Approach] Traverse All Rows - O((m ^ 2) * n) Time and O(1) SpaceThe idea is to traverse each row and do the following for each row:Compare it with all previously visited rows. If an identical row is found, store the current row's index and stop further comparisons for that row.
             C++
 
     #include <iostream>
 #include <vector>
 using namespace std;
 
-vector<int> repeatedRows(vector<vector<int>> &matrix) {
+vector<int> repeatedRows(vector<vector<int>> &matrix)
+{
     vector<int> result;
-    
+
     int rows = matrix.size();
     int columns = matrix[0].size();
 
-    for (int i = 0; i < rows; i++) {
+    for (int i = 0; i < rows; i++)
+    {
         bool found = false;
 
-        for (int j = 0; j < i; j++) {
+        for (int j = 0; j < i; j++)
+        {
             int k = 0;
-            
+
             // check if all elements of both rows are equal or not
-            for (k = 0; k < columns; k++) {
+            for (k = 0; k < columns; k++)
+            {
                 if (matrix[i][k] != matrix[j][k])
                     break;
             }
 
             // all elements matched -> duplicate row found
-            if (k == columns) {
+            if (k == columns)
+            {
                 found = true;
                 break;
             }
         }
 
         // store index of duplicate row
-        if (found) {
+        if (found)
+        {
             result.push_back(i);
         }
     }
@@ -41,22 +47,22 @@ vector<int> repeatedRows(vector<vector<int>> &matrix) {
     return result;
 }
 
-int main() {
-    vector<vector<int>> matrix = {
-        {1, 1, 0, 1, 0, 1},
-        {0, 0, 1, 0, 0, 1},
-        {1, 0, 1, 1, 0, 0},
-        {1, 1, 0, 1, 0, 1},
-        {0, 0, 1, 0, 0, 1},
-        {0, 0, 1, 0, 0, 1}
-    };
-
+int main()
+{
+    vector<vector<int>> matrix = {{1, 1, 0, 1, 0, 1}, {0, 0, 1, 0, 0, 1}, {1, 0, 1, 1, 0, 0},
+                                  {1, 1, 0, 1, 0, 1}, {0, 0, 1, 0, 0, 1}, {0, 0, 1, 0, 0, 1}};
 
     vector<int> duplicates = repeatedRows(matrix);
 
-    for (int idx : duplicates) {
-        cout << idx + 1 << " ";
+    cout << "[";
+    for (int i = 0; i < duplicates.size(); i++)
+    {
+        if (i > 0)
+            cout << ", ";
+
+        cout << duplicates[i];
     }
+    cout << "]";
 
     return 0;
 }
@@ -65,13 +71,16 @@ int main() {
             Java
 
     import java.util.ArrayList;
+import java.util.List;
 
 class GFG {
-    public ArrayList<Integer> repeatedRows(int[][] mat) {
+
+    static ArrayList<Integer> repeatedRows(int[][] matrix)
+    {
         ArrayList<Integer> result = new ArrayList<>();
-        int rows = mat.length;
-        if (rows == 0) return result;
-        int columns = mat[0].length;
+
+        int rows = matrix.length;
+        int columns = matrix[0].length;
 
         for (int i = 0; i < rows; i++) {
             boolean found = false;
@@ -79,13 +88,15 @@ class GFG {
             for (int j = 0; j < i; j++) {
                 int k = 0;
 
-                // check if all elements of both rows are equal or not
+                // check if all elements of both rows are
+                // equal or not
                 for (k = 0; k < columns; k++) {
-                    if (mat[i][k] != mat[j][k])
+                    if (matrix[i][k] != matrix[j][k])
                         break;
                 }
 
-                // all elements matched -> duplicate row found
+                // all elements matched -> duplicate row
+                // found
                 if (k == columns) {
                     found = true;
                     break;
@@ -101,45 +112,44 @@ class GFG {
         return result;
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         int[][] matrix = {
-            {1, 1, 0, 1, 0, 1},
-            {0, 0, 1, 0, 0, 1},
-            {1, 0, 1, 1, 0, 0},
-            {1, 1, 0, 1, 0, 1},
-            {0, 0, 1, 0, 0, 1},
-            {0, 0, 1, 0, 0, 1}
+            { 1, 1, 0, 1, 0, 1 }, { 0, 0, 1, 0, 0, 1 },
+            { 1, 0, 1, 1, 0, 0 }, { 1, 1, 0, 1, 0, 1 },
+            { 0, 0, 1, 0, 0, 1 }, { 0, 0, 1, 0, 0, 1 }
         };
 
-        GFG obj = new GFG();
-        ArrayList<Integer> duplicates = obj.repeatedRows(matrix);
+        List<Integer> duplicates = repeatedRows(matrix);
 
-        for (int idx : duplicates) {
-            System.out.print((idx + 1) + " ");
+        System.out.print("[");
+        for (int i = 0; i < duplicates.size(); i++) {
+            if (i > 0)
+                System.out.print(", ");
+
+            System.out.print(duplicates.get(i));
         }
+        System.out.print("]");
     }
 }
 
 
             Python
 
-    def repeatedRows(mat):
+    def repeatedRows(matrix):
     result = []
-    rows = len(mat)
-    if rows == 0:
-        return result
-    columns = len(mat[0])
+
+    rows = len(matrix)
+    columns = len(matrix[0])
 
     for i in range(rows):
         found = False
 
         for j in range(i):
             k = 0
-            
+
             # check if all elements of both rows are equal or not
-            while k < columns:
-                if mat[i][k] != mat[j][k]:
-                    break
+            while k < columns and matrix[i][k] == matrix[j][k]:
                 k += 1
 
             # all elements matched -> duplicate row found
@@ -153,18 +163,20 @@ class GFG {
 
     return result
 
+
 if __name__ == "__main__":
-    matrix = [[1, 1, 0, 1, 0, 1],
-              [0, 0, 1, 0, 0, 1],
-              [1, 0, 1, 1, 0, 0],
-              [1, 1, 0, 1, 0, 1],
-              [0, 0, 1, 0, 0, 1],
-              [0, 0, 1, 0, 0, 1]]
+    matrix = [
+        [1, 1, 0, 1, 0, 1],
+        [0, 0, 1, 0, 0, 1],
+        [1, 0, 1, 1, 0, 0],
+        [1, 1, 0, 1, 0, 1],
+        [0, 0, 1, 0, 0, 1],
+        [0, 0, 1, 0, 0, 1]
+    ]
 
     duplicates = repeatedRows(matrix)
 
-    for idx in duplicates:
-        print(idx + 1, end=" ")
+    print([idx for idx in duplicates])
 
 
             C#
@@ -172,27 +184,30 @@ if __name__ == "__main__":
     using System;
 using System.Collections.Generic;
 
-public class GFG {
-    
-    public List<int> repeatedRows(int[][] mat) {
+class GFG {
+
+    static List<int> repeatedRows(int[][] matrix)
+    {
         List<int> result = new List<int>();
-        int rows = mat.Length;
-        if (rows == 0) return result;
-        int columns = mat[0].Length;
+
+        int rows = matrix.Length;
+        int columns = matrix[0].Length;
 
         for (int i = 0; i < rows; i++) {
             bool found = false;
 
             for (int j = 0; j < i; j++) {
                 int k = 0;
-                
-                // check if all elements of both rows are equal or not
+
+                // check if all elements of both rows are
+                // equal or not
                 for (k = 0; k < columns; k++) {
-                    if (mat[i][k] != mat[j][k])
+                    if (matrix[i][k] != matrix[j][k])
                         break;
                 }
 
-                // all elements matched -> duplicate row found
+                // all elements matched -> duplicate row
+                // found
                 if (k == columns) {
                     found = true;
                     break;
@@ -208,46 +223,49 @@ public class GFG {
         return result;
     }
 
-    public static void Main() {
-        int[][] matrix = new int[][] {
-            new int[] { 1, 1, 0, 1, 0, 1 },
-            new int[] { 0, 0, 1, 0, 0, 1 },
-            new int[] { 1, 0, 1, 1, 0, 0 },
-            new int[] { 1, 1, 0, 1, 0, 1 },
-            new int[] { 0, 0, 1, 0, 0, 1 },
-            new int[] { 0, 0, 1, 0, 0, 1 }
-        };
+    public static void Main(string[] args)
+    {
+        int[][] matrix = { new int[] { 1, 1, 0, 1, 0, 1 },
+                           new int[] { 0, 0, 1, 0, 0, 1 },
+                           new int[] { 1, 0, 1, 1, 0, 0 },
+                           new int[] { 1, 1, 0, 1, 0, 1 },
+                           new int[] { 0, 0, 1, 0, 0, 1 },
+                           new int[] { 0, 0, 1, 0, 0, 1 } };
 
-        GFG obj = new GFG();
-        List<int> duplicates = obj.repeatedRows(matrix);
+        List<int> duplicates = repeatedRows(matrix);
 
-        foreach (int idx in duplicates) {
-            Console.Write((idx + 1) + " ");
+        Console.Write("[");
+        for (int i = 0; i < duplicates.Count; i++) {
+            if (i > 0)
+                Console.Write(", ");
+
+            Console.Write(duplicates[i]);
         }
+        Console.Write("]");
     }
 }
 
 
             JavaScript
 
-    function repeatedRows(mat) {
+    function repeatedRows(matrix)
+{
     const result = [];
-    const rows = mat.length;
-    if (rows === 0) return result;
-    const columns = mat[0].length;
+
+    const rows = matrix.length;
+    const columns = matrix[0].length;
 
     for (let i = 0; i < rows; i++) {
         let found = false;
 
         for (let j = 0; j < i; j++) {
             let k = 0;
-            
-            // check if all elements of both rows are equal or not
-            while (k < columns) {
-                if (mat[i][k] !== mat[j][k]) {
+
+            // check if all elements of both rows are equal
+            // or not
+            for (k = 0; k < columns; k++) {
+                if (matrix[i][k] !== matrix[j][k])
                     break;
-                }
-                k++;
             }
 
             // all elements matched -> duplicate row found
@@ -266,43 +284,48 @@ public class GFG {
     return result;
 }
 
-// Driver code
+// Driver Code
 const matrix = [
-    [1, 1, 0, 1, 0, 1],
-    [0, 0, 1, 0, 0, 1],
-    [1, 0, 1, 1, 0, 0],
-    [1, 1, 0, 1, 0, 1],
-    [0, 0, 1, 0, 0, 1],
-    [0, 0, 1, 0, 0, 1]
+    [ 1, 1, 0, 1, 0, 1 ], [ 0, 0, 1, 0, 0, 1 ],
+    [ 1, 0, 1, 1, 0, 0 ], [ 1, 1, 0, 1, 0, 1 ],
+    [ 0, 0, 1, 0, 0, 1 ], [ 0, 0, 1, 0, 0, 1 ]
 ];
 
 const duplicates = repeatedRows(matrix);
 
-for (let idx of duplicates) {
-    console.log(idx + 1);
-}
+console.log("[" + duplicates.map(idx => idx).join(", ")
+            + "]");
 
-Output4 5 6 [Expected Approach-1] Trie - O(m*n) Time and O(m*n) SpaceA Trie is used to efficiently store rows of the binary matrix since each row contains only 0 and 1. Each row is inserted as a path in the Trie. If the path already exists and the final node is marked as a leaf, the row is identified as a duplicate, otherwise the row is inserted and the end node is marked. 
+Output[3, 4, 5][Expected Approach - 1] Trie - O(m * n) Time and O(m * n) SpaceEach row contains only 0 and 1, so we can store the rows in a Trie where every node has at most two children.Insert each row as a path in the Trie, starting from the root:If the path already exists and its last node is marked as a leaf, the row is a duplicate, so store its index.Otherwise, create the missing nodes and mark the last node as a leaf.Let us understand with an example:Input: mat[][] = [[1, 1, 0, 1, 0, 1], [0, 0, 1, 0, 0, 1], [1, 0, 1, 1, 0, 0], [1, 1, 0, 1, 0, 1], [0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 0, 1]]Initially, the Trie has only the root node and result = [].Row 0: 1 -> 1 -> 0 -> 1 -> 0 -> 1. The path does not exist, so create 6 new nodes and mark the last node as a leaf.Row 1: 0 -> 0 -> 1 -> 0 -> 0 -> 1. The path does not exist, so create 6 new nodes and mark the last node as a leaf.Row 2: 1 -> 0 -> 1 -> 1 -> 0 -> 0. Only the first node (1) already exists from Row 0, so create the remaining 5 nodes and mark the last node as a leaf.Row 3: 1 -> 1 -> 0 -> 1 -> 0 -> 1. The full path exists and the last node is a leaf, so it is a duplicate of Row 0. result = [3]Row 4: 0 -> 0 -> 1 -> 0 -> 0 -> 1. The full path exists and the last node is a leaf, so it is a duplicate of Row 1. result = [3, 4]Row 5: 0 -> 0 -> 1 -> 0 -> 0 -> 1. The full path exists and the last node is a leaf, so it is a duplicate of Row 1. result = [3, 4, 5]Hence, the output is [3, 4, 5].
             C++
 
     #include <iostream>
 #include <vector>
 using namespace std;
 
-struct Trie {
+struct Trie
+{
     bool leaf;
-    Trie* children[2];
-    Trie() {
+    Trie *children[2];
+    Trie()
+    {
         children[0] = children[1] = nullptr;
         leaf = false;
     }
+    ~Trie()
+    {
+        delete children[0];
+        delete children[1];
+    }
 };
 
-bool insert(Trie*& head, vector<int>& row, int columns) {
-    Trie* curr = head;
+bool insert(Trie *&head, vector<int> &row, int columns)
+{
+    Trie *curr = head;
 
-    for (int i = 0; i < columns; i++) {
-        
+    for (int i = 0; i < columns; i++)
+    {
+
         // create a new node if path doesn't exist
         if (curr->children[row[i]] == nullptr)
             curr->children[row[i]] = new Trie();
@@ -318,39 +341,45 @@ bool insert(Trie*& head, vector<int>& row, int columns) {
     return (curr->leaf = true);
 }
 
-vector<int> repeatedRows(vector<vector<int>> &matrix) {
+vector<int> repeatedRows(vector<vector<int>> &matrix)
+{
     vector<int> result;
-    Trie* head = new Trie();
+    Trie *head = new Trie();
     int rows = matrix.size();
     int columns = matrix[0].size();
 
-    for (int i = 0; i < rows; i++) {
+    for (int i = 0; i < rows; i++)
+    {
 
         // insert row and check for duplication
-        if (!insert(head, matrix[i], columns)) {
+        if (!insert(head, matrix[i], columns))
+        {
             result.push_back(i);
         }
     }
 
+    // free the memory used by the Trie
+    delete head;
+
     return result;
 }
 
-int main() {
-    vector<vector<int>> matrix = {
-        {1, 1, 0, 1, 0, 1},
-        {0, 0, 1, 0, 0, 1},
-        {1, 0, 1, 1, 0, 0},
-        {1, 1, 0, 1, 0, 1},
-        {0, 0, 1, 0, 0, 1},
-        {0, 0, 1, 0, 0, 1}
-    };
-
+int main()
+{
+    vector<vector<int>> matrix = {{1, 1, 0, 1, 0, 1}, {0, 0, 1, 0, 0, 1}, {1, 0, 1, 1, 0, 0},
+                                  {1, 1, 0, 1, 0, 1}, {0, 0, 1, 0, 0, 1}, {0, 0, 1, 0, 0, 1}};
 
     vector<int> duplicates = repeatedRows(matrix);
 
-    for (int idx : duplicates) {
-        cout << idx + 1 << " ";
+    cout << "[";
+    for (int i = 0; i < (int)duplicates.size(); i++)
+    {
+        if (i > 0)
+            cout << ", ";
+
+        cout << duplicates[i];
     }
+    cout << "]";
 
     return 0;
 }
@@ -359,22 +388,21 @@ int main() {
             Java
 
     import java.util.ArrayList;
+import java.util.List;
+
+class Trie {
+    boolean leaf;
+    Trie[] children = new Trie[2];
+}
 
 class GFG {
-    static class Trie {
-        boolean leaf;
-        Trie[] children = new Trie[2];
-        Trie() {
-            children[0] = children[1] = null;
-            leaf = false;
-        }
-    }
 
-    static boolean insert(Trie head, int[] row, int columns) {
+    static boolean insert(Trie head, int[] row, int columns)
+    {
         Trie curr = head;
 
         for (int i = 0; i < columns; i++) {
-            
+
             // create a new node if path doesn't exist
             if (curr.children[row[i]] == null)
                 curr.children[row[i]] = new Trie();
@@ -387,12 +415,14 @@ class GFG {
             return false;
 
         // mark this path as a complete row
-        return (curr.leaf = true);
+        curr.leaf = true;
+        return true;
     }
 
-    static ArrayList<Integer> repeatedRows(int[][] matrix) {
+    static ArrayList<Integer> repeatedRows(int[][] matrix)
+    {
         ArrayList<Integer> result = new ArrayList<>();
-        
+
         int rows = matrix.length;
         int columns = matrix[0].length;
 
@@ -410,24 +440,24 @@ class GFG {
         return result;
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         int[][] matrix = {
-            {1, 1, 0, 1, 0, 1},
-            {0, 0, 1, 0, 0, 1},
-            {1, 0, 1, 1, 0, 0},
-            {1, 1, 0, 1, 0, 1},
-            {0, 0, 1, 0, 0, 1},
-            {0, 0, 1, 0, 0, 1}
+            { 1, 1, 0, 1, 0, 1 }, { 0, 0, 1, 0, 0, 1 },
+            { 1, 0, 1, 1, 0, 0 }, { 1, 1, 0, 1, 0, 1 },
+            { 0, 0, 1, 0, 0, 1 }, { 0, 0, 1, 0, 0, 1 }
         };
 
-        
+        List<Integer> duplicates = repeatedRows(matrix);
 
-        ArrayList<Integer> duplicates =
-            repeatedRows(matrix, rows, columns);
+        System.out.print("[");
+        for (int i = 0; i < duplicates.size(); i++) {
+            if (i > 0)
+                System.out.print(", ");
 
-        for (int idx : duplicates) {
-            System.out.print((idx + 1) + " ");
+            System.out.print(duplicates.get(i));
         }
+        System.out.print("]");
     }
 }
 
@@ -439,37 +469,38 @@ class GFG {
         self.children = [None, None]
         self.leaf = False
 
+def insert(head, row):
+    curr = head
 
-    def insert(head, row):
-        curr = head
-        for val in row:
-            
-            # Create a new node if path doesn't exist
-            if curr.children[val] is None:
-                curr.children[val] = Trie()
-            curr = curr.children[val]
-    
-        # If row already exists in trie
-        if curr.leaf:
-            return False
-    
-        # Mark this path as a complete row
-        curr.leaf = True
-        return True
+    for val in row:
 
+        # create a new node if path doesn't exist
+        if curr.children[val] is None:
+            curr.children[val] = Trie()
 
-def repeatedRows(mat):
+        curr = curr.children[val]
+
+    # row already exists in trie
+    if curr.leaf:
+        return False
+
+    # mark this path as a complete row
+    curr.leaf = True
+    return True
+
+def repeatedRows(matrix):
     result = []
+
+    # create root of Trie
     head = Trie()
 
-    for i in range(len(mat)):
-        
-        # Insert row and check for duplication
-        if not insert(head, mat[i]):
+    for i in range(len(matrix)):
+
+        # insert row and check for duplication
+        if not insert(head, matrix[i]):
             result.append(i)
 
     return result
-
 
 if __name__ == "__main__":
     matrix = [
@@ -478,13 +509,12 @@ if __name__ == "__main__":
         [1, 0, 1, 1, 0, 0],
         [1, 1, 0, 1, 0, 1],
         [0, 0, 1, 0, 0, 1],
-        [0, 0, 1, 0, 0, 1],
+        [0, 0, 1, 0, 0, 1]
     ]
 
     duplicates = repeatedRows(matrix)
 
-    for idx in duplicates:
-        print(idx + 1, end=" ")
+    print([idx for idx in duplicates])
 
 
             C#
@@ -495,10 +525,6 @@ using System.Collections.Generic;
 class Trie {
     public bool leaf;
     public Trie[] children = new Trie[2];
-    public Trie() {
-        children[0] = children[1] = null;
-        leaf = false;
-    }
 }
 
 class GFG {
@@ -508,7 +534,7 @@ class GFG {
         Trie curr = head;
 
         for (int i = 0; i < columns; i++) {
-            
+
             // create a new node if path doesn't exist
             if (curr.children[row[i]] == null)
                 curr.children[row[i]] = new Trie();
@@ -528,7 +554,7 @@ class GFG {
     static List<int> repeatedRows(int[][] matrix)
     {
         List<int> result = new List<int>();
-        
+
         int rows = matrix.Length;
         int columns = matrix[0].Length;
 
@@ -548,21 +574,23 @@ class GFG {
 
     public static void Main(string[] args)
     {
-        int[][] matrix = {
-            new int[] { 1, 1, 0, 1, 0, 1 },
-            new int[] { 0, 0, 1, 0, 0, 1 },
-            new int[] { 1, 0, 1, 1, 0, 0 },
-            new int[] { 1, 1, 0, 1, 0, 1 },
-            new int[] { 0, 0, 1, 0, 0, 1 },
-            new int[] { 0, 0, 1, 0, 0, 1 },
-        };
+        int[][] matrix = { new int[] { 1, 1, 0, 1, 0, 1 },
+                           new int[] { 0, 0, 1, 0, 0, 1 },
+                           new int[] { 1, 0, 1, 1, 0, 0 },
+                           new int[] { 1, 1, 0, 1, 0, 1 },
+                           new int[] { 0, 0, 1, 0, 0, 1 },
+                           new int[] { 0, 0, 1, 0, 0, 1 } };
 
-        List<int> duplicates =
-            repeatedRows(matrix);
+        List<int> duplicates = repeatedRows(matrix);
 
-        foreach (int idx in duplicates) {
-            Console.Write((idx + 1) + " ");
+        Console.Write("[");
+        for (int i = 0; i < duplicates.Count; i++) {
+            if (i > 0)
+                Console.Write(", ");
+
+            Console.Write(duplicates[i]);
         }
+        Console.Write("]");
     }
 }
 
@@ -570,15 +598,19 @@ class GFG {
             JavaScript
 
     class Trie {
-    leaf = false;
-    children = new Array(2).fill(null);
+    constructor()
+    {
+        this.children = [ null, null ];
+        this.leaf = false;
+    }
 }
 
-function insert(head, row, columns) {
+function insert(head, row, columns)
+{
     let curr = head;
 
     for (let i = 0; i < columns; i++) {
-        
+
         // create a new node if path doesn't exist
         if (curr.children[row[i]] === null)
             curr.children[row[i]] = new Trie();
@@ -595,13 +627,15 @@ function insert(head, row, columns) {
     return true;
 }
 
-function repeatedRows(matrix) {
+function repeatedRows(matrix)
+{
     const result = [];
-    let rows = matrix.length;
-    let columns = matrix[0].length;
+
+    const rows = matrix.length;
+    const columns = matrix[0].length;
 
     // create root of Trie
-    let head = new Trie();
+    const head = new Trie();
 
     for (let i = 0; i < rows; i++) {
 
@@ -614,50 +648,52 @@ function repeatedRows(matrix) {
     return result;
 }
 
-// Driver code
-let matrix = [
-    [1, 1, 0, 1, 0, 1],
-    [0, 0, 1, 0, 0, 1],
-    [1, 0, 1, 1, 0, 0],
-    [1, 1, 0, 1, 0, 1],
-    [0, 0, 1, 0, 0, 1],
-    [0, 0, 1, 0, 0, 1],
+// Driver Code
+const matrix = [
+    [ 1, 1, 0, 1, 0, 1 ], [ 0, 0, 1, 0, 0, 1 ],
+    [ 1, 0, 1, 1, 0, 0 ], [ 1, 1, 0, 1, 0, 1 ],
+    [ 0, 0, 1, 0, 0, 1 ], [ 0, 0, 1, 0, 0, 1 ]
 ];
 
-let duplicates = repeatedRows(matrix);
+const duplicates = repeatedRows(matrix);
 
-for (let idx of duplicates) {
-    console.log(idx + 1);
-}
+console.log("[" + duplicates.map(idx => idx).join(", ")
+            + "]");
 
-Output4 5 6 [Expected Approach-2] Hash Set of Rows as Strings - O(m*n) Time and O(m*n) SpaceUse a hash set to store string representations of each row, allowing for quick lookup and comparison. Iterate through the rows and concate their elements into strings, then checks for duplicate strings in the hash set. If a duplicate is found, the index of the corresponding row is added to a result array. 
+Output[3, 4, 5][Expected Approach - 2] Hash Set - O(m * n) Time and O(m * n) SpaceThe idea is to convert each row into a string and store it in a hash set. If the string of the current row is already in the hash set, the row is a duplicate, so we store its index. Otherwise, we add the string to the hash set.
             C++
 
     #include <iostream>
-#include <vector>
+#include <string>
 #include <unordered_set>
+#include <vector>
 using namespace std;
 
-vector<int> repeatedRows(vector<vector<int>> &matrix) {
+vector<int> repeatedRows(vector<vector<int>> &matrix)
+{
     vector<int> result;
     unordered_set<string> seen;
-    
+
     int rows = matrix.size();
     int columns = matrix[0].size();
 
-    for (int i = 0; i < rows; i++) {
+    for (int i = 0; i < rows; i++)
+    {
         string temp = "";
-        
+
         // build string representation of current row
-        for (int j = 0; j < columns; j++) {
+        for (int j = 0; j < columns; j++)
+        {
             temp += to_string(matrix[i][j]);
         }
 
         // row already exists in set
-        if (seen.find(temp) != seen.end()) {
+        if (seen.find(temp) != seen.end())
+        {
             result.push_back(i);
         }
-        else {
+        else
+        {
             seen.insert(temp);
         }
     }
@@ -665,21 +701,22 @@ vector<int> repeatedRows(vector<vector<int>> &matrix) {
     return result;
 }
 
-int main() {
-    vector<vector<int>> matrix = {
-        {1, 1, 0, 1, 0, 1},
-        {0, 0, 1, 0, 0, 1},
-        {1, 0, 1, 1, 0, 0},
-        {1, 1, 0, 1, 0, 1},
-        {0, 0, 1, 0, 0, 1},
-        {0, 0, 1, 0, 0, 1}
-    };
+int main()
+{
+    vector<vector<int>> matrix = {{1, 1, 0, 1, 0, 1}, {0, 0, 1, 0, 0, 1}, {1, 0, 1, 1, 0, 0},
+                                  {1, 1, 0, 1, 0, 1}, {0, 0, 1, 0, 0, 1}, {0, 0, 1, 0, 0, 1}};
 
     vector<int> duplicates = repeatedRows(matrix);
 
-    for (int idx : duplicates) {
-        cout << idx + 1 << " ";
+    cout << "[";
+    for (int i = 0; i < (int)duplicates.size(); i++)
+    {
+        if (i > 0)
+            cout << ", ";
+
+        cout << duplicates[i];
     }
+    cout << "]";
 
     return 0;
 }
@@ -690,51 +727,56 @@ int main() {
     import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
-public class GFG {
+class GFG {
 
-    public static ArrayList<Integer> repeatedRows(int[][] matrix) {
+    static ArrayList<Integer> repeatedRows(int[][] matrix)
+    {
         ArrayList<Integer> result = new ArrayList<>();
-        Set<String> seen = new HashSet<>();
+        HashSet<String> seen = new HashSet<>();
 
-        for (int i = 0; i < matrix.length; i++) {
-            StringBuilder temp = new StringBuilder();
-            
+        int rows = matrix.length;
+        int columns = matrix[0].length;
+
+        for (int i = 0; i < rows; i++) {
+            StringBuilder sb = new StringBuilder();
+
             // build string representation of current row
-            for (int j = 0; j < matrix[0].length; j++) {
-                temp.append(matrix[i][j]);
+            for (int j = 0; j < columns; j++) {
+                sb.append(matrix[i][j]);
             }
-
-            String rowString = temp.toString();
+            String temp = sb.toString();
 
             // row already exists in set
-            if (seen.contains(rowString)) {
+            if (seen.contains(temp)) {
                 result.add(i);
             }
             else {
-                seen.add(rowString);
+                seen.add(temp);
             }
         }
 
         return result;
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         int[][] matrix = {
-            {1, 1, 0, 1, 0, 1},
-            {0, 0, 1, 0, 0, 1},
-            {1, 0, 1, 1, 0, 0},
-            {1, 1, 0, 1, 0, 1},
-            {0, 0, 1, 0, 0, 1},
-            {0, 0, 1, 0, 0, 1}
+            { 1, 1, 0, 1, 0, 1 }, { 0, 0, 1, 0, 0, 1 },
+            { 1, 0, 1, 1, 0, 0 }, { 1, 1, 0, 1, 0, 1 },
+            { 0, 0, 1, 0, 0, 1 }, { 0, 0, 1, 0, 0, 1 }
         };
 
         List<Integer> duplicates = repeatedRows(matrix);
 
-        for (int idx : duplicates) {
-            System.out.print((idx + 1) + " ");
+        System.out.print("[");
+        for (int i = 0; i < duplicates.size(); i++) {
+            if (i > 0)
+                System.out.print(", ");
+
+            System.out.print(duplicates.get(i));
         }
+        System.out.print("]");
     }
 }
 
@@ -745,16 +787,16 @@ public class GFG {
     result = []
     seen = set()
 
-    for i, row in enumerate(matrix):
-        
+    for i in range(len(matrix)):
+
         # build string representation of current row
-        row_str = ''.join(map(str, row))
+        temp = "".join(map(str, matrix[i]))
 
         # row already exists in set
-        if row_str in seen:
+        if temp in seen:
             result.append(i)
         else:
-            seen.add(row_str)
+            seen.add(temp)
 
     return result
 
@@ -766,34 +808,37 @@ if __name__ == "__main__":
         [1, 0, 1, 1, 0, 0],
         [1, 1, 0, 1, 0, 1],
         [0, 0, 1, 0, 0, 1],
-        [0, 0, 1, 0, 0, 1],
+        [0, 0, 1, 0, 0, 1]
     ]
 
     duplicates = repeatedRows(matrix)
 
-    for idx in duplicates:
-        print(idx + 1, end=" ")
+    print([idx for idx in duplicates])
 
 
             C#
 
     using System;
 using System.Collections.Generic;
+using System.Text;
 
 class GFG {
 
-    static List<int> repeatedRows(int[][] matrix)
-    {
+    static List<int> repeatedRows(int[][] matrix) {
         List<int> result = new List<int>();
         HashSet<string> seen = new HashSet<string>();
-        
-        for (int i = 0; i < matrix.Length; i++) {
-            string temp = "";
-            
+
+        int rows = matrix.Length;
+        int columns = matrix[0].Length;
+
+        for (int i = 0; i < rows; i++) {
+            StringBuilder sb = new StringBuilder();
+
             // build string representation of current row
-            for (int j = 0; j < matrix[0].Length; j++) {
-                temp += matrix[i][j];
+            for (int j = 0; j < columns; j++) {
+                sb.Append(matrix[i][j]);
             }
+            string temp = sb.ToString();
 
             // row already exists in set
             if (seen.Contains(temp)) {
@@ -807,8 +852,7 @@ class GFG {
         return result;
     }
 
-    public static void Main(string[] args)
-    {
+    public static void Main(string[] args) {
         int[][] matrix = {
             new int[] { 1, 1, 0, 1, 0, 1 },
             new int[] { 0, 0, 1, 0, 0, 1 },
@@ -820,31 +864,35 @@ class GFG {
 
         List<int> duplicates = repeatedRows(matrix);
 
-        foreach (int idx in duplicates) {
-            Console.Write((idx + 1) + " ");
+        Console.Write("[");
+        for (int i = 0; i < duplicates.Count; i++) {
+            if (i > 0)
+                Console.Write(", ");
+
+            Console.Write(duplicates[i]);
         }
+        Console.Write("]");
     }
 }
 
 
             JavaScript
 
-    function repeatedRows(matrix) {
+    function repeatedRows(matrix)
+{
     const result = [];
     const seen = new Set();
 
     for (let i = 0; i < matrix.length; i++) {
-        let temp = '';
-        
-        // build string representation of current row 
-        for (let j = 0; j < matrix[0].length; j++) {
-            temp += matrix[i][j];
-        }
+
+        // build string representation of current row
+        const temp = matrix[i].join("");
 
         // row already exists in set
         if (seen.has(temp)) {
             result.push(i);
-        } else {
+        }
+        else {
             seen.add(temp);
         }
     }
@@ -854,18 +902,14 @@ class GFG {
 
 // Driver Code
 const matrix = [
-    [1, 1, 0, 1, 0, 1],
-    [0, 0, 1, 0, 0, 1],
-    [1, 0, 1, 1, 0, 0],
-    [1, 1, 0, 1, 0, 1],
-    [0, 0, 1, 0, 0, 1],
-    [0, 0, 1, 0, 0, 1]
+    [ 1, 1, 0, 1, 0, 1 ], [ 0, 0, 1, 0, 0, 1 ],
+    [ 1, 0, 1, 1, 0, 0 ], [ 1, 1, 0, 1, 0, 1 ],
+    [ 0, 0, 1, 0, 0, 1 ], [ 0, 0, 1, 0, 0, 1 ]
 ];
 
-const result = repeatedRows(matrix);
+const duplicates = repeatedRows(matrix);
 
-for (let idx of result) {
-    console.log(idx + 1);
-}
+console.log("[" + duplicates.map(idx => idx).join(", ")
+            + "]");
 
-Output4 5 6
+Output[3, 4, 5]

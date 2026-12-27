@@ -1,0 +1,143 @@
+# new and delete Operators in C++ - GeeksforGeeks
+
+The new and delete operators manage dynamic memory in C++. They allow programs to allocate and release memory at runtime.new allocates memory, initializes an object and returns a pointer to it.delete destroys a dynamically allocated object and releases its memory. Use delete[] for arrays allocated with new[].
+            C++
+
+    #include <iostream>
+using namespace std;
+
+int main(){
+    
+    // Allocate and initialize an integer
+    int* nptr = new int(6);
+
+    // Access the allocated value
+    cout << "Value: " << *nptr << endl;
+
+    // Release allocated memory
+    delete nptr;
+    nptr = nullptr;
+
+    return 0;
+}
+
+OutputValue: 6
+Explanation:  The expression new int(6) dynamically allocates an integer initialized to 6 and stores its address in nptr. After use, delete nptr releases the memory, and nptr is set to nullptr to prevent it from dangling.Dynamic Memory Allocation Using newThe new operator allocates storage for an object, initializes it as specified, and returns a pointer to that object.
+            C++
+
+    #include <iostream>
+using namespace std;
+
+int main(){
+    
+    int* a = new int(10);       // value is 10
+    double* b = new double{3.5}; // value is 3.5
+    int* c = new int();         // value is 0
+
+    cout << *a << " " << *b << " " << *c << endl;
+
+    delete a;
+    delete b;
+    delete c;
+
+    return 0;
+}
+
+Output10 3.5 0
+Explanation: Each new expression creates one object on the heap and gives back its address. new int() with empty brackets sets the value to 0, while plain new int would leave it uninitialized. Every object is freed with delete at the end.Syntax// Default-initialization (fundamental types remain uninitialized)data_type* ptr = new data_type;//Value-initialization (integers become 0)data_type* ptr = new data_type();// With a given valuedata_type* ptr = new data_type(value);// Brace initialization (C++11)data_type* ptr = new data_type{value};Allocating Arrays Using new[]The new[] operator dynamically allocates an array whose size can be determined at runtime. It returns a pointer to the first element.Syntax:// Elements are uninitialized (for built-in types)data_type* ptr = new data_type[size];// Value-initializes all elements (integers become 0)data_type* ptr = new data_type[size]();// Elements set from a list (C++11)data_type* ptr = new data_type[size]{v1, v2, v3};
+            C++
+
+    #include <iostream>
+using namespace std;
+
+int main(){
+    int n = 5;
+
+    // Array with given values
+    int* arr = new int[n]{10, 20, 30, 40, 50};
+
+    // Array with all elements set to 0
+    int* zeros = new int[n]();
+
+    for (int i = 0; i < n; i++)
+        cout << arr[i] << " ";
+    cout << endl;
+
+    for (int i = 0; i < n; i++)
+        cout << zeros[i] << " ";
+    cout << endl;
+
+    // Arrays must be freed with delete[]
+    delete[] arr;
+    delete[] zeros;
+
+    return 0;
+}
+
+Output10 20 30 40 50 
+0 0 0 0 0 
+Explanation: new int[n]{...} creates an array of n integers and fills it with the given values. new int[n]() creates an array where every element is 0. Both are arrays, so they are freed with delete[], not delete.Releasing Memory Using deleteThe delete operator destroys a dynamically allocated object and releases its storage. For arrays, delete[] destroys each element in reverse order of construction before releasing the storage.Syntax:// Free a single objectdelete ptr;// Free an arraydelete[] arr;AllocationCorrect deallocationint* p = new int(10);delete p;int* p = new int[5];delete[] p;
+            C++
+
+    #include <iostream>
+using namespace std;
+
+class Demo {
+public:
+    Demo()  { cout << "Constructor called" << endl; }
+    ~Demo() { cout << "Destructor called" << endl; }
+};
+
+int main()
+{
+    Demo* obj = new Demo;     // one object
+    delete obj;
+
+    Demo* arr = new Demo[2];  // array of two objects
+    delete[] arr;
+
+    return 0;
+}
+
+OutputConstructor called
+Destructor called
+Constructor called
+Constructor called
+Destructor called
+Destructor called
+Explanation: delete obj calls the destructor of one object and frees its memory. delete[] arr calls the destructor of every element in the array, then frees the whole block. Using delete on the array by mistake would cause undefined behavior.Handling Memory Allocation FailureAllocation can fail when the system cannot give the requested memory. C++ gives two ways to handle this:Ordinary new throws a std::bad_alloc exception on failure. Handle it with try-catch.new (std::nothrow) returns nullptr if memory allocation fails. Exceptions thrown by constructors can still propagate.Example
+            C++
+
+    #include <iostream>
+#include <new>
+using namespace std;
+
+int main() {
+
+    // Using ordinary new
+    try {
+        int* p = new int(10);
+        cout << "Value: " << *p << endl;
+        delete p;
+    }
+    catch (const bad_alloc& e) {
+        cout << "Memory allocation failed" << endl;
+    }
+
+    // Using nothrow
+    int* q = new (nothrow) int(20);
+
+    if (q == nullptr) {
+        cout << "Memory allocation failed" << endl;
+    }
+    else {
+        cout << "Value: " << *q << endl;
+        delete q;
+    }
+
+    return 0;
+}
+
+OutputValue: 10
+Value: 20
+Explanation:The first allocation uses a try-catch block to handle allocation failure.The second allocation checks for nullptr before accessing the allocated object.Common Errors with new and deleteIncorrect memory management can cause memory leaks and undefined behavior.1. Memory Leak: A memory leak occurs when dynamically allocated memory is no longer needed but is never released. Repeated leaks can increase memory usage over time.void func(){    int* p = new int(5);    // missing: delete p;}   // p is gone, but the memory is still taken2. Dangling Pointer: A dangling pointer refers to deallocated memory. Dereferencing it causes undefined behavior. Setting it to nullptr does not reset other pointers referring to the same memory.int* p = new int(5);delete p;// *p = 10;   // wrong: memory is already freedp = nullptr;  // fix: reset the pointer after delete3. Double Deletion: Freeing the same memory twice causes undefined behavior, often a crash.int* p = new int(5);delete p;// delete p;  // wrong: freed twicep = nullptr;  // deleting nullptr again is safe4. Mismatched Deallocation: Freeing memory with the wrong operator causes undefined behavior.int* arr = new int[5];// delete arr;   // wrong: array needs delete[]delete[] arr;    // correctAlways use the matching pair:AllocationDeallocationnewdeletenew[]delete[]malloc()free()calloc()free()Placement newPlacement new constructs an object in an existing, suitably aligned memory block without allocating additional storage.Normal new allocates memory and constructs the object. Placement new only constructs the object in existing memory.Syntax:#include <new>data_type* ptr = new (address) data_type(value);Commonly used in memory pools and custom allocators.The object's destructor may need to be called explicitly before reusing or releasing the storage.

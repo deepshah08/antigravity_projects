@@ -1,0 +1,143 @@
+# Preprocessor And Directives in C++ - GeeksforGeeks
+
+The preprocessor processes source code during the initial stages of translation. It handles file inclusion, macro expansion and conditional compilation.Processes instructions called preprocessor directives.Prepares source code for subsequent compilation stages.Working of Preprocessor The preprocessor expands macros, handles included files and selects conditional code before subsequent compilation stages.The assembler produces object files, which the linker combines with other required object files and libraries.Preprocessor DirectivesPreprocessor directives control preprocessing behavior. They begin with # as the first preprocessing token on a line and do not require a terminating semicolon.Commonly Used Preprocessor DirectivesDirectiveDescription#includeIncludes a header or source file.#defineDefines a macro.#undefRemoves a macro definition.#ifIncludes code if a preprocessing condition is true.#elifChecks another condition if previous branches were not selected.#elseIncludes code if no preceding branch was selected.#endifEnds a conditional block.#ifdefChecks whether a macro is defined.#ifndefChecks whether a macro is not defined.#errorGenerates an error diagnostic.#warningGenerates a diagnostic message (C++23).#pragmaProvides implementation-specific instructions.#lineChanges the presumed source line number and optionally the filename.They are mainly used for:including header files defining constants conditional compilation compiler-specific instructions#include DirectiveThe #include directive makes declarations and other contents from a specified header or source file available during preprocessing.Syntax#include <iostream>#include "myheader.h"Note: Angle brackets typically search configured include directories. Quotation marks typically search the including file's directory first. The exact behavior is implementation-defined.Example:
+            C++
+
+    // Including the standard I/O stream header file
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "GeeksforGeeks";
+    return 0;
+}
+
+OutputGeeksforGeeksMacro Directives (#define and #undef)The #define directive defines a macro, while #undef removes an existing macro definition.Syntax#define MACRO_NAME replacement#define MACRO_NAME(x) replacement#undef MACRO_NAME
+            C++
+
+    #include <iostream>
+
+#define SQUARE(x) ((x) * (x))
+
+int main() {
+    // Expand the macro
+    std::cout << SQUARE(2 + 3) << '\n';
+
+    return 0;
+}
+
+Output25
+Explanation: The preprocessor replaces SQUARE(2 + 3) with ((2 + 3) * (2 + 3)) before subsequent compilation.Avoid passing arguments with side effects to macros that use their parameters multiple times. Prefer constexpr variables and functions when suitable.Conditional Preprocessor DirectivesThe #if, #elif, #else, #endif, and #error are conditional preprocessor directives these are used for conditional compilation. These are used to include or exclude a code based on some conditions specified.Syntax#if condition// code#elif condition// code#else// code#endif
+            C++
+
+    #include <iostream>
+using namespace std;
+#define PI 3.14159
+
+int main() {
+
+// Conditional compilation
+#if defined(PI)
+    cout << "PI is defined";
+#elif defined(SQUARE)
+    cout << "PI is not defined";
+#else
+#error "Neither PI nor SQUARE is defined"
+#endif
+    
+    return 0;
+}
+
+OutputPI is definedExplanation: This code uses preprocessor directives to check whether certain macros (PI and SQUARE) are defined. Since PI is defined, the program prints “PI is defined”, then checks if SQUARE is defined which is not so it doesn't print anything.#ifdef and #ifndef DirectivesThe #ifdef and #ifndef are preprocessor directives that are used for conditional compilation. #ifndef verifies that a macro is not defined, #ifdef verifies that a macro is defined.Syntax#ifdef macro_name    // Code to be executed if macro_name is defined#ifndef macro_name   // Code to be executed if macro_name is not defined#endif#ifdef and #ifndef are often used with the #endif directive to include or exclude portions of code based on whether a certain macro is defined or not. 
+            C++
+
+    #include <iostream>
+using namespace std;
+
+// Defining two macros
+#define DEBUG
+#define PI 3.14
+
+int main() {
+
+// Check if DEBUG is defined
+#ifdef DEBUG
+    cout << "Debug mode is ON" << endl;
+#else
+    cout << "Debug mode is OFF" << endl;
+#endif
+
+// Check if PI is defined
+#ifndef PI
+    cout << "PI is not defined" << endl;
+#else
+    cout << "PI is defined" << endl;
+#endif
+
+    return 0;
+}
+
+OutputDebug mode is ON
+PI is defined
+#error DirectiveThe #error directive is a preprocessor directive that is used to print a custom error message for compilation error. If any condition is not met or any particular requirement is not satisfied we can stop the compilation process using #error.Syntax#error error_messageHere, error_message is the custom error message that you want to print when the #error is encountered.
+            C++
+
+    #include <iostream>
+using namespace std;
+
+// not defining PI here
+// #define PI 3.14159
+
+int main() {
+
+#if defined(PI)
+    cout << "PI is defined" << endl;
+#else
+#error "Neither PI nor SQUARE is defined"
+#endif
+
+    return 0;
+}
+
+Output#error "Neither PI nor SQUARE is defined"#warning DirectiveThe #warning preprocessor directive is used to generate a warning message during compilation. We can write custom warning messages generally used for any informational or debugging purpose.Syntax#warning messageHere, the message is any custom message that you want to print as an alert.
+            C++
+
+    #include <iostream>
+using namespace std;
+
+// not defining it to trigger the warning
+//#define PI 3.14
+
+#ifndef PI
+#warning "PI is not defined!"
+#endif
+
+int main() {
+    cout << "Hey! geek";
+    return 0;
+}
+
+Outputmain.cpp:8:2: warning: #warning "PI is not defined!" [-Wcpp]    8 | #warning "PI is not defined!"      |  ^~~~~~~Hey! geekNote: The warning message is printed when the code is compiled to the compiler output or console. It is compiler dependent. Hence, how the warning is displayed depends on the compiler you are using.#pragma DirectiveThe #pragma directive provides compiler-specific instructions to control compiler behavior such as warnings, optimizations, and header inclusion. Supported pragmas may vary between different compilers.Syntax#pragma directiveCommonly Used #pragma Flags#pragma once: used to include guard for header files.#pragma message: used to print custom messages at the time of compilation.#pragma warning: used to control warning behaviour (like enable or disable warnings).#pragma optimize: used to control optimization settings (manage optimization level).#pragma comment: used to include some additional information in the object file (or specify linker options).
+            C++
+
+    #include <iostream>
+using namespace std;
+
+#pragma once
+
+// Defining PI to trigger a pragma message during
+// compilation
+#define PI 3.14
+
+// to set aggressive optimization level
+#pragma optimize("O3")
+
+int main() {
+#ifdef PI
+#pragma message("YES! PI is defined.")
+#endif
+    cout << "In main function!\n";
+    return 0;
+}
+
+Output./Solution.cpp: In function 'int main()':./Solution.cpp:15:38: note: #pragma message: YES! PI is defined. #pragma message("YES! PI is defined.")

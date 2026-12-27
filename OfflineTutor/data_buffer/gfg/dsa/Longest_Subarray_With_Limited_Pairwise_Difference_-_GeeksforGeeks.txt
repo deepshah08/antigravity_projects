@@ -1,6 +1,6 @@
 # Longest Subarray With Limited Pairwise Difference - GeeksforGeeks
 
-Given an array of positive integers arr[] and a non-negative integer x, find the longest sub-array where the absolute difference between any two elements is not greater than x. If multiple such subarrays exist, return the one that starts at the smallest index.Examples: Input: arr[] = [8, 4, 5, 6, 7], x = 3Output: [4, 5, 6, 7] Explanation: The longest valid subarray is [4, 5, 6, 7] because max = 7, min = 4 → difference = 3 which is less than equal to x.Input: arr[] = [1, 10, 12, 13, 14], x = 2Output: [12, 13, 14] Explanation: The longest valid subarray is [12, 13, 14] because max = 14, min = 12 → difference = 2 which is less than equal to x.Try It YourselfTable of Content[Naive Approach] Checking all subarrays - O(n^3) Time and O(1) Space[Better Approach] Using Sliding Window and Sorted Map - O(n * log n) Time and O(n) Space[Expected Approach] Using Deques - O(n) Time and O(n) Space[Naive Approach] Checking all subarrays - O(n^3) Time and O(1) SpaceThe idea is to consider all subarrays one by one, find the maximum and minimum element of that sub-array and check if their difference is not greater than x. Among all such sub-arrays print the longest sub-array.
+Given an array of positive integers arr[] and a non-negative integer x, find the longest sub-array where the absolute difference between any two elements is not greater than x. If multiple such subarrays exist, return the one that starts at the smallest index.Examples: Input: arr[] = [8, 4, 5, 6, 7], x = 3Output: [4, 5, 6, 7] Explanation: The longest valid subarray is [4, 5, 6, 7] because max = 7, min = 4 → difference = 3 which is less than equal to x.Input: arr[] = [1, 10, 12, 13, 14], x = 2Output: [12, 13, 14] Explanation: The longest valid subarray is [12, 13, 14] because max = 14, min = 12 → difference = 2 which is less than equal to x.Try It YourselfTable of Content[Naive Approach] All Subarrays - O(n^3) Time and O(1) Space[Better Approach] Sliding Window and Sorted Map - O(n * log n) Time and O(n) Space[Expected Approach] Deques - O(n) Time and O(n) Space[Naive Approach] All Subarrays - O(n^3) Time and O(1) SpaceThe idea is to consider all subarrays one by one and do the following for every subarray, Find the maximum and minimum of that sub-array Check if their difference is not greater than x. If yes, then compare with the maximum length so far.  If no, then ignore.Return the overall maximum length.
             C++
 
     #include <iostream>
@@ -238,7 +238,7 @@ let res = longestSubarray(arr, x);
 console.log(res.join(" "));
 
 Output4 5 6 7 
-[Better Approach] Using Sliding Window and Sorted Map - O(n * log n) Time and O(n) SpaceWe use a sliding window with an ordered map to maintain the minimum and maximum values in the current subarray. The window expands until the absolute difference exceeds x; if it does, we shrink the window from the left until the condition is satisfied again.Steps:Maintain two pointers start and end for the window.Insert elements into the map to track min and max.If (max - min) <= x, update the best subarray length.If (max - min) > x, move start forward and remove elements until valid.Finally, return the longest valid subarray found.In C# and JavaScript, a custom structure is needed for min/max since they don’t have a built-in ordered map.
+[Better Approach] Sliding Window and Sorted Map - O(n * log n) Time and O(n) SpaceWe use a sliding window with an ordered map to maintain the minimum and maximum values in the current subarray. The window expands until the absolute difference exceeds xIf the difference exceeds x, we shrink the window from the left until the condition is satisfied again.Detailed Steps:Maintain two pointers start and end for the window.Insert elements into the map to track min and max.If (max - min) <= x, update the best subarray length.If (max - min) > x, move start forward and remove elements until valid.Finally, return the longest valid subarray found.In C# and JavaScript, a custom structure is needed for min/max since they don’t have a built-in ordered map.
             C++
 
     #include <iostream>
@@ -460,84 +460,68 @@ if __name__ == "__main__":
 
     using System;
 using System.Collections.Generic;
-using System.Linq;
 
-// Custom multiset with O(1) min/max tracking
-class MultiSet {
-    private SortedDictionary<int, int> dict = new SortedDictionary<int, int>();
-    private int minVal = int.MaxValue;
-    private int maxVal = int.MinValue;
-
-    // Insert element into multiset
-    public void Add(int x) {
-        if (!dict.ContainsKey(x)) dict[x] = 0;
-        dict[x]++;
-        if (x < minVal) minVal = x;
-        if (x > maxVal) maxVal = x;
-    }
-
-    // Remove element from multiset
-    public void Remove(int x) {
-        if (!dict.ContainsKey(x)) return;
-        dict[x]--;
-        if (dict[x] == 0) dict.Remove(x);
-
-        // Update min/max if the removed element was min or max
-        if (x == minVal || x == maxVal) {
-            if (dict.Count == 0) {
-                minVal = int.MaxValue;
-                maxVal = int.MinValue;
-            } else {
-                minVal = GetFirstKey();
-                maxVal = GetLastKey();
-            }
-        }
-    }
-
-    // Get smallest key in dictionary
-    private int GetFirstKey() {
-        foreach (var kv in dict) return kv.Key;
-        return 0;
-    }
-
-    // Get largest key in dictionary
-    private int GetLastKey() {
-        using (var e = dict.GetEnumerator()) {
-            int last = 0;
-            while (e.MoveNext()) last = e.Current.Key;
-            return last;
-        }
-    }
-
-    public int Min() => minVal;
-    public int Max() => maxVal;
-}
-    
 class GFG {
     static List<int> longestSubarray(int[] arr, int x) {
         int n = arr.Length;
-        int maxLen = 0, beginning = 0;
-        MultiSet window = new MultiSet();
-        int start = 0;
+        int maxLen = 0;
+        int beginning = 0;
 
-        // Expand the window
-        for (int end = 0; end < n; end++) {
-            window.Add(arr[end]);
+        // map to store the maximum and the minimum elements for
+        // a given window
+        SortedDictionary<int, int> window = new SortedDictionary<int, int>();
+        int start = 0, end = 0;
+        for (; end < n; end++) {
+            
+            // Increment the count of that element in the window
+            if (window.ContainsKey(arr[end]))
+                window[arr[end]]++;
+            else
+                window[arr[end]] = 1;
 
-            // Shrink while condition is violated
-            while (window.Max() - window.Min() > x) {
-                window.Remove(arr[start]);
-                start++;
+            // maximum and minimum element in current window
+            int minimum = window.Keys.Min();
+            int maximum = window.Keys.Max();
+
+            // If the difference is not greater than X
+            if (maximum - minimum <= x) {
+                // Update the length of the longest subarray and
+                // store the beginning of the sub-array
+                if (maxLen < end - start + 1) {
+                    maxLen = end - start + 1;
+                    beginning = start;
+                }
             }
 
-            // Update best window length
-            if (end - start + 1 > maxLen) {
-                maxLen = end - start + 1;
-                beginning = start;
+            // Decrease the size of the window
+            else {
+                while (start < end) {
+                    // Remove the element at start
+                    window[arr[start]]--;
+
+                    // Remove the element from the window
+                    // if its count is zero
+                    if (window[arr[start]] == 0) {
+                        window.Remove(arr[start]);
+                    }
+
+                    // Increment the start of the window
+                    start++;
+
+                    // maximum and minimum element in the
+                    // current window
+                    minimum = window.Keys.Min();
+                    maximum = window.Keys.Max();
+
+                    // Stop decreasing the size of window
+                    // when difference is not greater
+                    if (maximum - minimum <= x)
+                        break;
+                }
             }
         }
 
-        // Build result subarray
+        // Return the longest sub-array
         List<int> res = new List<int>();
         for (int i = beginning; i < beginning + maxLen; i++)
             res.Add(arr[i]);
@@ -545,12 +529,16 @@ class GFG {
         return res;
     }
 
-    static void Main() {
-        int[] arr = { 8, 4, 5, 6, 7 };
+    public static void Main(string[] args) {
+        int[] arr = {8, 4, 5, 6, 7};
         int x = 3;
 
         List<int> res = longestSubarray(arr, x);
-        Console.WriteLine(string.Join(" ", res));
+
+        foreach (int val in res) {
+            Console.Write(val + " ");
+        }
+        Console.WriteLine();
     }
 }
 
@@ -659,7 +647,7 @@ let res = longestSubarray(arr, x);
 console.log(res.join(" "));
 
 Output4 5 6 7 
-[Expected Approach] Using Deques - O(n) Time and O(n) SpaceWe will be using two deques to maintain the minimum and maximum of the current window in O(1). Expand the window while the difference ≤ x, and shrink it when the difference > x to find the longest valid subarray.Steps:Keep two deques:-> minDeque - increasing order (front = minimum).-> maxDeque - decreasing order (front = maximum).Traverse array with end pointer:-> Insert element in both deques while maintaining order.If (maxDeque.front() - minDeque.front()) > x:-> Move start pointer forward.-> Remove elements from deques if they go out of the window.Track the maximum window size where difference ≤ x.
+[Expected Approach] Deques - O(n) Time and O(n) SpaceWe use two deques to maintain the minimum and maximum of the current window in O(1). Expand the window while the difference ≤ x, Shrink it when the difference > x to find the longest valid subarray.Detailed Steps:Keep two deques:-> minDeque - increasing order (front = minimum).-> maxDeque - decreasing order (front = maximum).Traverse array with end pointer:-> Insert element in both deques while maintaining order.If (maxDeque.front() - minDeque.front()) > x:-> Move start pointer forward.-> Remove elements from deques if they go out of the window.Track the maximum window size where difference ≤ x.
             C++
 
     #include <iostream>

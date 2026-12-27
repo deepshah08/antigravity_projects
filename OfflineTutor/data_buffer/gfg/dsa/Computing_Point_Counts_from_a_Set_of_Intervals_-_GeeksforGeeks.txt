@@ -1,23 +1,26 @@
 # Computing Point Counts from a Set of Intervals - GeeksforGeeks
 
-Given n points on a line numbered from 1 to n, and a list of intervals, where each interval [l, r, count] adds count to every point from l to r (inclusive). Compute the total count at each point after processing all intervals.Examples:Input : n = 5, intervals[] = [[1, 2, 9], [2, 4, 5], [3, 5, 7]]Output : [9, 14, 12, 12, 7]Explanation:  Points:                  1   2   3   4   5 Interval [1,2,9]:    9  9    Interval [2,4,5]:       5   5   5 Interval [3,5,7]:              7   7   7 Total count:        9  14  12  12   7Input : n = 4, intervals[] = [[1, 3, 2], [2, 4, 3]]Output : [2, 5, 5, 3]Explanation:  Points:                  1   2   3   4 Interval [1,3,2]:    2   2   2   Interval [2,4,3]:        3   3   3 Total count:         2   5   5   3Try It YourselfTable of Content[Naive Approach] Updating Every Point – O(m × n) Time and O(n) Space[Optimized Approach] Using Prefix Contribution – O(n + m) Time and O(n) Space[Naive Approach] Updating Every Point – O(m × n) Time and O(n) SpaceProcess each interval [l, r, count] and add count to every point from l to r in the result array. Initialize an array of size n with 0 and update all elements within each interval.
+Given an integer n representing the number of points numbered from 0 to n - 1 and a 2D array intervals[][], where each intervals[i] = [l, r, count] represents an operation that adds count to every point in the range [l, r] (inclusive).Initially, the count at each point is 0. Return an array of size n containing the total count at each point after applying all the given operations.Examples:Input: n = 5, intervals[][] = [[0, 1, 9], [1, 3, 5], [2, 4, 7]]Output: [9, 14, 12, 12, 7]Explanation: Initially, all points have a count of 0.Interval [0, 1, 9] updates the counts to [9, 9, 0, 0, 0].Interval [1, 3, 5] updates the counts to [9, 14, 5, 5, 0].Interval [2, 4, 7] updates the counts to [9, 14, 12, 12, 7].Input: n = 4, intervals[][] = [[0, 2, 2], [1, 3, 3]]Output: [2, 5, 5, 3]Explanation: Initially, all points have a count of 0. Interval [0, 2, 2] updates the counts to [2, 2, 2, 0]. Interval [1, 3, 3] updates the counts to [2, 5, 5, 3].Try It YourselfTable of Content[Naive Approach] Updating Every Point – O(m × n) Time and O(n) Space[Optimized Approach] Difference Array Technique – O(m + n) Time and O(n) Space[Naive Approach] Updating Every Point – O(m × n) Time and O(n) SpaceInitialize result array of size n with 0.Process each interval [l, r, count] and add count to every point from l to r in the result array.
             C++
 
     #include <iostream>
 #include <vector>
 using namespace std;
 
-vector<int> pointCounts(int n, vector<vector<int>>& intervals) {
+vector<int> pointCounts(int n, vector<vector<int>> &intervals)
+{
     vector<int> result(n, 0);
 
     // Process each interval
-    for (int i = 0; i < intervals.size(); i++) {
+    for (int i = 0; i < intervals.size(); i++)
+    {
         int l = intervals[i][0];
         int r = intervals[i][1];
         int count = intervals[i][2];
 
         // Update every point in the interval
-        for (int j = l - 1; j <= r - 1; j++) {
+        for (int j = l; j <= r; j++)
+        {
             result[j] += count;
         }
     }
@@ -25,29 +28,30 @@ vector<int> pointCounts(int n, vector<vector<int>>& intervals) {
     return result;
 }
 
-int main() {
+int main()
+{
     int n = 5;
-
-    vector<vector<int>> intervals = {
-        {1, 2, 9},
-        {2, 4, 5},
-        {3, 5, 7}
-    };
+    vector<vector<int>> intervals = {{0, 1, 9}, {1, 3, 5}, {2, 4, 7}};
 
     vector<int> result = pointCounts(n, intervals);
-
-    // Printing result
-    for (int i = 0; i < n; i++) {
-        cout << result[i] << " ";
+    cout << "[";
+    for (int i = 0; i < n; i++)
+    {
+        cout << result[i];
+        if (i < n - 1)
+            cout << ", ";
     }
-
+    cout << "]";
+    
     return 0;
 }
 
 
             Java
 
-    class GFG {
+    import java.util.*;
+
+class GFG {
     static int[] pointCounts(int n, int[][] intervals) {
         int[] result = new int[n];
 
@@ -58,7 +62,7 @@ int main() {
             int count = intervals[i][2];
 
             // Update every point in the interval
-            for (int j = l - 1; j <= r - 1; j++) {
+            for (int j = l; j <= r; j++) {
                 result[j] += count;
             }
         }
@@ -66,21 +70,21 @@ int main() {
         return result;
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         int n = 5;
-
-        int[][] intervals = {
-            {1, 2, 9},
-            {2, 4, 5},
-            {3, 5, 7}
-        };
+        int[][] intervals
+            = { { 0, 1, 9 }, { 1, 3, 5 }, { 2, 4, 7 } };
 
         int[] result = pointCounts(n, intervals);
 
-        // Printing result
+        System.out.print("[");
         for (int i = 0; i < n; i++) {
-            System.out.print(result[i] + " ");
+            System.out.print(result[i]);
+            if (i < n - 1)
+                System.out.print(", ");
         }
+        System.out.print("]");
     }
 }
 
@@ -91,32 +95,25 @@ int main() {
     result = [0] * n
 
     # Process each interval
-    for i in range(len(intervals)):
-        l = intervals[i][0]
-        r = intervals[i][1]
-        count = intervals[i][2]
+    for interval in intervals:
+        l = interval[0]
+        r = interval[1]
+        count = interval[2]
 
         # Update every point in the interval
-        for j in range(l - 1, r):
+        for j in range(l, r + 1):
             result[j] += count
 
     return result
 
 
+# Driver Code
 if __name__ == "__main__":
     n = 5
-
-    intervals = [
-        [1, 2, 9],
-        [2, 4, 5],
-        [3, 5, 7]
-    ]
+    intervals = [[0, 1, 9], [1, 3, 5], [2, 4, 7]]
 
     result = pointCounts(n, intervals)
-
-    # Printing result
-    for value in result:
-        print(value, end=" ")
+    print("[" + ", ".join(map(str, result)) + "]")
 
 
             C#
@@ -124,7 +121,6 @@ if __name__ == "__main__":
     using System;
 
 class GFG {
-
     static int[] pointCounts(int n, int[][] intervals) {
         int[] result = new int[n];
 
@@ -135,7 +131,7 @@ class GFG {
             int count = intervals[i][2];
 
             // Update every point in the interval
-            for (int j = l - 1; j <= r - 1; j++) {
+            for (int j = l; j <= r; j++) {
                 result[j] += count;
             }
         }
@@ -143,29 +139,31 @@ class GFG {
         return result;
     }
 
-    public static void Main() {
+    static void Main()
+    {
         int n = 5;
-
-        int[][] intervals = {
-            new int[] {1, 2, 9},
-            new int[] {2, 4, 5},
-            new int[] {3, 5, 7}
-        };
+        int[][] intervals = { new int[] { 0, 1, 9 },
+                              new int[] { 1, 3, 5 },
+                              new int[] { 2, 4, 7 } };
 
         int[] result = pointCounts(n, intervals);
 
-        // Printing result
-        foreach (int i in result) {
-            Console.Write(i + " ");
+        Console.Write("[");
+        for (int i = 0; i < n; i++) {
+            Console.Write(result[i]);
+            if (i < n - 1)
+                Console.Write(", ");
         }
+        Console.Write("]");
     }
 }
 
 
             JavaScript
 
-    function pointCounts(n, intervals) {
-    let result = Array(n).fill(0);
+    function pointCounts(n, intervals)
+{
+    let result = new Array(n).fill(0);
 
     // Process each interval
     for (let i = 0; i < intervals.length; i++) {
@@ -174,7 +172,7 @@ class GFG {
         let count = intervals[i][2];
 
         // Update every point in the interval
-        for (let j = l - 1; j <= r - 1; j++) {
+        for (let j = l; j <= r; j++) {
             result[j] += count;
         }
     }
@@ -182,67 +180,63 @@ class GFG {
     return result;
 }
 
+// Driver Code
 let n = 5;
-
-let intervals = [
-    [1, 2, 9],
-    [2, 4, 5],
-    [3, 5, 7]
-];
+let intervals = [ [ 0, 1, 9 ], [ 1, 3, 5 ], [ 2, 4, 7 ] ];
 
 let result = pointCounts(n, intervals);
+console.log("[" + result.join(", ") + "]");
 
-// Printing result
-console.log(result.join(" "));
-
-Output9 14 12 12 7 [Optimized Approach] Using Prefix Contribution – O(n + m) Time and O(n) SpaceFor each interval [l, r, count], Add count at index l  - 1 Subtract count at index r (if it is within bounds). After processing all intervals, Compute the prefix sum of the array to propagate the contributions Final count at each point is simply prefix sum array.
+Output[9, 14, 12, 12, 7][Optimized Approach] Difference Array Technique – O(m + n) Time and O(n) SpaceThe idea is to use Difference Array Technique to efficiently process the range update operations.For each interval [l, r, count], Add count at index l. Subtract count at index (r + 1), if it is within bounds. After processing all intervals, Compute the prefix sum of the array to propagate the contributions.Final count at each point is simply prefix sum array.
             C++
 
     #include <iostream>
 #include <vector>
 using namespace std;
 
-vector<int> pointCounts(int n, vector<vector<int>>& intervals) {
-    vector<int> diff(n + 1, 0);
+vector<int> pointCounts(int n, vector<vector<int>> &intervals)
+{
+    vector<int> ans(n, 0);
 
-    // Mark start and end of contributions
-    for (int i = 0; i < intervals.size(); i++) {
-        int l = intervals[i][0];
-        int r = intervals[i][1];
-        int count = intervals[i][2];
+    // Process each interval
+    for (auto &interval : intervals)
+    {
+        int l = interval[0];
+        int r = interval[1];
+        int count = interval[2];
 
-        diff[l - 1] += count;
+        // Add count at the starting point
+        ans[l] += count;
 
-        if (r < n)
-            diff[r] -= count;
+        // Subtract count after the ending point
+        if (r + 1 < n)
+            ans[r + 1] -= count;
     }
 
-    // Build final result using prefix sum
-    vector<int> result(n);
-    result[0] = diff[0];
-
-    for (int i = 1; i < n; i++) {
-        result[i] = result[i - 1] + diff[i];
+    // Compute prefix sum to get the total count at each point
+    for (int i = 1; i < n; i++)
+    {
+        ans[i] += ans[i - 1];
     }
 
-    return result;
+    return ans;
 }
 
-int main() {
+int main()
+{
     int n = 5;
-
-    vector<vector<int>> intervals = {
-        {1, 2, 9},
-        {2, 4, 5},
-        {3, 5, 7}
-    };
+    vector<vector<int>> intervals = {{0, 1, 9}, {1, 3, 5}, {2, 4, 7}};
 
     vector<int> result = pointCounts(n, intervals);
 
-    // Printing result
-    for (int i = 0; i < n; i++) {
-        cout << result[i] << " ";
+    cout << "[";
+    for (int i = 0; i < n; i++)
+    {
+        cout << result[i];
+        if (i < n - 1)
+            cout << ", ";
     }
+    cout << "]";
 
     return 0;
 }
@@ -250,49 +244,50 @@ int main() {
 
             Java
 
-    class GFG {
+    import java.util.*;
 
-    public static int[] pointCounts(int n, int[][] intervals) {
-        int[] diff = new int[n + 1];
+class GFG {
+    static int[] pointCounts(int n, int[][] intervals) {
+        int[] ans = new int[n];
 
-        // Mark start and end of contributions
-        for (int i = 0; i < intervals.length; i++) {
-            int l = intervals[i][0];
-            int r = intervals[i][1];
-            int count = intervals[i][2];
+        // Process each interval
+        for (int[] interval : intervals) {
+            int l = interval[0];
+            int r = interval[1];
+            int count = interval[2];
 
-            diff[l - 1] += count;
+            // Add count at the starting point
+            ans[l] += count;
 
-            if (r < n)
-                diff[r] -= count;
+            // Subtract count after the ending point
+            if (r + 1 < n)
+                ans[r + 1] -= count;
         }
 
-        // Build final result using prefix sum
-        int[] result = new int[n];
-        result[0] = diff[0];
-
+        // Compute prefix sum to get the total count at each
+        // point
         for (int i = 1; i < n; i++) {
-            result[i] = result[i - 1] + diff[i];
+            ans[i] += ans[i - 1];
         }
 
-        return result;
+        return ans;
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         int n = 5;
-
-        int[][] intervals = {
-            {1, 2, 9},
-            {2, 4, 5},
-            {3, 5, 7}
-        };
+        int[][] intervals
+            = { { 0, 1, 9 }, { 1, 3, 5 }, { 2, 4, 7 } };
 
         int[] result = pointCounts(n, intervals);
 
-        // Printing result
+        System.out.print("[");
         for (int i = 0; i < n; i++) {
-            System.out.print(result[i] + " ");
+            System.out.print(result[i]);
+            if (i < n - 1)
+                System.out.print(", ");
         }
+        System.out.print("]");
     }
 }
 
@@ -300,42 +295,36 @@ int main() {
             Python
 
     def pointCounts(n, intervals):
-    diff = [0] * (n + 1)
+    ans = [0] * n
 
-    # Mark start and end of contributions
-    for i in range(len(intervals)):
-        l = intervals[i][0]
-        r = intervals[i][1]
-        count = intervals[i][2]
+    # Process each interval
+    for interval in intervals:
+        l = interval[0]
+        r = interval[1]
+        count = interval[2]
 
-        diff[l - 1] += count
+        # Add count at the starting point
+        ans[l] += count
 
-        if r < n:
-            diff[r] -= count
+        # Subtract count after the ending point
+        if r + 1 < n:
+            ans[r + 1] -= count
 
-    # Build final result using prefix sum
-    result = [0] * n
-    result[0] = diff[0]
-
+    # Compute prefix sum to get the total count at each point
     for i in range(1, n):
-        result[i] = result[i - 1] + diff[i]
+        ans[i] += ans[i - 1]
 
-    return result
+    return ans
 
 
+# Driver Code
 if __name__ == "__main__":
     n = 5
+    intervals = [[0, 1, 9], [1, 3, 5], [2, 4, 7]]
 
-    intervals = [
-        [1, 2, 9],
-        [2, 4, 5],
-        [3, 5, 7]
-    ]
+    result = pointCounts(n, intervals)
 
-    res = pointCounts(n, intervals)
-
-    # Printing result
-    print(*res)
+    print("[" + ", ".join(map(str, result)) + "]")
 
 
             C#
@@ -343,91 +332,89 @@ if __name__ == "__main__":
     using System;
 
 class GFG {
-
     static int[] pointCounts(int n, int[][] intervals) {
-        int[] diff = new int[n + 1];
+        int[] ans = new int[n];
 
-        // Mark start and end of contributions
-        for (int i = 0; i < intervals.Length; i++) {
-            int l = intervals[i][0];
-            int r = intervals[i][1];
-            int count = intervals[i][2];
+        // Process each interval
+        foreach(int[] interval in intervals)
+        {
+            int l = interval[0];
+            int r = interval[1];
+            int count = interval[2];
 
-            diff[l - 1] += count;
+            // Add count at the starting point
+            ans[l] += count;
 
-            if (r < n)
-                diff[r] -= count;
+            // Subtract count after the ending point
+            if (r + 1 < n)
+                ans[r + 1] -= count;
         }
 
-        // Build final result using prefix sum
-        int[] result = new int[n];
-        result[0] = diff[0];
-
+        // Compute prefix sum to get the total count at each
+        // point
         for (int i = 1; i < n; i++) {
-            result[i] = result[i - 1] + diff[i];
+            ans[i] += ans[i - 1];
         }
 
-        return result;
+        return ans;
     }
 
-    static void Main() {
+    static void Main()
+    {
         int n = 5;
-
-        int[][] intervals = {
-            new int[] {1, 2, 9},
-            new int[] {2, 4, 5},
-            new int[] {3, 5, 7}
-        };
+        int[][] intervals = { new int[] { 0, 1, 9 },
+                              new int[] { 1, 3, 5 },
+                              new int[] { 2, 4, 7 } };
 
         int[] result = pointCounts(n, intervals);
 
-        // Printing result
-        foreach (var res in result) {
-            Console.Write(res + " ");
+        Console.Write("[");
+        for (int i = 0; i < n; i++) {
+            Console.Write(result[i]);
+            if (i < n - 1)
+                Console.Write(", ");
         }
+        Console.Write("]");
     }
 }
 
 
             JavaScript
 
-    function pointCounts(n, intervals) {
-    let diff = new Array(n + 1).fill(0);
+    function pointCounts(n, intervals)
+{
+    let ans = new Array(n).fill(0);
 
-    // Mark start and end of contributions
-    for (let i = 0; i < intervals.length; i++) {
-        let l = intervals[i][0];
-        let r = intervals[i][1];
-        let count = intervals[i][2];
+    // Process each interval
+    for (let interval of intervals) {
+        let l = interval[0];
+        let r = interval[1];
+        let count = interval[2];
 
-        diff[l - 1] += count;
+        // Add count at the starting point
+        ans[l] += count;
 
-        if (r < n)
-            diff[r] -= count;
+        // Subtract count after the ending point
+        if (r + 1 < n)
+            ans[r + 1] -= count;
     }
 
-    // Build final result using prefix sum
-    let result = new Array(n).fill(0);
-    result[0] = diff[0];
-
+    // Compute prefix sum to get the total count at each
+    // point
     for (let i = 1; i < n; i++) {
-        result[i] = result[i - 1] + diff[i];
+        ans[i] += ans[i - 1];
     }
 
-    return result;
+    return ans;
 }
 
-// Driver Code 
+
+// Driver Code
 let n = 5;
-let intervals = [
-    [1, 2, 9],
-    [2, 4, 5],
-    [3, 5, 7]
-];
+let intervals = [ [ 0, 1, 9 ], [ 1, 3, 5 ], [ 2, 4, 7 ] ];
 
 let result = pointCounts(n, intervals);
 
-// Printing result
-console.log(result.join(' '));
+console.log("[" + result.join(", ") + "]");
 
-Output9 14 12 12 7
+Output[9, 14, 12, 12, 7]

@@ -1,170 +1,214 @@
 # Create Largest Concatenated Number - GeeksforGeeks
 
-Given an array of non-negative integers arr[], arrange them such that their concatenation forms the largest possible number. Return the result as a string, since it may be too large for standard integer types.Examples:Input: arr[] =  [3, 30, 34, 5, 9]Output: 9534330Explanation: The arrangement [9, 5, 34, 3, 30], gives the largest value 9534330.Input: arr[] =  [54, 546, 548, 60]Output: 6054854654Explanation: The arrangement [60, 548, 546, 54], gives the largest value 6054854654.Try It Yourself[Approach] Using Custom Comparator Sort - O(n × log(n)) Time and O(n) SpaceCan we simply sort the numbers in descending order and concatenate them?No, this approach fails because we care about digit order after concatenation, not just numeric value.For example, consider: arr[] = [2, 3, 10]If we sort in descending numeric order, we get [10, 3, 2] → "1032"But the correct result is "3210" because "3" followed by "2" followed by "10" forms the largest number when digits are placed together.So, we must focus on concatenation-based comparison, not numerical sorting.Can we sort the array as strings in descending order?Still incorrect in some cases.Example: arr[] = ["20", "2", "3"]Sorting lexicographically in descending order gives: "3", "20", "2" → "3202"But the correct result is "3220".This fails because sorting strings directly doesn't account for the impact of order during concatenation.Correct Approach: Use a Custom Comparator Based on ConcatenationThe key idea is to sort strings such that their concatenation forms the largest number.For any two strings X and Y, compare the values of  XY = X + Y   and   YX = Y + XIf XY > YX, then X should come before Y in the final arrangement.Otherwise, Y should come before X.This ensures that we always place the number that leads to a larger combined value in front.Example:Let X = "2" and Y = "20"=> XY = "220"=> YX = "202"Since "220" > "202", "2" should come before "20". So final result becomes "3220", not "3202"
+Given an array of integers arr[] representing non-negative integers, arrange them so that after concatenating all of them in order, it results in the largest possible number. Since the result may be very large, return it as a string.Examples:Input: arr[] = [3, 30, 34, 5, 9]Output: 9534330Explanation: Given numbers are [3, 30, 34, 5, 9], the arrangement [9, 5, 34, 3, 30] gives the largest value.Input: arr[] = [54, 546, 548, 60]Output: 6054854654Explanation: Given numbers are [54, 546, 548, 60], the arrangement [60, 548, 546, 54] gives the largest value.Input: arr[] = [3, 4, 6, 5, 9]Output: 96543Explanation: Given numbers are [3, 4, 6, 5, 9], the arrangement [9, 6, 5, 4, 3] gives the largest value.Try It YourselfTable of Content[Naive Approach] All Permutations - O(n! * n * log M) Time and O(n * log M) Space[Expected Approach] Custom Sort - O(n * log n * log M) Time and O(n * log M) Space[Naive Approach] All Permutations - O(n! * n * log M) Time and O(n * log M) SpaceThe idea is to generate all possible permutations of the array and concatenate the elements of each permutation. Return the lexicographically largest concatenated string.Detailed Steps:Sort the array to generate permutations in order.Generate every possible permutation using next permutation.Concatenate the elements of each permutation into a string.Compare each string with the current largest string and update the result.Return the largest string, handling the case where all elements are zero.
             C++
 
     #include <iostream>
+#include <string>
 #include <vector>
 #include <algorithm>
 using namespace std;
 
-// Custom comparator to compare concatenated strings
-static bool myCompare(string& s1, string& s2) {
-    return (s1 + s2) > (s2 + s1);
-}
+string findLargest(vector<int> &arr)
+{
+    // Sort the array to generate permutations
+    sort(arr.begin(), arr.end());
 
-// Function to return the largest concatenated number
-string findLargest(vector<int>& arr) {
-  
-    vector<string> numbers;
-    for(int ele: arr) {
-        numbers.push_back(to_string(ele));
-    }
-        
-    // Sort the array using the custom comparator
-    sort(numbers.begin(), numbers.end(), myCompare);
-
-    // Handle the case where all numbers are zero.
-  	// We are sorting is descending order, so zero 
-  	// in front means complete array contains zero
-    if (numbers[0] == "0") {
-        return "0";
-    }
-
-    // Concatenate the sorted array
     string res = "";
-    for (string& num : numbers) {
-        res.append(num);
+
+    do
+    {
+        string curr = "";
+
+        // Concatenate elements of the current permutation
+        for (int x : arr)
+        {
+            curr += to_string(x);
+        }
+
+        // Update the largest concatenated string
+        if (curr > res)
+        {
+            res = curr;
+        }
+    } while (next_permutation(arr.begin(), arr.end()));
+
+    // Handle the case where all elements are zero
+    if (res[0] == '0')
+    {
+        return "0";
     }
 
     return res;
 }
 
-int main() {
-    vector<int> arr = { 3, 30, 34, 5, 9 };
-    cout << findLargest(arr) << endl; 
+int main()
+{
+    vector<int> arr = {54, 546, 548, 60};
+
+    cout << findLargest(arr) << endl;
     return 0;
 }
 
 
             Java
 
-    import java.util.ArrayList;
-import java.util.Collections;
+    import java.util.Arrays;
 
-class GfG {
+public class GFG {
+    // Function to find the largest number possible from
+    // array elements
+    static String findLargest(int[] arr)
+    {
+        // Sort the array to generate permutations
+        Arrays.sort(arr);
 
-    // Custom comparator to compare concatenated strings
-    static boolean myCompare(String s1, String s2) {
-        return (s1 + s2).compareTo(s2 + s1) > 0;
-    }
+        String res = "";
 
-    // Function to return the largest concatenated number
-    static String findLargest(int[] arr) {
+        do {
+            String curr = "";
 
-        // Convert the array of integers to an array of strings
-        ArrayList<String> numbers = new ArrayList<>();
-        for (int ele : arr) {
-            numbers.add(Integer.toString(ele));
-        }
+            // Concatenate elements of the current
+            // permutation
+            for (int x : arr) {
+                curr += Integer.toString(x);
+            }
 
-        // Sort the array using the custom comparator
-        Collections.sort(numbers, (s1, s2) -> myCompare(s1, s2) ? -1 : 1);
+            // Update the largest concatenated string
+            if (curr.compareTo(res) > 0) {
+                res = curr;
+            }
+        } while (next_permutation(arr));
 
-        // Handle the case where all numbers are zero.
-        // We are sorting in descending order, so zero 
-        // in front means complete array contains zero
-        if (numbers.get(0).equals("0")) {
+        // Handle the case where all elements are zero
+        if (res.charAt(0) == '0') {
             return "0";
         }
 
-        // Concatenate the sorted array
-        StringBuilder res = new StringBuilder();
-        for (String num : numbers) {
-            res.append(num);
-        }
-
-        return res.toString();
+        return res;
     }
 
-    public static void main(String[] args) {
-        int[] arr = { 3, 30, 34, 5, 9 };
+    // Helper method to generate permutations
+    static boolean next_permutation(int[] arr)
+    {
+        for (int a = arr.length - 2; a >= 0; --a) {
+            if (arr[a] < arr[a + 1]) {
+                for (int b = arr.length - 1;; --b) {
+                    if (arr[b] > arr[a]) {
+                        int t = arr[a];
+                        arr[a] = arr[b];
+                        arr[b] = t;
+
+                        Arrays.sort(arr, a + 1, arr.length);
+                        return true;
+                    }
+                }
+            }
+        }
+        Arrays.sort(arr);
+        return false;
+    }
+
+    public static void main(String[] args)
+    {
+        int[] arr = { 54, 546, 548, 60 };
+
         System.out.println(findLargest(arr));
     }
 }
 
 
-            Python3
+            Python
 
-    from functools import cmp_to_key
+    from itertools import permutations
 
-def myCompare(s1, s2):
-    if s1 + s2 > s2 + s1:
-        return -1  
-    else:
-        return 1
-
-# Function to return the largest concatenated number
 def findLargest(arr):
-    numbers = [str(ele) for ele in arr]
-    
-    # Sort the array using the custom comparator
-    numbers.sort(key=cmp_to_key(myCompare))
+    # Generate all permutations of the array
+    perms = permutations(arr)
 
-    # Handle the case where all numbers are zero.
-    # We are sorting in descending order, so zero 
-    # in front means complete array contains zero
-    if numbers[0] == "0":
+    res = ""
+
+    for perm in perms:
+        curr = "".join(map(str, perm))
+
+        # Update the largest concatenated string
+        if curr > res:
+            res = curr
+
+    # Handle the case where all elements are zero
+    if res[0] == '0':
         return "0"
-
-    # Concatenate the sorted array
-    res = "".join(numbers)
 
     return res
 
 if __name__ == "__main__":
-    arr = [3, 30, 34, 5, 9]
+    arr = [54, 546, 548, 60]
+
     print(findLargest(arr))
 
 
             C#
 
     using System;
+using System.Linq;
 
-class GfG {
-    
-    // Custom comparator to compare concatenated strings
-    public static bool myCompare(string s1, string s2) {
-        return (s1 + s2).CompareTo(s2 + s1) > 0;
-    }
+public class GFG {
+    // Function to find the largest number possible from
+    // array elements
+    public static string findLargest(int[] arr)
+    {
+        // Sort the array to generate permutations
+        Array.Sort(arr);
 
-    // Function to return the largest concatenated number
-    public static string findLargest(int[] arr) {
-        string[] numbers = new string[arr.Length];
-        for (int i = 0; i < arr.Length; i++) {
-            numbers[i] = arr[i].ToString();
-        }
+        string res = "";
 
-        // Sort the array using the custom comparator
-        Array.Sort(numbers, (s1, s2) => myCompare(s1, s2) ? -1 : 1);
+        do {
+            string curr = "";
 
-        // Handle the case where all numbers are zero.
-        // We are sorting in descending order, so zero 
-        // in front means complete array contains zero
-        if (numbers[0] == "0") {
+            // Concatenate elements of the current
+            // permutation
+            foreach(int x in arr) { curr += x.ToString(); }
+
+            // Update the largest concatenated string
+            if (string.Compare(curr, res) > 0) {
+                res = curr;
+            }
+        } while (next_permutation(arr));
+
+        // Handle the case where all elements are zero
+        if (res[0] == '0') {
             return "0";
         }
 
-        // Concatenate the sorted array
-        var res = new System.Text.StringBuilder();
-        foreach (string num in numbers) {
-            res.Append(num);
-        }
-        return res.ToString();
+        return res;
     }
 
-    static void Main() {
-        int[] arr = { 3, 30, 34, 5, 9 };
+    // Helper method to generate permutations
+    public static bool next_permutation(int[] arr)
+    {
+        for (int a = arr.Length - 2; a >= 0; --a) {
+            if (arr[a] < arr[a + 1]) {
+                for (int b = arr.Length - 1;; --b) {
+                    if (arr[b] > arr[a]) {
+                        int t = arr[a];
+                        arr[a] = arr[b];
+                        arr[b] = t;
+
+                        Array.Sort(arr, a + 1,
+                                   arr.Length - a - 1);
+                        return true;
+                    }
+                }
+            }
+        }
+        Array.Sort(arr);
+        return false;
+    }
+
+    public static void Main()
+    {
+        int[] arr = { 54, 546, 548, 60 };
+
         Console.WriteLine(findLargest(arr));
     }
 }
@@ -172,33 +216,282 @@ class GfG {
 
             JavaScript
 
-    // Custom comparator to compare concatenated strings
-function myCompare(s1, s2) {
-    return (s1 + s2) > (s2 + s1);
-}
+    function findLargest(arr)
+{
+    // Sort the array to generate permutations
+    arr.sort((a, b) => a - b);
 
-// Function to return the largest concatenated number
-function findLargest(arr) {
-    
-    // Convert the array elements to strings
-    let numbers = arr.map(String);
+    let res = "";
 
-    // Sort the array using the custom comparator
-    numbers.sort((s1, s2) => myCompare(s1, s2) ? -1 : 1);
+    do {
+        let curr = "";
 
-    // Handle the case where all numbers are zero.
-    // We are sorting in descending order, so zero 
-    // in front means the complete array contains zero
-    if (numbers[0] === "0") {
+        // Concatenate elements of the current permutation
+        for (let x of arr) {
+            curr += x.toString();
+        }
+
+        // Update the largest concatenated string
+        if (curr > res) {
+            res = curr;
+        }
+    } while (next_permutation(arr));
+
+    // Handle the case where all elements are zero
+    if (res[0] === "0") {
         return "0";
     }
 
-    // Concatenate the sorted array
-    return numbers.join('');
+    return res;
+}
+
+// Generate the next lexicographical permutation
+function next_permutation(arr)
+{
+    let i = arr.length - 2;
+
+    // Find the first decreasing position from the right
+    while (i >= 0 && arr[i] >= arr[i + 1]) {
+        i--;
+    }
+
+    // No more permutations exist
+    if (i < 0) {
+        return false;
+    }
+
+    // Find the next greater element
+    let j = arr.length - 1;
+    while (arr[j] <= arr[i]) {
+        j--;
+    }
+
+    // Swap the elements
+    [arr[i], arr[j]] = [ arr[j], arr[i] ];
+
+    // Reverse the suffix
+    let left = i + 1;
+    let right = arr.length - 1;
+
+    while (left < right) {
+        [arr[left], arr[right]] = [ arr[right], arr[left] ];
+        left++;
+        right--;
+    }
+
+    return true;
 }
 
 // Driver Code
-let arr = [3, 30, 34, 5, 9];
+let arr = [ 3, 30, 34, 5, 9 ];
 console.log(findLargest(arr));
 
-Output9534330
+Output6054854654
+Note: This approach is suitable only for small arrays because it generates all \(n!\) permutations.[Expected Approach] Custom Sort - O(n * log n * log M) Time and O(n * log M) SpaceCan we simply sort the numbers in descending order and concatenate them?No, this approach fails because we care about digit order after concatenation, not just numeric value.For example, consider: arr[] = [2, 3, 10]If we sort in descending numeric order, we get [10, 3, 2] → "1032"But the correct result is "3210" because "3" followed by "2" followed by "10" forms the largest number when digits are placed together.So, we must focus on concatenation-based comparison, not numerical sorting.Can we sort the array as strings in descending order?Still incorrect in some cases.Example: arr[] = ["20", "2", "3"]Sorting lexicographically in descending order gives: "3", "20", "2" → "3202"But the correct result is "3220".This fails because sorting strings directly doesn't account for the impact of order during concatenation.Correct Approach: Use a Custom Comparator Based on ConcatenationThe key idea is to sort strings such that their concatenation forms the largest number.For any two strings X and Y, compare the values of  XY = X + Y   and   YX = Y + XIf XY > YX, then X should come before Y in the final arrangement.Otherwise, Y should come before X.This ensures that we always place the number that leads to a larger combined value in front.Example:Let X = "2" and Y = "20"=> XY = "220"=> YX = "202"Since "220" > "202", "2" should come before "20". So final result becomes "3220", not "3202"The idea is to sort the numbers using a custom comparator that places x before y if concatenating x followed by y produces a larger string than y followed by x.Let us understand with an example:Input: arr[] = [54, 546, 548, 60]Convert the array elements into strings: ["54", "546", "548", "60"].Sort the strings using the custom comparator, comparing x + y with y + x.The sorted order becomes ["60", "548", "546", "54"].Concatenate the sorted strings to get "6054854654".Return the resulting string as the largest possible number.Output: "6054854654".
+            C++
+
+    #include <algorithm>
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+// Compare strings based on concatenation
+static bool myCompare(string &x, string &y)
+{
+    return x + y > y + x;
+}
+
+string findLargest(vector<int> &arr)
+{
+    vector<string> nums;
+
+    // Convert each number into a string
+    for (int x : arr)
+    {
+        nums.push_back(to_string(x));
+    }
+
+    // Sort using the custom comparator
+    sort(nums.begin(), nums.end(), myCompare);
+
+    // Handle the case where all elements are zero
+    if (nums[0] == "0")
+    {
+        return "0";
+    }
+
+    string res = "";
+
+    // Concatenate the sorted strings
+    for (string &num : nums)
+    {
+        res += num;
+    }
+
+    return res;
+}
+
+int main()
+{
+    vector<int> arr = {54, 546, 548, 60};
+
+    cout << findLargest(arr) << endl;
+    return 0;
+}
+
+
+            Java
+
+    import java.util.Arrays;
+import java.util.Comparator;
+
+public class GFG {
+    // Compare strings based on concatenation
+    static boolean myCompare(String x, String y)
+    {
+        return (x + y).compareTo(y + x) > 0;
+    }
+
+    static String findLargest(int[] arr)
+    {
+        String[] nums = new String[arr.length];
+
+        // Convert each number into a string
+        for (int i = 0; i < arr.length; i++) {
+            nums[i] = String.valueOf(arr[i]);
+        }
+
+        // Sort using the custom comparator
+        Arrays.sort(nums,
+                    (a, b) -> myCompare(a, b) ? -1 : 1);
+
+        // Handle the case where all elements are zero
+        if (nums[0].equals("0")) {
+            return "0";
+        }
+
+        StringBuilder res = new StringBuilder();
+
+        // Concatenate the sorted strings
+        for (String num : nums) {
+            res.append(num);
+        }
+
+        return res.toString();
+    }
+
+    public static void main(String[] args)
+    {
+        int[] arr = { 54, 546, 548, 60 };
+
+        System.out.println(findLargest(arr));
+    }
+}
+
+
+            Python
+
+    from functools import cmp_to_key
+
+# Compare strings based on concatenation
+def myCompare(x, y):
+    return int(x + y) > int(y + x)
+
+def findLargest(arr):
+    nums = []
+
+    # Convert each number into a string
+    for x in arr:
+        nums.append(str(x))
+
+    # Sort using the custom comparator
+    nums.sort(key=cmp_to_key(myCompare), reverse=True)
+
+    # Handle the case where all elements are zero
+    if nums[0] == "0":
+        return "0"
+
+    res = ""  # Concatenate the sorted strings
+    for num in nums:
+        res += num
+
+    return res
+
+if __name__ == '__main__':
+    arr = [54, 546, 548, 60]
+    print(findLargest(arr))
+
+
+            C#
+
+    using System;
+using System.Linq;
+
+class GFG
+{
+    // Compare strings based on concatenation
+    static int MyCompare(string x, string y)
+    {
+        return string.CompareOrdinal(y + x, x + y);
+    }
+
+    static string findLargest(int[] arr)
+    {
+        // Convert each number into a string
+        string[] nums = arr.Select(x => x.ToString()).ToArray();
+
+        // Sort using the custom comparator
+        Array.Sort(nums, MyCompare);
+
+        // Handle the case where all elements are zero
+        if (nums[0] == "0")
+            return "0";
+
+        // Concatenate the sorted strings
+        string res = string.Join("", nums);
+
+        return res;
+    }
+
+    static void Main()
+    {
+        int[] arr = { 54, 546, 548, 60 };
+
+        Console.WriteLine(findLargest(arr));
+    }
+}
+
+
+            JavaScript
+
+    // Compare strings based on concatenation
+function myCompare(x, y) { return x + y > y + x; }
+
+function findLargest(arr)
+{
+    let nums = arr.map(String);
+
+    // Sort using the custom comparator
+    nums.sort((x, y) => (myCompare(x, y) ? -1 : 1));
+
+    // Handle the case where all elements are zero
+    if (nums[0] === "0") {
+        return "0";
+    }
+
+    let res = "";
+
+    // Concatenate the sorted strings
+    for (let num of nums) {
+        res += num;
+    }
+
+    return res;
+}
+
+// Driver Code
+let arr = [ 54, 546, 548, 60 ];
+console.log(findLargest(arr));
+
+Output6054854654

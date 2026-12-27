@@ -1,57 +1,63 @@
 # Union of Two Sorted Arrays - GeeksforGeeks
 
-Given two sorted arrays a[] and b[], the task is to return union of both the arrays in sorted order. Union of two arrays is an array having all distinct elements that are present in either array. The input arrays may contain duplicates.Examples:Input: a[] = {1, 1, 2, 2, 2, 4}, b[] = {2, 2, 4, 4}Output: {1, 2, 4}Explanation: 1, 2 and 4 are the distinct elements present in either array.Input: a[] = {3, 5, 10, 10, 10, 15, 15, 20}, b[] = {5, 10, 10, 15, 30}Output: {3, 5, 10, 15, 20, 30}Explanation: 3, 5, 10, 15, 20 and 30 are the distinct elements present in either array.Try It YourselfTable of Content[Naive Approach] Using Nested Loops – O(n*m) Time and O(1) Space[Better Approach] Using Set – O((n+m)*(log (n+m))) Time and O(n+m) Space[Expected Approach] Using Merge Step of Merge Sort - O(n+m) Time and O(1) Space[Naive Approach] Using Nested Loops – O(n*m) Time and O(1) SpaceThe intuition behind this approach is to gather unique elements from two arrays by checking each element against the current result array. The idea is to traverse both the arrays and for each element, check if the element is present in the result or not. If not, then add this element to the result.
+Given two sorted arrays a[] and b[], where each array may contain duplicate elements , the task is to return the elements in the union of the two arrays in sorted order. Union of two arrays can be defined as the set containing distinct elements that are present in either of the arrays.Examples:Input: a[] = [1, 2, 3, 4, 5], b[] = [1, 2, 3, 6, 7]Output: [1, 2, 3, 4, 5, 6, 7]Explanation: Distinct elements including both the arrays are: 1 2 3 4 5 6 7.Input: a[] = [2, 2, 3, 4, 5], b[] = [1, 1, 2, 3, 4]Output: [1, 2, 3, 4, 5]Explanation: Distinct elements including both the arrays are: 1 2 3 4 5.Input: a[] = [1, 1, 1, 1, 1], b[] = [2, 2, 2, 2, 2]Output: [1, 2]Explanation: Distinct elements including both the arrays are: 1 2.Try It YourselfTable of Content[Naive Approach] Nested Loops - O((n * m) ^ 2) Time and O(1) Space[Better Approach] Set - O((n + m) * (log (n + m))) Time and O(n + m) Space[Expected Approach] Merge Step of Merge Sort - O(n + m) Time and O(1) Space[Naive Approach] Nested Loops - O((n * m) ^ 2) Time and O(1) SpaceWe mainly need to collect all distinct elements in a result array. The idea is to  use a linear search to check whether each element of both arrays is already present before inserting it.Traverse the first array and add elements that are not present in the result array.Repeat the same process for the second array.Sort the result array in ascending order and return it.
             C++
 
-    #include <iostream>
+    #include <algorithm>
+#include <iostream>
 #include <vector>
-#include <algorithm>
 using namespace std;
 
-vector<int> findUnion(vector<int>& a, vector<int>& b) {
+vector<int> findUnion(vector<int> &a, vector<int> &b)
+{
     vector<int> res;
-  
-  	// Traverse through a[] and search every element
+
+    // Traverse through a[] and search every element
     // a[i] in result
-  	for(int i = 0; i < a.size(); i++){
-      
-      	// check if the element is already 
+    for (int i = 0; i < a.size(); i++)
+    {
+
+        // check if the element is already
         // in the result to avoid duplicates
         int j;
-        for (j = 0; j < res.size(); j++) {
-            if (res[j] == a[i]) 
+        for (j = 0; j < res.size(); j++)
+        {
+            if (res[j] == a[i])
                 break;
         }
         if (j == res.size())
             res.push_back(a[i]);
-  	}
-  	
-  	// Traverse through b[] and search every element
+    }
+
+    // Traverse through b[] and search every element
     // b[i] in result
-  	for(int i = 0; i < b.size(); i++){
-      
-      	// check if the element is already 
+    for (int i = 0; i < b.size(); i++)
+    {
+
+        // check if the element is already
         // in the result to avoid duplicates
         int j;
-        for (j = 0; j < res.size(); j++) {
-            if (res[j] == b[i]) 
-              break;
+        for (j = 0; j < res.size(); j++)
+        {
+            if (res[j] == b[i])
+                break;
         }
         if (j == res.size())
             res.push_back(b[i]);
-  	}
-    
-  	sort(res.begin(), res.end());
+    }
+
+    sort(res.begin(), res.end());
     return res;
 }
 
-int main() {
+int main()
+{
     vector<int> a = {1, 1, 2, 2, 2, 4};
     vector<int> b = {2, 2, 4, 4};
 
     vector<int> res = findUnion(a, b);
-  
-    for (int i = 0; i < res.size(); i++) 
+
+    for (int i = 0; i < res.size(); i++)
         cout << res[i] << " ";
 
     return 0;
@@ -64,22 +70,26 @@ int main() {
 #include <stdlib.h>
 
 // Function to compare two integers for qsort
-int compare(const void* a, const void* b) {
-    return (*(int*)a - *(int*)b);
+int compare(const void *a, const void *b)
+{
+    return (*(int *)a - *(int *)b);
 }
 
-int* findUnion(int a[], int n, int b[], int m, int* size) {
-    int* res = (int*)malloc((m + n) * sizeof(int));
+int *findUnion(int a[], int n, int b[], int m, int *size)
+{
+    int *res = (int *)malloc((m + n) * sizeof(int));
     int index = 0;
 
     // Traverse through a[] and search every element
     // a[i] in result
-    for (int i = 0; i < n; i++) {
-      
+    for (int i = 0; i < n; i++)
+    {
+
         // Check if the element is already in the result to avoid duplicates
         int j;
-        for (j = 0; j < index; j++) {
-            if (res[j] == a[i]) 
+        for (j = 0; j < index; j++)
+        {
+            if (res[j] == a[i])
                 break;
         }
         if (j == index)
@@ -88,12 +98,14 @@ int* findUnion(int a[], int n, int b[], int m, int* size) {
 
     // Traverse through b[] and search every element
     // b[i] in result
-    for (int i = 0; i < m; i++) {
-      
+    for (int i = 0; i < m; i++)
+    {
+
         // Check if the element is already in the result to avoid duplicates
         int j;
-        for (j = 0; j < index; j++) {
-            if (res[j] == b[i]) 
+        for (j = 0; j < index; j++)
+        {
+            if (res[j] == b[i])
                 break;
         }
         if (j == index)
@@ -103,23 +115,24 @@ int* findUnion(int a[], int n, int b[], int m, int* size) {
     // Sort the result array using qsort
     qsort(res, index, sizeof(int), compare);
 
-    *size = index; 
-    return res; 
+    *size = index;
+    return res;
 }
 
-int main() {
+int main()
+{
     int a[] = {1, 1, 2, 2, 2, 4};
     int b[] = {2, 2, 4, 4};
     int n = sizeof(a) / sizeof(a[0]);
     int m = sizeof(b) / sizeof(b[0]);
     int size;
 
-    int* result = findUnion(a, n, b, m, &size);
-  
-    for (int i = 0; i < size; i++) 
+    int *result = findUnion(a, n, b, m, &size);
+
+    for (int i = 0; i < size; i++)
         printf("%d ", result[i]);
-    
-    free(result); 
+
+    free(result);
     return 0;
 }
 
@@ -129,41 +142,43 @@ int main() {
     import java.util.*;
 
 class GFG {
-    static ArrayList<Integer> findUnion(int[] a, int[] b) {
+    static ArrayList<Integer> findUnion(int[] a, int[] b)
+    {
         ArrayList<Integer> res = new ArrayList<>();
-        
+
         // Traverse through a[] and search every element
         // a[i] in result
         for (int i = 0; i < a.length; i++) {
-            
+
             // check if the element is already in the result
             // to avoid duplicates
             if (!res.contains(a[i])) {
                 res.add(a[i]);
             }
         }
-        
+
         // Traverse through b[] and search every element
         // b[i] in result
         for (int i = 0; i < b.length; i++) {
-            
-            // check if the element is already in the result 
+
+            // check if the element is already in the result
             // to avoid duplicates
             if (!res.contains(b[i])) {
                 res.add(b[i]);
             }
         }
-        
+
         Collections.sort(res);
         return res;
     }
 
-    public static void main(String[] args) {
-        int[] a = {1, 1, 2, 2, 2, 4};
-        int[] b = {2, 2, 4, 4};
+    public static void main(String[] args)
+    {
+        int[] a = { 1, 1, 2, 2, 2, 4 };
+        int[] b = { 2, 2, 4, 4 };
 
         ArrayList<Integer> res = findUnion(a, b);
-        
+
         for (Integer num : res) {
             System.out.print(num + " ");
         }
@@ -213,85 +228,87 @@ if __name__ == "__main__":
 using System.Collections.Generic;
 
 class GFG {
-    static List<int> findUnion(int[] a, int[] b) {
+    static List<int> findUnion(int[] a, int[] b)
+    {
         List<int> res = new List<int>();
-        
+
         // Traverse through a[] and search every element
         // a[i] in result
         for (int i = 0; i < a.Length; i++) {
-            // check if the element is already 
+            // check if the element is already
             // in the result to avoid duplicates
             if (!res.Contains(a[i])) {
                 res.Add(a[i]);
             }
         }
-        
+
         // Traverse through b[] and search every element
         // b[i] in result
         for (int i = 0; i < b.Length; i++) {
-          
-            // check if the element is already 
+
+            // check if the element is already
             // in the result to avoid duplicates
             if (!res.Contains(b[i])) {
                 res.Add(b[i]);
             }
         }
-        
+
         res.Sort();
         return res;
     }
 
-    static void Main() {
-        int[] a = {1, 1, 2, 2, 2, 4};
-        int[] b = {2, 2, 4, 4};
+    static void Main()
+    {
+        int[] a = { 1, 1, 2, 2, 2, 4 };
+        int[] b = { 2, 2, 4, 4 };
 
         List<int> res = findUnion(a, b);
-        
-        foreach (int i in res) {
-            Console.Write(i + " ");
-        }
+
+        foreach(int i in res) { Console.Write(i + " "); }
     }
 }
 
 
             JavaScript
 
-    function findUnion(a, b) {
+    function findUnion(a, b)
+{
     let res = [];
-    
+
     // Traverse through a[] and search every element
     // a[i] in result
     for (let i = 0; i < a.length; i++) {
-    
-        // check if the element is already 
+
+        // check if the element is already
         // in the result to avoid duplicates
         if (!res.includes(a[i])) {
             res.push(a[i]);
         }
     }
-    
+
     // Traverse through b[] and search every element
     // b[i] in result
     for (let i = 0; i < b.length; i++) {
-    
-        // check if the element is already 
+
+        // check if the element is already
         // in the result to avoid duplicates
         if (!res.includes(b[i])) {
             res.push(b[i]);
         }
     }
-    
+
     res.sort((x, y) => x - y);
     return res;
 }
+
 // Driver code
-const a = [1, 1, 2, 2, 2, 4];
-const b = [2, 2, 4, 4];
+const a = [ 1, 1, 2, 2, 2, 4 ];
+const b = [ 2, 2, 4, 4 ];
 
 const res = findUnion(a, b);
 console.log(res.join(" "));
 
-Output1 2 4 Time Complexity: O((n + m)2), where n is size of a[] and m is size of b[]Copying all elements from a[] to res[] takes O(n2) time.Now in the worst case, there will be no common elements in a[] and b[]. So, to check if the first element of b[] is present in res[], we need n comparisons. Similarly, for second element of b[], we need (n + 1) comparisons. So for m elements, total number of comparisons will be: n + (n + 1) + (n + 2) …. (n + m) = (n * m) + (m2 / 2)So, overall time complexity = O(n2 + n * m + m2)Auxiliary Space: O(1)[Better Approach] Using Set – O((n+m)*(log (n+m))) Time and O(n+m) SpaceThe approach is to insert all elements from both arrays, a[] and b[], into a set. Since a set automatically removes duplicates, it gives us the union of the two arrays. Also, the set keeps the elements in sorted order, so after inserting them, we can store these sorted and unique elements in a result array.Note: In Python and JavaScript, the set data structure does not store the elements in sorted order, so we need to explicitly sort the union array.
+Output1 2 4 Time Complexity: O((n + m)²), where n and m are the sizes of a[] and b[]. Each element is compared against the result array, which may contain up to n + m distinct elements. Sorting takes O((n + m) log(n + m)) time.Auxiliary Space: O(1), excluding the result array and sorting stack space.[Better Approach] Set - O((n + m) * (log (n + m))) Time and O(n + m) SpaceThe idea is to use an ordered set (set in C++, TreeSet in Java and SortedSet in C#)  to store distinct elements from both arrays. An ordered set automatically prevents duplicates and maintains elements in sorted order. Insert all elements of a[] into the set.Insert all elements of b[] into the same set.Traverse the set and store its elements in the result array.Note that Python and JavaScrtipt do not have a Built-in ordered set, so we use a normal unordered set and sort the elements later.
             C++
 
     #include <iostream>
@@ -299,7 +316,8 @@ Output1 2 4 Time Complexity: O((n + m)2), where n is size of a[] and m is 
 #include <vector>
 using namespace std;
 
-vector<int> findUnion(vector<int> &a, vector<int> &b) {
+vector<int> findUnion(vector<int> &a, vector<int> &b)
+{
     set<int> st;
 
     // Put all elements of a[] in st
@@ -318,7 +336,8 @@ vector<int> findUnion(vector<int> &a, vector<int> &b) {
     return res;
 }
 
-int main() {
+int main()
+{
 
     vector<int> a = {1, 1, 2, 2, 2, 4};
     vector<int> b = {2, 2, 4, 4};
@@ -338,8 +357,8 @@ int main() {
 
 class GFG {
 
-    static ArrayList<Integer> findUnion(int a[],
-                                          int b[]) {
+    static ArrayList<Integer> findUnion(int a[], int b[])
+    {
         Set<Integer> st = new TreeSet<>();
 
         // Put all elements of a[] in st
@@ -354,7 +373,8 @@ class GFG {
         return res;
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         int a[] = { 1, 1, 2, 2, 2, 4 };
         int b[] = { 2, 2, 4, 4 };
 
@@ -404,28 +424,30 @@ if __name__ == "__main__":
 using System.Collections.Generic;
 
 class GFG {
-    static List<int> findUnion(int[] a, int[] b) {
+    static List<int> findUnion(int[] a, int[] b)
+    {
         SortedSet<int> st = new SortedSet<int>();
-        
+
         // Put all elements of a[] in st
-        for (int i = 0; i < a.Length; i++) 
+        for (int i = 0; i < a.Length; i++)
             st.Add(a[i]);
-        
+
         // Put all elements of b[] in st
-        for (int i = 0; i < b.Length; i++) 
+        for (int i = 0; i < b.Length; i++)
             st.Add(b[i]);
-        
+
         List<int> res = new List<int>(st);
         return res;
     }
 
-    static void Main() {
-        int[] a = {1, 1, 2, 2, 2, 4};
-        int[] b = {2, 2, 4, 4};
+    static void Main()
+    {
+        int[] a = { 1, 1, 2, 2, 2, 4 };
+        int[] b = { 2, 2, 4, 4 };
 
         List<int> res = findUnion(a, b);
 
-        for (int i = 0; i < res.Count; i++) 
+        for (int i = 0; i < res.Count; i++)
             Console.Write(res[i] + " ");
     }
 }
@@ -433,108 +455,122 @@ class GFG {
 
             JavaScript
 
-    function findUnion(a, b) {
+    function findUnion(a, b)
+{
     let st = new Set();
-  
+
     // Put all elements of a[] in st
-    for (let i = 0; i < a.length; i++) 
+    for (let i = 0; i < a.length; i++)
         st.add(a[i]);
-    
+
     // Put all elements of b[] in st
-    for (let i = 0; i < b.length; i++) 
+    for (let i = 0; i < b.length; i++)
         st.add(b[i]);
-    
+
     let res = Array.from(st);
     res.sort((x, y) => x - y);
     return res;
 }
 
-//Driver code
-let a = [1, 1, 2, 2, 2, 4];
-let b = [2, 2, 4, 4];
+// Driver code
+let a = [ 1, 1, 2, 2, 2, 4 ];
+let b = [ 2, 2, 4, 4 ];
 
 let res = findUnion(a, b);
 
 console.log(res.join(" "));
 
-Output1 2 4 Time Complexity: O((n + m) * (log (n + m))) , where n is the size of array a[] and m is the size of array b[]Auxiliary Space: O(n + m)[Expected Approach] Using Merge Step of Merge Sort - O(n+m) Time and O(1) SpaceSince both arrays are sorted, we can traverse them simultaneously using two pointers. At each step, we process the smaller element (or one if both are equal), allowing us to build the union in sorted order while easily skipping duplicates.Initialize two pointers for the arrays and an empty result array. Traverse both arrays simultaneously.  Add the smaller element to the result and move its pointer forward.  If both elements are equal, add it once and move both pointers forward.  Skip duplicate elements while traversing.  Append the remaining elements of the unfinished array, skipping duplicates.gfg-carousel:not(:defined){display:block;aspect-ratio:2/1;overflow:hidden}
+Output1 2 4 Time Complexity: O((n + m) * (log (n + m))) , where n is the size of array a[] and m is the size of array b[]Auxiliary Space: O(n + m)Note: Sets in Python and JavaScript do not maintain elements in sorted order. Therefore, the result must be sorted explicitly.[Expected Approach] Merge Step of Merge Sort - O(n + m) Time and O(1) SpaceThe idea is to use the merge step of Merge Sort to find the union of two sorted arrays using two pointers.The sorted nature of both arrays eliminates the need for additional sorting.Duplicate elements can be identified by comparing adjacent elements.Both arrays are processed in a single traversal without using an additional data structure.Detailed Steps:Initialize two pointers at the beginning of both arrays.Skip duplicate elements in both arrays while traversing.If the elements are unequal, add the smaller element to the result and advance its pointer.If both elements are equal, add the element once and advance both pointers.Append the remaining distinct elements from either array.gfg-carousel:not(:defined){display:block;aspect-ratio:2/1;overflow:hidden}
             C++
 
     #include <bits/stdc++.h>
 using namespace std;
 
-vector<int> findUnion(vector<int>& a,  vector<int>& b) {
-    vector<int> res; 
+vector<int> findUnion(vector<int> &a, vector<int> &b)
+{
+    vector<int> res;
     int n = a.size();
     int m = b.size();
-  
+
     // This is similar to merge of merge sort
-    int i = 0, j = 0;    
-    while(i < n && j < m) {
-      
+    int i = 0, j = 0;
+    while (i < n && j < m)
+    {
+
         // Skip duplicate elements in the first array
-        if(i > 0 && a[i - 1] == a[i]) {
+        if (i > 0 && a[i - 1] == a[i])
+        {
             i++;
             continue;
         }
-      
-      	// Skip duplicate elements in the second array
-      	if(j > 0 && b[j - 1] == b[j]) {
-          	j++;
-          	continue;
+
+        // Skip duplicate elements in the second array
+        if (j > 0 && b[j - 1] == b[j])
+        {
+            j++;
+            continue;
         }
-      	
-      	// select and add the smaller element and move
-        if(a[i] < b[j]) {
-          	res.push_back(a[i]);
+
+        // select and add the smaller element and move
+        if (a[i] < b[j])
+        {
+            res.push_back(a[i]);
             i++;
         }
-        else if(a[i] > b[j]) {
-          	res.push_back(b[j]);
+        else if (a[i] > b[j])
+        {
+            res.push_back(b[j]);
             j++;
         }
-      
-        // If equal, then add to result and move both 
-        else {
+
+        // If equal, then add to result and move both
+        else
+        {
             res.push_back(a[i]);
             i++;
             j++;
         }
     }
-  	
-  	// Add the remaining elements of a[]
-  	while (i < n) {
-      	
-      	// Skip duplicate elements in the first array
-      	if(i > 0 && a[i - 1] == a[i]) {
+
+    // Add the remaining elements of a[]
+    while (i < n)
+    {
+
+        // Skip duplicate elements in the first array
+        if (i > 0 && a[i - 1] == a[i])
+        {
             i++;
             continue;
         }
-      	res.push_back(a[i]);
-      	i++;
+        res.push_back(a[i]);
+        i++;
     }
-  
-  	// Add the remaining elements of b[]
-  	while (j < m) {
-      
-      	// Skip duplicate elements in the second array
-      	if(j > 0 && b[j - 1] == b[j]) {
+
+    // Add the remaining elements of b[]
+    while (j < m)
+    {
+
+        // Skip duplicate elements in the second array
+        if (j > 0 && b[j - 1] == b[j])
+        {
             j++;
             continue;
         }
-      	res.push_back(b[j]);
-      	j++;
+        res.push_back(b[j]);
+        j++;
     }
-    return res; 
+    return res;
 }
 
-int main() {
-  
+int main()
+{
+
     vector<int> a = {1, 1, 2, 2, 2, 4};
     vector<int> b = {2, 2, 4, 4};
-  
+
     vector<int> res = findUnion(a, b);
-    for (int x : res) {
+    for (int x : res)
+    {
         cout << x << " ";
     }
 }
@@ -544,61 +580,72 @@ int main() {
 
     #include <stdio.h>
 
-int* findUnion(int a[], int n, int b[], int m, int* size) {
-    int* res = (int*)malloc((m + n) * sizeof(int));
+int *findUnion(int a[], int n, int b[], int m, int *size)
+{
+    int *res = (int *)malloc((m + n) * sizeof(int));
     int i = 0, j = 0;
     int index = 0;
 
     // This is similar to merge of merge sort
-    while (i < n && j < m) {
-      
+    while (i < n && j < m)
+    {
+
         // Skip duplicate elements in the first array
-        if (i > 0 && a[i - 1] == a[i]) {
+        if (i > 0 && a[i - 1] == a[i])
+        {
             i++;
             continue;
         }
-      
+
         // Skip duplicate elements in the second array
-        if (j > 0 && b[j - 1] == b[j]) {
+        if (j > 0 && b[j - 1] == b[j])
+        {
             j++;
             continue;
         }
-      
+
         // select and add the smaller element and move
-        if (a[i] < b[j]) {
-            res[index++] = a[i]; 
+        if (a[i] < b[j])
+        {
+            res[index++] = a[i];
             i++;
-        } 
-        else if (a[i] > b[j]) {
-            res[index++] = b[j]; 
+        }
+        else if (a[i] > b[j])
+        {
+            res[index++] = b[j];
             j++;
         }
-      
+
         // If equal, then add to result and move both
-        else {
+        else
+        {
             res[index++] = a[i];
             i++;
             j++;
         }
     }
-  
+
     // Add the remaining elements of a[]
-    while (i < n) {
-      
+    while (i < n)
+    {
+
         // Skip duplicate elements in the first array
-        if (i > 0 && a[i - 1] == a[i]) {
+        if (i > 0 && a[i - 1] == a[i])
+        {
             i++;
             continue;
         }
-        res[index++] = a[i]; 
+        res[index++] = a[i];
         i++;
     }
-  
+
     // Add the remaining elements of b[]
-    while (j < m) {
-      
+    while (j < m)
+    {
+
         // Skip duplicate elements in the second array
-        if (j > 0 && b[j - 1] == b[j]) {
+        if (j > 0 && b[j - 1] == b[j])
+        {
             j++;
             continue;
         }
@@ -606,25 +653,27 @@ int* findUnion(int a[], int n, int b[], int m, int* size) {
         j++;
     }
 
-  	// Update the size of the result
-    *size = index; 
+    // Update the size of the result
+    *size = index;
     return res;
 }
 
-int main() {
+int main()
+{
     int a[] = {1, 1, 2, 2, 2, 4};
     int b[] = {2, 2, 4, 4};
     int n = sizeof(a) / sizeof(a[0]);
     int m = sizeof(b) / sizeof(b[0]);
-    
-    int size; 
-    int* result = findUnion(a, n, b, m, &size);
-    
+
+    int size;
+    int *result = findUnion(a, n, b, m, &size);
+
     // Print the result
-    for (int i = 0; i < size; i++) {
+    for (int i = 0; i < size; i++)
+    {
         printf("%d ", result[i]);
     }
-    
+
     free(result);
     return 0;
 }
@@ -633,64 +682,66 @@ int main() {
             Java
 
     import java.util.*;
+
 class GFG {
-    
-    static ArrayList<Integer> findUnion(int[] a, int[] b) {
+
+    static ArrayList<Integer> findUnion(int[] a, int[] b)
+    {
         ArrayList<Integer> res = new ArrayList<>();
         int n = a.length;
         int m = b.length;
-        
+
         // This is similar to merge of merge sort
         int i = 0, j = 0;
-        while(i < n && j < m) {
-            
+        while (i < n && j < m) {
+
             // Skip duplicate elements in the first array
-            if(i > 0 && a[i - 1] == a[i]) {
+            if (i > 0 && a[i - 1] == a[i]) {
                 i++;
                 continue;
             }
-            
+
             // Skip duplicate elements in the second array
-            if(j > 0 && b[j - 1] == b[j]) {
+            if (j > 0 && b[j - 1] == b[j]) {
                 j++;
                 continue;
             }
-            
+
             // select and add the smaller element and move
-            if(a[i] < b[j]) {
+            if (a[i] < b[j]) {
                 res.add(a[i]);
                 i++;
-            } 
-            else if(a[i] > b[j]) {
+            }
+            else if (a[i] > b[j]) {
                 res.add(b[j]);
                 j++;
-            } 
-          
-            // If equal, then add to result and move both 
+            }
+
+            // If equal, then add to result and move both
             else {
                 res.add(a[i]);
                 i++;
                 j++;
             }
         }
-        
+
         // Add the remaining elements of a[]
         while (i < n) {
-          
+
             // Skip duplicate elements in the first array
-            if(i > 0 && a[i - 1] == a[i]) {
+            if (i > 0 && a[i - 1] == a[i]) {
                 i++;
                 continue;
             }
             res.add(a[i]);
             i++;
         }
-      
+
         // Add the remaining elements of b[]
         while (j < m) {
-          
+
             // Skip duplicate elements in the second array
-            if(j > 0 && b[j - 1] == b[j]) {
+            if (j > 0 && b[j - 1] == b[j]) {
                 j++;
                 continue;
             }
@@ -699,11 +750,12 @@ class GFG {
         }
         return res;
     }
-    
-    public static void main(String[] args) {
-      
-        int[] a = {1, 1, 2, 2, 2, 4};
-        int[] b = {2, 2, 4, 4};
+
+    public static void main(String[] args)
+    {
+
+        int[] a = { 1, 1, 2, 2, 2, 4 };
+        int[] b = { 2, 2, 4, 4 };
         List<Integer> res = findUnion(a, b);
         for (int x : res) {
             System.out.print(x + " ");
@@ -783,38 +835,39 @@ if __name__ == "__main__":
 using System.Collections.Generic;
 
 class GFG {
-    
-    static List<int> findUnion(int[] a, int[] b) {
+
+    static List<int> findUnion(int[] a, int[] b)
+    {
         List<int> res = new List<int>();
         int n = a.Length;
         int m = b.Length;
-        
+
         // This is similar to merge of merge sort
         int i = 0, j = 0;
         while (i < n && j < m) {
-            
+
             // Skip duplicate elements in the first array
             if (i > 0 && a[i - 1] == a[i]) {
                 i++;
                 continue;
             }
-            
+
             // Skip duplicate elements in the second array
             if (j > 0 && b[j - 1] == b[j]) {
                 j++;
                 continue;
             }
-            
+
             // select and add the smaller element and move
             if (a[i] < b[j]) {
                 res.Add(a[i]);
                 i++;
-            } 
+            }
             else if (a[i] > b[j]) {
                 res.Add(b[j]);
                 j++;
-            } 
-          
+            }
+
             // If equal, then add to result and move both
             else {
                 res.Add(a[i]);
@@ -822,10 +875,10 @@ class GFG {
                 j++;
             }
         }
-        
+
         // Add the remaining elements of a[]
         while (i < n) {
-            
+
             // Skip duplicate elements in the first array
             if (i > 0 && a[i - 1] == a[i]) {
                 i++;
@@ -834,10 +887,10 @@ class GFG {
             res.Add(a[i]);
             i++;
         }
-        
+
         // Add the remaining elements of b[]
         while (j < m) {
-            
+
             // Skip duplicate elements in the second array
             if (j > 0 && b[j - 1] == b[j]) {
                 j++;
@@ -846,52 +899,53 @@ class GFG {
             res.Add(b[j]);
             j++;
         }
-        
+
         return res;
     }
-    
-    static void Main() {
+
+    static void Main()
+    {
         int[] a = { 1, 1, 2, 2, 2, 4 };
         int[] b = { 2, 2, 4, 4 };
         List<int> res = findUnion(a, b);
-        foreach (int x in res) {
-            Console.Write(x + " ");
-        }
+        foreach(int x in res) { Console.Write(x + " "); }
     }
 }
 
 
             JavaScript
 
-    function findUnion(a, b) {
+    function findUnion(a, b)
+{
     let res = [];
     let n = a.length, m = b.length;
     let i = 0, j = 0;
-    
+
     // This is similar to merge of merge sort
-    while(i < n && j < m) {
-      
+    while (i < n && j < m) {
+
         // Skip duplicate elements in the first array
-        if(i > 0 && a[i - 1] === a[i]) {
+        if (i > 0 && a[i - 1] === a[i]) {
             i++;
             continue;
         }
-      
+
         // Skip duplicate elements in the second array
-        if(j > 0 && b[j - 1] === b[j]) {
+        if (j > 0 && b[j - 1] === b[j]) {
             j++;
             continue;
         }
-      
+
         // select and add the smaller element and move
-        if(a[i] < b[j]) {
+        if (a[i] < b[j]) {
             res.push(a[i]);
             i++;
-        } else if(a[i] > b[j]) {
+        }
+        else if (a[i] > b[j]) {
             res.push(b[j]);
             j++;
-        } 
-        
+        }
+
         // If equal, then add to result and move both
         else {
             res.push(a[i]);
@@ -899,37 +953,38 @@ class GFG {
             j++;
         }
     }
-    
+
     // Add the remaining elements of a[]
-    while(i < n) {
-      
+    while (i < n) {
+
         // Skip duplicate elements in the first array
-        if(i > 0 && a[i - 1] === a[i]) {
+        if (i > 0 && a[i - 1] === a[i]) {
             i++;
             continue;
         }
         res.push(a[i]);
         i++;
     }
-  
+
     // Add the remaining elements of b[]
-    while(j < m) {
-      
+    while (j < m) {
+
         // Skip duplicate elements in the second array
-        if(j > 0 && b[j - 1] === b[j]) {
+        if (j > 0 && b[j - 1] === b[j]) {
             j++;
             continue;
         }
         res.push(b[j]);
         j++;
     }
-    
+
     return res;
 }
+
 // Driver code
-let a = [1, 1, 2, 2, 2, 4];
-let b = [2, 2, 4, 4];
+let a = [ 1, 1, 2, 2, 2, 4 ];
+let b = [ 2, 2, 4, 4 ];
 
 console.log(findUnion(a, b).join(" "));
 
-Output1 2 4 Time Complexity: O(n + m), Where n is the size of a[] and m is the size of b[]Auxiliary Space: O(1)Related Articles:Union and Intersection of Two Unsorted Arrays – Complete TutorialUnion and Intersection of Two Sorted Arrays – Complete TutorialUnion of Two ArraysUnion of Two Arrays with Distinct ElementsUnion of Two Sorted Arrays with Distinct Elements
+Output1 2 4 Time Complexity: O(n + m), Where n is the size of a[] and m is the size of b[]Auxiliary Space: O(1)

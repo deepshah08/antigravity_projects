@@ -1,0 +1,140 @@
+# Multidimensional Array in C++ - GeeksforGeeks
+
+A multidimensional array is an array with two or more dimensions. It stores elements of the same data type in contiguous memory locations and is commonly used to represent tables, matrices, and other structured data.A 2D array uses rows and columns, while a 3D array adds a depth dimension.Array indices start from 0, and the dimensions of built-in arrays are fixed.
+            C++
+
+    #include <iostream>
+using namespace std;
+
+int main() {
+    // Declare and initialize a 2D array
+    int arr[2][3] = {
+        {10, 20, 30},
+        {40, 50, 60}
+    };
+
+    // Traverse the array
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 3; j++) {
+            cout << arr[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+
+Output10 20 30 
+40 50 60 
+Explanation: The nested for loops traverse the 2D array row by row and print each element using arr[i][j]Syntax:A multidimensional array is declared by specifying its data type, name, and dimensions.data_type array_name[size1][size2]...[sizeN];Here, data_type specifies the element type, array_name is the array identifier, and each size represents a dimension.Types of Multidimensional Array We can have any number of dimensions in an array as per requirement, but the complexity of handling them also increases exponentially. 1. Two-Dimensional (2D) ArrayA two-dimensional array is a collection of elements organized the form of rows and columns. It can be visualized as a table or a grid.data_type array_name[rows][columns];
+            C++
+
+    #include <iostream>
+using namespace std;
+
+int main() {
+    int matrix[2][3] = {
+        {1, 2, 3},
+        {4, 5, 6}
+    };
+
+    // Access an element
+    cout << "Before: " << matrix[0][1] << '\n';
+
+    // Update an element
+    matrix[0][1] = 20;
+
+    // Traverse the array
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 3; j++) {
+            cout << matrix[i][j] << " ";
+        }
+        cout << '\n';
+    }
+
+    // Total number of elements
+    cout << "Elements: "
+         << sizeof(matrix) / sizeof(matrix[0][0]);
+
+    return 0;
+}
+
+OutputBefore: 2
+1 20 3 
+4 5 6 
+Elements: 6Explanation: The program accesses matrix[0][1], changes its value to 20, and prints the elements using nested loops.2D Array2. Three-Dimensional (3D) ArrayA 3D array  stores elements in three dimensions: depth, rows, and columns. It is a collection of 2D arrays, where each element is accessed using three indices, such as arr[i][j][k].Syntax:data_type array_name[depth][rows][columns];
+            C++
+
+    #include <iostream>
+using namespace std;
+
+int main() {
+    // Declare and initialize a 3D array
+    int arr[2][2][2] = {
+        {{10, 20}, {30, 40}},
+        {{50, 60}, {70, 80}}
+    };
+
+    // Traverse the 3D array
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 2; j++) {
+            for (int k = 0; k < 2; k++) {
+                cout << arr[i][j][k] << " ";
+            }
+            cout << endl;
+        }
+    }
+
+    return 0;
+}
+
+Output10 20 
+30 40 
+50 60 
+70 80 
+Explanation: The three nested for loops traverse the 3D array through its depth, rows, and columns, printing each element using arr[i][j][k].Size of Multidimensional ArraysThe total number of elements is the product of all dimensions. The sizeof operator returns the memory occupied by the complete array in bytes.sizeof(array_name)
+            C++
+
+    #include <iostream>
+using namespace std;
+
+int main() {
+    int arr[2][4];
+
+    // Total size in bytes
+    cout << "Total size: " << sizeof(arr) << " bytes" << endl;
+
+    // Total number of elements
+    cout << "Total elements: "
+         << sizeof(arr) / sizeof(arr[0][0]);
+
+    return 0;
+}
+
+OutputTotal size: 32 bytes
+Total elements: 8Explanation: The array contains 2 × 4 = 8 elements. The sizeof operator calculates its total memory size, which depends on the size of int.Passing Multidimensional Arrays to FunctionsMultidimensional arrays can be passed to functions by specifying the sizes of all dimensions except the first in conventional array parameters.
+            C++
+
+    #include <iostream>
+using namespace std;
+
+// Function accepting a 2D array
+void printFirstColumn(const int matrix[][3], int rows) {
+    for (int i = 0; i < rows; i++) {
+        cout << matrix[i][0] << " ";
+    }
+}
+
+int main() {
+    int matrix[2][3] = {
+        {1, 2, 3},
+        {4, 5, 6}
+    };
+
+    // Pass the array and row count
+    printFirstColumn(matrix, 2);
+
+    return 0;
+}       
+
+Output1 4 Explanation: The function receives the array and its row count. The number of columns is fixed at 3 in the parameter type.In conventional array parameters, the first dimension is ignored during parameter adjustment and is not automatically deduced. The remaining dimensions must be specified.

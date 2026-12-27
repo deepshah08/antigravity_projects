@@ -1,6 +1,6 @@
 # The Celebrity Problem - GeeksforGeeks
 
-Given a square matrix mat[][] of size n x n, where mat[i][j] == 1 means person i knows person j, and mat[i][j] == 0 means person i does not know person j, find the celebrity person where,A celebrity is defined as someone who:Is known by everyone elseDoes not know anyone (except themselves)Return the index of the celebrity if one exists, otherwise return -1.Note: It is guaranteed that mat[i][i] == 1 for all iExamples:  Input: mat[][] = [[1, 1, 0],                              [0, 1, 0],                              [0, 1, 1]]Output: 1Explanation: 0th and 2nd person both know 1. Therefore, 1 is the celebrity.Input: mat[][] = [[1, 1],                              [1, 1]]Output: -1Explanation: The two people at the party both know each other. None of them is a celebrity.Input: mat[][] = [[1]]Output: 0Try It YourselfTable of Content[Naive Approach] Using Adjacency List - O(n^2) Time and O(n) Space[Better Approach] Using Stack - O(n) Time and O(n) Space[Expected Approach] Using Two Pointers - O(n) Time and O(1) Space[Naive Approach] Using Adjacency List - O(n2) Time and O(n) SpaceThe idea is to model the problem as a directed graph where edges represent “knows” relationships. A celebrity, if present, will be the single vertex with indegree = n and outdegree = 1, meaning they are known by everyone else but does not know anyone (except themselves).Step by Step Implementation:Create two arrays indegree and outdegree, to store the indegree and outdegreeRun a nested loop, the outer loop from 0 to n and inner loop from 0 to n.For every pair i, j check if i knows j then increase the outdegree of i and indegree of j.For every pair i, j check if j knows i then increase the outdegree of j and indegree of i.Run a loop from 0 to n and find the id where the indegree is n and outdegree is 1.
+Consider a party being organized by some people. A celebrity is a person who is known to all but does not know anyone at the party. A square matrix mat[][] is used to represent people at the party such that if an element of row i and column j is set to 1 it means ith person knows jth person.You need to return index of the celebrity in the party.If the celebrity does not exist, return -1.Note: Follow 0-based indexingExamples:  Input: mat[][] = [[1, 1, 0], [0, 1, 0], [0, 1, 1]]Output: 1Explanation: 0th and 2nd person both know 1st person and 1st person does not know anyone. Therefore, 1 is the celebrity person.Input: mat[][] = [[1, 1], [1, 1]]Output: -1Explanation: Since both the people at the party know each other. Hence none of them is a celebrity person.Input: mat[][] = [[1]]Output: 0Try It YourselfTable of Content[Naive Approach] Adjacency List - O(n ^ 2) Time and O(n) Space[Better Approach] Stack - O(n) Time and O(n) Space[Expected Approach] Two Pointers - O(n) Time and O(1) Space[Naive Approach] Adjacency List - O(n ^ 2) Time and O(n) SpaceThe idea is to model the problem as a directed graph, where edges represent "knows" relationships. A celebrity, if present, satisfies the following conditions:Indegree = n, meaning everyone knows the celebrity, including themselves.Outdegree = 1, meaning the celebrity does not know anyone except themselves.Detailed Steps:Create two arrays, indegree and outdegree, initialized to 0.Traverse the matrix using two nested loops.If person i knows person j, increment outdegree[i] and indegree[j].Return the index of the person whose indegree is n and outdegree is 1.Return -1 if no such person exists.
             C++
 
     #include <iostream>
@@ -8,15 +8,18 @@ Given a square matrix mat[][] of size n x n, where mat[i][j] == 1 means person i
 
 using namespace std;
 
-int celebrity(vector<vector<int>> & mat) {
+int celebrity(vector<vector<int>> &mat)
+{
     int n = mat.size();
 
     // indegree and outdegree array
     vector<int> indegree(n, 0), outdegree(n, 0);
 
     // query for all edges
-    for (int i = 0; i < n; i++) {
-        for (int j = 0; j < n; j++) {
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
             int x = mat[i][j];
 
             // set the degrees
@@ -25,8 +28,7 @@ int celebrity(vector<vector<int>> & mat) {
         }
     }
 
-    // find a person with indegree n-1
-    // and out degree 0
+    // Find a person with indegree n and outdegree 1
     for (int i = 0; i < n; i++)
         if (indegree[i] == n && outdegree[i] == 1)
             return i;
@@ -34,10 +36,9 @@ int celebrity(vector<vector<int>> & mat) {
     return -1;
 }
 
-int main() {
-    vector<vector<int> > mat = {{ 1, 1, 0 },
-                                { 0, 1, 0 },
-                                { 0, 1, 1 }};
+int main()
+{
+    vector<vector<int>> mat = {{1, 1, 0}, {0, 1, 0}, {0, 1, 1}};
     cout << celebrity(mat);
     return 0;
 }
@@ -45,12 +46,13 @@ int main() {
 
             Java
 
-    class GfG {
+    class GFG {
 
-    static int celebrity(int[][] mat) {
+    static int celebrity(int[][] mat)
+    {
         int n = mat.length;
 
-        // indegree and outdegree array
+        // indegree and outdegree arrays
         int[] indegree = new int[n];
         int[] outdegree = new int[n];
 
@@ -65,8 +67,7 @@ int main() {
             }
         }
 
-        // find a person with indegree n-1
-        // and out degree 0
+        // Find a person with indegree n and outdegree 1
         for (int i = 0; i < n; i++)
             if (indegree[i] == n && outdegree[i] == 1)
                 return i;
@@ -74,10 +75,11 @@ int main() {
         return -1;
     }
 
-    public static void main(String[] args) {
-        int[][] mat = { { 0, 1, 0 },
-                        { 0, 0, 0 },
-                        { 0, 1, 0 } };
+    public static void main(String[] args)
+    {
+        int[][] mat
+            = { { 1, 1, 0 }, { 0, 1, 0 }, { 0, 1, 1 } };
+
         System.out.println(celebrity(mat));
     }
 }
@@ -119,14 +121,14 @@ if __name__ == "__main__":
             C#
 
     using System;
-using System.Collections.Generic;
 
-class GfG {
+class GFG {
 
-    static int celebrity(int[,] mat) {
+    static int celebrity(int[, ] mat)
+    {
         int n = mat.GetLength(0);
 
-        // indegree and outdegree array
+        // indegree and outdegree arrays
         int[] indegree = new int[n];
         int[] outdegree = new int[n];
 
@@ -141,8 +143,7 @@ class GfG {
             }
         }
 
-        // find a person with indegree n-1
-        // and out degree 0
+        // Find a person with indegree n and outdegree 1
         for (int i = 0; i < n; i++)
             if (indegree[i] == n && outdegree[i] == 1)
                 return i;
@@ -150,10 +151,11 @@ class GfG {
         return -1;
     }
 
-    static void Main() {
-        int[,] mat = { { 1, 1, 0 },
-                       { 0, 1, 0 },
-                       { 0, 1, 1 } };
+    static void Main()
+    {
+        int[, ] mat
+            = { { 1, 1, 0 }, { 0, 1, 0 }, { 0, 1, 1 } };
+
         Console.WriteLine(celebrity(mat));
     }
 }
@@ -161,7 +163,8 @@ class GfG {
 
             JavaScript
 
-    function celebrity(mat) {
+    function celebrity(mat)
+{
     let n = mat.length;
 
     // indegree and outdegree array
@@ -189,21 +192,20 @@ class GfG {
 }
 
 // Driver Code
-let mat =  [[1, 1, 0],
-            [0, 1, 0],
-            [0, 1, 1]];
+let mat = [ [ 1, 1, 0 ], [ 0, 1, 0 ], [ 0, 1, 1 ] ];
 console.log(celebrity(mat));
 
-Output1[Better Approach] Using Stack - O(n) Time and O(n) SpaceThe idea is to use a stack to eliminate non-celebrities by comparing pairs. If one person knows the other, the first is discarded; otherwise, the second is discarded. Repeat until one candidate remains, then verify if they meet the celebrity conditions.Step by Step Implementation:Create a stack and push all the ids in the stack.Run a loop while there are more than 1 element in the stack.Pop the top two elements from the stack (represent them as A and B)If A knows B, then A can't be a celebrity and push B in the stack. Else if A doesn't know B, then B can't be a celebrity push A in the stack.Assign the remaining element in the stack as the celebrity.Run a loop from 0 to n-1 and find the count of persons who knows the celebrity and the number of people whom the celebrity knows.=> If the count of persons who knows the celebrity is n-1 and the count of people whom the celebrity knows is 0 then return the id of the celebrity else return -1.
+Output1[Better Approach] Stack - O(n) Time and O(n) SpaceThe idea is to use a stack to eliminate non-celebrities by comparing pairs. Create a stack and push the indices of all persons into it.Repeatedly pop two elements until stack contains only one. If first person knows second, the first is discarded; otherwise, the second is discarded.  The person that is not discarded is pushed back into the stack,Finally verify if the only left element in stack meets the celebrity conditions.
             C++
 
     #include <iostream>
-#include <vector>
 #include <stack>
+#include <vector>
 
 using namespace std;
 
-int celebrity(vector<vector<int>> & mat) {
+int celebrity(vector<vector<int>> &mat)
+{
     int n = mat.size();
     stack<int> st;
 
@@ -212,7 +214,8 @@ int celebrity(vector<vector<int>> & mat) {
         st.push(i);
 
     // find a potential celebrity
-    while (st.size() > 1) {
+    while (st.size() > 1)
+    {
 
         int a = st.top();
         st.pop();
@@ -221,10 +224,12 @@ int celebrity(vector<vector<int>> & mat) {
         st.pop();
 
         // if a knows b
-        if (mat[a][b]) {
+        if (mat[a][b])
+        {
             st.push(b);
         }
-        else {
+        else
+        {
             st.push(a);
         }
     }
@@ -235,8 +240,10 @@ int celebrity(vector<vector<int>> & mat) {
 
     // Check if c is actually
     // a celebrity or not
-    for (int i = 0; i < n; i++) {
-        if(i == c) continue;
+    for (int i = 0; i < n; i++)
+    {
+        if (i == c)
+            continue;
 
         // if any person doesn't
         // know 'c' or 'c' doesn't
@@ -248,10 +255,9 @@ int celebrity(vector<vector<int>> & mat) {
     return c;
 }
 
-int main() {
-    vector<vector<int> > mat = {{ 1, 1, 0 },
-                                { 0, 1, 0 },
-                                { 0, 1, 1 }};
+int main()
+{
+    vector<vector<int>> mat = {{1, 1, 0}, {0, 1, 0}, {0, 1, 1}};
     cout << celebrity(mat);
     return 0;
 }
@@ -261,9 +267,10 @@ int main() {
 
     import java.util.Stack;
 
-class GfG {
+class GFG {
 
-    static int celebrity(int[][] mat) {
+    static int celebrity(int[][] mat)
+    {
         int n = mat.length;
         Stack<Integer> st = new Stack<>();
 
@@ -296,7 +303,8 @@ class GfG {
         // check if c is actually
         // a celebrity or not
         for (int i = 0; i < n; i++) {
-            if(i == c) continue;
+            if (i == c)
+                continue;
 
             // if any person doesn't
             // know 'c' or 'c' doesn't
@@ -308,10 +316,10 @@ class GfG {
         return c;
     }
 
-    public static void main(String[] args) {
-        int[][] mat = { { 1, 1, 0 },
-                        { 0, 1, 0 },
-                        { 0, 1, 1 } };
+    public static void main(String[] args)
+    {
+        int[][] mat
+            = { { 1, 1, 0 }, { 0, 1, 0 }, { 0, 1, 1 } };
         System.out.println(celebrity(mat));
     }
 }
@@ -369,13 +377,14 @@ if __name__ == "__main__":
     using System;
 using System.Collections.Generic;
 
-class GfG {
+class GFG {
 
-    static int celebrity(int[,] mat) {
+    static int celebrity(int[, ] mat)
+    {
         int n = mat.GetLength(0);
         Stack<int> st = new Stack<int>();
 
-        // push everybody in stack
+        // Push all persons into the stack
         for (int i = 0; i < n; i++)
             st.Push(i);
 
@@ -385,7 +394,7 @@ class GfG {
             int a = st.Pop();
             int b = st.Pop();
 
-            // if a knows b
+            // If a knows b, eliminate a
             if (mat[a, b] != 0) {
                 st.Push(b);
             }
@@ -394,17 +403,16 @@ class GfG {
             }
         }
 
-        // Potential candidate of celebrity
+        // Potential celebrity candidate
         int c = st.Pop();
 
-        // Check if c is actually
-        // a celebrity or not
+        // Verify the celebrity candidate
         for (int i = 0; i < n; i++) {
-            if(i == c) continue;
+            if (i == c)
+                continue;
 
-            // If any person doesn't
-            // know 'c' or 'c' doesn't
-            // know any person, return -1
+            // If anyone does not know c or c knows
+            // any other person, return -1
             if (mat[c, i] != 0 || mat[i, c] == 0)
                 return -1;
         }
@@ -412,10 +420,11 @@ class GfG {
         return c;
     }
 
-    static void Main() {
-        int[,] mat = { { 0, 1, 0 },
-                       { 0, 0, 0 },
-                       { 0, 1, 0 } };
+    static void Main()
+    {
+        int[, ] mat
+            = { { 1, 1, 0 }, { 0, 1, 0 }, { 0, 1, 1 } };
+
         Console.WriteLine(celebrity(mat));
     }
 }
@@ -423,7 +432,8 @@ class GfG {
 
             JavaScript
 
-    function celebrity(mat) {
+    function celebrity(mat)
+{
     let n = mat.length;
     let st = [];
 
@@ -452,7 +462,8 @@ class GfG {
     // Check if c is actually
     // a celebrity or not
     for (let i = 0; i < n; i++) {
-        if(i === c) continue;
+        if (i === c)
+            continue;
 
         // If any person doesn't
         // know 'c' or 'c' doesn't
@@ -465,26 +476,26 @@ class GfG {
 }
 
 // Driver Code
-let mat = [ [1, 1, 0],
-            [0, 1, 0],
-            [0, 1, 1] ];
+let mat = [ [ 1, 1, 0 ], [ 0, 1, 0 ], [ 0, 1, 1 ] ];
 console.log(celebrity(mat));
 
-Output1[Expected Approach] Using Two Pointers - O(n) Time and O(1) SpaceThe idea is to use two pointers, one from start and one from the end. Assume the start person is A, and the end person is B. If A knows B, then A must not be the celebrity. Else, B must not be the celebrity. At the end of the loop, only one index will be left as a celebrity. Go through each person again and check whether this is the celebrity. Step by Step Implementation:Create two indices i and j, where i = 0 and j = n-1Run a loop until i is less than j.Check if i knows j, then i can't be a celebrity. so increment i, i.e. i++Else j cannot be a celebrity, so decrement j, i.e. j--Assign i as the celebrity candidateNow at last check whether the candidate is actually a celebrity by re-running a loop from 0 to n-1  and constantly checking if the candidate knows a person or if there is a candidate who does not know the candidate. Then we should return -1. else at the end of the loop, we can be sure that the candidate is actually a celebrity.
+Output1[Expected Approach] Two Pointers - O(n) Time and O(1) SpaceThe idea is to use  two pointers initialized at the beginning and end of the matrix. If person j knows person i, eliminate j. Otherwise, eliminate i. Repeat until one candidate remains, then verify whether the candidate satisfies the celebrity conditions.Detailed Steps:Initialize two pointers, i = 0 and j = n - 1.Run a loop while i < j.If person j knows person i, decrement j.Otherwise, increment i.Consider the remaining index as the potential celebrity.Verify that everyone else knows the candidate and the candidate knows nobody else.Return the candidate's index if both conditions are satisfied; otherwise, return -1.
             C++
 
     #include <iostream>
 #include <vector>
 using namespace std;
 
-int celebrity(vector<vector<int>> & mat) {
+int celebrity(vector<vector<int>> &mat)
+{
     int n = mat.size();
 
     int i = 0, j = n - 1;
-    while (i < j) {
-        
+    while (i < j)
+    {
+
         // j knows i, thus j can't be celebrity
-        if (mat[j][i] == 1) 
+        if (mat[j][i] == 1)
             j--;
 
         // else i can't be celebrity
@@ -497,8 +508,10 @@ int celebrity(vector<vector<int>> & mat) {
 
     // check if c is actually
     // a celebrity or not
-    for (i = 0; i < n; i++) {
-        if(i == c) continue;
+    for (i = 0; i < n; i++)
+    {
+        if (i == c)
+            continue;
 
         // if any person doesn't
         // know 'c' or 'c' doesn't
@@ -510,10 +523,9 @@ int celebrity(vector<vector<int>> & mat) {
     return c;
 }
 
-int main() {
-    vector<vector<int> > mat = {{ 1, 1, 0 },
-                                { 0, 1, 0 },
-                                { 0, 1, 1 }};
+int main()
+{
+    vector<vector<int>> mat = {{1, 1, 0}, {0, 1, 0}, {0, 1, 1}};
     cout << celebrity(mat);
     return 0;
 }
@@ -521,45 +533,47 @@ int main() {
 
             Java
 
-    class GfG {
+    class GFG {
 
-    static int celebrity(int[][] mat) {
+    static int celebrity(int[][] mat)
+    {
         int n = mat.length;
 
         int i = 0, j = n - 1;
         while (i < j) {
-            
+
             // j knows i, thus j can't be celebrity
             if (mat[j][i] == 1)
                 j--;
-            
+
             // else i can't be celebrity
             else
                 i++;
         }
-    
+
         // i points to our celebrity candidate
         int c = i;
-    
+
         // check if c is actually
         // a celebrity or not
         for (i = 0; i < n; i++) {
-            if (i == c) continue;
-            
+            if (i == c)
+                continue;
+
             // if any person doesn't
             // know 'c' or 'c' doesn't
             // know any person, return -1
             if (mat[c][i] != 0 || mat[i][c] == 0)
                 return -1;
         }
-    
+
         return c;
     }
-    
-    public static void main(String[] args) {
-        int[][] mat = { { 1, 1, 0 },
-                        { 0, 1, 0 },
-                        { 0, 1, 1 } };
+
+    public static void main(String[] args)
+    {
+        int[][] mat
+            = { { 1, 1, 0 }, { 0, 1, 0 }, { 0, 1, 1 } };
         System.out.println(celebrity(mat));
     }
 }
@@ -611,45 +625,47 @@ if __name__ == "__main__":
     using System;
 using System.Collections.Generic;
 
-class GfG {
+class GFG {
 
-    static int celebrity(int[,] mat) {
+    static int celebrity(int[, ] mat)
+    {
         int n = mat.GetLength(0);
 
         int i = 0, j = n - 1;
         while (i < j) {
-            
+
             // j knows i, thus j can't be celebrity
             if (mat[j, i] == 1)
                 j--;
-            
+
             // else i can't be celebrity
             else
                 i++;
         }
-    
+
         // i points to our celebrity candidate
         int c = i;
-    
+
         // Check if c is actually
         // a celebrity or not
         for (i = 0; i < n; i++) {
-            if (i == c) continue;
-            
+            if (i == c)
+                continue;
+
             // If any person doesn't
             // know 'c' or 'c' doesn't
             // know any person, return -1
             if (mat[c, i] != 0 || mat[i, c] == 0)
                 return -1;
         }
-    
+
         return c;
     }
-    
-    static void Main() {
-        int[,] mat = { { 1, 1, 0 },
-                       { 0, 1, 0 },
-                       { 0, 1, 1 } };
+
+    static void Main()
+    {
+        int[, ] mat
+            = { { 1, 1, 0 }, { 0, 1, 0 }, { 0, 1, 1 } };
         Console.WriteLine(celebrity(mat));
     }
 }
@@ -657,43 +673,43 @@ class GfG {
 
             JavaScript
 
-    function celebrity(mat) {
+    function celebrity(mat)
+{
     let n = mat.length;
 
     let i = 0, j = n - 1;
     while (i < j) {
-        
+
         // j knows i, thus j can't be celebrity
         if (mat[j][i] === 1)
             j--;
-        
+
         // else i can't be celebrity
         else
             i++;
     }
-    
+
     // i points to our celebrity candidate
     let c = i;
-    
+
     // Check if c is actually
     // a celebrity or not
     for (let i = 0; i < n; i++) {
-        if (i === c) continue;
-        
+        if (i === c)
+            continue;
+
         // If any person doesn't
         // know 'c' or 'c' doesn't
         // know any person, return -1
         if (mat[c][i] || !mat[i][c])
             return -1;
     }
-    
+
     return c;
 }
 
 // Driver Code
-let mat = [ [1, 1, 0],
-            [0, 1, 0],
-            [0, 1, 1] ];
+let mat = [ [ 1, 1, 0 ], [ 0, 1, 0 ], [ 0, 1, 1 ] ];
 console.log(celebrity(mat));
 
 Output1

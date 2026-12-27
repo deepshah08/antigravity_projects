@@ -33,7 +33,34 @@ int main() {
 OutputRoll Number: 21
 Height: 5.2
 First Letter: N
-Explanation: The program assigns values to different union members one at a time. Each assignment changes the active member, so the previously stored value should no longer be accessed.gfg-carousel:not(:defined){display:block;aspect-ratio:2/1;overflow:hidden}Union DeclarationA union is declared using the union keyword, followed by its name and members.union union_Name {    type1 member1;    type2 member2;    ..};After declaring a union, a variable can be created as follows:union_name variable_name;We can also declare a variable at the declaration of union.union union_Name {    type1 member1;    type2 member2;    .    .}variable_name;Accessing and Modifying Union MembersUnion members can be accessed and modified using the dot operator (.).Syntax:variable_name.member_name;variable_name.member_name = value;Example:Data obj{};obj.x = 10;cout << obj.x;obj.y = 3.5f;cout << obj.y;Size of a UnionThe size of a union depends on its largest member and alignment requirements. Its members share storage instead of occupying separate memory locations.union Data {    int x;    char y;};Nested UnionA union can be declared inside a structure, class, or another union. Its members can be accessed through an object of the enclosing type..Syntax:union name1 {    // Data members of Name1union name2 {    // Data members of Name2    } inner;};Accessing members of union using dot(.) operator:name1 obj;obj.inner.member; 
+Explanation: The program assigns values to different union members one at a time. Each assignment changes the active member, so the previously stored value should no longer be accessed.gfg-carousel:not(:defined){display:block;aspect-ratio:2/1;overflow:hidden}Union DeclarationA union is declared using the union keyword, followed by its name and members.union union_Name {    type1 member1;    type2 member2;};After declaring a union, a variable can be created as follows:union_Name variable_name;We can also declare a variable at the declaration of union.union union_Name {    type1 member1;    type2 member2;}variable_name;Accessing and Modifying Union MembersUnion members can be accessed and modified using the dot operator (.).Syntax:variable_name.member_name;variable_name.member_name = value;Example:
+            C++
+
+    #include <iostream>
+using namespace std;
+
+union Data {
+    int x;
+    float y;
+};
+
+int main() {
+    Data obj{};
+
+    // Store and print an integer
+    obj.x = 10;
+    cout << obj.x << endl;
+
+    // Store and print a floating-point value
+    obj.y = 3.5f;
+    cout << obj.y << endl;
+
+    return 0;
+}
+
+Output10
+3.5
+Explanation:The union Data contains two members, x and y, that share the same memory location.The integer value 10 is assigned to x and printed.Assigning 3.5f to y makes it the active member and ends the lifetime of x.Size of a UnionThe size of a union depends on its largest member and alignment requirements. Its members share storage instead of occupying separate memory locations.union Data {    int x;    char y;};Nested UnionA union can be declared inside a structure, class, or another union. Its members can be accessed through an object of the enclosing type..Syntax:union name1 {    // Data members of Name1union name2 {    // Data members of Name2    } inner;};Accessing members of union using dot(.) operator:name1 obj;obj.inner.member; 
             C++
 
     #include <iostream>
@@ -70,4 +97,4 @@ int main() {
 
 OutputEmployee ID: 101
 Hourly Rate: 300
-Salary: 50000Explanation: The Employee structure contains a nested union named Pay. Assigning salary changes the active member from hourlyRate to salary.Anonymous UnionsAn anonymous union is a union without a name whose members can be accessed directly and behave like members of the outer structure or union.struct Employee {    int id;    union {        float hourlyRate;        float salary;    };};Applications of UnionsMemory Optimization: Useful when alternative values do not need separate storage.Embedded Systems: Can help reduce memory usage in memory-constrained applications.Low-Level Programming: Used for specialized data representations, subject to C++ object lifetime rules.
+Salary: 50000Explanation: The Employee structure contains a nested union named Pay. Assigning salary changes the active member from hourlyRate to salary.Anonymous UnionsAn anonymous union is a union without a name whose members can be accessed directly and behave like members of the outer structure or union.struct Employee {    int id;    union {        float hourlyRate;        float salary;    };};ApplicationsMemory Optimization: Useful when alternative values do not need separate storage.Embedded Systems: Can help reduce memory usage in memory-constrained applications.Low-Level Programming: Used for specialized data representations, subject to C++ object lifetime rules.

@@ -1,6 +1,6 @@
 # Longest Consecutive Subsequence - GeeksforGeeks
 
-Given an array of integers, the task is to find the length of the longest subsequence such that elements in the subsequence are consecutive integers, the consecutive numbers can be in any order. Examples:  Input: arr[] = [2, 6, 1, 9, 4, 5, 3]Output: 6Explanation:  The longest consecutive subsequence [2, 6, 1, 4, 5, 3].Input: arr[] = [1,1,1,2,2,3]Output: 3Explanation: The subsequence [1, 2,3] is the longest subsequence of consecutive elementsTry It YourselfTable of Content[Naive Approach] Sorting - O(n*log n) Time and O(1) Space[Expected Approach] Hashing - O(n) Time and O(n) Space[Naive Approach] Sorting - O(n*log n) Time and O(1) SpaceThe idea is to sort the array and find the longest subarray with consecutive elements. Initialize the consecutive count with 1 and start iterating over the sorted array from the second element.Sort the array in ascending order.Traverse the sorted array and skip duplicate elements.If the current element is one greater than the previous element, increment the current consecutive count and update the maximum count.Otherwise, reset the current consecutive count to 1.Return the maximum consecutive count.
+Given an array arr[] of non-negative integers, find the length of the longest subsequence consisting of distinct consecutive integers. The elements of the subsequence can appear in any order.Examples:  Input: arr[] = [2, 6, 1, 9, 4, 5, 3]Output: 6Explanation: The consecutive numbers here are 1, 2, 3, 4, 5, 6. These 6 numbers form the longest consecutive subsquence.Input: arr[] = [1, 9, 3, 10, 4, 20, 2]Output: 4Explanation: 1, 2, 3, 4 is the longest consecutive subsequence.Input: arr[] = [15, 13, 12, 14, 11, 10, 9]Output: 7Explanation: The longest consecutive subsequence is 9, 10, 11, 12, 13, 14, 15, which has a length of 7.Try It YourselfTable of Content[Naive Approach] Sorting - O(n * log n) Time and O(1) Space[Expected Approach] Hashing - O(n) Time and O(n) Space[Naive Approach] Sorting - O(n * log n) Time and O(1) SpaceThe idea is to sort the array and find the longest subarray with consecutive elements. Initialize the consecutive count with 1 and start iterating over the sorted array from the second element.Sort the array in ascending order.Traverse the sorted array and skip duplicate elements.If the current element is one greater than the previous element, increment the current consecutive count and update the maximum count.Otherwise, reset the current consecutive count to 1.Return the maximum consecutive count.
             C++
 
     #include <algorithm>
@@ -113,7 +113,7 @@ int main()
 
     import java.util.Arrays;
 
-class GfG {
+class GFG {
     static int longestConsecutive(int[] arr)
     {
         if (arr.length == 0)
@@ -276,84 +276,191 @@ class GFG {
 const arr = [ 2, 6, 1, 9, 4, 5, 3 ];
 console.log(longestConsecutive(arr));
 
-Output6[Expected Approach] Hashing - O(n) Time and O(n) SpaceThe idea is to use Hashing. Insert all elements in a Hash Set. Traverse over all the elements and check if the current element  x can be a starting element of a consecutive subsequence. We check this by looking up x-1 in the hash set.If x is starting element, then start from x and keep on removing elements x + 1, x + 2 .... to find a consecutive subsequence.Else ignore the current element.Store all the elements in a hash set to allow quick lookup.Find the starting point of consecutive sequences.Traverse through each element and check if this element is starting point or not. We mainly check if X - 1 is present in the set or not. If, not present that means X can become the starting point of longest consecutive subsequence.Once we find a starting point, count the sequence length by checking if X + 1, X + 2....is present in the set or not.Increment the count.gfg-carousel:not(:defined){display:block;aspect-ratio:2/1;overflow:hidden}
+Output6[Expected Approach] Hashing - O(n) Time and O(n) SpaceThe idea is to use a hash set to store all distinct elements and identify the starting point of each consecutive sequence. Insert all array elements into a hash set.Traverse the hash set and check whether x - 1 is present for each element x. Traversing the hash set instead of the array avoids repeated processing of duplicate elements.If x - 1 is absent, consider x as the starting point of a consecutive sequence.Count consecutive elements by checking whether x + 1, x + 2, and so on are present in the hash set.Update the maximum sequence length. If x - 1 is present, skip the current element.gfg-carousel:not(:defined){display:block;aspect-ratio:2/1;overflow:hidden}
             C++
 
-    #include <iostream>
+    #include <algorithm>
+#include <climits>
+#include <iostream>
 #include <unordered_set>
 #include <vector>
 using namespace std;
 
-int longestConsecutive(vector<int> &arr) {
-    unordered_set<int> st;
+int longestConsecutive(vector<int> &arr)
+{
+
+    // Store all distinct elements
+    unordered_set<int> st(arr.begin(), arr.end());
+
     int res = 0;
 
-    // Hash all the array elements
-    for (int val: arr)
-        st.insert(val);
+    for (int num : st)
+    {
 
-    // check each possible sequence from the start then update optimal length
-    for (int val: arr) {
-      
-        // if current element is the starting element of a sequence
-        if (st.find(val) != st.end() && st.find(val-1) == st.end()) {
-          
-            // Then check for next elements in the sequence
-            int cur = val, cnt = 0;
-            while (st.find(cur) != st.end()) {
-                cur++;
-              	cnt++;
+        // A number is the start of a sequence only if
+        // its previous consecutive number is absent
+        if (!st.count(num - 1))
+        {
+
+            int curr = num;
+            int len = 1;
+
+            // Extend the consecutive sequence
+            while (st.count(curr + 1))
+            {
+                curr++;
+                len++;
             }
 
-            // update  optimal length
-            res = max(res, cnt);
+            res = max(res, len);
         }
     }
+
     return res;
 }
 
-int main() {
+int main()
+{
     vector<int> arr = {2, 6, 1, 9, 4, 5, 3};
     cout << longestConsecutive(arr);
     return 0;
 }
 
 
+            C
+
+    #include <limits.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+// Insert an element into the hash set
+void insert(int *st, int size, int num)
+{
+    int index = num % size;
+
+    while (st[index] != -1 && st[index] != num)
+        index = (index + 1) % size;
+
+    st[index] = num;
+}
+
+// Check if an element exists in the hash set
+int contains(int *st, int size, int num)
+{
+    if (num < 0)
+        return 0;
+
+    int index = num % size;
+
+    while (st[index] != -1)
+    {
+        if (st[index] == num)
+            return 1;
+
+        index = (index + 1) % size;
+    }
+
+    return 0;
+}
+
+int longestConsecutive(int arr[], int n)
+{
+    int size = 2 * n + 1;
+    int *st = malloc(size * sizeof(int));
+
+    if (st == NULL)
+        return -1;
+
+    // Initialize the hash set
+    for (int i = 0; i < size; i++)
+        st[i] = -1;
+
+    // Store all distinct elements
+    for (int i = 0; i < n; i++)
+        insert(st, size, arr[i]);
+
+    int res = 0;
+
+    // Traverse the hash set
+    for (int i = 0; i < size; i++)
+    {
+        int num = st[i];
+
+        if (num == -1)
+            continue;
+
+        // Check if num is the starting point
+        if (!contains(st, size, num - 1))
+        {
+            int curr = num;
+            int len = 1;
+
+            // Extend the consecutive sequence
+            while (curr != INT_MAX && contains(st, size, curr + 1))
+            {
+                curr++;
+                len++;
+            }
+
+            // Update the maximum sequence length
+            if (len > res)
+                res = len;
+        }
+    }
+
+    free(st);
+    return res;
+}
+
+int main()
+{
+    int arr[] = {2, 6, 1, 9, 4, 5, 3};
+    int n = sizeof(arr) / sizeof(arr[0]);
+
+    printf("%d", longestConsecutive(arr, n));
+
+    return 0;
+}
+
+
             Java
 
-    import java.util.*;
+    import java.util.HashSet;
 
-class GFG {
-    static int longestConsecutive(int[] arr) {
-        Set<Integer> st = new HashSet<>();
+public class GFG {
+    public static int longestConsecutive(int[] arr)
+    {
+        // Store all distinct elements
+        HashSet<Integer> st = new HashSet<>();
+        for (int num : arr) {
+            st.add(num);
+        }
+
         int res = 0;
 
-        // Hash all the array elements
-        for (int val : arr)
-            st.add(val);
+        for (int num : st) {
+            // A number is the start of a sequence only if
+            // its previous consecutive number is absent
+            if (!st.contains(num - 1)) {
+                int curr = num;
+                int len = 1;
 
-        // Check each possible sequence from the start then update optimal length
-        for (int val : arr) {
-
-            // If current element is the starting element of a sequence
-            if (st.contains(val) && !st.contains(val - 1)) {
-
-                // Then check for next elements in the sequence
-                int cur = val, cnt = 0;
-                while (st.contains(cur)) {
-                    cur++;
-                    cnt++;
+                // Extend the consecutive sequence
+                while (st.contains(curr + 1)) {
+                    curr++;
+                    len++;
                 }
 
-                // Update optimal length
-                res = Math.max(res, cnt);
+                res = Math.max(res, len);
             }
         }
+
         return res;
     }
 
-    public static void main(String[] args) {
-        int[] arr = {2, 6, 1, 9, 4, 5, 3};
+    public static void main(String[] args)
+    {
+        int[] arr = { 2, 6, 1, 9, 4, 5, 3 };
         System.out.println(longestConsecutive(arr));
     }
 }
@@ -362,32 +469,26 @@ class GFG {
             Python
 
     def longestConsecutive(arr):
-    st = set()
+    # Store all distinct elements
+    st = set(arr)
+
     res = 0
 
-    # Hash all the array elements
-    for val in arr:
-        st.add(val)
+    for num in st:
+        # A number is the start of a sequence only if
+        # its previous consecutive number is absent
+        if (num - 1) not in st:
+            curr = num
+            len = 1
 
-    # Check each possible sequence from the start 
-    # then update length
-    for val in arr:
+            # Extend the consecutive sequence
+            while (curr + 1) in st:
+                curr += 1
+                len += 1
 
-        # If current element is the starting element of a sequence
-        if val in st and (val - 1) not in st:
-
-            # Then check for next elements in the sequence
-            cur = val
-            cnt = 0
-            while cur in st:
-                cur += 1
-                cnt += 1
-
-            # Update optimal length
-            res = max(res, cnt)
+            res = max(res, len)
 
     return res
-
 
 if __name__ == "__main__":
     arr = [2, 6, 1, 9, 4, 5, 3]
@@ -399,37 +500,38 @@ if __name__ == "__main__":
     using System;
 using System.Collections.Generic;
 
-class GFG {
-    static int longestConsecutive(int[] arr) {
-        HashSet<int> st = new HashSet<int>();
+public class GFG {
+    public static int longestConsecutive(int[] arr)
+    {
+        // Store all distinct elements
+        HashSet<int> st = new HashSet<int>(arr);
+
         int res = 0;
 
-        // Hash all the array elements
-        foreach (int val in arr)
-            st.Add(val);
+        foreach(int num in st)
+        {
+            // A number is the start of a sequence only if
+            // its previous consecutive number is absent
+            if (!st.Contains(num - 1)) {
+                int curr = num;
+                int len = 1;
 
-        // Check each possible sequence from the start then update optimal length
-        foreach (int val in arr) {
-
-            // If current element is the starting element of a sequence
-            if (st.Contains(val) && !st.Contains(val - 1)) {
-
-                // Then check for next elements in the sequence
-                int cur = val, cnt = 0;
-                while (st.Contains(cur)) {
-                    cur++;
-                    cnt++;
+                // Extend the consecutive sequence
+                while (st.Contains(curr + 1)) {
+                    curr++;
+                    len++;
                 }
 
-                // Update optimal length
-                res = Math.Max(res, cnt);
+                res = Math.Max(res, len);
             }
         }
+
         return res;
     }
 
-    static void Main(string[] args) {
-        int[] arr = {2, 6, 1, 9, 4, 5, 3};
+    public static void Main()
+    {
+        int[] arr = { 2, 6, 1, 9, 4, 5, 3 };
         Console.WriteLine(longestConsecutive(arr));
     }
 }
@@ -439,38 +541,33 @@ class GFG {
 
     function longestConsecutive(arr)
 {
-    let st = new Set();
+    // Store all distinct elements
+    let st = new Set(arr);
+
     let res = 0;
 
-    // Hash all the array elements
-    for (let val of arr) {
-        st.add(val);
-    }
+    for (let num of st) {
+        // A number is the start of a sequence only if
+        // its previous consecutive number is absent
+        if (!st.has(num - 1)) {
+            let curr = num;
+            let len = 1;
 
-    // Check each possible sequence from the start then
-    // update optimal length
-    for (let val of arr) {
-
-        // If current element is the starting element of a
-        // sequence
-        if (st.has(val) && !st.has(val - 1)) {
-
-            // Then check for next elements in the sequence
-            let cur = val, cnt = 0;
-            while (st.has(cur)) {
-                cur++;
-                cnt++;
+            // Extend the consecutive sequence
+            while (st.has(curr + 1)) {
+                curr++;
+                len++;
             }
 
-            // Update optimal length
-            res = Math.max(res, cnt);
+            res = Math.max(res, len);
         }
     }
+
     return res;
 }
 
 // Driver Code
-const arr = [ 2, 6, 1, 9, 4, 5, 3 ];
+let arr = [ 2, 6, 1, 9, 4, 5, 3 ];
 console.log(longestConsecutive(arr));
 
 Output6
